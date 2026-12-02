@@ -42,13 +42,17 @@ Der Sportradar-Schlüssel liegt nur als GitHub-Secret `SPORTRADAR_KEY` vor. Aktu
 | `predictions.json` | Prognosen: feste Modellparameter vom Training, täglich neu berechnete Merkmale und Wahrscheinlichkeiten |
 | `history/*.json` | Frühere Saisons (statisch) |
 
-### Genauigkeit der Nachbildung (geprüft gegen den letzten ChatGPT-Stand)
+### Berechnung
 
-* Vorlagennetz, Wurfszenen, Ereignisfolgen, Halbzeitstände: identisch.
-* Timeline-Kennzahlen: identisch bis auf „direkte Tore nach Ballgewinn“ (eigene Definition: Tor innerhalb von 10 s nach
-  eigenem Steal oder technischem Ballfehler des Gegners) und eine Sekunde Unterschied bei der mittleren Angriffsdauer.
-* Prognosen: Teamstärke, Heimvorteil/Erholung, Ergebnishistorie, Abwehr und Tracking identisch; Abschluss- und Torhüterwerte
-  ≈0,04 Tore, HPI-Merkmale ≈0,2 Tore Abweichung je Spiel. Ein Neutraining des Modells ist noch nicht eingebaut.
+* Vorlagennetz, Wurfszenen, Ereignisfolgen, Halbzeitstände: aus den Spielberichten, identisch mit dem bisherigen Stand.
+* Timeline-Kennzahlen: Originalcode (`scripts/timeline_stats.py`, aus der ChatGPT-Übergabe).
+* Prognosen: Das Modell wird bei jedem Datenabruf mit dem Originalcode neu trainiert (`scripts/train_model.py`,
+  Ridge-Regression, numpy 2.3.5, deterministisch). Schlägt das Training fehl, schreibt `scripts/predict_live.py`
+  die Prognosen mit den letzten Parametern fort.
+* Saisonarchiv: Sobald alle Spiele bestätigt sind, legt `scripts/archive_season.py` `history/<Saison>.json` an.
+  Danach muss die Saisonliste in `site/season-history.mjs` ergänzt werden.
+
+Die vollständige Übergabe von ChatGPT (Code, Definitionen, Saison-IDs, weitere Ligen) liegt in `docs/chatgpt/`.
 
 ## Lokal testen
 

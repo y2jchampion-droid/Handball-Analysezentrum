@@ -17,6 +17,9 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derive  # noqa: E402
 import predict_live  # noqa: E402
+import timeline_stats  # noqa: E402
+import archive_season  # noqa: E402
+import subprocess  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'site' / 'data'
@@ -333,16 +336,34 @@ def main():
 
     # Ableitungen aus den Spielberichten
     dump('match-reports/index.json', derive.report_index(reports))
-    dump('assist-network.json', derive.assist_network(reports, main, LCFG['sportradar']['season_id']))
+    net = derive.assist_network(reports, main, LCFG['sportradar']['season_id'])
+    dump('assist-network.json', net)
     dump('situations.json', derive.situations(reports))
-    dump('timeline-stats.json', derive.timeline_stats(reports, main))
+    dump('timeline-stats.json', timeline_stats.build_from(reports, main, net))
 
-    # Prognosen mit festen Modellparametern neu berechnen
-    try:
-        pred = predict_live.update(load('predictions.json'), main, DATA)
+    # Prognosemodell bei jedem Lauf neu trainieren (Originalcode, deterministisch);
+    # bei einem Fehler mit festen Parametern fortschreiben
+    env = {**os.environ, 'DATA_DIR': str(DATA), 'OPENBLAS_NUM_THREADS': '1'}
+    res = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'train_model.py')], env=env, capture_output=True, text=True)
+    if res.returncode != 0:
+        last = (res.stderr or 'unbekannter Fehler').strip().splitlines()[-1]
+        WARN.append(f'Neutraining fehlgeschlagen, feste Parameter verwendet: {last}')
+        try:
+            dump('predictions.json', predict_live.update(load('predictions.json'), main, DATA))
+        except Exception as e:
+            WARN.append(f'Prognosen nicht aktualisiert: {e}')
+    else:
+        pred = load('predictions.json')
+        pred['version'] = main['meta']['version']
+        pred['liveUpdate'] = {'updatedAt': ISO_NOW, 'trainedAt': pred['runtime'].get('trainedAt'),
+                              'method': 'Modell bei jedem Datenabruf neu trainiert (GitHub-Workflow, Originalverfahren).'}
         dump('predictions.json', pred)
-    except Exception as e:
-        WARN.append(f'Prognosen nicht aktualisiert: {e}')
+
+    # Saisonarchiv automatisch anlegen, sobald alle Spiele bestätigt sind
+    season_file = DATA / 'history' / (CFG['season'].replace('/', '-') + '.json')
+    if matches and finished == len(matches) and not season_file.exists():
+        dump(f'history/{season_file.name}', archive_season.archive(main))
+        WARN.append(f'Saisonarchiv {season_file.name} angelegt – Saisonliste in season-history.mjs ergänzen.')
 
     added = player_images(players)
     print(f'Fertig: {len(matches)} Spiele ({finished} beendet), {len(players)} Spieler, {len(reports)} Spielberichte '
