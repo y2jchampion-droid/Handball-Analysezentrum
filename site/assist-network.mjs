@@ -43,11 +43,18 @@ class AssistNetwork extends HTMLElement{
   }
   const all=[...edges.values()];
   const base=this.baseline(targetZone,this.kind,!!this.game);
-  for(const e of all){e.tier=tierOf(pct(base,e.events.length));}
+  const teamGames=this.game?1:Math.max(1,matches.length);
+  const groupOf=e=>targetZone?e.b:(d.roles[e.a]||'unknown')+'>'+(d.roles[e.b]||'unknown');
+  for(const e of all){
+   e.rate=e.events.length/teamGames;
+   const g=base.groups.get(groupOf(e));const pool=g&&g.length>=8?g:base.all;
+   e.pool=pool.length;e.rank=1+pool.filter(v=>v>e.rate+1e-9).length;e.tier=tierOf(pct(pool,e.rate));e.same=pool===g;
+  }
   if(this.min==null)this.min=(!player&&!this.game&&all.length>30)?2:1;
   const list=all.filter(e=>e.events.length>=this.min).sort((a,b)=>b.events.length-a.events.length||a.k.localeCompare(b.k));
   const hidden=all.length-list.length;
-  const ranges=TIERS.map(t=>{const vals=base.filter(v=>tierOf(pct(base,v))===t);return [t,vals.length?Math.min(...vals):null,vals.length?Math.max(...vals):null]});
+  const share=t=>({elite:'Top 10 %',above:'Top 10–35 %',average:'mittlere 30 %',below:'untere 10–35 %',poor:'untere 10 %'})[t.id]||'';
+  const perGame=v=>v.toLocaleString('de-DE',{maximumFractionDigits:2});
   const selected=list.find(e=>e.k===this.selected);
 
   const label=id=>labels[id]||zoneName[id]||name(d.players[id]);
@@ -84,7 +91,7 @@ class AssistNetwork extends HTMLElement{
    }
    const px=-hy,py=hx,tip=`${ex},${ey} ${ex-hx*head+px*head*.55},${ey-hy*head+py*head*.55} ${ex-hx*head-px*head*.55},${ey-hy*head-py*head*.55}`;
    const op=selected?(selected===e?1:.12):.9;
-   return `<g class="assist-link" data-link="${esc(e.k)}" opacity="${op}"><title>${esc(pair(e))} · ${e.events.length} Vorlage${e.events.length===1?'':'n'} · ${e.tier.label} im Ligavergleich</title><path d="${path}" fill="none" stroke="#fff" stroke-width="${w+2.2}" stroke-linecap="round" opacity=".85"/><path d="${path}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><circle cx="${e.start[0]}" cy="${e.start[1]}" r="${Math.max(2.6,w*.75)}" fill="#fff" stroke="${c}" stroke-width="1.6"/><polygon points="${tip}" fill="${c}" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/></g>`;
+   return `<g class="assist-link" data-link="${esc(e.k)}" opacity="${op}"><title>${esc(pair(e))} · ${e.events.length} Vorlage${e.events.length===1?'':'n'}${this.game?'':` (${perGame(e.rate)} pro Spiel)`} · Platz ${e.rank} von ${e.pool} ${e.same?'vergleichbaren ':''}Verbindungen der Liga · ${e.tier.label}</title><path d="${path}" fill="none" stroke="#fff" stroke-width="${w+2.2}" stroke-linecap="round" opacity=".85"/><path d="${path}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><circle cx="${e.start[0]}" cy="${e.start[1]}" r="${Math.max(2.6,w*.75)}" fill="#fff" stroke="${c}" stroke-width="1.6"/><polygon points="${tip}" fill="${c}" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/></g>`;
   });
   const ids=[...new Set(linked.flatMap(g=>[g.assist,g.scorer]))].sort((a,b)=>name(d.players[a]).localeCompare(name(d.players[b]),'de'));
   this.innerHTML=`<section class="assist-pane"><div class="assist-controls">${selectable?field('team','Verein',options(Object.entries(teams).sort((a,b)=>a[1].localeCompare(b[1])),team)):''}
@@ -98,18 +105,27 @@ class AssistNetwork extends HTMLElement{
   <svg viewBox="0 0 360 270" role="img" aria-label="Vorlagen auf dem schematischen Handballfeld">
   <rect x="1" y="12" width="358" height="256" rx="6" fill="#edf5ef" stroke="#acc2b7"/><path d="M152 12V4H208V12 M21 12Q40 129 180 129T339 12" fill="none" stroke="#99b8a8"/>${list.map((e,i)=>[e,paths[i]]).filter(([e])=>e!==selected).reverse().map(([,p])=>p).join('')}${selected?paths[list.indexOf(selected)]:''}
   ${[...nodes.values()].map(([[x,y],s,z])=>{const w=Math.max(26,s.length*6.4+12);return `<g class="assist-node" pointer-events="none"><rect x="${x-w/2}" y="${y-9}" width="${w}" height="18" rx="${z?4:9}" fill="${z?'#e9f2ff':'#ffffff'}" fill-opacity=".95" stroke="${z?'#7d9cc8':'#9fb9ad'}" ${z?'stroke-dasharray="3 2"':''}/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="600" fill="#173e36">${esc(s)}</text></g>`}).join('')}</svg>
-  <div class="assist-legend" aria-label="Farblegende">${ranges.filter(([,lo])=>lo!=null).map(([t,lo,hi])=>`<span><i style="background:${t.color}"></i><b>${t.label}</b>${lo==null?'':` ${lo===hi?lo:lo+'–'+hi}`}</span>`).join('')}</div>
-  <p class="assist-meta"><b>So liest du die Karte:</b> ○ Kreis = Vorlagengeber (rundes Feld), ▶ Spitze = ${targetZone?'Abschlusszone (eckiges, gestricheltes Feld)':'Torschütze'}. Dicke = Anzahl Vorlagen. Farbe = Häufigkeit im Vergleich mit allen ${base.length} Verbindungen der Liga${this.game?' in einzelnen Spielen':''}${this.kind?' dieser Trefferart':''}, gleiche Stufen wie in der Spieler- und Teamwertung. Startpunkte sind schematische Kaderpositionen; der echte Passort fehlt in den Daten. ${list.length} Verbindungen sichtbar${hidden?`, ${hidden} seltene ausgeblendet`:''}.${selected?' Gewählte Verbindung hervorgehoben.':''}</p>
+  <div class="assist-legend" aria-label="Farblegende">${TIERS.map(t=>`<span><i style="background:${t.color}"></i><b>${t.label}</b> ${share(t)}</span>`).join('')}</div>
+  <p class="assist-meta"><b>So liest du die Karte:</b> ○ Kreis = Vorlagengeber (rundes Feld), ▶ Spitze = ${targetZone?'Abschlusszone (eckiges, gestricheltes Feld)':'Torschütze'}. Dicke = Anzahl Vorlagen. Farbe = Rang im Ligavergleich${this.game?' (je Spiel)':' (Vorlagen pro Spiel)'}${this.kind?' für diese Trefferart':''}: Jede Verbindung wird mit allen gleichartigen Verbindungen der anderen Spieler und Vereine verglichen, ${targetZone?'also mit allen Vorlagen in dieselbe Abschlusszone':'also mit derselben Positionskombination (z. B. RM → Kreis)'}. Die Grenzen verschieben sich mit jedem neuen Spiel. Stufen wie in der Spieler- und Teamwertung; Mauszeiger auf einem Pfeil zeigt den genauen Rang. Startpunkte sind schematische Kaderpositionen; der echte Passort fehlt in den Daten. ${list.length} Verbindungen sichtbar${hidden?`, ${hidden} seltene ausgeblendet`:''}.${selected?' Gewählte Verbindung hervorgehoben.':''}</p>
   ${field('selected','Verbindung und Spielszenen',option('','Alle Verbindungen',selected?.k||'')+options(list.map(e=>[e.k,pair(e)+' · '+e.events.length]),selected?.k))}
-  ${selected?`<ol>${selected.events.slice().sort((a,b)=>d.game_coverage[a.game].date.localeCompare(d.game_coverage[b.game].date)).map(g=>{const m=d.game_coverage[g.game];return `<li>${m.date} · ${esc(teams[m.home===team?m.away:m.home])} · ${esc(g.clock||'–')} · ${esc(name(d.players[g.assist]))} → ${esc(name(d.players[g.scorer]))} · ${esc(zoneName[g.zone]||g.zone)}</li>`}).join('')}</ol>`:`<details><summary>Alle ${list.length} Verbindungen</summary><ol>${list.map(e=>`<li><button type="button" data-edge="${esc(e.k)}"><i class="assist-dot" style="background:${e.tier.color}"></i>${esc(pair(e))} · ${e.events.length} <small>${e.tier.label}</small></button></li>`).join('')}</ol></details>`}</section>`;
+  ${selected?`<ol>${selected.events.slice().sort((a,b)=>d.game_coverage[a.game].date.localeCompare(d.game_coverage[b.game].date)).map(g=>{const m=d.game_coverage[g.game];return `<li>${m.date} · ${esc(teams[m.home===team?m.away:m.home])} · ${esc(g.clock||'–')} · ${esc(name(d.players[g.assist]))} → ${esc(name(d.players[g.scorer]))} · ${esc(zoneName[g.zone]||g.zone)}</li>`}).join('')}</ol>`:`<details><summary>Alle ${list.length} Verbindungen</summary><ol>${list.map(e=>`<li><button type="button" data-edge="${esc(e.k)}"><i class="assist-dot" style="background:${e.tier.color}"></i>${esc(pair(e))} · ${e.events.length} <small>${e.tier.label} · Platz ${e.rank}/${e.pool}</small></button></li>`).join('')}</ol></details>`}</section>`;
   this.querySelectorAll('select').forEach(s=>s.onchange=()=>{const key=s.dataset.field;this[key]=key==='min'?+s.value:s.value;if(key!=='selected')this.selected=null;if(key==='team'){this.player='';this.game='';this.min=null}if(key==='game'&&!this.hasAttribute('player'))this.player='';this.draw()});
   this.querySelectorAll('[data-edge], [data-link]').forEach(b=>b.onclick=()=>{this.selected=b.dataset.edge||b.dataset.link;this.draw()});
  }
  until(){const ds=Object.values(this.d.game_coverage).map(m=>m.date).sort();return (ds.at(-1)||'').split('-').reverse().join('.')}
  baseline(zones,kind,perGame){
+  // Vergleichswerte der ganzen Liga: Vorlagen pro Spiel je Verbindung, gruppiert nach Zielzone bzw. Positionspaar
   const key=[zones,kind,perGame].join('|');this.cache??={};if(this.cache[key])return this.cache[key];
-  const m=new Map;for(const g of this.d.goals){if(!g.assist||!g.scorer)continue;if(kind&&(g.kind||'unknown')!==kind)continue;const k=(perGame?g.game+'|':'')+g.team+'|'+g.assist+'|'+(zones?g.zone:g.scorer);m.set(k,(m.get(k)||0)+1)}
-  return this.cache[key]=[...m.values()].sort((a,b)=>a-b);
+  const d=this.d,games=new Map;
+  for(const m of Object.values(d.game_coverage))for(const t of [m.home,m.away])games.set(t,(games.get(t)||0)+1);
+  const m=new Map;
+  for(const g of d.goals){if(!g.assist||!g.scorer)continue;if(kind&&(g.kind||'unknown')!==kind)continue;
+   const k=(perGame?g.game+'|':'')+g.team+'|'+g.assist+'|'+(zones?g.zone:g.scorer);
+   const row=m.get(k)||{n:0,team:g.team,group:zones?g.zone:(d.roles[g.assist]||'unknown')+'>'+(d.roles[g.scorer]||'unknown')};row.n++;m.set(k,row)}
+  const groups=new Map,all=[];
+  for(const r of m.values()){const v=perGame?r.n:r.n/Math.max(1,games.get(r.team)||1);all.push(v);if(!groups.has(r.group))groups.set(r.group,[]);groups.get(r.group).push(v)}
+  all.sort((a,b)=>a-b);for(const g of groups.values())g.sort((a,b)=>a-b);
+  return this.cache[key]={all,groups};
  }
  constructor(){super();this.marker='assist-'+(++AssistNetwork.sequence)}
 }
