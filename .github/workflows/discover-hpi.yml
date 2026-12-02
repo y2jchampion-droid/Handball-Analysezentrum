@@ -18,4 +18,4 @@ jobs:
         run: |
           git config user.name "hbl-bot"; git config user.email "bot@users.noreply.github.com"
           git add docs/hpi_discovery.txt
-          git diff --staged --quiet || (git commit -m "HPI-Erkundung" && git push)
+          git diff --staged --quiet || (git commit -m "HPI-Erkundung" && git pull --rebase -q && git push)
