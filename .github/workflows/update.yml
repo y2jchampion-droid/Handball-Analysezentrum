@@ -41,5 +41,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
+      - name: Kurz warten, bis GitHub das Artefakt registriert hat
+        run: sleep 25
       - id: deploy
         uses: actions/deploy-pages@v4
