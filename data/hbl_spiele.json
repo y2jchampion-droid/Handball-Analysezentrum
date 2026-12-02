@@ -1,7 +1,1997 @@
 [
  {
-  "id": "sr:sport_event:72473436",
+  "id": "sr:sport_event:72473070",
   "spieltag": 1,
+  "date": "2026-08-26",
+  "home": "HSG Wetzlar",
+  "away": "SG BBM Bietigheim",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72473072",
+  "spieltag": 1,
+  "date": "2026-08-26",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "HC Hamburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72473056",
+  "spieltag": 1,
+  "date": "2026-08-27",
+  "home": "THW Kiel",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": 35,
+  "away_goals": 27,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473060",
+  "spieltag": 1,
+  "date": "2026-08-27",
+  "home": "Fuchse Berlin",
+  "away": "MT Melsungen",
+  "home_goals": 33,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473058",
+  "spieltag": 1,
+  "date": "2026-08-28",
+  "home": "SG Flensburg-Handewitt",
+  "away": "ThSV Eisenach",
+  "home_goals": 33,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473068",
+  "spieltag": 1,
+  "date": "2026-08-28",
+  "home": "TVB Stuttgart",
+  "away": "Bergischer HC",
+  "home_goals": 30,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473064",
+  "spieltag": 1,
+  "date": "2026-08-29",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "HC Erlangen",
+  "home_goals": 32,
+  "away_goals": 30,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473062",
+  "spieltag": 1,
+  "date": "2026-08-30",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": 32,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473066",
+  "spieltag": 1,
+  "date": "2026-08-30",
+  "home": "VfL Gummersbach",
+  "away": "SC Magdeburg",
+  "home_goals": 31,
+  "away_goals": 33,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72824108",
+  "spieltag": 1,
+  "date": "2026-08-30",
+  "home": "HSG Wetzlar",
+  "away": "SG BBM Bietigheim",
+  "home_goals": 33,
+  "away_goals": 35,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72938950",
+  "spieltag": 1,
+  "date": "2026-08-30",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "HC Hamburg",
+  "home_goals": 30,
+  "away_goals": 26,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473076",
+  "spieltag": 2,
+  "date": "2026-09-02",
+  "home": "MT Melsungen",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": 31,
+  "away_goals": 18,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473078",
+  "spieltag": 2,
+  "date": "2026-09-02",
+  "home": "Rhein-Neckar Lowen",
+  "away": "VfL Gummersbach",
+  "home_goals": 26,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473080",
+  "spieltag": 2,
+  "date": "2026-09-02",
+  "home": "HC Hamburg",
+  "away": "TVB Stuttgart",
+  "home_goals": 34,
+  "away_goals": 34,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473082",
+  "spieltag": 2,
+  "date": "2026-09-02",
+  "home": "HC Erlangen",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": 28,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473088",
+  "spieltag": 2,
+  "date": "2026-09-02",
+  "home": "Bergischer HC",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": 29,
+  "away_goals": 34,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473074",
+  "spieltag": 2,
+  "date": "2026-09-03",
+  "home": "SC Magdeburg",
+  "away": "Fuchse Berlin",
+  "home_goals": 36,
+  "away_goals": 32,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473084",
+  "spieltag": 2,
+  "date": "2026-09-03",
+  "home": "TBV Lemgo Lippe",
+  "away": "HSG Wetzlar",
+  "home_goals": 31,
+  "away_goals": 27,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473086",
+  "spieltag": 2,
+  "date": "2026-09-03",
+  "home": "ThSV Eisenach",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": 27,
+  "away_goals": 36,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473090",
+  "spieltag": 2,
+  "date": "2026-09-03",
+  "home": "SG BBM Bietigheim",
+  "away": "THW Kiel",
+  "home_goals": 28,
+  "away_goals": 36,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473092",
+  "spieltag": 3,
+  "date": "2026-09-05",
+  "home": "SG Flensburg-Handewitt",
+  "away": "HC Erlangen",
+  "home_goals": 38,
+  "away_goals": 33,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473094",
+  "spieltag": 3,
+  "date": "2026-09-05",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "HC Hamburg",
+  "home_goals": 30,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473098",
+  "spieltag": 3,
+  "date": "2026-09-05",
+  "home": "VfL Gummersbach",
+  "away": "MT Melsungen",
+  "home_goals": 31,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473104",
+  "spieltag": 3,
+  "date": "2026-09-05",
+  "home": "Bergischer HC",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": 26,
+  "away_goals": 27,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473096",
+  "spieltag": 3,
+  "date": "2026-09-06",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "THW Kiel",
+  "home_goals": 31,
+  "away_goals": 32,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473100",
+  "spieltag": 3,
+  "date": "2026-09-06",
+  "home": "TVB Stuttgart",
+  "away": "Fuchse Berlin",
+  "home_goals": 33,
+  "away_goals": 34,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473106",
+  "spieltag": 3,
+  "date": "2026-09-06",
+  "home": "SG BBM Bietigheim",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": 29,
+  "away_goals": 36,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473108",
+  "spieltag": 3,
+  "date": "2026-09-06",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "SC Magdeburg",
+  "home_goals": 30,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473102",
+  "spieltag": 3,
+  "date": "2026-09-07",
+  "home": "HSG Wetzlar",
+  "away": "ThSV Eisenach",
+  "home_goals": 31,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473124",
+  "spieltag": 4,
+  "date": "2026-09-10",
+  "home": "TBV Lemgo Lippe",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": 30,
+  "away_goals": 39,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473126",
+  "spieltag": 4,
+  "date": "2026-09-10",
+  "home": "ThSV Eisenach",
+  "away": "SG BBM Bietigheim",
+  "home_goals": 31,
+  "away_goals": 25,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473118",
+  "spieltag": 4,
+  "date": "2026-09-11",
+  "home": "Rhein-Neckar Lowen",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": 29,
+  "away_goals": 27,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473112",
+  "spieltag": 4,
+  "date": "2026-09-12",
+  "home": "THW Kiel",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": 29,
+  "away_goals": 26,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473110",
+  "spieltag": 4,
+  "date": "2026-09-13",
+  "home": "SC Magdeburg",
+  "away": "HSG Wetzlar",
+  "home_goals": 38,
+  "away_goals": 30,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473114",
+  "spieltag": 4,
+  "date": "2026-09-13",
+  "home": "Fuchse Berlin",
+  "away": "VfL Gummersbach",
+  "home_goals": 33,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473116",
+  "spieltag": 4,
+  "date": "2026-09-13",
+  "home": "MT Melsungen",
+  "away": "TVB Stuttgart",
+  "home_goals": 32,
+  "away_goals": 27,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473120",
+  "spieltag": 4,
+  "date": "2026-09-13",
+  "home": "HC Hamburg",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": 31,
+  "away_goals": 32,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473122",
+  "spieltag": 4,
+  "date": "2026-09-13",
+  "home": "HC Erlangen",
+  "away": "Bergischer HC",
+  "home_goals": 29,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473132",
+  "spieltag": 5,
+  "date": "2026-09-17",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": 29,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473136",
+  "spieltag": 5,
+  "date": "2026-09-18",
+  "home": "ThSV Eisenach",
+  "away": "THW Kiel",
+  "home_goals": 27,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473144",
+  "spieltag": 5,
+  "date": "2026-09-18",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "TVB Stuttgart",
+  "home_goals": 28,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473142",
+  "spieltag": 5,
+  "date": "2026-09-19",
+  "home": "SG BBM Bietigheim",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": 29,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473128",
+  "spieltag": 5,
+  "date": "2026-09-20",
+  "home": "SG Flensburg-Handewitt",
+  "away": "HC Hamburg",
+  "home_goals": 37,
+  "away_goals": 34,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473130",
+  "spieltag": 5,
+  "date": "2026-09-20",
+  "home": "MT Melsungen",
+  "away": "SC Magdeburg",
+  "home_goals": 37,
+  "away_goals": 34,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473134",
+  "spieltag": 5,
+  "date": "2026-09-20",
+  "home": "TBV Lemgo Lippe",
+  "away": "HC Erlangen",
+  "home_goals": 28,
+  "away_goals": 33,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473138",
+  "spieltag": 5,
+  "date": "2026-09-20",
+  "home": "HSG Wetzlar",
+  "away": "VfL Gummersbach",
+  "home_goals": 33,
+  "away_goals": 36,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473140",
+  "spieltag": 5,
+  "date": "2026-09-20",
+  "home": "Bergischer HC",
+  "away": "Fuchse Berlin",
+  "home_goals": 26,
+  "away_goals": 37,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473146",
+  "spieltag": 6,
+  "date": "2026-09-26",
+  "home": "SC Magdeburg",
+  "away": "SG BBM Bietigheim",
+  "home_goals": 33,
+  "away_goals": 24,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473148",
+  "spieltag": 6,
+  "date": "2026-09-26",
+  "home": "THW Kiel",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": 31,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473150",
+  "spieltag": 6,
+  "date": "2026-09-26",
+  "home": "Fuchse Berlin",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72473152",
+  "spieltag": 6,
+  "date": "2026-09-26",
+  "home": "Rhein-Neckar Lowen",
+  "away": "MT Melsungen",
+  "home_goals": 30,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473154",
+  "spieltag": 6,
+  "date": "2026-09-27",
+  "home": "HC Hamburg",
+  "away": "HSG Wetzlar",
+  "home_goals": 37,
+  "away_goals": 32,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473156",
+  "spieltag": 6,
+  "date": "2026-09-27",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": 36,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473160",
+  "spieltag": 6,
+  "date": "2026-09-27",
+  "home": "VfL Gummersbach",
+  "away": "Bergischer HC",
+  "home_goals": 38,
+  "away_goals": 30,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473158",
+  "spieltag": 6,
+  "date": "2026-09-28",
+  "home": "HC Erlangen",
+  "away": "ThSV Eisenach",
+  "home_goals": 28,
+  "away_goals": 19,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473162",
+  "spieltag": 6,
+  "date": "2026-10-04",
+  "home": "TVB Stuttgart",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": 27,
+  "away_goals": 30,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473168",
+  "spieltag": 7,
+  "date": "2026-09-30",
+  "home": "SG Flensburg-Handewitt",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72473178",
+  "spieltag": 7,
+  "date": "2026-09-30",
+  "home": "SG BBM Bietigheim",
+  "away": "Fuchse Berlin",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72473172",
+  "spieltag": 7,
+  "date": "2026-10-01",
+  "home": "TBV Lemgo Lippe",
+  "away": "HC Hamburg",
+  "home_goals": 34,
+  "away_goals": 30,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473174",
+  "spieltag": 7,
+  "date": "2026-10-01",
+  "home": "ThSV Eisenach",
+  "away": "TVB Stuttgart",
+  "home_goals": 28,
+  "away_goals": 33,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473176",
+  "spieltag": 7,
+  "date": "2026-10-02",
+  "home": "HSG Wetzlar",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": 30,
+  "away_goals": 30,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473180",
+  "spieltag": 7,
+  "date": "2026-10-02",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "Bergischer HC",
+  "home_goals": 28,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473166",
+  "spieltag": 7,
+  "date": "2026-10-03",
+  "home": "THW Kiel",
+  "away": "VfL Gummersbach",
+  "home_goals": 29,
+  "away_goals": 26,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473170",
+  "spieltag": 7,
+  "date": "2026-10-03",
+  "home": "MT Melsungen",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": 28,
+  "away_goals": 22,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72876202",
+  "spieltag": 7,
+  "date": "2026-10-03",
+  "home": "SG Flensburg-Handewitt",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": 32,
+  "away_goals": 27,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72938952",
+  "spieltag": 7,
+  "date": "2026-10-03",
+  "home": "SG BBM Bietigheim",
+  "away": "Fuchse Berlin",
+  "home_goals": 31,
+  "away_goals": 32,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473164",
+  "spieltag": 7,
+  "date": "2026-10-04",
+  "home": "SC Magdeburg",
+  "away": "HC Erlangen",
+  "home_goals": 35,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473192",
+  "spieltag": 8,
+  "date": "2026-10-07",
+  "home": "HC Erlangen",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72473184",
+  "spieltag": 8,
+  "date": "2026-10-08",
+  "home": "Rhein-Neckar Lowen",
+  "away": "ThSV Eisenach",
+  "home_goals": 29,
+  "away_goals": 33,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473196",
+  "spieltag": 8,
+  "date": "2026-10-08",
+  "home": "TVB Stuttgart",
+  "away": "HSG Wetzlar",
+  "home_goals": 31,
+  "away_goals": 26,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473188",
+  "spieltag": 8,
+  "date": "2026-10-09",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": 32,
+  "away_goals": 39,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473190",
+  "spieltag": 8,
+  "date": "2026-10-10",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "SG BBM Bietigheim",
+  "home_goals": 25,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473182",
+  "spieltag": 8,
+  "date": "2026-10-11",
+  "home": "Fuchse Berlin",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": 36,
+  "away_goals": 37,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473186",
+  "spieltag": 8,
+  "date": "2026-10-11",
+  "home": "THW Kiel",
+  "away": "HC Hamburg",
+  "home_goals": 26,
+  "away_goals": 19,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72824110",
+  "spieltag": 8,
+  "date": "2026-10-11",
+  "home": "HC Erlangen",
+  "away": "MT Melsungen",
+  "home_goals": 33,
+  "away_goals": 32,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473194",
+  "spieltag": 8,
+  "date": "2026-11-01",
+  "home": "VfL Gummersbach",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": 39,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473198",
+  "spieltag": 8,
+  "date": "2026-12-13",
+  "home": "Bergischer HC",
+  "away": "SC Magdeburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473202",
+  "spieltag": 9,
+  "date": "2026-10-15",
+  "home": "THW Kiel",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": 37,
+  "away_goals": 36,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473212",
+  "spieltag": 9,
+  "date": "2026-10-15",
+  "home": "HSG Wetzlar",
+  "away": "HC Erlangen",
+  "home_goals": 30,
+  "away_goals": 34,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473210",
+  "spieltag": 9,
+  "date": "2026-10-16",
+  "home": "ThSV Eisenach",
+  "away": "VfL Gummersbach",
+  "home_goals": 28,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473206",
+  "spieltag": 9,
+  "date": "2026-10-17",
+  "home": "MT Melsungen",
+  "away": "Bergischer HC",
+  "home_goals": 33,
+  "away_goals": 26,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473214",
+  "spieltag": 9,
+  "date": "2026-10-17",
+  "home": "SG BBM Bietigheim",
+  "away": "HC Hamburg",
+  "home_goals": 30,
+  "away_goals": 35,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473200",
+  "spieltag": 9,
+  "date": "2026-10-18",
+  "home": "SC Magdeburg",
+  "away": "TVB Stuttgart",
+  "home_goals": 29,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473204",
+  "spieltag": 9,
+  "date": "2026-10-18",
+  "home": "SG Flensburg-Handewitt",
+  "away": "Fuchse Berlin",
+  "home_goals": 34,
+  "away_goals": 33,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473208",
+  "spieltag": 9,
+  "date": "2026-10-18",
+  "home": "TBV Lemgo Lippe",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": 28,
+  "away_goals": 26,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473216",
+  "spieltag": 9,
+  "date": "2026-10-19",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": 29,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473218",
+  "spieltag": 10,
+  "date": "2026-10-21",
+  "home": "Fuchse Berlin",
+  "away": "HSG Wetzlar",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72473230",
+  "spieltag": 10,
+  "date": "2026-10-22",
+  "home": "TVB Stuttgart",
+  "away": "SG BBM Bietigheim",
+  "home_goals": 39,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473222",
+  "spieltag": 10,
+  "date": "2026-10-23",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": 26,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473224",
+  "spieltag": 10,
+  "date": "2026-10-23",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "ThSV Eisenach",
+  "home_goals": 34,
+  "away_goals": 26,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473226",
+  "spieltag": 10,
+  "date": "2026-10-24",
+  "home": "HC Erlangen",
+  "away": "THW Kiel",
+  "home_goals": 31,
+  "away_goals": 36,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473234",
+  "spieltag": 10,
+  "date": "2026-10-24",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "MT Melsungen",
+  "home_goals": 26,
+  "away_goals": 27,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473220",
+  "spieltag": 10,
+  "date": "2026-10-25",
+  "home": "Rhein-Neckar Lowen",
+  "away": "SC Magdeburg",
+  "home_goals": 23,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473228",
+  "spieltag": 10,
+  "date": "2026-10-25",
+  "home": "VfL Gummersbach",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": 31,
+  "away_goals": 30,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473232",
+  "spieltag": 10,
+  "date": "2026-10-25",
+  "home": "Bergischer HC",
+  "away": "HC Hamburg",
+  "home_goals": 26,
+  "away_goals": 25,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72824112",
+  "spieltag": 10,
+  "date": "2026-10-25",
+  "home": "Fuchse Berlin",
+  "away": "HSG Wetzlar",
+  "home_goals": 36,
+  "away_goals": 30,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473242",
+  "spieltag": 11,
+  "date": "2026-10-28",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "Bergischer HC",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72473250",
+  "spieltag": 11,
+  "date": "2026-10-28",
+  "home": "HSG Wetzlar",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72473238",
+  "spieltag": 11,
+  "date": "2026-10-29",
+  "home": "SG Flensburg-Handewitt",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": 31,
+  "away_goals": 25,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473244",
+  "spieltag": 11,
+  "date": "2026-10-29",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "VfL Gummersbach",
+  "home_goals": 25,
+  "away_goals": 33,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473240",
+  "spieltag": 11,
+  "date": "2026-10-30",
+  "home": "HC Hamburg",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": 28,
+  "away_goals": 23,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473252",
+  "spieltag": 11,
+  "date": "2026-10-30",
+  "home": "SG BBM Bietigheim",
+  "away": "HC Erlangen",
+  "home_goals": 34,
+  "away_goals": 35,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473236",
+  "spieltag": 11,
+  "date": "2026-10-31",
+  "home": "THW Kiel",
+  "away": "TVB Stuttgart",
+  "home_goals": 33,
+  "away_goals": 22,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473246",
+  "spieltag": 11,
+  "date": "2026-10-31",
+  "home": "TBV Lemgo Lippe",
+  "away": "SC Magdeburg",
+  "home_goals": 28,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72938966",
+  "spieltag": 11,
+  "date": "2026-10-31",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "Bergischer HC",
+  "home_goals": 27,
+  "away_goals": 21,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473248",
+  "spieltag": 11,
+  "date": "2026-11-01",
+  "home": "ThSV Eisenach",
+  "away": "Fuchse Berlin",
+  "home_goals": 29,
+  "away_goals": 32,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72824116",
+  "spieltag": 11,
+  "date": "2026-11-01",
+  "home": "HSG Wetzlar",
+  "away": "MT Melsungen",
+  "home_goals": 24,
+  "away_goals": 25,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473258",
+  "spieltag": 12,
+  "date": "2026-11-14",
+  "home": "Fuchse Berlin",
+  "away": "THW Kiel",
+  "home_goals": 28,
+  "away_goals": 25,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473262",
+  "spieltag": 12,
+  "date": "2026-11-14",
+  "home": "Rhein-Neckar Lowen",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": 32,
+  "away_goals": 32,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473264",
+  "spieltag": 12,
+  "date": "2026-11-14",
+  "home": "HC Erlangen",
+  "away": "HC Hamburg",
+  "home_goals": 30,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473270",
+  "spieltag": 12,
+  "date": "2026-11-14",
+  "home": "Bergischer HC",
+  "away": "ThSV Eisenach",
+  "home_goals": 29,
+  "away_goals": 23,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473272",
+  "spieltag": 12,
+  "date": "2026-11-14",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "HSG Wetzlar",
+  "home_goals": 23,
+  "away_goals": 26,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473256",
+  "spieltag": 12,
+  "date": "2026-11-15",
+  "home": "SC Magdeburg",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": 37,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473260",
+  "spieltag": 12,
+  "date": "2026-11-15",
+  "home": "MT Melsungen",
+  "away": "SG BBM Bietigheim",
+  "home_goals": 31,
+  "away_goals": 31,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473266",
+  "spieltag": 12,
+  "date": "2026-11-15",
+  "home": "VfL Gummersbach",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": 33,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473268",
+  "spieltag": 12,
+  "date": "2026-12-03",
+  "home": "TVB Stuttgart",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473280",
+  "spieltag": 13,
+  "date": "2026-11-20",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "TVB Stuttgart",
+  "home_goals": 34,
+  "away_goals": 34,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473284",
+  "spieltag": 13,
+  "date": "2026-11-20",
+  "home": "HC Erlangen",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": 28,
+  "away_goals": 34,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473286",
+  "spieltag": 13,
+  "date": "2026-11-21",
+  "home": "TBV Lemgo Lippe",
+  "away": "VfL Gummersbach",
+  "home_goals": 34,
+  "away_goals": 36,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473288",
+  "spieltag": 13,
+  "date": "2026-11-21",
+  "home": "ThSV Eisenach",
+  "away": "MT Melsungen",
+  "home_goals": 30,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473290",
+  "spieltag": 13,
+  "date": "2026-11-21",
+  "home": "SG BBM Bietigheim",
+  "away": "Bergischer HC",
+  "home_goals": 23,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473274",
+  "spieltag": 13,
+  "date": "2026-11-22",
+  "home": "THW Kiel",
+  "away": "HSG Wetzlar",
+  "home_goals": 31,
+  "away_goals": 22,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473276",
+  "spieltag": 13,
+  "date": "2026-11-22",
+  "home": "SG Flensburg-Handewitt",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": 40,
+  "away_goals": 33,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473278",
+  "spieltag": 13,
+  "date": "2026-11-22",
+  "home": "HC Hamburg",
+  "away": "SC Magdeburg",
+  "home_goals": 22,
+  "away_goals": 33,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473282",
+  "spieltag": 13,
+  "date": "2026-11-22",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "Fuchse Berlin",
+  "home_goals": 31,
+  "away_goals": 32,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473308",
+  "spieltag": 14,
+  "date": "2026-11-26",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": 27,
+  "away_goals": 28,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473300",
+  "spieltag": 14,
+  "date": "2026-11-27",
+  "home": "VfL Gummersbach",
+  "away": "HC Erlangen",
+  "home_goals": 28,
+  "away_goals": 25,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473304",
+  "spieltag": 14,
+  "date": "2026-11-27",
+  "home": "HSG Wetzlar",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": 33,
+  "away_goals": 26,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473306",
+  "spieltag": 14,
+  "date": "2026-11-27",
+  "home": "Bergischer HC",
+  "away": "THW Kiel",
+  "home_goals": 26,
+  "away_goals": 34,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473298",
+  "spieltag": 14,
+  "date": "2026-11-28",
+  "home": "Rhein-Neckar Lowen",
+  "away": "SG BBM Bietigheim",
+  "home_goals": 30,
+  "away_goals": 26,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473292",
+  "spieltag": 14,
+  "date": "2026-11-29",
+  "home": "SC Magdeburg",
+  "away": "ThSV Eisenach",
+  "home_goals": 36,
+  "away_goals": 29,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473296",
+  "spieltag": 14,
+  "date": "2026-11-29",
+  "home": "MT Melsungen",
+  "away": "HC Hamburg",
+  "home_goals": 33,
+  "away_goals": 30,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473302",
+  "spieltag": 14,
+  "date": "2026-11-29",
+  "home": "TVB Stuttgart",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": 31,
+  "away_goals": 34,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473294",
+  "spieltag": 14,
+  "date": "2026-11-30",
+  "home": "Fuchse Berlin",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": 35,
+  "away_goals": 27,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473326",
+  "spieltag": 15,
+  "date": "2026-12-04",
+  "home": "SG BBM Bietigheim",
+  "away": "VfL Gummersbach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473310",
+  "spieltag": 15,
+  "date": "2026-12-05",
+  "home": "THW Kiel",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473312",
+  "spieltag": 15,
+  "date": "2026-12-05",
+  "home": "SG Flensburg-Handewitt",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473320",
+  "spieltag": 15,
+  "date": "2026-12-05",
+  "home": "HC Erlangen",
+  "away": "Fuchse Berlin",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473314",
+  "spieltag": 15,
+  "date": "2026-12-06",
+  "home": "HC Hamburg",
+  "away": "ThSV Eisenach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473316",
+  "spieltag": 15,
+  "date": "2026-12-06",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "HSG Wetzlar",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473318",
+  "spieltag": 15,
+  "date": "2026-12-06",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "SC Magdeburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473322",
+  "spieltag": 15,
+  "date": "2026-12-06",
+  "home": "TBV Lemgo Lippe",
+  "away": "Bergischer HC",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473324",
+  "spieltag": 15,
+  "date": "2026-12-06",
+  "home": "Rhein-Neckar Lowen",
+  "away": "TVB Stuttgart",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473328",
+  "spieltag": 16,
+  "date": "2026-09-30",
+  "home": "SC Magdeburg",
+  "away": "THW Kiel",
+  "home_goals": 32,
+  "away_goals": 26,
+  "status": "closed"
+ },
+ {
+  "id": "sr:sport_event:72473334",
+  "spieltag": 16,
+  "date": "2026-12-10",
+  "home": "Rhein-Neckar Lowen",
+  "away": "HC Erlangen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473342",
+  "spieltag": 16,
+  "date": "2026-12-10",
+  "home": "Bergischer HC",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473344",
+  "spieltag": 16,
+  "date": "2026-12-11",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "SG BBM Bietigheim",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473338",
+  "spieltag": 16,
+  "date": "2026-12-12",
+  "home": "ThSV Eisenach",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473330",
+  "spieltag": 16,
+  "date": "2026-12-13",
+  "home": "Fuchse Berlin",
+  "away": "HC Hamburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473332",
+  "spieltag": 16,
+  "date": "2026-12-13",
+  "home": "MT Melsungen",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473336",
+  "spieltag": 16,
+  "date": "2026-12-13",
+  "home": "VfL Gummersbach",
+  "away": "TVB Stuttgart",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473340",
+  "spieltag": 16,
+  "date": "2026-12-13",
+  "home": "HSG Wetzlar",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473362",
+  "spieltag": 17,
+  "date": "2026-10-21",
+  "home": "SG BBM Bietigheim",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72824114",
+  "spieltag": 17,
+  "date": "2026-10-25",
+  "home": "SG BBM Bietigheim",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72473346",
+  "spieltag": 17,
+  "date": "2026-12-19",
+  "home": "THW Kiel",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473348",
+  "spieltag": 17,
+  "date": "2026-12-19",
+  "home": "Rhein-Neckar Lowen",
+  "away": "Fuchse Berlin",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473350",
+  "spieltag": 17,
+  "date": "2026-12-19",
+  "home": "HC Hamburg",
+  "away": "VfL Gummersbach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473354",
+  "spieltag": 17,
+  "date": "2026-12-19",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473352",
+  "spieltag": 17,
+  "date": "2026-12-20",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "SC Magdeburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473356",
+  "spieltag": 17,
+  "date": "2026-12-20",
+  "home": "TBV Lemgo Lippe",
+  "away": "ThSV Eisenach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473358",
+  "spieltag": 17,
+  "date": "2026-12-20",
+  "home": "TVB Stuttgart",
+  "away": "HC Erlangen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473360",
+  "spieltag": 17,
+  "date": "2026-12-20",
+  "home": "HSG Wetzlar",
+  "away": "Bergischer HC",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:74771222",
+  "spieltag": 17,
+  "date": "2026-12-20",
+  "home": "SG BBM Bietigheim",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473364",
+  "spieltag": 18,
+  "date": "2026-12-22",
+  "home": "THW Kiel",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473370",
+  "spieltag": 18,
+  "date": "2026-12-22",
+  "home": "HC Hamburg",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473372",
+  "spieltag": 18,
+  "date": "2026-12-22",
+  "home": "HC Erlangen",
+  "away": "SC Magdeburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473376",
+  "spieltag": 18,
+  "date": "2026-12-22",
+  "home": "VfL Gummersbach",
+  "away": "Fuchse Berlin",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473378",
+  "spieltag": 18,
+  "date": "2026-12-22",
+  "home": "ThSV Eisenach",
+  "away": "HSG Wetzlar",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473366",
+  "spieltag": 18,
+  "date": "2026-12-23",
+  "home": "SG Flensburg-Handewitt",
+  "away": "Bergischer HC",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473368",
+  "spieltag": 18,
+  "date": "2026-12-23",
+  "home": "MT Melsungen",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473374",
+  "spieltag": 18,
+  "date": "2026-12-23",
+  "home": "TBV Lemgo Lippe",
+  "away": "SG BBM Bietigheim",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473380",
+  "spieltag": 18,
+  "date": "2026-12-23",
+  "home": "TVB Stuttgart",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473386",
+  "spieltag": 19,
+  "date": "2027-02-11",
+  "home": "Rhein-Neckar Lowen",
+  "away": "HC Hamburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473388",
+  "spieltag": 19,
+  "date": "2027-02-11",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "THW Kiel",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473390",
+  "spieltag": 19,
+  "date": "2027-02-11",
+  "home": "VfL Gummersbach",
+  "away": "ThSV Eisenach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473392",
+  "spieltag": 19,
+  "date": "2027-02-11",
+  "home": "HSG Wetzlar",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473396",
+  "spieltag": 19,
+  "date": "2027-02-12",
+  "home": "SG BBM Bietigheim",
+  "away": "TVB Stuttgart",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473394",
+  "spieltag": 19,
+  "date": "2027-02-13",
+  "home": "Bergischer HC",
+  "away": "HC Erlangen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473382",
+  "spieltag": 19,
+  "date": "2027-02-14",
+  "home": "SC Magdeburg",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473384",
+  "spieltag": 19,
+  "date": "2027-02-14",
+  "home": "Fuchse Berlin",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473398",
+  "spieltag": 19,
+  "date": "2027-02-14",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473400",
+  "spieltag": 20,
+  "date": "2027-02-18",
+  "home": "THW Kiel",
+  "away": "SG BBM Bietigheim",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473402",
+  "spieltag": 20,
+  "date": "2027-02-18",
+  "home": "MT Melsungen",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473408",
+  "spieltag": 20,
+  "date": "2027-02-18",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473412",
+  "spieltag": 20,
+  "date": "2027-02-18",
+  "home": "TBV Lemgo Lippe",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473414",
+  "spieltag": 20,
+  "date": "2027-02-18",
+  "home": "ThSV Eisenach",
+  "away": "SC Magdeburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473404",
+  "spieltag": 20,
+  "date": "2027-02-19",
+  "home": "Rhein-Neckar Lowen",
+  "away": "Bergischer HC",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473410",
+  "spieltag": 20,
+  "date": "2027-02-19",
+  "home": "HC Erlangen",
+  "away": "HSG Wetzlar",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473406",
+  "spieltag": 20,
+  "date": "2027-02-20",
+  "home": "HC Hamburg",
+  "away": "Fuchse Berlin",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473416",
+  "spieltag": 20,
+  "date": "2027-02-21",
+  "home": "TVB Stuttgart",
+  "away": "VfL Gummersbach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473424",
+  "spieltag": 21,
+  "date": "2027-02-25",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "ThSV Eisenach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473426",
+  "spieltag": 21,
+  "date": "2027-02-25",
+  "home": "VfL Gummersbach",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473428",
+  "spieltag": 21,
+  "date": "2027-02-25",
+  "home": "HSG Wetzlar",
+  "away": "HC Hamburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473432",
+  "spieltag": 21,
+  "date": "2027-02-25",
+  "home": "SG BBM Bietigheim",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473434",
+  "spieltag": 21,
+  "date": "2027-02-25",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "THW Kiel",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473420",
+  "spieltag": 21,
+  "date": "2027-02-26",
+  "home": "SG Flensburg-Handewitt",
+  "away": "TVB Stuttgart",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473430",
+  "spieltag": 21,
+  "date": "2027-02-26",
+  "home": "Bergischer HC",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473418",
+  "spieltag": 21,
+  "date": "2027-02-28",
+  "home": "SC Magdeburg",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473422",
+  "spieltag": 21,
+  "date": "2027-02-28",
+  "home": "Fuchse Berlin",
+  "away": "HC Erlangen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473436",
+  "spieltag": 22,
   "date": "2027-03-04",
   "home": "THW Kiel",
   "away": "SC Magdeburg",
@@ -11,7 +2001,7 @@
  },
  {
   "id": "sr:sport_event:72473440",
-  "spieltag": 1,
+  "spieltag": 22,
   "date": "2027-03-04",
   "home": "Rhein-Neckar Lowen",
   "away": "HSG Wetzlar",
@@ -21,7 +2011,7 @@
  },
  {
   "id": "sr:sport_event:72473442",
-  "spieltag": 1,
+  "spieltag": 22,
   "date": "2027-03-04",
   "home": "HC Hamburg",
   "away": "HBW Balingen-Weilstetten",
@@ -31,7 +2021,7 @@
  },
  {
   "id": "sr:sport_event:72473446",
-  "spieltag": 1,
+  "spieltag": 22,
   "date": "2027-03-04",
   "home": "HC Erlangen",
   "away": "SG BBM Bietigheim",
@@ -41,10 +2031,1140 @@
  },
  {
   "id": "sr:sport_event:72473448",
-  "spieltag": 1,
+  "spieltag": 22,
   "date": "2027-03-04",
   "home": "ThSV Eisenach",
   "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473450",
+  "spieltag": 22,
+  "date": "2027-03-04",
+  "home": "TVB Stuttgart",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473444",
+  "spieltag": 22,
+  "date": "2027-03-05",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473452",
+  "spieltag": 22,
+  "date": "2027-03-05",
+  "home": "Bergischer HC",
+  "away": "VfL Gummersbach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473438",
+  "spieltag": 22,
+  "date": "2027-03-06",
+  "home": "MT Melsungen",
+  "away": "Fuchse Berlin",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473454",
+  "spieltag": 23,
+  "date": "2027-03-18",
+  "home": "SC Magdeburg",
+  "away": "VfL Gummersbach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473456",
+  "spieltag": 23,
+  "date": "2027-03-18",
+  "home": "SG Flensburg-Handewitt",
+  "away": "HSG Wetzlar",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473458",
+  "spieltag": 23,
+  "date": "2027-03-18",
+  "home": "Fuchse Berlin",
+  "away": "Bergischer HC",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473460",
+  "spieltag": 23,
+  "date": "2027-03-18",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473462",
+  "spieltag": 23,
+  "date": "2027-03-18",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "TVB Stuttgart",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473464",
+  "spieltag": 23,
+  "date": "2027-03-18",
+  "home": "TBV Lemgo Lippe",
+  "away": "THW Kiel",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473466",
+  "spieltag": 23,
+  "date": "2027-03-18",
+  "home": "ThSV Eisenach",
+  "away": "HC Hamburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473468",
+  "spieltag": 23,
+  "date": "2027-03-18",
+  "home": "SG BBM Bietigheim",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473470",
+  "spieltag": 23,
+  "date": "2027-03-18",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "HC Erlangen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473472",
+  "spieltag": 24,
+  "date": "2027-03-25",
+  "home": "Fuchse Berlin",
+  "away": "SC Magdeburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473474",
+  "spieltag": 24,
+  "date": "2027-03-25",
+  "home": "MT Melsungen",
+  "away": "ThSV Eisenach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473476",
+  "spieltag": 24,
+  "date": "2027-03-25",
+  "home": "Rhein-Neckar Lowen",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473478",
+  "spieltag": 24,
+  "date": "2027-03-25",
+  "home": "HC Hamburg",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473480",
+  "spieltag": 24,
+  "date": "2027-03-25",
+  "home": "HC Erlangen",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473482",
+  "spieltag": 24,
+  "date": "2027-03-25",
+  "home": "VfL Gummersbach",
+  "away": "SG BBM Bietigheim",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473484",
+  "spieltag": 24,
+  "date": "2027-03-25",
+  "home": "TVB Stuttgart",
+  "away": "THW Kiel",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473486",
+  "spieltag": 24,
+  "date": "2027-03-25",
+  "home": "HSG Wetzlar",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473488",
+  "spieltag": 24,
+  "date": "2027-03-25",
+  "home": "Bergischer HC",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473490",
+  "spieltag": 25,
+  "date": "2027-04-01",
+  "home": "SC Magdeburg",
+  "away": "Bergischer HC",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473492",
+  "spieltag": 25,
+  "date": "2027-04-01",
+  "home": "HC Hamburg",
+  "away": "THW Kiel",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473494",
+  "spieltag": 25,
+  "date": "2027-04-01",
+  "home": "SG Flensburg-Handewitt",
+  "away": "VfL Gummersbach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473496",
+  "spieltag": 25,
+  "date": "2027-04-01",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "Fuchse Berlin",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473498",
+  "spieltag": 25,
+  "date": "2027-04-01",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473500",
+  "spieltag": 25,
+  "date": "2027-04-01",
+  "home": "TBV Lemgo Lippe",
+  "away": "TVB Stuttgart",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473502",
+  "spieltag": 25,
+  "date": "2027-04-01",
+  "home": "ThSV Eisenach",
+  "away": "HC Erlangen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473504",
+  "spieltag": 25,
+  "date": "2027-04-01",
+  "home": "SG BBM Bietigheim",
+  "away": "HSG Wetzlar",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473506",
+  "spieltag": 25,
+  "date": "2027-04-01",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473508",
+  "spieltag": 26,
+  "date": "2027-04-15",
+  "home": "SC Magdeburg",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473510",
+  "spieltag": 26,
+  "date": "2027-04-15",
+  "home": "Fuchse Berlin",
+  "away": "SG BBM Bietigheim",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473512",
+  "spieltag": 26,
+  "date": "2027-04-15",
+  "home": "Rhein-Neckar Lowen",
+  "away": "THW Kiel",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473514",
+  "spieltag": 26,
+  "date": "2027-04-15",
+  "home": "HC Hamburg",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473516",
+  "spieltag": 26,
+  "date": "2027-04-15",
+  "home": "HC Erlangen",
+  "away": "TVB Stuttgart",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473518",
+  "spieltag": 26,
+  "date": "2027-04-15",
+  "home": "VfL Gummersbach",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473520",
+  "spieltag": 26,
+  "date": "2027-04-15",
+  "home": "HSG Wetzlar",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473522",
+  "spieltag": 26,
+  "date": "2027-04-15",
+  "home": "Bergischer HC",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473524",
+  "spieltag": 26,
+  "date": "2027-04-15",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "ThSV Eisenach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473526",
+  "spieltag": 27,
+  "date": "2027-04-22",
+  "home": "THW Kiel",
+  "away": "HC Erlangen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473528",
+  "spieltag": 27,
+  "date": "2027-04-22",
+  "home": "SG Flensburg-Handewitt",
+  "away": "SC Magdeburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473530",
+  "spieltag": 27,
+  "date": "2027-04-22",
+  "home": "MT Melsungen",
+  "away": "HSG Wetzlar",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473532",
+  "spieltag": 27,
+  "date": "2027-04-22",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "VfL Gummersbach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473534",
+  "spieltag": 27,
+  "date": "2027-04-22",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "Bergischer HC",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473536",
+  "spieltag": 27,
+  "date": "2027-04-22",
+  "home": "TBV Lemgo Lippe",
+  "away": "Fuchse Berlin",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473538",
+  "spieltag": 27,
+  "date": "2027-04-22",
+  "home": "ThSV Eisenach",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473540",
+  "spieltag": 27,
+  "date": "2027-04-22",
+  "home": "TVB Stuttgart",
+  "away": "HC Hamburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473542",
+  "spieltag": 27,
+  "date": "2027-04-22",
+  "home": "SG BBM Bietigheim",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473544",
+  "spieltag": 28,
+  "date": "2027-04-29",
+  "home": "SC Magdeburg",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473546",
+  "spieltag": 28,
+  "date": "2027-04-29",
+  "home": "Fuchse Berlin",
+  "away": "ThSV Eisenach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473548",
+  "spieltag": 28,
+  "date": "2027-04-29",
+  "home": "Rhein-Neckar Lowen",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473550",
+  "spieltag": 28,
+  "date": "2027-04-29",
+  "home": "HC Hamburg",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473552",
+  "spieltag": 28,
+  "date": "2027-04-29",
+  "home": "HC Erlangen",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473554",
+  "spieltag": 28,
+  "date": "2027-04-29",
+  "home": "VfL Gummersbach",
+  "away": "THW Kiel",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473556",
+  "spieltag": 28,
+  "date": "2027-04-29",
+  "home": "HSG Wetzlar",
+  "away": "TVB Stuttgart",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473558",
+  "spieltag": 28,
+  "date": "2027-04-29",
+  "home": "Bergischer HC",
+  "away": "SG BBM Bietigheim",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473560",
+  "spieltag": 28,
+  "date": "2027-04-29",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473562",
+  "spieltag": 29,
+  "date": "2027-05-13",
+  "home": "THW Kiel",
+  "away": "Fuchse Berlin",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473564",
+  "spieltag": 29,
+  "date": "2027-05-13",
+  "home": "SG Flensburg-Handewitt",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473566",
+  "spieltag": 29,
+  "date": "2027-05-13",
+  "home": "MT Melsungen",
+  "away": "VfL Gummersbach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473568",
+  "spieltag": 29,
+  "date": "2027-05-13",
+  "home": "HC Hamburg",
+  "away": "SG BBM Bietigheim",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473570",
+  "spieltag": 29,
+  "date": "2027-05-13",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "HSG Wetzlar",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473572",
+  "spieltag": 29,
+  "date": "2027-05-13",
+  "home": "HC Erlangen",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473574",
+  "spieltag": 29,
+  "date": "2027-05-13",
+  "home": "TBV Lemgo Lippe",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473576",
+  "spieltag": 29,
+  "date": "2027-05-13",
+  "home": "ThSV Eisenach",
+  "away": "Bergischer HC",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473578",
+  "spieltag": 29,
+  "date": "2027-05-13",
+  "home": "TVB Stuttgart",
+  "away": "SC Magdeburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473580",
+  "spieltag": 30,
+  "date": "2027-05-16",
+  "home": "SC Magdeburg",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473582",
+  "spieltag": 30,
+  "date": "2027-05-16",
+  "home": "Fuchse Berlin",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473584",
+  "spieltag": 30,
+  "date": "2027-05-16",
+  "home": "MT Melsungen",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "postponed"
+ },
+ {
+  "id": "sr:sport_event:72473586",
+  "spieltag": 30,
+  "date": "2027-05-16",
+  "home": "TVB Stuttgart",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473588",
+  "spieltag": 30,
+  "date": "2027-05-16",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "HC Erlangen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473590",
+  "spieltag": 30,
+  "date": "2027-05-16",
+  "home": "VfL Gummersbach",
+  "away": "HC Hamburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473592",
+  "spieltag": 30,
+  "date": "2027-05-16",
+  "home": "HSG Wetzlar",
+  "away": "THW Kiel",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473594",
+  "spieltag": 30,
+  "date": "2027-05-16",
+  "home": "Bergischer HC",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473596",
+  "spieltag": 30,
+  "date": "2027-05-16",
+  "home": "SG BBM Bietigheim",
+  "away": "ThSV Eisenach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72684756",
+  "spieltag": 30,
+  "date": "2027-06-04",
+  "home": "MT Melsungen",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473598",
+  "spieltag": 31,
+  "date": "2027-05-26",
+  "home": "THW Kiel",
+  "away": "ThSV Eisenach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473600",
+  "spieltag": 31,
+  "date": "2027-05-26",
+  "home": "SG Flensburg-Handewitt",
+  "away": "SG BBM Bietigheim",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473602",
+  "spieltag": 31,
+  "date": "2027-05-26",
+  "home": "HC Hamburg",
+  "away": "Bergischer HC",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473604",
+  "spieltag": 31,
+  "date": "2027-05-26",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473606",
+  "spieltag": 31,
+  "date": "2027-05-26",
+  "home": "HC Erlangen",
+  "away": "VfL Gummersbach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473608",
+  "spieltag": 31,
+  "date": "2027-05-26",
+  "home": "TBV Lemgo Lippe",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473610",
+  "spieltag": 31,
+  "date": "2027-05-26",
+  "home": "TVB Stuttgart",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473612",
+  "spieltag": 31,
+  "date": "2027-05-26",
+  "home": "HSG Wetzlar",
+  "away": "SC Magdeburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473614",
+  "spieltag": 31,
+  "date": "2027-05-26",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "Fuchse Berlin",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473616",
+  "spieltag": 32,
+  "date": "2027-05-29",
+  "home": "SC Magdeburg",
+  "away": "HC Hamburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473618",
+  "spieltag": 32,
+  "date": "2027-05-29",
+  "home": "SG Flensburg-Handewitt",
+  "away": "THW Kiel",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473620",
+  "spieltag": 32,
+  "date": "2027-05-29",
+  "home": "Fuchse Berlin",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473622",
+  "spieltag": 32,
+  "date": "2027-05-29",
+  "home": "MT Melsungen",
+  "away": "HC Erlangen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473624",
+  "spieltag": 32,
+  "date": "2027-05-29",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473626",
+  "spieltag": 32,
+  "date": "2027-05-29",
+  "home": "VfL Gummersbach",
+  "away": "HSG Wetzlar",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473628",
+  "spieltag": 32,
+  "date": "2027-05-29",
+  "home": "ThSV Eisenach",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473630",
+  "spieltag": 32,
+  "date": "2027-05-29",
+  "home": "Bergischer HC",
+  "away": "TVB Stuttgart",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473632",
+  "spieltag": 32,
+  "date": "2027-05-29",
+  "home": "SG BBM Bietigheim",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473634",
+  "spieltag": 33,
+  "date": "2027-06-02",
+  "home": "THW Kiel",
+  "away": "Bergischer HC",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473636",
+  "spieltag": 33,
+  "date": "2027-06-02",
+  "home": "Rhein-Neckar Lowen",
+  "away": "TSV Hannover-Burgdorf",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473638",
+  "spieltag": 33,
+  "date": "2027-06-02",
+  "home": "FRISCH AUF! Goppingen",
+  "away": "HC Hamburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473640",
+  "spieltag": 33,
+  "date": "2027-06-02",
+  "home": "HC Erlangen",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473642",
+  "spieltag": 33,
+  "date": "2027-06-02",
+  "home": "TBV Lemgo Lippe",
+  "away": "MT Melsungen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473644",
+  "spieltag": 33,
+  "date": "2027-06-02",
+  "home": "TVB Stuttgart",
+  "away": "ThSV Eisenach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473646",
+  "spieltag": 33,
+  "date": "2027-06-02",
+  "home": "HSG Wetzlar",
+  "away": "Fuchse Berlin",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473648",
+  "spieltag": 33,
+  "date": "2027-06-02",
+  "home": "SG BBM Bietigheim",
+  "away": "SC Magdeburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473650",
+  "spieltag": 33,
+  "date": "2027-06-02",
+  "home": "HBW Balingen-Weilstetten",
+  "away": "VfL Gummersbach",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473652",
+  "spieltag": 34,
+  "date": "2027-06-06",
+  "home": "SC Magdeburg",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473654",
+  "spieltag": 34,
+  "date": "2027-06-06",
+  "home": "SG Flensburg-Handewitt",
+  "away": "TBV Lemgo Lippe",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473656",
+  "spieltag": 34,
+  "date": "2027-06-06",
+  "home": "Fuchse Berlin",
+  "away": "TVB Stuttgart",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473658",
+  "spieltag": 34,
+  "date": "2027-06-06",
+  "home": "MT Melsungen",
+  "away": "THW Kiel",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473660",
+  "spieltag": 34,
+  "date": "2027-06-06",
+  "home": "HC Hamburg",
+  "away": "HC Erlangen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473662",
+  "spieltag": 34,
+  "date": "2027-06-06",
+  "home": "TSV Hannover-Burgdorf",
+  "away": "SG BBM Bietigheim",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473664",
+  "spieltag": 34,
+  "date": "2027-06-06",
+  "home": "VfL Gummersbach",
+  "away": "Rhein-Neckar Lowen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473666",
+  "spieltag": 34,
+  "date": "2027-06-06",
+  "home": "ThSV Eisenach",
+  "away": "FRISCH AUF! Goppingen",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473668",
+  "spieltag": 34,
+  "date": "2027-06-06",
+  "home": "Bergischer HC",
+  "away": "HSG Wetzlar",
   "home_goals": null,
   "away_goals": null,
   "status": "not_started"
