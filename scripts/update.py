@@ -161,7 +161,7 @@ def spieltag_facts(matches, tab):
         "letzte3": [r["team"] for r in tab[-3:]],
     }
 
-POSITIONEN = {"Right Back": "Rückraum Rechts", "Left Back": "Rückraum Links", "Center Back": "Rückraum Mitte",
+POSITIONEN = {"Right Back": "Rückraum Rechts", "Left Back": "Rückraum Links", "Center Back": "Rückraum Mitte", "Centre Back": "Rückraum Mitte",
               "Playmaker": "Rückraum Mitte", "Left Wing": "Linksaußen", "Right Wing": "Rechtsaußen",
               "Pivot": "Kreisläufer", "Goalkeeper": "Torwart"}
 
