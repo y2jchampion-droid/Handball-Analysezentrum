@@ -1,7 +1,7 @@
 [
  {
   "name": "Mathias Gidsel",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Rückraum Rechts",
   "spieltage": 13,
   "hpi": 95.5,
@@ -9,7 +9,9 @@
   "hpi_ohne_7m": 95.5,
   "letzter": 83.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b0e8bea8298c491ea12f1c803c02eb0d?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Miro Schluroff",
@@ -21,7 +23,9 @@
   "hpi_ohne_7m": 86.3,
   "letzter": 95.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/fbd69ece2dff432b85963429b789819b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Simon Pytlick",
@@ -33,7 +37,9 @@
   "hpi_ohne_7m": 83.0,
   "letzter": 86.0,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5a6b2a73d1c040b99dbb2e22bfc8084a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Marek Nissen",
@@ -45,7 +51,9 @@
   "hpi_ohne_7m": 82.9,
   "letzter": 93.2,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/2757a430fa184459abe5f19a1a3064b8?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Johannes Golla",
@@ -57,7 +65,9 @@
   "hpi_ohne_7m": 82.3,
   "letzter": 89.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/2f614b7309c8461294ff1dfa9eaf2742?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Omar Ingi Magnusson",
@@ -69,7 +79,9 @@
   "hpi_ohne_7m": 77.9,
   "letzter": 75.4,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/da5eedc332a24f2c8adedf5f4c953c85?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Emil Jakobsen",
@@ -81,7 +93,9 @@
   "hpi_ohne_7m": 73.3,
   "letzter": 77.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5024e8822d3b4d2fa5ef48007ddd5db6?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Felix Claar",
@@ -93,7 +107,9 @@
   "hpi_ohne_7m": 81.5,
   "letzter": 75.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ac6aaa98317c4d3286f1b3fbaea43d32?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Reynir Thor Stefansson",
@@ -105,11 +121,13 @@
   "hpi_ohne_7m": 80.6,
   "letzter": 67.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/7ba1c91a24c3407896bfd5a5a8be9402?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Martin Hovde",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Kreisläufer",
   "spieltage": 14,
   "hpi": 80.6,
@@ -117,7 +135,9 @@
   "hpi_ohne_7m": 80.6,
   "letzter": 77.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f6c7ad7789e34a0ba5cdcee344a6613a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Florian Scheerer",
@@ -129,7 +149,9 @@
   "hpi_ohne_7m": 80.5,
   "letzter": 76.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/fb7f4c3f00174a57a4c055b0ffd16624?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Nikola Roganovic",
@@ -141,7 +163,9 @@
   "hpi_ohne_7m": 76.4,
   "letzter": 51.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/64d604db7543431394712e864ae77e26?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Justus Fischer",
@@ -153,7 +177,9 @@
   "hpi_ohne_7m": 80.2,
   "letzter": 78.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f8209ec7491b434ebf302a02528a6207?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Kristjan Horzen",
@@ -165,7 +191,9 @@
   "hpi_ohne_7m": 79.9,
   "letzter": 69.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ac2f816302f047c7859168c1db1dab4f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "August Pedersen",
@@ -177,7 +205,9 @@
   "hpi_ohne_7m": 72.0,
   "letzter": 85.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ae9898d03f574f8cbc0d7c21fe4962a9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Jona Bader",
@@ -189,7 +219,9 @@
   "hpi_ohne_7m": 79.3,
   "letzter": 79.3,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Niklas Theiss",
@@ -201,7 +233,9 @@
   "hpi_ohne_7m": 79.2,
   "letzter": 64.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e771ec786f434ffea18d6ebedde3834e?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Tim Suton",
@@ -213,11 +247,13 @@
   "hpi_ohne_7m": 79.1,
   "letzter": 72.0,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/3e4d93d576c046c683acbbd6c0270a07?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Aron Seesing",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Kreisläufer",
   "spieltage": 14,
   "hpi": 78.6,
@@ -225,7 +261,9 @@
   "hpi_ohne_7m": 78.6,
   "letzter": 81.0,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/25b4e971718a46c380a79441fe4c237a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Emil Bergholt",
@@ -237,11 +275,13 @@
   "hpi_ohne_7m": 78.6,
   "letzter": 82.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/6511e7a9d52c4f97b60523a1f58c7f79?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Matthes Langhoff",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Rückraum Links",
   "spieltage": 13,
   "hpi": 78.3,
@@ -249,7 +289,9 @@
   "hpi_ohne_7m": 78.3,
   "letzter": 89.0,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/351aea1a942543ceb7f2e8c4ef2b5f7b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Samuel Zehnder",
@@ -261,7 +303,9 @@
   "hpi_ohne_7m": 73.8,
   "letzter": 69.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/6746d9c2208343cdb86585daabe6007b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Julian Köster",
@@ -273,7 +317,9 @@
   "hpi_ohne_7m": 78.1,
   "letzter": 78.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0ba7cc6b515a4d6d9e12b5fbb51071f4?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Eric Johansson",
@@ -285,7 +331,9 @@
   "hpi_ohne_7m": 77.2,
   "letzter": 97.9,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/a13d3c36e64447f68ed27c4bca443270?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Aaron Mensing",
@@ -297,11 +345,13 @@
   "hpi_ohne_7m": 77.6,
   "letzter": 85.2,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1d0afd7f083a40fb995080b39b3b1179?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Elias Newel",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 77.4,
@@ -309,7 +359,9 @@
   "hpi_ohne_7m": 77.4,
   "letzter": 87.7,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/03c4d5c65ebb4a5bb92cdfd5d2d64005?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Fynn Hangstein",
@@ -321,7 +373,9 @@
   "hpi_ohne_7m": 73.4,
   "letzter": 81.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/772a9e8d237042e4aef4565b0b98d079?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Renars Uscins",
@@ -333,7 +387,9 @@
   "hpi_ohne_7m": 77.2,
   "letzter": 88.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b8a77132f24f4b00a62cd7bedc94ff1e?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Gisli Thorgeir Kristjansson",
@@ -345,7 +401,9 @@
   "hpi_ohne_7m": 77.1,
   "letzter": 76.3,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/acc6e641f2674a1fa78b79544f14f74d?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Aymeric Minne",
@@ -357,7 +415,9 @@
   "hpi_ohne_7m": 77.1,
   "letzter": 83.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/465f9cd80c394f1297f77cd2a9799a70?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Magnus Saugstrup",
@@ -369,7 +429,9 @@
   "hpi_ohne_7m": 76.9,
   "letzter": 86.4,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/017465706674470c921ef791b0abfdfe?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "David Móré",
@@ -381,7 +443,9 @@
   "hpi_ohne_7m": 75.9,
   "letzter": 75,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/af3846e31ac6415ebca71065937b4ad8?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Milos Kos",
@@ -393,7 +457,9 @@
   "hpi_ohne_7m": 76.6,
   "letzter": 86.9,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/91e1355bbb114c05b50cb295f8d64033?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Bertram Obling",
@@ -405,11 +471,13 @@
   "hpi_ohne_7m": 75.6,
   "letzter": 54.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/23edb17748df4fac99881c42f9267c78?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Jannik Kohlbacher",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Kreisläufer",
   "spieltage": 13,
   "hpi": 76.3,
@@ -417,7 +485,9 @@
   "hpi_ohne_7m": 76.3,
   "letzter": 86.4,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/3440192e62c145e798b2ac5314bdc7a7?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Marko Grgić",
@@ -429,7 +499,9 @@
   "hpi_ohne_7m": 76.1,
   "letzter": 88.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/6532128dccf74ab8b9a2c26865963d02?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Maciej Gebala",
@@ -441,11 +513,13 @@
   "hpi_ohne_7m": 76.0,
   "letzter": 75.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/15909ccb50504a24ad748caaeba5228c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Nicolaj Jørgensen",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rückraum Mitte",
   "spieltage": 11,
   "hpi": 76.0,
@@ -453,7 +527,9 @@
   "hpi_ohne_7m": 74.3,
   "letzter": 71.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/d7208c32e62148f9bbea6cabe2d50496?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Kai Häfner",
@@ -465,7 +541,9 @@
   "hpi_ohne_7m": 69.3,
   "letzter": 69.9,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/a18258c56a384d11a3a33e13346eb5d8?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Domen Makuc",
@@ -477,7 +555,9 @@
   "hpi_ohne_7m": 76.0,
   "letzter": 73.3,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4ae819e4fd2d406c813a1f987ee94932?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Peter Walz",
@@ -489,7 +569,9 @@
   "hpi_ohne_7m": 75.5,
   "letzter": 62.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f1130e45458e4275bed1508edd6e726c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Niclas Kirkelokke",
@@ -501,11 +583,13 @@
   "hpi_ohne_7m": 75.4,
   "letzter": 78.4,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/96ae4bc2ae1249dd8e6f70f9a2b80a85?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Oliver Norlyk",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rückraum Rechts",
   "spieltage": 13,
   "hpi": 75.3,
@@ -513,11 +597,13 @@
   "hpi_ohne_7m": 75.3,
   "letzter": 72.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1bff9d44b273429fb64cd5e01301ca49?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "David Späth",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Torwart",
   "spieltage": 14,
   "hpi": 75.3,
@@ -525,11 +611,13 @@
   "hpi_ohne_7m": 74.0,
   "letzter": 78.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/3c5c9e55ede64447bc6f85f4fdd08477?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Haukur Thrastarson",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 75.1,
@@ -537,7 +625,9 @@
   "hpi_ohne_7m": 75.8,
   "letzter": 79.7,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f4e09b1b17f44e5e944309f902d6bcef?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Niels Gerardus Versteijnen",
@@ -549,7 +639,9 @@
   "hpi_ohne_7m": 74.0,
   "letzter": 69.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5855d7253e1349ad8b7053fe71edd503?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Andreas Wolff",
@@ -561,7 +653,9 @@
   "hpi_ohne_7m": 73.8,
   "letzter": 73.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e9d39d6f5ec742199dba6766c842b0e6?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Leif Tissier",
@@ -573,7 +667,9 @@
   "hpi_ohne_7m": 74.9,
   "letzter": 88.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/7c6349db384a45e1935c8ba0157413a5?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Marti Soler",
@@ -585,7 +681,9 @@
   "hpi_ohne_7m": 72.1,
   "letzter": 69.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/49d3384e2d6b48628f7278cecdc9fe01?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Tobias Heinzelmann",
@@ -597,7 +695,9 @@
   "hpi_ohne_7m": 74.9,
   "letzter": 74.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5ac5fe1b4a26426d8ecdd6378950cd1b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Kasper Thorsen Lien",
@@ -609,11 +709,13 @@
   "hpi_ohne_7m": 74.9,
   "letzter": 74.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/c82ad05e4e4e40858ebd08c93872ef79?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Max Darj",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Kreisläufer",
   "spieltage": 13,
   "hpi": 74.8,
@@ -621,7 +723,9 @@
   "hpi_ohne_7m": 74.8,
   "letzter": 69.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0481dd37548a42289e6c0ff2bf06fbb9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Alexander Pfeifer",
@@ -633,11 +737,13 @@
   "hpi_ohne_7m": 70.4,
   "letzter": 94.2,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e60dba4efd054868a631aa24ef8678d0?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Edwin Aspenbäck",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Rückraum Rechts",
   "spieltage": 9,
   "hpi": 74.8,
@@ -645,7 +751,9 @@
   "hpi_ohne_7m": 74.8,
   "letzter": 60.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ea5c9212c54c435ba1136899dcac1243?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Lukas Zerbe",
@@ -657,7 +765,9 @@
   "hpi_ohne_7m": 70.5,
   "letzter": 65.4,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/a230192e7c4c41069fc4efef2509b0a6?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Josip Simic",
@@ -669,7 +779,9 @@
   "hpi_ohne_7m": 74.7,
   "letzter": 90.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/c988e3840bd147698f27ca1d235241c8?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Lenny Rubin",
@@ -681,7 +793,9 @@
   "hpi_ohne_7m": 74.5,
   "letzter": 78.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4b15f1e2f39849c6a308013ec48cc82f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Mohamed Amine Darmoul",
@@ -693,7 +807,9 @@
   "hpi_ohne_7m": 74.1,
   "letzter": 73.3,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/44962a56bab6462dad7cf2fb135a3a7c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Janik Schrader",
@@ -705,7 +821,9 @@
   "hpi_ohne_7m": 74.4,
   "letzter": 72.9,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f900dc464a4542bcb466307a542f2ba2?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Levin Wanner",
@@ -717,11 +835,13 @@
   "hpi_ohne_7m": 74.2,
   "letzter": 64.9,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8f248da9af13456c995ea6bdb3a20109?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Tim Freihöfer",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Linksaußen",
   "spieltage": 11,
   "hpi": 74.2,
@@ -729,7 +849,9 @@
   "hpi_ohne_7m": 69.4,
   "letzter": 76.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4f26ce235fa24715a151017bd42cb6db?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Mischa Locher",
@@ -741,7 +863,9 @@
   "hpi_ohne_7m": 74.3,
   "letzter": 76.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8f585093519247fa93d9647fc1687e72?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Joël Willecke",
@@ -753,7 +877,9 @@
   "hpi_ohne_7m": 74.1,
   "letzter": 81.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ee4b35cd20e5486bafeef9d6e4d098d9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Lukas Hutecek",
@@ -765,11 +891,13 @@
   "hpi_ohne_7m": 74.1,
   "letzter": 64.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/098a1436ae2b487e9931b198390e14d0?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Marcel Schiller",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Linksaußen",
   "spieltage": 10,
   "hpi": 74.0,
@@ -777,7 +905,9 @@
   "hpi_ohne_7m": 70.1,
   "letzter": 94.2,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/49027ebb539943b880f5aafc0f8862d4?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Eloy Morante Maldonado",
@@ -789,7 +919,9 @@
   "hpi_ohne_7m": 74.0,
   "letzter": 69.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/3ae604cc120c46e58a406465e7af79e4?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Jonathan Fischer",
@@ -801,7 +933,9 @@
   "hpi_ohne_7m": 73.9,
   "letzter": 73.9,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/03a6e56203244b5a85887950772a2881?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Kay Smits",
@@ -813,7 +947,9 @@
   "hpi_ohne_7m": 73.5,
   "letzter": 92.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/401a9035309848c3b302ee72292b0c4f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Felix Aellen",
@@ -825,7 +961,9 @@
   "hpi_ohne_7m": 67.8,
   "letzter": 63.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ffce23de4648415ea10196c13ccbb0bd?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Oskar Vind Rasmussen",
@@ -837,7 +975,9 @@
   "hpi_ohne_7m": 74.6,
   "letzter": 66.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8e8f4d723a204bfca3de0e31f3cdeb74?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Tom Bergner",
@@ -849,7 +989,9 @@
   "hpi_ohne_7m": 73.7,
   "letzter": 65.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/3c77b37e649c4c3bbaeeddc84f9f011a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Stefan Bauer",
@@ -861,7 +1003,9 @@
   "hpi_ohne_7m": 73.7,
   "letzter": 73.4,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/df49e5b26bda4722af632aef10c71cb1?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Simone Mengon",
@@ -873,7 +1017,9 @@
   "hpi_ohne_7m": 73.6,
   "letzter": 75.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/bb6dca2817934c00949b74248219df4f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Philipp Meyer",
@@ -885,7 +1031,9 @@
   "hpi_ohne_7m": 73.6,
   "letzter": 82.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/db4bd8929b1042eb8eae06033f89b364?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Arnar Freyr Arnarsson",
@@ -897,7 +1045,9 @@
   "hpi_ohne_7m": 73.5,
   "letzter": 77.7,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0fe3a21c8e12405988ccb5e146976b78?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Albin Lagergren",
@@ -909,7 +1059,9 @@
   "hpi_ohne_7m": 73.4,
   "letzter": 85.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e14e7dab393d4f269e7e732c8c28e328?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Veron Nacinovic",
@@ -921,7 +1073,9 @@
   "hpi_ohne_7m": 73.4,
   "letzter": 74.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/fa08365613bb4ca49ba4e803062e0b3b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Hendrik Pekeler",
@@ -933,7 +1087,9 @@
   "hpi_ohne_7m": 73.3,
   "letzter": 77.7,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/227672b6038a455c88dfcdab1c9b0b5b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Lukas Becher",
@@ -945,7 +1101,9 @@
   "hpi_ohne_7m": 72.5,
   "letzter": 56.4,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/3bacca149f4142c28448ec5d28d8bc40?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Sören Steinhaus",
@@ -957,7 +1115,9 @@
   "hpi_ohne_7m": 73.0,
   "letzter": 76.3,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/af1d3b6783aa46f59a63e2db551d635d?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Fabrice-Joel Wolf",
@@ -969,11 +1129,13 @@
   "hpi_ohne_7m": 72.9,
   "letzter": 72.9,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5cd33f0de781457dbb3a9ba2b8c17e9a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Frederik Simak",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Kreisläufer",
   "spieltage": 11,
   "hpi": 72.8,
@@ -981,11 +1143,13 @@
   "hpi_ohne_7m": 72.8,
   "letzter": 72.3,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0db2c582139a4db7a9005f305a07b510?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Frederik Bo Andersen",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rechtsaußen",
   "spieltage": 14,
   "hpi": 72.8,
@@ -993,11 +1157,13 @@
   "hpi_ohne_7m": 71.4,
   "letzter": 70.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/9eb46cc60e424e7c9d1fced4b6ef53bd?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Tobias Grøndahl",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 72.7,
@@ -1005,7 +1171,9 @@
   "hpi_ohne_7m": 70.4,
   "letzter": 73.3,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/66c7588a66444a218710831d0a2f16a6?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Tillman Leu",
@@ -1017,11 +1185,13 @@
   "hpi_ohne_7m": 72.6,
   "letzter": 70.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/2dc59f6ae86e434cb90021a84c1b27d1?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Moritz Sauter",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rückraum Mitte",
   "spieltage": 3,
   "hpi": 72.6,
@@ -1029,7 +1199,9 @@
   "hpi_ohne_7m": 72.6,
   "letzter": 67.4,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/82b37b83287942939d8b6784cbf1a799?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Christian O'Sullivan",
@@ -1041,7 +1213,9 @@
   "hpi_ohne_7m": 72.6,
   "letzter": 78.0,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1ded40f611e14a04aff5b6843e9ec25b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Christoph Steinert",
@@ -1053,7 +1227,9 @@
   "hpi_ohne_7m": 72.3,
   "letzter": 69.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/55f45e47779d4f9780f18cdd0974a972?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Georg Pöhle",
@@ -1065,11 +1241,13 @@
   "hpi_ohne_7m": 68.4,
   "letzter": 72.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/28e5207ed5214c10a83b6860fda17703?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Oskar Neudeck",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Rückraum Links",
   "spieltage": 12,
   "hpi": 72.5,
@@ -1077,11 +1255,13 @@
   "hpi_ohne_7m": 72.5,
   "letzter": 66.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/7e032159847c4df782aeb616752a6ca2?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Elias Kofler",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rückraum Links",
   "spieltage": 10,
   "hpi": 72.4,
@@ -1089,7 +1269,9 @@
   "hpi_ohne_7m": 72.4,
   "letzter": 53.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ff1e87e8f4d140f0a6353f1f16f33bc0?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Csaba Leimeter",
@@ -1101,7 +1283,9 @@
   "hpi_ohne_7m": 72.4,
   "letzter": 72.9,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b370352776674119a969d1b5973e4949?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Dainis Krištopāns",
@@ -1113,7 +1297,9 @@
   "hpi_ohne_7m": 72.4,
   "letzter": 57.6,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/eeee63de98d4415cb5b5a8ec6b2f88e3?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Florian Bernhard",
@@ -1125,7 +1311,9 @@
   "hpi_ohne_7m": 72.3,
   "letzter": 72.3,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Olle Forsell Schefvert",
@@ -1137,7 +1325,9 @@
   "hpi_ohne_7m": 72.3,
   "letzter": 69.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8982cb8af708458a85588d366e0b5230?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Matthias Musche",
@@ -1149,7 +1339,9 @@
   "hpi_ohne_7m": 68.4,
   "letzter": 65.4,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/fd4c4eeecf4a4c88a1545bbd0403771e?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Samuel Röthlisberger",
@@ -1161,7 +1353,9 @@
   "hpi_ohne_7m": 72.3,
   "letzter": 87.0,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/c7022628458e4adb968f713dc4a73976?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Lukas Frank",
@@ -1173,7 +1367,9 @@
   "hpi_ohne_7m": 72.3,
   "letzter": 72.3,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/aed1f299c1504efba2ca12c491e76537?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Yonatan Dayan",
@@ -1185,11 +1381,13 @@
   "hpi_ohne_7m": 71.5,
   "letzter": 64.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/76b83f0937a244e8b069bd67dd82eaea?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Mijajlo Marsenić",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Kreisläufer",
   "spieltage": 13,
   "hpi": 72.2,
@@ -1197,11 +1395,13 @@
   "hpi_ohne_7m": 72.2,
   "letzter": 68.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8fd38d3d986442d788fda93469485597?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Noah Beyer",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Linksaußen",
   "spieltage": 13,
   "hpi": 72.2,
@@ -1209,7 +1409,9 @@
   "hpi_ohne_7m": 70.7,
   "letzter": 76.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/3c3a55c5583c4b0d8b065a8c053641cf?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Daniel Pettersson",
@@ -1221,7 +1423,9 @@
   "hpi_ohne_7m": 72.2,
   "letzter": 77.7,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f5e9d89365e04663822c8b936fce501a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Magnus Grupe",
@@ -1233,7 +1437,9 @@
   "hpi_ohne_7m": 72.2,
   "letzter": 66.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f0453c4db4eb4230843d0e8876591950?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Oscar Bergendahl",
@@ -1245,7 +1451,9 @@
   "hpi_ohne_7m": 72.2,
   "letzter": 72.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ca26f462ac9047d29bc39d866ece75bc?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "David Mandic",
@@ -1257,7 +1465,9 @@
   "hpi_ohne_7m": 72.2,
   "letzter": 82.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/a0d0c2e5808e47c7abe5c2ddd82a8f3c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Nicolai Theilinger",
@@ -1269,7 +1479,9 @@
   "hpi_ohne_7m": 72.1,
   "letzter": 62.3,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1a5b2ab7cd744967b99f8e463ad59789?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Elias Fügel",
@@ -1281,7 +1493,9 @@
   "hpi_ohne_7m": 72.1,
   "letzter": 66.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5281d4829f0f4289832b3db6828870a7?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Till Hermann",
@@ -1293,7 +1507,9 @@
   "hpi_ohne_7m": 72.4,
   "letzter": 83.0,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f069387b2e774670979ccc7209c05c77?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Emil Wernsdorf Madsen",
@@ -1305,7 +1521,9 @@
   "hpi_ohne_7m": 71.6,
   "letzter": 88.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/81e0debd6bac454884193c4155caed31?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Mathis Häseler",
@@ -1317,7 +1535,9 @@
   "hpi_ohne_7m": 71.9,
   "letzter": 63.3,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/edd7b90822be4220bb053f399196c793?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Lukas Mertens",
@@ -1329,7 +1549,9 @@
   "hpi_ohne_7m": 71.8,
   "letzter": 69.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1b73513790194bb7aa88a9f33924cc13?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Adrian Sipos",
@@ -1341,7 +1563,9 @@
   "hpi_ohne_7m": 71.8,
   "letzter": 69.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f65f53abe6d74cb3b67c9d0651e7ec00?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Teitur Örn Einarsson",
@@ -1353,7 +1577,9 @@
   "hpi_ohne_7m": 71.8,
   "letzter": 78.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/d1a830c47673408099d2f36568679437?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Dominik Claus",
@@ -1365,11 +1591,13 @@
   "hpi_ohne_7m": 71.7,
   "letzter": 89.0,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/a9fd12051eb94ae8834d99c1449dce90?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Nils Lichtlein",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Rückraum Mitte",
   "spieltage": 3,
   "hpi": 71.6,
@@ -1377,7 +1605,9 @@
   "hpi_ohne_7m": 71.6,
   "letzter": 69.9,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/bddf0398a300478b9949a4f0fa894df5?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Georg Löwen",
@@ -1389,11 +1619,13 @@
   "hpi_ohne_7m": 71.6,
   "letzter": 75.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/af22c256cb6249d19a2b7a5f6511803c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Ymir Örn Gislason",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Kreisläufer",
   "spieltage": 3,
   "hpi": 71.6,
@@ -1401,7 +1633,9 @@
   "hpi_ohne_7m": 71.6,
   "letzter": 69.6,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0230af2384144cd6a8a16d336893d750?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Erik Balenciaga",
@@ -1413,7 +1647,9 @@
   "hpi_ohne_7m": 71.5,
   "letzter": 68.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/c1253bbaf94f44abb36fe51224b95813?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Sebastian Heymann",
@@ -1425,7 +1661,9 @@
   "hpi_ohne_7m": 71.5,
   "letzter": 65.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/deaf8288765543f4a1202780823ceae9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Adam Nyfjäll",
@@ -1437,11 +1675,13 @@
   "hpi_ohne_7m": 71.4,
   "letzter": 73.4,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b62ed05d781947cf8132058ccd57135c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Ludvig Jurmala Aström",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Kreisläufer",
   "spieltage": 6,
   "hpi": 71.3,
@@ -1449,7 +1689,9 @@
   "hpi_ohne_7m": 71.3,
   "letzter": 75.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/44cf8fc531f3418089a5435eefb36d48?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Yannik Bialowas",
@@ -1461,7 +1703,9 @@
   "hpi_ohne_7m": 69.2,
   "letzter": 100,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/46e727a4177648f786c25b4a9192e762?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Sigvaldi Gudjonsson",
@@ -1473,7 +1717,9 @@
   "hpi_ohne_7m": 71.3,
   "letzter": 70.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b9b5987474e84af3a6bf83169bf81914?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Leon Stehl",
@@ -1485,11 +1731,13 @@
   "hpi_ohne_7m": 71.3,
   "letzter": 76.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/029cb9d349384119b9b40ed750624ffb?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Leo Prantner",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Rechtsaußen",
   "spieltage": 4,
   "hpi": 71.3,
@@ -1497,7 +1745,9 @@
   "hpi_ohne_7m": 71.3,
   "letzter": 77.7,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f6d49bf53a774ef0b727f57ff36ae5ee?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Fabian Wiederstein",
@@ -1509,7 +1759,9 @@
   "hpi_ohne_7m": 71.2,
   "letzter": 82.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/c4696d9b4ede461f91885e3199196391?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Rasmus Ankermann",
@@ -1521,11 +1773,13 @@
   "hpi_ohne_7m": 71.2,
   "letzter": 68.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/a786d8f6a9bb41b8948c0bba3e561a30?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Jan-Christian Schmidt",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Kreisläufer",
   "spieltage": 14,
   "hpi": 71.2,
@@ -1533,7 +1787,9 @@
   "hpi_ohne_7m": 71.2,
   "letzter": 67.9,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/fbf5992b855a42dc8a5a01bb4244ad43?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Hans Lukas Willax",
@@ -1545,7 +1801,9 @@
   "hpi_ohne_7m": 71.2,
   "letzter": 71.2,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/7b5128cbf0444bc68ed60d6417184030?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Rune Dahmke",
@@ -1557,7 +1815,9 @@
   "hpi_ohne_7m": 71.2,
   "letzter": 75,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0f314866cbfd417e87580de9bfdd86c2?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Lion Zacharias",
@@ -1569,7 +1829,9 @@
   "hpi_ohne_7m": 72.1,
   "letzter": 69.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8d640a63c11249cd86fa6c153f0895bf?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Lasse Møller",
@@ -1581,7 +1843,9 @@
   "hpi_ohne_7m": 71.2,
   "letzter": 73.7,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4a057ef31453429698828937539cc93d?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Gerdas Babarskas",
@@ -1593,7 +1857,9 @@
   "hpi_ohne_7m": 71.1,
   "letzter": 69.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/d0a7eb49c7604195a2108128269b69b6?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Christopher Bissel",
@@ -1605,7 +1871,9 @@
   "hpi_ohne_7m": 70.0,
   "letzter": 67.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/51cbb0d45c4c45afaa687eeb52799a10?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Nikolaj Enderleit",
@@ -1617,11 +1885,13 @@
   "hpi_ohne_7m": 71.0,
   "letzter": 61.9,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/59563d1a47894077b27b5ea38be62994?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Fabian Wiede",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Rückraum Rechts",
   "spieltage": 5,
   "hpi": 71.0,
@@ -1629,7 +1899,9 @@
   "hpi_ohne_7m": 71.0,
   "letzter": 72.9,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/6033945e55c149a98d003305c19bef36?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Vincent Büchner",
@@ -1641,7 +1913,9 @@
   "hpi_ohne_7m": 71.0,
   "letzter": 58.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/38ac6324acb24d718832b58b2143965a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Ellidi Snaer Vidarsson",
@@ -1653,7 +1927,9 @@
   "hpi_ohne_7m": 71.0,
   "letzter": 100,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ec967c0f639748b7b850820c1062346f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Stepan Zeman",
@@ -1665,11 +1941,13 @@
   "hpi_ohne_7m": 70.9,
   "letzter": 72.3,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/d2989867f76d4157827209430c92a6d1?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Rutger ten Velde",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Linksaußen",
   "spieltage": 12,
   "hpi": 70.9,
@@ -1677,11 +1955,13 @@
   "hpi_ohne_7m": 66.9,
   "letzter": 59.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4abdf18f618840999832b34168e0bc82?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Franko Lastro",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Rechtsaußen",
   "spieltage": 13,
   "hpi": 70.9,
@@ -1689,7 +1969,9 @@
   "hpi_ohne_7m": 71.2,
   "letzter": 66.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/80a85e77eca34760846a83ba42b72bc3?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Nikolaj Læsø",
@@ -1701,7 +1983,9 @@
   "hpi_ohne_7m": 70.8,
   "letzter": 80.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b3a61a222a3b4a7d99cacd3663d1cc14?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Hendrik Wagner",
@@ -1713,7 +1997,9 @@
   "hpi_ohne_7m": 70.8,
   "letzter": 64.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8ea48b5cd5d3457aae8b33a8f347198b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Florian Drosten",
@@ -1725,7 +2011,9 @@
   "hpi_ohne_7m": 67.8,
   "letzter": 83.0,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/a0e58ded2b874b36b804fe21a1af23ab?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Dominik Solak",
@@ -1737,7 +2025,9 @@
   "hpi_ohne_7m": 70.7,
   "letzter": 69.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4e595a365a5e44df9b96d65898096782?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Maxim Orlov",
@@ -1749,7 +2039,9 @@
   "hpi_ohne_7m": 70.2,
   "letzter": 64.4,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0867e8ce7933425cab48cb352d29ef8a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Doruk Pehlivan",
@@ -1761,11 +2053,13 @@
   "hpi_ohne_7m": 70.6,
   "letzter": 84.3,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/6f644f157ad14bb88f3fdb2af0c9f0e4?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Max Beneke",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Rückraum Rechts",
   "spieltage": 13,
   "hpi": 70.5,
@@ -1773,11 +2067,13 @@
   "hpi_ohne_7m": 70.5,
   "letzter": 68.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/46d4e2b1f6ef412fabd5f048fb6f2294?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Gino Steenaerts",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Rechtsaußen",
   "spieltage": 10,
   "hpi": 70.4,
@@ -1785,7 +2081,9 @@
   "hpi_ohne_7m": 70.4,
   "letzter": 62.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e3fb8f4226364b3a927f70d17c8fc022?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Mex Raguse",
@@ -1797,7 +2095,9 @@
   "hpi_ohne_7m": 70.4,
   "letzter": 67.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/42cc60f47f184f838314530240611aea?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Lukas Wucherpfennig",
@@ -1809,7 +2109,9 @@
   "hpi_ohne_7m": 70.9,
   "letzter": 69.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4f27ad996b24492a977bc4817b8f5289?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Alex Dujshebaev",
@@ -1821,7 +2123,9 @@
   "hpi_ohne_7m": 70.1,
   "letzter": 69.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e5cf461db21c48a5b4ee9ee1f588d285?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Maxsim Lochman",
@@ -1833,7 +2137,9 @@
   "hpi_ohne_7m": 70.2,
   "letzter": 70.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5ca4e105149b48d19a4208a4f282c628?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Philipp Ahouansou",
@@ -1845,7 +2151,9 @@
   "hpi_ohne_7m": 70.2,
   "letzter": 64.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/9bf440be02c945a1adb30db02ba703d0?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Domagoj Duvnjak",
@@ -1857,7 +2165,9 @@
   "hpi_ohne_7m": 70.2,
   "letzter": 73.3,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0d5247820aab474aa798d1a4f3442940?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Dominik Kuzmanović",
@@ -1869,11 +2179,13 @@
   "hpi_ohne_7m": 68.9,
   "letzter": 68.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/27ab2440a6cd46c0b9e05df47338657f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Robert Timmermeister",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Rückraum Links",
   "spieltage": 14,
   "hpi": 70.2,
@@ -1881,7 +2193,9 @@
   "hpi_ohne_7m": 70.2,
   "letzter": 65.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b9b0178df1f6476387d2afc19782b0df?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Sebastian Firnhaber",
@@ -1893,11 +2207,13 @@
   "hpi_ohne_7m": 70.2,
   "letzter": 67.4,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/3bd2c20b8921499ca35620c8a2fe65c3?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Erik Persson",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Rückraum Rechts",
   "spieltage": 13,
   "hpi": 70.1,
@@ -1905,11 +2221,13 @@
   "hpi_ohne_7m": 70.1,
   "letzter": 68.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/c906fb3beb7b40668f4bd1699d23163d?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Dani Baijens",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 70.0,
@@ -1917,7 +2235,9 @@
   "hpi_ohne_7m": 70.0,
   "letzter": 67.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/9fe4c2fb1eb64366b3b3a76c974109f2?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Dominik Mappes",
@@ -1929,11 +2249,13 @@
   "hpi_ohne_7m": 70.0,
   "letzter": 67.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/130d6ab0585041858cda392f81d6f9a9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Jacob Arenth Lassen",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Rückraum Rechts",
   "spieltage": 14,
   "hpi": 69.9,
@@ -1941,7 +2263,9 @@
   "hpi_ohne_7m": 69.9,
   "letzter": 83.0,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/6ab4ced4c26f48eb920b39848e8bdbc6?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Luca Sigrist",
@@ -1953,7 +2277,9 @@
   "hpi_ohne_7m": 68.4,
   "letzter": 65.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e2351e3d8f164ac7ba48940735528182?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Tim Zechel",
@@ -1965,7 +2291,9 @@
   "hpi_ohne_7m": 69.9,
   "letzter": 67.9,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/d22a06b430c941f1a219e4b273c14c77?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Daniel Weber",
@@ -1977,7 +2305,9 @@
   "hpi_ohne_7m": 69.9,
   "letzter": 75.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/a3c40b51869948e2b0b3e070caea91d7?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Fynn-Luca Nicolaus",
@@ -1989,7 +2319,9 @@
   "hpi_ohne_7m": 69.9,
   "letzter": 66.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e23f759d19eb4908b06cc32d25294ec6?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Stephan Seitz",
@@ -2001,11 +2333,13 @@
   "hpi_ohne_7m": 69.9,
   "letzter": 74.2,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/375ac22321e249e78dd77e0e0afa5b0b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Victor Klöve",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Rückraum Links",
   "spieltage": 13,
   "hpi": 69.9,
@@ -2013,7 +2347,9 @@
   "hpi_ohne_7m": 69.9,
   "letzter": 67.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8792ed662a6545f481f3afe789c60848?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Tobias Buck",
@@ -2025,7 +2361,9 @@
   "hpi_ohne_7m": 69.8,
   "letzter": 60.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/233d913f81e74763ab5296bfc810ffb5?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Patrick Zieker",
@@ -2037,7 +2375,9 @@
   "hpi_ohne_7m": 69.8,
   "letzter": 83.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/a480f7f13e0d41fcb1de0768c727a6cc?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Tom Kiesler",
@@ -2049,7 +2389,9 @@
   "hpi_ohne_7m": 69.8,
   "letzter": 69.9,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/28ecb4ec9f4b4890b23e5b9f025cf54c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Oskar Joelsson",
@@ -2061,7 +2403,9 @@
   "hpi_ohne_7m": 69.7,
   "letzter": 72.0,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/eb9b3e45460f42d2a6c4fa6815ec07de?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Marcus Norrbrink",
@@ -2073,7 +2417,9 @@
   "hpi_ohne_7m": 69.7,
   "letzter": 67.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/7959b0260fcb4954b9c9cb023fbb6811?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Antonio Serradilla",
@@ -2085,7 +2431,9 @@
   "hpi_ohne_7m": 69.7,
   "letzter": 68.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b730d439e51540eda5f3a6802e5bedec?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Simon Möller",
@@ -2097,7 +2445,9 @@
   "hpi_ohne_7m": 69.3,
   "letzter": 71.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f427f1300bfe48e4bfee89565f29e8af?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Marian Michalczik",
@@ -2109,11 +2459,13 @@
   "hpi_ohne_7m": 69.6,
   "letzter": 65.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/fceb2791abde400daa5745e4d4520084?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Norwin Pein",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Torwart",
   "spieltage": 2,
   "hpi": 69.6,
@@ -2121,7 +2473,9 @@
   "hpi_ohne_7m": 70.4,
   "letzter": 67.0,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/dd6592b5e2534322a742b985b03880d9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Moritz Strosack",
@@ -2133,7 +2487,9 @@
   "hpi_ohne_7m": 69.6,
   "letzter": 71.3,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/bf82bdbf788644499c32906bff276149?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Harald Reinkind",
@@ -2145,7 +2501,9 @@
   "hpi_ohne_7m": 69.6,
   "letzter": 67.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/86a4d3640a2f4c8d87cf2979aeb4f075?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Gian Attenhofer",
@@ -2157,7 +2515,9 @@
   "hpi_ohne_7m": 69.6,
   "letzter": 69.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f8d9586fc11f42dface9a0eecbb0e239?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Max Heydecke",
@@ -2169,7 +2529,9 @@
   "hpi_ohne_7m": 69.6,
   "letzter": 64.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/870509fdde594dc1af95855c06a0a568?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Nebojsa Simic",
@@ -2181,7 +2543,9 @@
   "hpi_ohne_7m": 70.1,
   "letzter": 62.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5a71bf61d64d45758c9db02f9e609f4e?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Kristian van der Merwe",
@@ -2193,11 +2557,13 @@
   "hpi_ohne_7m": 68.4,
   "letzter": 59.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e22a8939868247b59b62d1fb224ff8f5?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Matthis Krauth",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Rückraum Rechts",
   "spieltage": 1,
   "hpi": 69.5,
@@ -2205,7 +2571,9 @@
   "hpi_ohne_7m": 69.5,
   "letzter": 69.5,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Aksel Horgen",
@@ -2217,7 +2585,9 @@
   "hpi_ohne_7m": 69.5,
   "letzter": 73.4,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e9068da5ecc0491eaaf5a0ed053cc062?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Nikola Vlahovic",
@@ -2229,7 +2599,9 @@
   "hpi_ohne_7m": 69.5,
   "letzter": 65.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4c044be749a04b5a97457e9e67c85404?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Malte Donker",
@@ -2241,7 +2613,9 @@
   "hpi_ohne_7m": 69.4,
   "letzter": 77.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f75ec8385acf45029646c353fb6881a2?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Torben Matzken",
@@ -2253,7 +2627,9 @@
   "hpi_ohne_7m": 69.4,
   "letzter": 80.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/14613ea541574c88b61c0512fc92ffc9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Tristan Kirschner",
@@ -2265,11 +2641,13 @@
   "hpi_ohne_7m": 66.7,
   "letzter": 69.7,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/a924af88127544658a566aede2e24d07?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Ole Pregler",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Rückraum Mitte",
   "spieltage": 4,
   "hpi": 69.3,
@@ -2277,7 +2655,9 @@
   "hpi_ohne_7m": 69.3,
   "letzter": 67.8,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/43314d16a0344eb4899f08e079e57541?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Viggó Kristjánsson",
@@ -2289,11 +2669,13 @@
   "hpi_ohne_7m": 68.8,
   "letzter": 59.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0aeac4436bf540b3a70f35b33c90ddce?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Aitor Ariño",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Linksaußen",
   "spieltage": 11,
   "hpi": 69.2,
@@ -2301,7 +2683,9 @@
   "hpi_ohne_7m": 69.2,
   "letzter": 64.9,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/7cd4787acfe841a8ad1ea1f8ed635b1d?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Rubens Pierre",
@@ -2313,7 +2697,9 @@
   "hpi_ohne_7m": 68.9,
   "letzter": 61.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/180a450aa4274e8281bbfbb2cbae4325?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Julian Fuchs",
@@ -2325,7 +2711,9 @@
   "hpi_ohne_7m": 69.1,
   "letzter": 73.4,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/9aee77e6a52448ec9576c199ef4c4b4a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Jona Schoch",
@@ -2337,7 +2725,9 @@
   "hpi_ohne_7m": 69.1,
   "letzter": 71.6,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/bb899072fdf0428ab686e24fd4e2d882?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Justin Kurch",
@@ -2349,11 +2739,13 @@
   "hpi_ohne_7m": 69.1,
   "letzter": 68.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e3e38656d5f742b9a9c63513a2c74367?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Hakun West av Teigum",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Rechtsaußen",
   "spieltage": 11,
   "hpi": 69.1,
@@ -2361,7 +2753,9 @@
   "hpi_ohne_7m": 69.1,
   "letzter": 68.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/62f6b361927249799d902cfbe080242f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Ludvig Hallbäck",
@@ -2373,7 +2767,9 @@
   "hpi_ohne_7m": 69.0,
   "letzter": 73.3,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/26e80d1a6ae54eb8bc988335bf1ab528?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Luis Rodriguez",
@@ -2385,7 +2781,9 @@
   "hpi_ohne_7m": 69.0,
   "letzter": 69.0,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ca240347e4504de795dbe74a6f986d0a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Elvar Örn Jónsson",
@@ -2397,7 +2795,9 @@
   "hpi_ohne_7m": 69.0,
   "letzter": 77.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/d8e71ef3a244487bbfb28a188cce242c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Max Häfner",
@@ -2409,7 +2809,9 @@
   "hpi_ohne_7m": 69.0,
   "letzter": 65.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/2dad731c639b452396526462e75790ae?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Daniel Rebmann",
@@ -2421,7 +2823,9 @@
   "hpi_ohne_7m": 70.2,
   "letzter": 80.7,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/c1992270b32043a7a6bc463e18bfe712?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Andri Mar Runarsson",
@@ -2433,7 +2837,9 @@
   "hpi_ohne_7m": 66.4,
   "letzter": 63.1,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/920da34174e34e66bc9a8fcd9fe96725?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Lars Mitchell Kooij",
@@ -2445,7 +2851,9 @@
   "hpi_ohne_7m": 68.7,
   "letzter": 65.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/44dbcfc2044a4cd0ac45573317453505?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Elias Scholtes",
@@ -2457,7 +2865,9 @@
   "hpi_ohne_7m": 68.7,
   "letzter": 66.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/21c93383f14848189d4c9f334f7a0e41?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Kjell Kothe",
@@ -2469,7 +2879,9 @@
   "hpi_ohne_7m": 68.7,
   "letzter": 67.9,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8a7e6bd58f3c45109c044ffdefc363af?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Domen Novak",
@@ -2481,11 +2893,13 @@
   "hpi_ohne_7m": 68.7,
   "letzter": 61.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4f7e6ec08cac46be87b806e76d1c1ee1?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Alem Hadzic",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rückraum Mitte",
   "spieltage": 10,
   "hpi": 68.6,
@@ -2493,7 +2907,9 @@
   "hpi_ohne_7m": 68.6,
   "letzter": 64.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/365775df19e44b539ecfda6230c455ef?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Petter Øverby",
@@ -2505,7 +2921,9 @@
   "hpi_ohne_7m": 68.6,
   "letzter": 76.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/bf6b10f622b8455e96013e995d5dba57?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Yannick Fraatz",
@@ -2517,7 +2935,9 @@
   "hpi_ohne_7m": 68.6,
   "letzter": 68.6,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8688cdb24a6c4b3d8c4c9f8f65d1d55a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Tim Ruggiero-Matthes",
@@ -2529,7 +2949,9 @@
   "hpi_ohne_7m": 68.6,
   "letzter": 68.6,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b192aefcc88944b3a95c7d8d118cdeb9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Ahmed Nafea",
@@ -2541,11 +2963,13 @@
   "hpi_ohne_7m": 68.6,
   "letzter": 72.3,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8650ba024b274b59a467babeb81c3bab?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Oskar Sunnefeldt",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Rückraum Links",
   "spieltage": 13,
   "hpi": 68.5,
@@ -2553,7 +2977,9 @@
   "hpi_ohne_7m": 68.5,
   "letzter": 72.9,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/d87a3d2d0c0946f49778dcc0250e78e7?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Frieder Bandlow",
@@ -2565,7 +2991,9 @@
   "hpi_ohne_7m": 67.4,
   "letzter": 71.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/44c64c39f8bd4ffc86492814bf5c1361?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Tim Hilding",
@@ -2577,7 +3005,9 @@
   "hpi_ohne_7m": 68.5,
   "letzter": 66.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b9ad84e5f8614ef3ac244c35bddc5dff?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Dario Sanz de Nicolas",
@@ -2589,11 +3019,13 @@
   "hpi_ohne_7m": 68.5,
   "letzter": 71.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4cb28377a23d48fcbc086ee2e65727dd?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Kentin Mahé",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Rückraum Mitte",
   "spieltage": 11,
   "hpi": 68.5,
@@ -2601,7 +3033,9 @@
   "hpi_ohne_7m": 66.4,
   "letzter": 74.2,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/f0d134b24bb64038a6de36083333da01?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Matej Mandić",
@@ -2613,7 +3047,9 @@
   "hpi_ohne_7m": 68.4,
   "letzter": 82.2,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4c248e2cdb824bc9a6de718f41ace905?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Simon Gade",
@@ -2625,7 +3061,9 @@
   "hpi_ohne_7m": 67.9,
   "letzter": 65.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/882a8e0f451f4dff982d71608130cf9e?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Vukasin Antonijevic",
@@ -2637,11 +3075,13 @@
   "hpi_ohne_7m": 68.5,
   "letzter": 61.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/17b068105a1c4681982bdcdc8b699ba4?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Martin Hanne",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Rückraum Links",
   "spieltage": 10,
   "hpi": 68.5,
@@ -2649,7 +3089,9 @@
   "hpi_ohne_7m": 68.5,
   "letzter": 64.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/cfbecd75013d4a8fb69430faa880fb3e?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Lukas Stutzke",
@@ -2661,7 +3103,9 @@
   "hpi_ohne_7m": 68.5,
   "letzter": 68.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/6b9be488e441498eb5029d473d04a7b9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Philipp Weber",
@@ -2673,7 +3117,9 @@
   "hpi_ohne_7m": 68.9,
   "letzter": 62.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/d195db901c914504a32f42fadcf6a48f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Gonzalo Perez de Vargas",
@@ -2685,11 +3131,13 @@
   "hpi_ohne_7m": 68.7,
   "letzter": 71.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4be3d67704594e2d940dd421f2f42ab9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Lasse Ludwig",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Torwart",
   "spieltage": 13,
   "hpi": 68.4,
@@ -2697,7 +3145,9 @@
   "hpi_ohne_7m": 69.4,
   "letzter": 58.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/63b192958b3f439faa2110bcc3cf26ad?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Nico Schöttle",
@@ -2709,7 +3159,9 @@
   "hpi_ohne_7m": 68.4,
   "letzter": 67.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/9e28426adba74919af0a585b01d04e51?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "David Cyrill Akakpo",
@@ -2721,7 +3173,9 @@
   "hpi_ohne_7m": 68.3,
   "letzter": 68.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1745e96a2b64490f9c0f31d214084208?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Patrick Volz",
@@ -2733,7 +3187,9 @@
   "hpi_ohne_7m": 68.3,
   "letzter": 71.3,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4f5950cb214741a98bb2729141064957?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Kristóf Palasics",
@@ -2745,11 +3201,13 @@
   "hpi_ohne_7m": 69.2,
   "letzter": 61.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b35783d4fa0f4563b4f06075e03a0061?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Luca Witzke",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rückraum Mitte",
   "spieltage": 2,
   "hpi": 68.2,
@@ -2757,7 +3215,9 @@
   "hpi_ohne_7m": 68.2,
   "letzter": 67.8,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/edabe8bc16044a5a95872aa95f6b0e0b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Lukas Laube",
@@ -2769,11 +3229,13 @@
   "hpi_ohne_7m": 68.2,
   "letzter": 66.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/6b66e7a466b54efc91bfd55b01b4ebed?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Kaj Geenen",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Linksaußen",
   "spieltage": 8,
   "hpi": 68.2,
@@ -2781,7 +3243,9 @@
   "hpi_ohne_7m": 68.2,
   "letzter": 64.9,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/770ee7802c004c97ba41427fb5f2624e?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Martin Tomovski",
@@ -2793,7 +3257,9 @@
   "hpi_ohne_7m": 68.4,
   "letzter": 74.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/17de422adb1341e2aceba6a9b88fef05?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Bennet Strobel",
@@ -2805,7 +3271,9 @@
   "hpi_ohne_7m": 68.1,
   "letzter": 68.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/55c1d87af1ed43dd8b2ccd83227fcfb4?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Tilen Kodrin",
@@ -2817,7 +3285,9 @@
   "hpi_ohne_7m": 68.0,
   "letzter": 64.9,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4ce630e3e6534846b8c651552a494c51?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Linus Schmid",
@@ -2829,7 +3299,9 @@
   "hpi_ohne_7m": 68.0,
   "letzter": 66.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/6629db23328748c9b95349efea9d0b0b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Justus Püttmann",
@@ -2841,7 +3313,9 @@
   "hpi_ohne_7m": 68.0,
   "letzter": 66.5,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/342dc543e9004b698b499aa0eccfe81f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Vilhelm Poulsen",
@@ -2853,11 +3327,13 @@
   "hpi_ohne_7m": 68.0,
   "letzter": 66.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/db43dd0f47434c44ab9be5bf167d117c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Robin Paulsen Haug",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Torwart",
   "spieltage": 14,
   "hpi": 67.9,
@@ -2865,7 +3341,9 @@
   "hpi_ohne_7m": 67.1,
   "letzter": 72.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/613c512329524ed5bb72607ccd938d3d?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Till Wente",
@@ -2877,11 +3355,13 @@
   "hpi_ohne_7m": 67.9,
   "letzter": 67.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/cbaa6b411c484ec999092ef468390932?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Einar Olafsson",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rückraum Mitte",
   "spieltage": 10,
   "hpi": 67.9,
@@ -2889,7 +3369,9 @@
   "hpi_ohne_7m": 67.9,
   "letzter": 68.2,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e385b43218d84eb38ce08963e93c3313?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Merlin Fuß",
@@ -2901,7 +3383,9 @@
   "hpi_ohne_7m": 67.8,
   "letzter": 67.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5e0dc798127e45a99bdc1664b5e15889?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Paul Kompenhans",
@@ -2913,11 +3397,13 @@
   "hpi_ohne_7m": 67.8,
   "letzter": 65.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/7bb5a121c582474eac463418420406e9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Elias Ciudad-Benitez",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Kreisläufer",
   "spieltage": 4,
   "hpi": 67.8,
@@ -2925,7 +3411,9 @@
   "hpi_ohne_7m": 67.8,
   "letzter": 64.1,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/18f4642ed69645d3b5c31231b3334989?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Zeb Bjerneld",
@@ -2937,11 +3425,13 @@
   "hpi_ohne_7m": 67.8,
   "letzter": 66.5,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/7aa062ed1fc244ed892ed2b5c4fb68eb?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Julian Kusche",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Rückraum Mitte",
   "spieltage": 1,
   "hpi": 67.8,
@@ -2949,7 +3439,9 @@
   "hpi_ohne_7m": 67.8,
   "letzter": 67.8,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/bede86a483084be18044779feba69425?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Laszlo Bartucz",
@@ -2961,11 +3453,13 @@
   "hpi_ohne_7m": 67.8,
   "letzter": 61.9,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/fc4a1252dca647cba8b6d39d4b7d0185?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Halil Jaganjac",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Rückraum Links",
   "spieltage": 7,
   "hpi": 67.7,
@@ -2973,11 +3467,13 @@
   "hpi_ohne_7m": 67.7,
   "letzter": 67.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e7c821cd61434df183e416c22f4befed?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Marius Steinhauser",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Rechtsaußen",
   "spieltage": 12,
   "hpi": 67.7,
@@ -2985,7 +3481,9 @@
   "hpi_ohne_7m": 67.6,
   "letzter": 79.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8a0abed6295b437aaafb0cf460b8f8ea?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Sascha Pfattheicher",
@@ -2997,11 +3495,13 @@
   "hpi_ohne_7m": 68.5,
   "letzter": 79.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b97137b3d4c340dfb07ee085a2635743?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Toma Gadza",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rückraum Rechts",
   "spieltage": 14,
   "hpi": 67.7,
@@ -3009,7 +3509,9 @@
   "hpi_ohne_7m": 67.7,
   "letzter": 50,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/84ab14ffd4b64b3988c848f2e6f1b79f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Mathias Rohde Larson",
@@ -3021,7 +3523,9 @@
   "hpi_ohne_7m": 68.2,
   "letzter": 88.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/7b98e3b0350b41228ca7abefdbb03270?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Jakob Nigg",
@@ -3033,7 +3537,9 @@
   "hpi_ohne_7m": 67.7,
   "letzter": 83.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8822d68332ad45c399ef23e8f61387a1?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Milos Vujovic",
@@ -3045,7 +3551,9 @@
   "hpi_ohne_7m": 66.6,
   "letzter": 60.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/2ed12965600345c6964864597302005e?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Bart Ravensbergen",
@@ -3057,11 +3565,13 @@
   "hpi_ohne_7m": 66.9,
   "letzter": 64.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/39d696d1eaa145468929d99a29f09b5d?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Niclas Mierzwa",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Linksaußen",
   "spieltage": 11,
   "hpi": 67.5,
@@ -3069,7 +3579,9 @@
   "hpi_ohne_7m": 67.1,
   "letzter": 72.3,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/60a18c6d8b3b408aafcc9ca3fccdedb4?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Dimitri Ignatow",
@@ -3081,7 +3593,9 @@
   "hpi_ohne_7m": 67.5,
   "letzter": 81.4,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4aa72782465a4de38fc8b11175fbe650?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Jarnes Faust",
@@ -3093,7 +3607,9 @@
   "hpi_ohne_7m": 67.4,
   "letzter": 68.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/cc8679e372c7478d9ed73563fd9e21e9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Sander Andreassen Øverjordet",
@@ -3105,11 +3621,13 @@
   "hpi_ohne_7m": 67.4,
   "letzter": 73.3,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1b1d51f79b8c4766905ea548b0f1e15f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Lauro Pichiri",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Rückraum Links",
   "spieltage": 7,
   "hpi": 67.3,
@@ -3117,11 +3635,13 @@
   "hpi_ohne_7m": 67.3,
   "letzter": 71.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/33231ed95c98437591425cca86d54cba?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Dominik Axmann",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rückraum Links",
   "spieltage": 12,
   "hpi": 67.3,
@@ -3129,7 +3649,9 @@
   "hpi_ohne_7m": 67.3,
   "letzter": 65.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/c701a3dc9cd34ce0ae160b2e8ac0e8da?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Tim Gömmel",
@@ -3141,7 +3663,9 @@
   "hpi_ohne_7m": 67.3,
   "letzter": 63.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/a106aabb7aae4d03aa1fd6d79d7594db?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Elias Huber",
@@ -3153,7 +3677,9 @@
   "hpi_ohne_7m": 67.2,
   "letzter": 67.8,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4d4facc31ed84ae5b3d8ef23ab130e24?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Garðar Ingi Sindrason",
@@ -3165,7 +3691,9 @@
   "hpi_ohne_7m": 67.1,
   "letzter": 63.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1782a57f503c4403b7ea0527b8be07bb?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Kent Robin Tønnesen",
@@ -3177,7 +3705,9 @@
   "hpi_ohne_7m": 67.1,
   "letzter": 66.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/61901f00df8e41349fefe0bbfcccc3fe?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Lukas Blohme",
@@ -3189,11 +3719,13 @@
   "hpi_ohne_7m": 67.1,
   "letzter": 64.9,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/00970f56aa0a437dbd08b13aa93f2d2e?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Tim Nothdurft",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Linksaußen",
   "spieltage": 13,
   "hpi": 67.1,
@@ -3201,7 +3733,9 @@
   "hpi_ohne_7m": 67.1,
   "letzter": 67.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/6a3d174c01c34f018bc5e787d6d6f0b3?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Domenico Ebner",
@@ -3213,7 +3747,9 @@
   "hpi_ohne_7m": 67.2,
   "letzter": 63.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0ef33a59b25040b58c22282ceb0688b8?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Lucca Bialowas",
@@ -3225,7 +3761,9 @@
   "hpi_ohne_7m": 66.9,
   "letzter": 66.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/16a930c5aec54230b903efd71b9205c3?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Quirin Osswald",
@@ -3237,11 +3775,13 @@
   "hpi_ohne_7m": 66.9,
   "letzter": 67.0,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Aymeric Zaepfel",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Rückraum Links",
   "spieltage": 10,
   "hpi": 66.9,
@@ -3249,7 +3789,9 @@
   "hpi_ohne_7m": 66.9,
   "letzter": 66.5,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ab4beb62b9f4421ca906d271aa22b92b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Daniel Dujshebaev",
@@ -3261,7 +3803,9 @@
   "hpi_ohne_7m": 66.8,
   "letzter": 68.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/95a1c3f35cec47448567fc12a9373117?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Leve Carstensen",
@@ -3273,11 +3817,13 @@
   "hpi_ohne_7m": 66.8,
   "letzter": 59.6,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/752ae5724ac1426786efe1776ecad976?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Andreas Palicka",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Torwart",
   "spieltage": 10,
   "hpi": 66.7,
@@ -3285,11 +3831,13 @@
   "hpi_ohne_7m": 67.0,
   "letzter": 70.4,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1ef8aefc06e04b958160551ba91c0bbf?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Azat Valiullin",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rückraum Mitte",
   "spieltage": 5,
   "hpi": 66.7,
@@ -3297,7 +3845,9 @@
   "hpi_ohne_7m": 66.7,
   "letzter": 65.7,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0034c699d35f4fe98196e149f02be1df?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Jonáš Josef",
@@ -3309,7 +3859,9 @@
   "hpi_ohne_7m": 66.7,
   "letzter": 69.9,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/960cd6d82f7b48999c463be90918d34a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Jonathan Edvardsson",
@@ -3321,7 +3873,9 @@
   "hpi_ohne_7m": 66.6,
   "letzter": 63.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/38cb7349f36a4574b8f7f42092bb8100?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Blaž Blagotinšek",
@@ -3333,7 +3887,9 @@
   "hpi_ohne_7m": 66.6,
   "letzter": 69.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/2353648d87384f03bca68523ce4a8402?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Dariel Garcia Rivera",
@@ -3345,7 +3901,9 @@
   "hpi_ohne_7m": 66.6,
   "letzter": 68.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/c0433338cc2b42a0b7f4a50df013d8e0?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Ignacio Biosca",
@@ -3357,11 +3915,13 @@
   "hpi_ohne_7m": 68.6,
   "letzter": 74.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/376e6ba27a0c424c9444abc0fafab89d?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/ec9c113ab72e42088c72ab58b2d191b6?size=100&format=webp"
  },
  {
   "name": "Micha Lang",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Rückraum Links",
   "spieltage": 1,
   "hpi": 66.5,
@@ -3369,7 +3929,9 @@
   "hpi_ohne_7m": 66.5,
   "letzter": 66.5,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Len Kehrmann",
@@ -3381,7 +3943,9 @@
   "hpi_ohne_7m": 66.5,
   "letzter": 66.5,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1e7a12a7a1464d54b0536381c0722305?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Moritz Ende",
@@ -3393,7 +3957,9 @@
   "hpi_ohne_7m": 66.4,
   "letzter": 64.9,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5316f05598b4422297459b33fd74b0a4?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Tomas Babak",
@@ -3405,11 +3971,13 @@
   "hpi_ohne_7m": 66.2,
   "letzter": 66.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1598fb46e4f64cd98d031f806b0ba422?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Julian Buchele",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Torwart",
   "spieltage": 12,
   "hpi": 66.2,
@@ -3417,7 +3985,9 @@
   "hpi_ohne_7m": 66.7,
   "letzter": 63.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/98fb7bc785534a4e819d83935c88934f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Mohamed Essam Moustafa El-Tayar",
@@ -3429,7 +3999,9 @@
   "hpi_ohne_7m": 65.2,
   "letzter": 59.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/22f053bbcbf54fc2a061b9a201c6c2a7?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Hannes Feise",
@@ -3441,7 +4013,9 @@
   "hpi_ohne_7m": 66.0,
   "letzter": 65.4,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/04997ded6c674c26b36a997707ae9a5b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Malte Martin Elze",
@@ -3453,7 +4027,9 @@
   "hpi_ohne_7m": 66.0,
   "letzter": 64.1,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/39a78fb90ae54a6ea4afd7969919c6a0?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Vladimir Cupara",
@@ -3465,7 +4041,9 @@
   "hpi_ohne_7m": 64.2,
   "letzter": 63.0,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/650b3951a6dd4a3f98dfe046a49e56a4?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/4addf6a6f824411da6a684e2fe353c66?size=100&format=webp"
  },
  {
   "name": "Janis Pavels Valkovskis",
@@ -3477,7 +4055,9 @@
   "hpi_ohne_7m": 65.9,
   "letzter": 74.2,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/1995095df2e943c9af4471279c0b5535?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Christopher Rudeck",
@@ -3489,7 +4069,9 @@
   "hpi_ohne_7m": 65.6,
   "letzter": 57.8,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/c044188e43744d4999158a241f55a67f?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Tim Bennet Thielicke",
@@ -3501,7 +4083,9 @@
   "hpi_ohne_7m": 65.9,
   "letzter": 67.8,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/4ae280c6ccf043e7a798c658898168c2?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Tomas Piroch",
@@ -3513,7 +4097,9 @@
   "hpi_ohne_7m": 65.8,
   "letzter": 74.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/40929c299b3b439f8e28dc2d5500491d?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Matija Spikic",
@@ -3525,11 +4111,13 @@
   "hpi_ohne_7m": 64.6,
   "letzter": 65.2,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/decbf553cf464712ab691e8b107330ba?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Nicolai Daling",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rückraum Rechts",
   "spieltage": 6,
   "hpi": 65.7,
@@ -3537,7 +4125,9 @@
   "hpi_ohne_7m": 65.7,
   "letzter": 62.3,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/860a564431394d6998c110c4b8dd7cd9?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Alois Mraz",
@@ -3549,7 +4139,9 @@
   "hpi_ohne_7m": 65.7,
   "letzter": 66.5,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e3d3e8c9be1141a1b5dfc85c24b0e003?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Joel Birlehm",
@@ -3561,7 +4153,9 @@
   "hpi_ohne_7m": 65.1,
   "letzter": 61.9,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/68541c445b0140f0a52de4d7d8a47f2b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Rubén Marchán",
@@ -3573,7 +4167,9 @@
   "hpi_ohne_7m": 65.4,
   "letzter": 64.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/7743a9e63f0145a69c265ef3461d494a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp"
  },
  {
   "name": "Hendrik Pantel",
@@ -3585,7 +4181,9 @@
   "hpi_ohne_7m": 66.1,
   "letzter": 68.9,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/60db4ef0bc1e44a6a68df2e00fdc5f81?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/114f788edd02413fb8120ccee0a2483c?size=100&format=webp"
  },
  {
   "name": "Levi Fielitz",
@@ -3597,7 +4195,9 @@
   "hpi_ohne_7m": 65.2,
   "letzter": 69.2,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Felix Montebovi",
@@ -3609,7 +4209,9 @@
   "hpi_ohne_7m": 67.4,
   "letzter": 68.1,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/d43c6e2520604b48831eaa1063292df6?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Mats Grupe",
@@ -3621,7 +4223,9 @@
   "hpi_ohne_7m": 64.3,
   "letzter": 65.2,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/8e64819d49274ea19829c606167649d3?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Paul Krügele",
@@ -3633,7 +4237,9 @@
   "hpi_ohne_7m": 64.9,
   "letzter": 64.9,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/787d2f1ee6294c51aee3392e6db712af?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Bendix Dietzsch",
@@ -3645,11 +4251,13 @@
   "hpi_ohne_7m": 64.9,
   "letzter": 64.9,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Sascha Brodbeck",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Kreisläufer",
   "spieltage": 3,
   "hpi": 64.9,
@@ -3657,11 +4265,13 @@
   "hpi_ohne_7m": 64.9,
   "letzter": 61.4,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/0e012386ed724fd380e1acaeaef42159?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Leon Nowottny",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Torwart",
   "spieltage": 9,
   "hpi": 64.8,
@@ -3669,7 +4279,9 @@
   "hpi_ohne_7m": 65.2,
   "letzter": 67.4,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/56bab82432d94fba99ad52bd172b58de?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Luc Redlin",
@@ -3681,11 +4293,13 @@
   "hpi_ohne_7m": 64.8,
   "letzter": 64.8,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/8d8b8067e6324da5b97baacf69333c35?size=100&format=webp"
  },
  {
   "name": "Frederik Höler",
-  "team": "Füchse Berlin",
+  "team": "Fuchse Berlin",
   "position": "Torwart",
   "spieltage": 1,
   "hpi": 64.8,
@@ -3693,7 +4307,9 @@
   "hpi_ohne_7m": 64.8,
   "letzter": 64.8,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/700eb553c7f64310b88e9f5f4bb1347c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp"
  },
  {
   "name": "Djibril M'Bengue",
@@ -3705,7 +4321,9 @@
   "hpi_ohne_7m": 64.8,
   "letzter": 69.5,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ae58822edeb24c6e8b6c1dc6e17aaec1?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Benjamin Buric",
@@ -3717,7 +4335,9 @@
   "hpi_ohne_7m": 63.8,
   "letzter": 56.3,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5f0b2fc0789340b8aa32367b3c8fd8ce?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/87b51f911ad64eed8834d75e3fd96a9b?size=100&format=webp"
  },
  {
   "name": "Constantin Möstl",
@@ -3729,7 +4349,9 @@
   "hpi_ohne_7m": 65.3,
   "letzter": 60.4,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/fc1025f8649e43bdb6705c5aef8e3f93?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Jan Kanters",
@@ -3741,7 +4363,9 @@
   "hpi_ohne_7m": 62.6,
   "letzter": 64.8,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Noah Hensen",
@@ -3753,7 +4377,9 @@
   "hpi_ohne_7m": 64.4,
   "letzter": 64.4,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp"
  },
  {
   "name": "Elias Ellefsen á Skipagøtu",
@@ -3765,7 +4391,9 @@
   "hpi_ohne_7m": 64.3,
   "letzter": 63.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/e8b752719bbe401cbe9aaba1cbc3bd81?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Jannis Schneibel",
@@ -3777,7 +4405,9 @@
   "hpi_ohne_7m": 64.3,
   "letzter": 66.5,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/9fd0754b501d4609905840ecf2dbcc65?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/6869ec7fab62419c835912dcdd625e24?size=100&format=webp"
  },
  {
   "name": "Jan Hrdlicka",
@@ -3789,7 +4419,9 @@
   "hpi_ohne_7m": 64.4,
   "letzter": 64.1,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/384514c9454c42c68ef37116ee65604a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Gabriel Da Rocha Viana",
@@ -3801,7 +4433,9 @@
   "hpi_ohne_7m": 64.1,
   "letzter": 65.4,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/7dd4ee6faf7d4afe8a2f81061b4a0928?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Johannes Wasielewski",
@@ -3813,11 +4447,13 @@
   "hpi_ohne_7m": 64.1,
   "letzter": 68.6,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/b53c10ec5d5a4163a5fc1331bc44e75b?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/0ec7de69d6f84297a51701dec0c3f55f?size=100&format=webp"
  },
  {
   "name": "Kristian Sæverås",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Torwart",
   "spieltage": 13,
   "hpi": 64.1,
@@ -3825,7 +4461,9 @@
   "hpi_ohne_7m": 65.1,
   "letzter": 59.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/94e37df7b3bd4d8c8ab8c31cbb2d4102?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Ben János Szilágyi",
@@ -3837,11 +4475,13 @@
   "hpi_ohne_7m": 64.0,
   "letzter": 61.7,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/ab51480a6f0e48438ffe969d1cf1b718?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/cf237fc278c24df2ab8933b8f0805aa2?size=100&format=webp"
  },
  {
   "name": "Levin Unbehaun",
-  "team": "Handball Club Hamburg",
+  "team": "HC Hamburg",
   "position": "Rechtsaußen",
   "spieltage": 5,
   "hpi": 63.9,
@@ -3849,11 +4489,13 @@
   "hpi_ohne_7m": 63.9,
   "letzter": 64.9,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/5247d15e8306421cbb30bf2c5f1b61b4?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/bcac7463ecd94672af1b6df1b3e45aed?size=100&format=webp"
  },
  {
   "name": "Tim Goßner",
-  "team": "FRISCH AUF! Göppingen",
+  "team": "FRISCH AUF! Goppingen",
   "position": "Rechtsaußen",
   "spieltage": 6,
   "hpi": 63.9,
@@ -3861,11 +4503,13 @@
   "hpi_ohne_7m": 63.9,
   "letzter": 69.2,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/532197f6bd1a4c1fa5c957eca74ac21c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/d641856bc2194f1b82531ffd89f0f3b9?size=100&format=webp"
  },
  {
   "name": "Mike Jensen",
-  "team": "Rhein-Neckar Löwen",
+  "team": "Rhein-Neckar Lowen",
   "position": "Torwart",
   "spieltage": 10,
   "hpi": 63.9,
@@ -3873,7 +4517,9 @@
   "hpi_ohne_7m": 63.1,
   "letzter": 62.6,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/3cfb30d3649f4b5a9f46b609933b338c?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/90b59afa87b04520b4814e8b5a9f6593?size=100&format=webp"
  },
  {
   "name": "Mateusz Kornecki",
@@ -3885,7 +4531,9 @@
   "hpi_ohne_7m": 62.8,
   "letzter": 64.1,
   "trend": 1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/003d4781fbfb41928c7618b6b73b6778?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/443e972cecbd4bfba7f5a2d4e0d4e44d?size=100&format=webp"
  },
  {
   "name": "Tin Herceg",
@@ -3897,7 +4545,9 @@
   "hpi_ohne_7m": 62.1,
   "letzter": 60.7,
   "trend": -1,
-  "qualifiziert": true
+  "qualifiziert": true,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/cb19655031334745b9cfc109c671689a?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  },
  {
   "name": "Jan Kägler",
@@ -3909,7 +4559,9 @@
   "hpi_ohne_7m": 61.2,
   "letzter": 61.2,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/71ac20d933d541f98d114adea7b7c902?size=100&format=webp"
  },
  {
   "name": "Dan Stypinski",
@@ -3921,7 +4573,9 @@
   "hpi_ohne_7m": 61.2,
   "letzter": 61.2,
   "trend": 1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "/images/player-fallback.png",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/db144434a6cc498db1d4221636b530fd?size=100&format=webp"
  },
  {
   "name": "Khalifa Ghedbane",
@@ -3933,6 +4587,8 @@
   "hpi_ohne_7m": 59.7,
   "letzter": 56.7,
   "trend": -1,
-  "qualifiziert": false
+  "qualifiziert": false,
+  "bild": "https://images.dc.connect.sportradar.com/h1s44/d352f0e2a2bb40a6afe1694588cd91a6?size=800&format=webp",
+  "logo": "https://images.dc.connect.sportradar.com/h1s44/00b07edb380649dd9bac93d82a1c8ee5?size=100&format=webp"
  }
 ]
