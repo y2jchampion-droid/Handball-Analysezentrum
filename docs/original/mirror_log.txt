@@ -1,0 +1,11 @@
+data/assist-network.json -> 200
+data/timeline-stats.json -> 200
+data/situations.json -> 200
+data/half-scores.json -> 200
+data/player-bios.json -> 200
+Spielberichte: 124 von 124
+Archiv-Saisons: ['2018-19', '2019-20', '2020-21', '2021-22', '2022-23', '2023-24', '2024-25', '2025-26']
+Wappen: 18 von 18
+Spielerbilder: 786 Dateien für 393 Spieler
+KONFLIKTE (gleicher Pfad, anderer Inhalt): []
+Dateien gesamt: 1006

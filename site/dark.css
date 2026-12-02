@@ -1,0 +1,76 @@
+#theme-toggle {min-height: 36px; white-space: nowrap}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111a1c;
+  --white: #1b292c;
+  --ink: #e9f1ee;
+  --muted: #aebfbc;
+  --line: #3a5051;
+  --green: #8cdcb8;
+  --nav: #142628;
+  --workspace-ink: var(--ink);
+  --workspace-muted: var(--muted);
+  --workspace-accent: var(--green);
+  --workspace-edge: var(--line);
+  --workspace-dark: #142628;
+  --raised: #223437;
+}
+[data-theme="dark"] body {background:var(--paper);color:var(--ink)}
+[data-theme="dark"] :is(.topbar,.card,.kpi,.profile-kpi,.profile-section,.compare-person,.breakthrough-section,.court-list,.lineup-slot,.sticky-name,.standing-team,.team-filter-panel,.radar-modal-content,.radar-toolbar,.radar-reading,.player-radar,.column-picker>summary,.column-picker>div,.bottom-items,.mobile-fixture,.ehf-profile,dialog,#drawer,#quick-nav) {
+  background:var(--white);
+  border-color:var(--line);
+  color:var(--ink);
+}
+[data-theme="dark"] :is(.btn.light,.workspace-jumps a,.directory-nav a,.formation-tabs button,.profile-stat-nav button,.analysis-switch button,.radar-filter,.close,select,input:not([type="checkbox"]):not([type="radio"]):not([type="range"])) {
+  background:var(--raised);
+  border-color:var(--line);
+  color:var(--ink);
+}
+[data-theme="dark"] :is(.analysis-switch,.formation-tabs,.season-strip,.notice,.volatility-teams>div,.breakthrough-summary div,.mini-kpis>div,.mr .mr-header,.mr .mr-stat,.mr .mr-run) {
+  background:var(--raised);
+  border-color:var(--line);
+  color:var(--ink);
+}
+[data-theme="dark"] :is(th,.table-scroll thead th) {background:var(--raised);color:var(--ink)}
+[data-theme="dark"] :is(td,th,.ehf-match) {border-color:var(--line)}
+[data-theme="dark"] :is(tbody tr:hover,.standings-table tbody tr:hover,.team-score-list li>a:hover,.team-score-list li>a:focus-visible) {background:var(--raised)}
+[data-theme="dark"] :is(.crumb,.snapshot,.sub,.muted,label,.eyebrow,.back-link,.ehf-back,.topbar button,.page-head p,.card-head p,.kpi span,.profile-kpi small,.team-score-name small,.team-score-rank,.team-ranking-meta,.formation-status,.formation-method p,.fixture-meta,.breakthrough-summary dt,.breakthrough-section p,.volatility-impact,.court-list .court-position,.court-list .court-hpi,.court-list .court-delta,footer) {color:var(--muted)}
+[data-theme="dark"] :is(.page-head h1,.section-title,.card-head h2,.kpi strong,.profile-kpi strong,.standings-table td:last-child,.ehf-match,.court-list .court-hpi strong) {color:var(--ink)}
+[data-theme="dark"] :is(.mr-match-team a,.fixture-actions a,.player-club,.table-scroll a,.bottom-items>strong) {color:var(--green)}
+[data-theme="dark"] :is(#theme-toggle[aria-pressed="true"],.analysis-switch button[aria-pressed="true"],.profile-stat-nav button[aria-selected="true"],.formation-tabs button[aria-selected="true"],.formation-tabs button[aria-pressed="true"],#quick-nav [aria-current="page"],#quick-nav [aria-expanded="true"],#quick-nav [data-current-group]) {
+  background:#a1e7c4;
+  color:#152820;
+}
+[data-theme="dark"] .club-profile {
+  --club-ink:color-mix(in srgb,var(--club-primary) 42%,#fff);
+  --club-tint:color-mix(in srgb,var(--club-primary) 18%,var(--white));
+}
+[data-theme="dark"] .club-profile :is(.entity-header-team,.entity-header-player.workspace-profile,.ehf-profile,.page-head) {
+  background:linear-gradient(115deg,var(--club-tint),var(--white));
+  color:var(--ink);
+}
+[data-theme="dark"] .club-profile .entity-identity p,
+[data-theme="dark"] .club-profile .entity-header-team small {color:var(--muted)}
+[data-theme="dark"] .club-profile :is(.page-head h1,.entity-identity h1,.entity-identity h2,.section-title,.card-head h2) {color:var(--club-ink)}
+[data-theme="dark"] .club-profile :is(.entity-key,.analysis-switch button[aria-pressed="true"],.profile-stat-nav button[aria-selected="true"]) {background:var(--club-ink);color:#172125}
+[data-theme="dark"] .club-profile .entity-key :is(span,strong,small) {color:#172125}
+[data-theme="dark"] .club-profile .player-bio>div {background:var(--raised);color:var(--ink)}
+[data-theme="dark"] .club-profile .table-scroll thead th {background:var(--club-tint);color:var(--club-ink)}
+[data-theme="dark"] :is(.season-hpi-chart,.radar-modal-content svg) text {fill:var(--muted)}
+[data-theme="dark"] :is(.filters,.detail-stat,.trend,.rating-panel,.radar-dialog,.radar-modal-bar,.profile-fold,.assist-pane,.ehf-match,.ehf-table th:first-child,.ehf-table td:first-child) {
+  background:var(--white);
+  border-color:var(--line);
+  color:var(--ink);
+}
+[data-theme="dark"] :is(.bottom-note,.pill,td.highlight,.prediction-matrix-cell,.prediction-stability,.prediction-lines,.prediction-exact>div,.rating-position-mean,.rating-panel-foot,.metric-intro,.ehf-volatility,#update-progress) {
+  background:var(--raised);
+  border-color:var(--line);
+  color:var(--ink);
+}
+[data-theme="dark"] :is(.ehf-match:hover,.prediction-matrix-cell:hover) {background:#30464a}
+[data-theme="dark"] .prediction-tabs button[aria-selected="true"] {background:#a1e7c4;color:#152820}
+[data-theme="dark"] :is(.tag.pending,.tag.live) {background:#30464a;color:var(--ink)}
+[data-theme="dark"] #update-progress.update-failed {background:#421f27;color:#ffdadf}
+[data-theme="dark"] #quick-nav .bottom-items {background:var(--white);border-color:var(--line)}
+[data-theme="dark"] #quick-nav :is(a,button):not([aria-current="page"]):not([aria-expanded="true"]):not([data-current-group]) {color:var(--ink)}
