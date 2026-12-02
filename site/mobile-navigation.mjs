@@ -2,7 +2,7 @@ export const navigationGroups = [
   ['Spiele', 'calendar', ['matches', 'history', 'reports', 'predictions']],
   ['Teams', 'teams', ['teams', 'standings', 'teamradar', 'network']],
   ['Spieler', 'person', ['players', 'keepers', 'compare']],
-  ['Mehr', 'grid', ['lineups', 'hpi', 'tracking', 'benchmarks', 'quality']]
+  ['Mehr', 'grid', ['lineups', 'hpi', 'benchmarks', 'quality']]
 ];
 
 export function renderMobileNavigation(root, sections, current, icon = () => '') {

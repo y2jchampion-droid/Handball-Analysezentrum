@@ -9,7 +9,7 @@ import {analysisViews,bindAnalysisViews} from './analysis-views.mjs';
 import {timelineStats,playerTimeline} from './player-timeline.mjs?v=passkarten-2';
 import './match-reports.mjs?v=situations';
 import {applyRosterRoles} from './role-overrides.mjs';
-import {createStandingsUI} from './standings.mjs?v=20261115-standings';
+import {createStandingsUI,buildStandings} from './standings.mjs?v=20261115-standings';
 import {createCompareUI} from './compare.mjs?v=20261115-mobile2';
 import {createPlayerPage} from './player-page.mjs?v=club2';
 import {LEAGUE,LEAGUE_NAME,apiUrl,leagueFetch} from './league.mjs?v=qhl1';
@@ -23,7 +23,7 @@ import {createPredictionUI} from './prediction.js?v=20261120-volatility';
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths={grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',calendar:'M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2z',teams:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8 0a4 4 0 0 1 0 8',person:'M20 21v-2a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',shield:'M12 3 3 7v5c0 5 9 10 9 10s9-5 9-10V7z m-4 9 3 3 5-6',chart:'M3 3v18h18M7 15l5-5 4 3 5-8',track:'M3 12h4l3-8 4 16 3-8h4',info:'M12 8v.01M12 11v6M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',arrow:'M4 12h16m-6-6 6 6-6 6',ball:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z m0 5 5 4-2 6H9l-2-6z'};
 const icon=(k)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]||paths.grid}"/></svg>`;
-const sections=[['overview','Überblick','grid'],['predictions','Prognosen','chart'],['matches','Spielplan & Ergebnisse','calendar'],['standings','Tabelle','grid'],['teams','Teams','teams'],...(LEAGUE==='hbl'?[['history','Saisonarchiv','calendar'],['network','Vorlagennetz','teams'],['reports','Spielberichte','teams'],['teamradar','Team-Radar','teams']]:[]),['players','Feldspieler','person'],['keepers','Torhüter','shield'],['compare','Spielervergleich','person'],['lineups','HPI-Mannschaften','teams'],['hpi','HPI & Crunchtime','chart'],['tracking','Tracking-Daten','track'],['benchmarks','Vergleichswerte','chart'],['quality','Datenqualität','info']];
+const sections=[['overview','Überblick','grid'],['predictions','Prognosen','chart'],['matches','Spielplan & Ergebnisse','calendar'],['standings','Tabelle','grid'],['teams','Teams','teams'],...(LEAGUE==='hbl'?[['history','Saisonarchiv','calendar'],['network','Vorlagennetz','teams'],['reports','Spielberichte','teams'],['teamradar','Team-Radar','teams']]:[]),['players','Feldspieler','person'],['keepers','Torhüter','shield'],['compare','Spielervergleich','person'],['lineups','HPI-Mannschaften','teams'],['hpi','HPI & Crunchtime','chart'],['benchmarks','Vergleichswerte','chart'],['quality','Datenqualität','info']];
 const titles={standings:['TABELLE','Tabelle','Gesamt, Heim und Auswärts.'],compare:['SPIELERVERGLEICH','Spieler vergleichen','Gleiche Position, gemeinsame Bezugsbasis.'],lineups:['DIE BESTEN AUF JEDER POSITION','HPI-Mannschaften','Saison und Spieltag · je zwei Spieler auf allen sieben Positionen.'],benchmarks:['POSITIONEN & REFERENZEN','Vergleichswerte & Positionen','Positionsmittel, Stichproben und Leistungsgrenzen.'],predictions:['PROGNOSEN & SZENARIEN','Prognosewerkstatt','Erwartete Tore, Wahrscheinlichkeiten und Szenarien.'],overview:['DEINE SAISON. DEINE DATEN.','Die Liga im Blick.','Ergebnisse, Leistung und Entwicklung der Handball-Bundesliga.'],matches:['ALLE SPIELE AN EINEM ORT','Spielplan & Ergebnisse','Begegnungen, Endergebnisse und gespeicherte Zwischenstände.'],teams:['18 TEAMS. EINE LIGA.','Die Teams im Vergleich','Angriff, Abwehr und individuelle Teamprofile.'],players:['DIE ZAHLEN HINTER DEM SPIEL','Feldspieler','Leistungen vergleichen. Spieler entdecken. Details verstehen.'],keepers:['DER RÜCKHALT IM FOKUS','Torhüter','Paraden, Fangquoten und Wurfzonen im Vergleich.'],hpi:['LEISTUNG SICHTBAR MACHEN','HPI & Crunchtime','Der normalisierte Handball Performance Index und die entscheidenden Minuten.'],tracking:['MEHR ALS NUR TORE','Tracking-Daten','Bewegung, Geschwindigkeit und die veröffentlichten Saisonbestwerte.'],quality:['TRANSPARENZ GEHÖRT DAZU','Daten & Quellen','Was die Daten enthalten – und wo ihre Grenzen liegen.']};
 let predictionUI,contextRatings,playerRadar,scoutUI,playerPage,compareUI,standingsUI,activeDetail=null;
 let profileReturn=null;
@@ -77,6 +77,11 @@ function mobileMatch(m){
  <div class="fixture-matchup"><div>${tlink(m.homeId)}</div><strong>${matchCenter(m)}</strong><div>${tlink(m.awayId)}</div></div>
  ${report?`<div class="fixture-actions">${report}</div>`:''}</article>`;
 }
+function standingsCard(){
+ const {rows}=buildStandings(D);if(!rows.some(r=>r.played))return '';
+ const top=rows.slice(0,8);
+ return `<section class="card standings-mini"><div class="card-head"><div><h2>Tabelle</h2><p>Die Spitze der Liga</p></div><a href="#standings">Komplette Tabelle ↗</a></div><div class="table-scroll"><table><thead><tr><th>#</th><th>Team</th><th class="num">Sp</th><th class="num">Tordiff.</th><th class="num">Punkte</th></tr></thead><tbody>${top.map((r,i)=>`<tr><td>${i+1}</td><td>${tlink(r.id)}</td><td class="num">${r.played}</td><td class="num">${r.diff>0?'+':''}${r.diff}</td><td class="num"><b>${r.points}:${r.againstPoints}</b></td></tr>`).join('')}</tbody></table></div></section>`;
+}
 async function overview(){
  const completed=D.matches.filter(m=>m.status==='CONFIRMED'&&m.anwurf_utc).sort((a,b)=>b.anwurf_utc.localeCompare(a.anwurf_utc));
  const upcoming=D.matches.filter(m=>m.anwurf_utc&&!['CONFIRMED','CANCELLED','IN_PROGRESS'].includes(m.status)&&Date.parse(m.anwurf_utc)>Date.now()).sort((a,b)=>a.anwurf_utc.localeCompare(b.anwurf_utc));
@@ -94,6 +99,7 @@ async function overview(){
  <div class="workspace-jumps"><a href="#matches">${icon('calendar')} Spiele</a><a href="#${LEAGUE==='hbl'?'teamradar':'teams'}">${icon('teams')} ${LEAGUE==='hbl'?'Team-Rangliste':'Teams'}</a><a href="#players">${icon('person')} Spieler</a><a href="#standings">${icon('grid')} Tabelle</a></div>
  <div class="matchday-columns">${matchList('Letzte Ergebnisse',completed,'Keine bestätigten Ergebnisse.')}${matchList('Nächste Spiele',upcoming,'Kein kommender Anwurf im aktuellen Datenstand.')}</div>
  <section class="season-strip" aria-label="Saison in Zahlen"><div><strong>${fmt(completed.length)}</strong><span>Spiele beendet</span></div><div><strong>${fmt(goals)}</strong><span>Tore</span></div><div><strong>${fmt(D.teams.length)}</strong><span>Teams</span></div></section>
+ ${standingsCard()}
  <div class="matchday-columns">${rankCard('Torjäger','Meiste Saisontore',scorers,'goalsScored','','players')}${rankCard('HPI-Spitze','Saisondurchschnitt',leaders,'','','hpi')}</div>
  <div class="overview-source"><span>${D.metrics.length} Statistikfelder · ${esc(LEAGUE_NAME)}</span><a href="#quality">Daten & Quellen →</a></div>`;
 }
