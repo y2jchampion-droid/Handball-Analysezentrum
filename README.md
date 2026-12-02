@@ -32,7 +32,12 @@ Beendet: `status: closed`, `home_score`, `away_score` (Unentschieden: `match_tie
 - `docs/DATENVERTRAG.md`: Format aller Datendateien.
 - `scripts/update.py`: Abruf, Zusammenführen, Tabelle.
 - `scripts/import_legacy.py`: Prüfung und Übernahme des ChatGPT-Exports.
-- `site/index.html`: Seite (Überblick, Ergebnisse, Tabelle, Teams, Spieler, HPI, Tracking, Dark Mode, Ligenwahl).
+- `site/index.html`: Seite (Überblick, Ergebnisse, Tabelle, Teams, Spieler mit Profil und Radar-Diagramm, HPI mit Saisonauswahl, Dark Mode, Ligenwahl).
 
 ## Offen
-- `hpi()` (Formel fehlt), Spielerstatistiken (Endpunkt), Live-Endpunkt, Weitere Ligen (eigene Quellen).
+- Weitere Ligen (jeweils Season-ID), Wurfkarten/Vorlagen-Maps (Quelle klären).
+
+## HPI und Spielerdaten
+- HPI wird nicht berechnet, sondern täglich von `hpi.handball-bundesliga.de` (öffentliche JSON-Schnittstelle der HPI-Seite) abgerufen, inklusive Spielerbildern und früherer Saisons.
+- Spielerstatistiken kommen von Sportradar (je Verein eine Anfrage). Den Radar rechnet die Seite aus Prozenträngen im Vergleich zur Position.
+- Ausfälle einer Quelle lassen den letzten guten Stand stehen; der Lauf läuft weiter.

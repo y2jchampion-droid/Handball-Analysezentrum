@@ -11,7 +11,6 @@ REQ = {
     "spiele": ["spieltag", "date", "home", "away", "home_goals", "away_goals"],
     "spieler": ["name", "team"],
     "hpi": ["name", "team", "hpi"],
-    "tracking": [],
 }
 
 def check(kind, rows, f):
@@ -34,7 +33,7 @@ def main():
     src, write = Path(sys.argv[1]), "--write" in sys.argv
     problems, todo = [], []
     for f in sorted(src.rglob("*.json")):
-        m = re.fullmatch(r"([a-z0-9]+)_(spiele|spieler|hpi|tracking)\.json", f.name)
+        m = re.fullmatch(r"([a-z0-9]+)_(spiele|spieler|hpi)\.json", f.name)
         if not m or m.group(1) not in LIGEN:
             continue
         liga, kind = m.groups()

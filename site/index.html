@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HBL Analysezentrum</title>
 <style>
-:root{--bg:#f4f7f7;--panel:#fff;--ink:#12302f;--mute:#5d7573;--line:#d8e3e2;--acc:#0e7c7b;--acc2:#e0a526;--win:#1b9a5b;--lose:#d0443f;--draw:#8a9a99}
-:root[data-theme=dark]{--bg:#0d2226;--panel:#102d32;--ink:#e7f2f1;--mute:#8fb0ad;--line:#1f4348;--acc:#3cc4c0;--acc2:#f0bd45;--win:#3ccf8a;--lose:#f0706b;--draw:#7f9a98}
+:root{--bg:#f4f7f7;--panel:#fff;--ink:#12302f;--mute:#5d7573;--line:#d8e3e2;--acc:#0e7c7b;--acc2:#e0a526;--win:#1b9a5b;--lose:#d0443f;--draw:#8a9a99;--fill:rgba(14,124,123,.25)}
+:root[data-theme=dark]{--bg:#0d2226;--panel:#102d32;--ink:#e7f2f1;--mute:#8fb0ad;--line:#1f4348;--acc:#3cc4c0;--acc2:#f0bd45;--win:#3ccf8a;--lose:#f0706b;--draw:#7f9a98;--fill:rgba(60,196,192,.28)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 header{background:#102d32;color:#e7f2f1;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .brand{font-weight:800;letter-spacing:.04em}.brand small{display:block;font-weight:500;color:#8fb0ad;letter-spacing:0}
 .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-select,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+select,button,input[type=search]{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+select,button{cursor:pointer}
 header select,header button{background:#1a4a50;border-color:#2c6a70;color:#e7f2f1}
 nav{display:flex;gap:4px;overflow-x:auto;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
 nav a{padding:12px 14px;color:var(--mute);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
 nav a.on{color:var(--ink);border-color:var(--acc);font-weight:600}
-main{max-width:1100px;margin:0 auto;padding:16px}
+main{max-width:1150px;margin:0 auto;padding:16px}
 h2{margin:6px 0 12px;font-size:20px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
 .card,.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -26,17 +27,38 @@ h2{margin:6px 0 12px;font-size:20px}
 .box h3{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:600}
 .tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child,td.l,th.l{text-align:left}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th.l,td.l{text-align:left}
 th{color:var(--mute);font-weight:600;font-size:13px;user-select:none}
 th.s{cursor:pointer}th.s:hover{color:var(--ink)}
 tr:last-child td{border-bottom:0}
-.match{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.match{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
 .match:last-child{border:0}.match .sc{font-weight:700;white-space:nowrap}.match .d{color:var(--mute);font-size:12px}
 .form{display:inline-flex;gap:3px}.form i{width:16px;height:16px;border-radius:4px;display:inline-block}
 .W{background:var(--win)}.L{background:var(--lose)}.D{background:var(--draw)}
 .empty{padding:28px;text-align:center;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:12px}
 .foot{color:var(--mute);font-size:12px;margin-top:20px;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+.bar input[type=search]{flex:1;min-width:150px}
+.bar label{color:var(--mute);font-size:13px;display:flex;gap:6px;align-items:center}
+.who{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:inherit}
+.who:hover b{text-decoration:underline}
+.who b{font-weight:600}
+.av{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top;background:var(--line);flex:none}
+.lg{width:20px;height:20px;object-fit:contain;flex:none;vertical-align:middle;margin-right:6px}
+.tr{display:inline-flex;align-items:center}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:0;width:min(640px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dh{display:flex;gap:14px;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.dh .av{width:72px;height:72px}.dh h3{margin:0;font-size:20px}.dh p{margin:2px 0 0;color:var(--mute)}
+.dh button{margin-left:auto;align-self:flex-start}
+.db{padding:16px;display:grid;gap:16px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.kv div{background:var(--bg);border-radius:10px;padding:8px 10px}.kv b{display:block;font-size:18px}.kv span{font-size:12px;color:var(--mute)}
+.radar{display:block;margin:0 auto;max-width:340px;width:100%;height:auto}
+.radar text{fill:var(--ink);font-size:11px}.radar .g{fill:none;stroke:var(--line)}.radar .ax{stroke:var(--line)}
+.radar .pl{fill:var(--fill);stroke:var(--acc);stroke-width:2}.radar .pt{fill:var(--acc)}
+.note{font-size:12px;color:var(--mute);margin:0}
 </style>
 </head>
 <body>
@@ -51,12 +73,15 @@ tr:last-child td{border-bottom:0}
 </header>
 <nav id="nav"></nav>
 <main id="view"><div class="empty">Lade …</div></main>
+<dialog id="dlg"></dialog>
 <script>
-const TABS=[["overview","Überblick"],["results","Ergebnisse"],["table","Tabelle"],["teams","Teams"],["players","Spieler"],["hpi","HPI"],["tracking","Tracking"]];
+const TABS=[["overview","Überblick"],["results","Ergebnisse"],["table","Tabelle"],["teams","Teams"],["players","Spieler"],["hpi","HPI"]];
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const S={meta:null,league:null,tab:"overview",d:{},sort:{},spieltag:null};
+const S={meta:null,league:null,tab:"overview",d:{},sort:{},spieltag:null,f:{team:"",pos:"",q:"",qual:false},hist:{},hpiYear:null,logo:{}};
 async function getJSON(f){try{const r=await fetch("data/"+f+"?t="+Date.now());if(!r.ok)return null;return await r.json()}catch(e){return null}}
+const norm=t=>(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().match(/[a-z0-9]+/g)?.sort().join(" ")||"";
+const small=u=>u?u.replace("size=800","size=96"):"";
 async function load(){
   S.meta=await getJSON("meta.json");
   const ligen=S.meta?.ligen||{};const keys=Object.keys(ligen);
@@ -66,25 +91,37 @@ async function load(){
   $("#season").textContent=S.meta?`Saison ${S.meta.season}`:"";
   $("#stand").textContent=S.meta?`Stand: ${new Date(S.meta.stand).toLocaleDateString("de-DE")}`:"";
   const L=S.league;
-  const [spiele,tabelle,spieler,hpi,tracking]=await Promise.all(["spiele","tabelle","spieler","hpi","tracking"].map(k=>getJSON(`${L}_${k}.json`)));
-  S.d={spiele,tabelle,spieler,hpi,tracking};
+  const [spiele,tabelle,spieler,hpi,saisons,teams]=await Promise.all(["spiele","tabelle","spieler","hpi","hpi_saisons","teams"].map(k=>getJSON(`${L}_${k}.json`)));
+  S.d={spiele,tabelle,spieler,hpi,saisons,teams};S.hist={};S.hpiYear=saisons?.[0]?.year||null;
+  S.logo=Object.fromEntries((teams||[]).map(t=>[t.name,t.logo]));
   const played=(spiele||[]).filter(m=>m.home_goals!=null);
   S.spieltag=played.length?Math.max(...played.map(m=>m.spieltag)):(spiele?.[0]?.spieltag??null);
   render();
 }
 function render(){
   $("#nav").innerHTML=TABS.map(([k,t])=>`<a href="#${k}" class="${k===S.tab?"on":""}">${t}</a>`).join("");
-  const f={overview,results,table:tableView,teams,players,hpi:hpiView,tracking}[S.tab];
-  $("#view").innerHTML=f();
-  document.querySelectorAll("th.s").forEach(th=>th.onclick=()=>{const id=th.closest("table").id,k=th.dataset.k;const cur=S.sort[id];S.sort[id]={k,dir:cur&&cur.k===k?-cur.dir:-1};render()});
-  const sel=$("#spieltag");if(sel)sel.onchange=e=>{S.spieltag=+e.target.value;render()};
+  const f={overview,results,table:tableView,teams,players:playersView,hpi:hpiView}[S.tab];
+  $("#view").innerHTML=f()+`<p class="foot">Quellen: Sportradar (Spiele, Statistik) · HBL Handball Performance Index (HPI)</p>`;
+  bind();
 }
+function bind(){
+  const sel=$("#spieltag");if(sel)sel.onchange=e=>{S.spieltag=+e.target.value;render()};
+  const ys=$("#hpiyear");if(ys)ys.onchange=async e=>{S.hpiYear=e.target.value;await ensureYear(S.hpiYear);render()};
+  document.querySelectorAll("[data-f]").forEach(el=>el.oninput=()=>{const k=el.dataset.f;S.f[k]=el.type==="checkbox"?el.checked:el.value;refreshWrap()});
+  bindSort();
+}
+function bindSort(){document.querySelectorAll("th.s").forEach(th=>th.onclick=()=>{const id=th.closest("table").id,k=th.dataset.k;const cur=S.sort[id];S.sort[id]={k,dir:cur&&cur.k===k?-cur.dir:-1};refreshWrap()})}
+function refreshWrap(){const w=$("#wrap");if(!w)return render();w.innerHTML=(S.tab==="hpi"?hpiTable:playersTable)();bindSort()}
 const none=t=>`<div class="empty">${t}</div>`;
-function tbl(id,cols,rows){ // cols: [key,label,left?]
-  const s=S.sort[id];if(s)rows=[...rows].sort((a,b)=>{const x=a[s.k],y=b[s.k];return (typeof x==="number"&&typeof y==="number"?x-y:String(x??"").localeCompare(String(y??""),"de"))*s.dir});
-  return `<div class="tw"><table id="${id}"><thead><tr>${cols.map(([k,l,left])=>`<th class="s ${left?"l":""}" data-k="${esc(k)}">${esc(l)}${s&&s.k===k?(s.dir<0?" ▼":" ▲"):""}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(([k,,left])=>`<td class="${left?"l":""}">${esc(r[k]??"–")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function tbl(id,cols,rows,def){ // cols: [key,label,left?,render?]
+  const s=S.sort[id]||def;
+  if(s)rows=[...rows].sort((a,b)=>{const x=a[s.k],y=b[s.k];return (typeof x==="number"&&typeof y==="number"?x-y:String(x??"").localeCompare(String(y??""),"de"))*s.dir});
+  return `<div class="tw"><table id="${id}"><thead><tr>${cols.map(([k,l,left])=>`<th class="s ${left?"l":""}" data-k="${esc(k)}">${esc(l)}${s&&s.k===k?(s.dir<0?" ▼":" ▲"):""}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${cols.map(([k,,left,fn])=>`<td class="${left?"l":""}">${fn?fn(r,i):esc(r[k]??"–")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 const fmtDate=d=>d?new Date(d+"T12:00:00").toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"}):"";
+const lg=(n,fb)=>(S.logo[n]||fb)?`<img class="lg" referrerpolicy="no-referrer" src="${esc(small(S.logo[n]||fb))}" alt="" loading="lazy" onerror="this.remove()">`:"";
+const teamCell=r=>`<span class="tr">${lg(r.team,r.logo)}${esc(r.team)}</span>`;
+const who=r=>`<span class="who" data-n="${esc(r.name)}">${r.bild?`<img class="av" referrerpolicy="no-referrer" src="${esc(small(r.bild))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:`<span class="av"></span>`}<b>${esc(r.name)}</b></span>`;
 function matchRow(m){return `<div class="match"><span>${esc(m.home)} – ${esc(m.away)}<br><span class="d">${esc(fmtDate(m.date))}</span></span><span class="sc">${m.home_goals!=null?`${m.home_goals}:${m.away_goals}`:"–:–"}</span></div>`}
 function overview(){
   const {spiele,tabelle,spieler,hpi}=S.d;if(!spiele&&!tabelle)return none("Für diese Liga liegen noch keine Daten vor.");
@@ -97,9 +134,9 @@ function overview(){
   <div class="card"><b>${n?Math.round(hw/n*100)+" %":"–"}</b><span>Heimsiege</span></div>
   <div class="card"><b>${tabelle?.[0]?esc(tabelle[0].team):"–"}</b><span>Tabellenführer</span></div></div><div class="grid2">`;
   if(last!=null)h+=`<div class="box"><h3>Spieltag ${last}</h3>${pl.filter(m=>m.spieltag===last).map(matchRow).join("")}</div>`;
-  if(tabelle?.length)h+=`<div class="box"><h3>Top 5</h3>${tabelle.slice(0,5).map(r=>`<div class="match"><span>${r.platz}. ${esc(r.team)}</span><span class="sc">${r.punkte} Pkt</span></div>`).join("")}</div>`;
-  if(spieler?.length&&spieler[0].tore!=null)h+=`<div class="box"><h3>Torjäger</h3>${[...spieler].sort((a,b)=>(b.tore||0)-(a.tore||0)).slice(0,5).map(r=>`<div class="match"><span>${esc(r.name)} <span class="d">${esc(r.team)}</span></span><span class="sc">${r.tore}</span></div>`).join("")}</div>`;
-  if(hpi?.length)h+=`<div class="box"><h3>HPI Spitze</h3>${[...hpi].sort((a,b)=>b.hpi-a.hpi).slice(0,5).map(r=>`<div class="match"><span>${esc(r.name)} <span class="d">${esc(r.team)}</span></span><span class="sc">${esc(r.hpi)}</span></div>`).join("")}</div>`;
+  if(tabelle?.length)h+=`<div class="box"><h3>Top 5</h3>${tabelle.slice(0,5).map(r=>`<div class="match"><span>${r.platz}. ${teamCell(r)}</span><span class="sc">${r.punkte} Pkt</span></div>`).join("")}</div>`;
+  if(spieler?.length)h+=`<div class="box"><h3>Torjäger</h3>${[...spieler].sort((a,b)=>b.tore-a.tore).slice(0,5).map(r=>`<div class="match"><span>${who(r)} <span class="d">${esc(r.team)}</span></span><span class="sc">${r.tore}</span></div>`).join("")}</div>`;
+  if(hpi?.length)h+=`<div class="box"><h3>HPI Spitze</h3>${hpi.slice(0,5).map(r=>`<div class="match"><span>${who(r)} <span class="d">${esc(r.team)}</span></span><span class="sc">${esc(r.hpi)}</span></div>`).join("")}</div>`;
   return h+`</div>`;
 }
 function results(){
@@ -109,7 +146,7 @@ function results(){
 }
 function tableView(){
   const t=S.d.tabelle;if(!t?.length)return none("Keine Tabelle vorhanden.");
-  return `<h2>Tabelle</h2>`+tbl("t_tab",[["platz","#"],["team","Team",1],["sp","Sp"],["s","S"],["u","U"],["n","N"],["tore","Tore"],["gegentore","Gegentore"],["diff","Diff"],["punkte","Pkt"]],t);
+  return `<h2>Tabelle</h2>`+tbl("t_tab",[["platz","#"],["team","Team",1,teamCell],["sp","Sp"],["s","S"],["u","U"],["n","N"],["tore","Tore"],["gegentore","Gegentore"],["diff","Diff"],["punkte","Pkt"]],t);
 }
 function teams(){
   const sp=(S.d.spiele||[]).filter(m=>m.home_goals!=null).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
@@ -119,31 +156,88 @@ function teams(){
     const r=T[t]??={team:t,sp:0,tpS:0,gtpS:0,heim:0,ausw:0,form:[]};r.sp++;r.tpS+=gf;r.gtpS+=ga;
     const res=gf>ga?"W":gf<ga?"L":"D";if(res==="W")home?r.heim++:r.ausw++;r.form.push(res)}
   const rows=Object.values(T).map(r=>({...r,tpS:+(r.tpS/r.sp).toFixed(1),gtpS:+(r.gtpS/r.sp).toFixed(1),formHtml:r.form.slice(-5).map(x=>`<i class="${x}" title="${x}"></i>`).join("")}));
-  const sorted=rows.sort((a,b)=>b.tpS-a.tpS);
-  return `<h2>Teams</h2><div class="tw"><table><thead><tr><th class="l">Team</th><th>Sp</th><th>Tore/Sp</th><th>Gegentore/Sp</th><th>Heimsiege</th><th>Auswärtssiege</th><th>Form</th></tr></thead><tbody>${sorted.map(r=>`<tr><td class="l">${esc(r.team)}</td><td>${r.sp}</td><td>${r.tpS}</td><td>${r.gtpS}</td><td>${r.heim}</td><td>${r.ausw}</td><td><span class="form">${r.formHtml}</span></td></tr>`).join("")}</tbody></table></div>`;
+  return `<h2>Teams</h2>`+tbl("t_teams",[["team","Team",1,teamCell],["sp","Sp"],["tpS","Tore/Sp"],["gtpS","Gegentore/Sp"],["heim","Heimsiege"],["ausw","Auswärtssiege"],["formHtml","Form",0,r=>`<span class="form">${r.formHtml}</span>`]],rows,{k:"tpS",dir:-1});
 }
-function players(){
+/* ---------- Spieler / HPI ---------- */
+function filterBar(rows,withQual){
+  const teams=[...new Set(rows.map(r=>r.team))].sort((a,b)=>a.localeCompare(b,"de")),pos=[...new Set(rows.map(r=>r.position).filter(Boolean))].sort();
+  return `<div class="bar"><input type="search" placeholder="Spieler suchen …" data-f="q" value="${esc(S.f.q)}">
+  <select data-f="team"><option value="">Alle Vereine</option>${teams.map(t=>`<option ${t===S.f.team?"selected":""}>${esc(t)}</option>`).join("")}</select>
+  <select data-f="pos"><option value="">Alle Positionen</option>${pos.map(t=>`<option ${t===S.f.pos?"selected":""}>${esc(t)}</option>`).join("")}</select>
+  ${withQual?`<label><input type="checkbox" data-f="qual" ${S.f.qual?"checked":""}> nur Spieler mit Mindesteinsätzen</label>`:""}</div>`;
+}
+function applyF(rows){const q=norm(S.f.q);return rows.filter(r=>(!S.f.team||r.team===S.f.team)&&(!S.f.pos||r.position===S.f.pos)&&(!q||norm(r.name).includes(q)||(r.name||"").toLowerCase().includes(S.f.q.toLowerCase())))}
+const pg=(r)=>r.spiele?+(r.tore/r.spiele).toFixed(1):0;
+function playersTable(){
+  const rows=applyF(S.d.spieler).map(r=>({...r,tpS:pg(r),apS:r.spiele?+(r.assists/r.spiele).toFixed(1):0}));
+  return tbl("t_pl",[["name","Name",1,who],["team","Team",1,teamCell],["position","Pos",1],["spiele","Sp"],["tore","Tore"],["tpS","Tore/Sp"],["assists","Assists"],["siebenmeter_tore","7m-Tore"],["ballgewinne","Ballgew."],["blocks","Blocks"],["paraden","Paraden"],["zeitstrafen","2 Min"],["technische_fehler","Tech. F."],["hpi","HPI"]],rows,{k:"tore",dir:-1})+`<p class="note" style="margin-top:8px">${rows.length} Spieler · Klick auf einen Namen öffnet das Profil mit Radar-Diagramm.</p>`;
+}
+function playersView(){
   const p=S.d.spieler;if(!p?.length)return none("Keine Spielerdaten vorhanden.");
-  const L={name:"Name",team:"Team",position:"Pos",spiele:"Sp",tore:"Tore",wuerfe:"Würfe",siebenmeter_tore:"7m-Tore",siebenmeter_versuche:"7m-Vers.",assists:"Assists",zeitstrafen:"2 Min",rote_karten:"Rot"};
-  const cols=Object.keys(L).filter(k=>p.some(r=>r[k]!=null)).map(k=>[k,L[k],["name","team","position"].includes(k)]);
-  return `<h2>Spieler</h2>`+tbl("t_pl",cols,p);
+  return `<h2>Spieler</h2>${filterBar(p,false)}<div id="wrap">${playersTable()}</div>`;
+}
+function hpiRows(){
+  const rows=S.hpiYear&&S.hpiYear!==S.d.saisons?.[0]?.year?S.hist[S.hpiYear]:S.d.hpi;
+  return rows||[];
+}
+function hpiTable(){
+  let rows=applyF(hpiRows());if(S.f.qual)rows=rows.filter(r=>r.qualifiziert!==false);
+  rows=rows.map(r=>({...r,trendTxt:r.trend>0?"▲":r.trend<0?"▼":"–"}));
+  return tbl("t_hpi",[["name","Name",1,who],["position","Position",1],["team","Team",1,teamCell],["spieltage","Spieltage"],["hpi","HPI"],["hpi_max","Max"],["hpi_ohne_7m","Ohne 7m"],["letzter","Letzter"],["trendTxt","Trend"]],rows,{k:"hpi",dir:-1})+`<p class="note" style="margin-top:8px">${rows.length} Spieler · HPI = Durchschnitt über alle Spieltage (Quelle: HBL).</p>`;
+}
+async function ensureYear(y){
+  const e=S.d.saisons?.find(s=>s.year===y);if(!e||S.hist[y]||y===S.d.saisons[0].year)return;
+  S.hist[y]=(await getJSON(e.datei))||[];
 }
 function hpiView(){
-  let p=S.d.hpi;if(!p?.length)return none("Noch keine HPI-Daten vorhanden.");
-  const L={name:"Name",team:"Team",position:"Position",spieltage:"Spieltage",hpi:"HPI",hpi_max:"Max",hpi_ohne_7m:"Ohne 7m",letzter:"Letzter"};
-  const cols=Object.keys(L).filter(k=>p.some(r=>r[k]!=null)).map(k=>[k,L[k],["name","team","position"].includes(k)]);
-  if(p.some(r=>r.trend!=null))cols.push(["trendTxt","Trend"]);
-  p=p.map(r=>({...r,trendTxt:r.trend>0?"▲":r.trend<0?"▼":"–"}));
-  if(!S.sort.t_hpi)S.sort.t_hpi={k:"hpi",dir:-1};
-  const q=p.some(r=>r.qualifiziert===false);
-  return `<h2>HPI</h2>`+tbl("t_hpi",cols,p)+(q?`<p class="foot">Alle Spieler mit mindestens einem Einsatz. Für die offizielle Rangliste zählen nur Spieler mit mehr als der Hälfte der Spieltage.</p>`:"");
+  if(!S.d.hpi?.length)return none("Noch keine HPI-Daten vorhanden.");
+  const ys=S.d.saisons||[];
+  const sel=ys.length>1?`<select id="hpiyear" aria-label="Saison">${ys.map(s=>`<option ${s.year===S.hpiYear?"selected":""}>${esc(s.year)}</option>`).join("")}</select>`:"";
+  return `<h2>HPI</h2><div class="bar">${sel}</div>${filterBar(hpiRows(),true)}<div id="wrap">${hpiTable()}</div>`;
 }
-function tracking(){
-  const p=S.d.tracking;if(!p?.length)return none("Noch keine Tracking-Daten vorhanden.");
-  return `<h2>Tracking</h2>`+tbl("t_tr",Object.keys(p[0]).map((k,i)=>[k,k,i===0]),p);
+/* ---------- Spielerprofil mit Radar ---------- */
+const nz=(n,d)=>d?n/d:0;
+const FIELD=[["Tore/Sp",x=>nz(x.tore,x.spiele)],["Assists/Sp",x=>nz(x.assists,x.spiele)],["Ballgew./Sp",x=>nz(x.ballgewinne,x.spiele)],["Blocks/Sp",x=>nz(x.blocks,x.spiele)],["7m-Tore/Sp",x=>nz(x.siebenmeter_tore,x.spiele)],["Disziplin",x=>-nz(x.zeitstrafen+x.technische_fehler,x.spiele)]];
+const GK=[["Paraden/Sp",x=>nz(x.paraden,x.spiele)],["Paradenquote",x=>nz(x.paraden,x.paraden+x.gegentore)],["Gegentore/Sp",x=>-nz(x.gegentore,x.spiele)],["Assists/Sp",x=>nz(x.assists,x.spiele)],["Disziplin",x=>-nz(x.zeitstrafen+x.technische_fehler,x.spiele)]];
+function radarAxes(p){
+  const all=S.d.spieler||[],gk=p.position==="Torwart"||(!p.position&&p.paraden>0);
+  const grp=all.filter(x=>((x.position==="Torwart")||(!x.position&&x.paraden>0))===gk&&x.spiele>=3);
+  const same=grp.filter(x=>x.position===p.position);const peers=same.length>=8?same:grp;
+  const ax=(gk?GK:FIELD).map(([l,f])=>{const v=f(p);return [l,peers.length?(peers.filter(x=>f(x)<v).length+peers.filter(x=>f(x)===v).length/2)/peers.length*100:0]});
+  const hp=peers.filter(x=>x.hpi!=null);
+  if(p.hpi!=null&&hp.length)ax.push(["HPI",(hp.filter(x=>x.hpi<p.hpi).length+hp.filter(x=>x.hpi===p.hpi).length/2)/hp.length*100]);
+  return {ax,peers:peers.length,same:same.length>=8?p.position:(gk?"Torhüter":"Feldspieler")};
 }
+function radarSVG(ax){
+  const n=ax.length,c=150,R=95,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [c+Math.cos(a)*r,c+Math.sin(a)*r]};
+  const ring=k=>ax.map((_,i)=>pt(i,R*k).join(",")).join(" ");
+  const poly=ax.map(([,v],i)=>pt(i,R*v/100).join(",")).join(" ");
+  return `<svg class="radar" viewBox="-70 0 440 300" role="img" aria-label="Radar-Diagramm">${[.25,.5,.75,1].map(k=>`<polygon class="g" points="${ring(k)}"/>`).join("")}
+  ${ax.map((_,i)=>`<line class="ax" x1="${c}" y1="${c}" x2="${pt(i,R)[0]}" y2="${pt(i,R)[1]}"/>`).join("")}
+  <polygon class="pl" points="${poly}"/>${ax.map(([,v],i)=>`<circle class="pt" r="3" cx="${pt(i,R*v/100)[0]}" cy="${pt(i,R*v/100)[1]}"/>`).join("")}
+  ${ax.map(([l,v],i)=>{const [x,y]=pt(i,R+22);return `<text x="${x}" y="${y}" text-anchor="${x<c-5?"end":x>c+5?"start":"middle"}" dominant-baseline="middle">${esc(l)} ${Math.round(v)}</text>`}).join("")}</svg>`;
+}
+async function openPlayer(name){
+  const key=norm(name),p=(S.d.spieler||[]).find(x=>norm(x.name)===key),h=(S.d.hpi||[]).find(x=>norm(x.name)===key);
+  const base=p||h;if(!base)return;
+  const dlg=$("#dlg");
+  const img=base.bild||h?.bild;
+  let body="";
+  if(p){
+    const r=radarAxes({...p,hpi:p.hpi??h?.hpi});
+    body+=`<div class="kv">${[["Spiele",p.spiele],["Tore",p.tore],["Tore/Sp",pg(p)],["Assists",p.assists],["7m-Tore",p.siebenmeter_tore],["Ballgew.",p.ballgewinne],["Blocks",p.blocks],["Paraden",p.paraden],["2 Min",p.zeitstrafen],["Tech. F.",p.technische_fehler]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+    <div>${radarSVG(r.ax)}<p class="note" style="text-align:center">Prozentrang im Vergleich zu ${r.peers} Spielern (${esc(r.same)}, mind. 3 Spiele). 100 = bester Wert, Disziplin und Gegentore: weniger ist besser.</p></div>`;
+  }
+  const hist=[];
+  for(const s of S.d.saisons||[]){await ensureYear(s.year);const rows=s.year===S.d.saisons[0].year?S.d.hpi:S.hist[s.year];const x=(rows||[]).find(r=>norm(r.name)===key);if(x)hist.push([s.year,x])}
+  if(hist.length)body+=`<div><h3 style="margin:0 0 6px;font-size:15px;color:var(--mute)">HPI je Saison</h3><div class="tw"><table><thead><tr><th class="l">Saison</th><th class="l">Verein</th><th>Spieltage</th><th>HPI</th></tr></thead><tbody>${hist.map(([y,x])=>`<tr><td class="l">${esc(y)}</td><td class="l">${esc(x.team)}</td><td>${x.spieltage??"–"}</td><td>${x.hpi}</td></tr>`).join("")}</tbody></table></div></div>`;
+  dlg.innerHTML=`<div class="dh">${img?`<img class="av" referrerpolicy="no-referrer" src="${esc(small(img))}" alt="" onerror="this.style.visibility='hidden'">`:`<span class="av"></span>`}<div><h3>${esc(base.name)}</h3><p>${lg(base.team,base.logo||h?.logo)}${esc(base.team)}${base.position?" · "+esc(base.position):""}</p></div><button id="dclose">Schließen</button></div><div class="db">${body||none("Keine Details vorhanden.")}</div>`;
+  $("#dclose").onclick=()=>dlg.close();
+  dlg.showModal?dlg.showModal():dlg.setAttribute("open","");
+}
+document.addEventListener("click",e=>{const w=e.target.closest("[data-n]");if(w)openPlayer(w.dataset.n);else if(e.target.id==="dlg")e.target.close()});
 addEventListener("hashchange",()=>{S.tab=(location.hash||"#overview").slice(1);if(!TABS.some(t=>t[0]===S.tab))S.tab="overview";render()});
-$("#league").onchange=e=>{S.league=e.target.value;history.replaceState(null,"","?league="+S.league+location.hash);load()};
+$("#league").onchange=e=>{S.league=e.target.value;history.replaceState(null,"","?league="+S.league+location.hash);S.f={team:"",pos:"",q:"",qual:false};load()};
 $("#reload").onclick=load;
 const root=document.documentElement;
 try{root.dataset.theme=localStorage.getItem("hbl-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){root.dataset.theme="dark"}
