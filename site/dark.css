@@ -2,19 +2,19 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #111a1c;
-  --white: #1b292c;
-  --ink: #e9f1ee;
-  --muted: #aebfbc;
-  --line: #3a5051;
-  --green: #8cdcb8;
-  --nav: #142628;
+  --paper: #111111;
+  --white: #1b1b1b;
+  --ink: #ededed;
+  --muted: #b6b6b6;
+  --line: #464646;
+  --green: #8adea9;
+  --nav: #161616;
   --workspace-ink: var(--ink);
   --workspace-muted: var(--muted);
   --workspace-accent: var(--green);
   --workspace-edge: var(--line);
-  --workspace-dark: #142628;
-  --raised: #223437;
+  --workspace-dark: #161616;
+  --raised: #212121;
 }
 [data-theme="dark"] body {background:var(--paper);color:var(--ink)}
 [data-theme="dark"] :is(.topbar,.card,.kpi,.profile-kpi,.profile-section,.compare-person,.breakthrough-section,.court-list,.lineup-slot,.sticky-name,.standing-team,.team-filter-panel,.radar-modal-content,.radar-toolbar,.radar-reading,.player-radar,.column-picker>summary,.column-picker>div,.bottom-items,.mobile-fixture,.ehf-profile,dialog,#drawer,#quick-nav) {
@@ -39,8 +39,8 @@ html[data-theme="dark"] {
 [data-theme="dark"] :is(.page-head h1,.section-title,.card-head h2,.kpi strong,.profile-kpi strong,.standings-table td:last-child,.ehf-match,.court-list .court-hpi strong) {color:var(--ink)}
 [data-theme="dark"] :is(.mr-match-team a,.fixture-actions a,.player-club,.table-scroll a,.bottom-items>strong) {color:var(--green)}
 [data-theme="dark"] :is(#theme-toggle[aria-pressed="true"],.analysis-switch button[aria-pressed="true"],.profile-stat-nav button[aria-selected="true"],.formation-tabs button[aria-selected="true"],.formation-tabs button[aria-pressed="true"],#quick-nav [aria-current="page"],#quick-nav [aria-expanded="true"],#quick-nav [data-current-group]) {
-  background:#a1e7c4;
-  color:#152820;
+  background:#9fe9ba;
+  color:#171717;
 }
 [data-theme="dark"] .club-profile {
   --club-ink:color-mix(in srgb,var(--club-primary) 42%,#fff);
@@ -53,8 +53,8 @@ html[data-theme="dark"] {
 [data-theme="dark"] .club-profile .entity-identity p,
 [data-theme="dark"] .club-profile .entity-header-team small {color:var(--muted)}
 [data-theme="dark"] .club-profile :is(.page-head h1,.entity-identity h1,.entity-identity h2,.section-title,.card-head h2) {color:var(--club-ink)}
-[data-theme="dark"] .club-profile :is(.entity-key,.analysis-switch button[aria-pressed="true"],.profile-stat-nav button[aria-selected="true"]) {background:var(--club-ink);color:#172125}
-[data-theme="dark"] .club-profile .entity-key :is(span,strong,small) {color:#172125}
+[data-theme="dark"] .club-profile :is(.entity-key,.analysis-switch button[aria-pressed="true"],.profile-stat-nav button[aria-selected="true"]) {background:var(--club-ink);color:#161616}
+[data-theme="dark"] .club-profile .entity-key :is(span,strong,small) {color:#161616}
 [data-theme="dark"] .club-profile .player-bio>div {background:var(--raised);color:var(--ink)}
 [data-theme="dark"] .club-profile .table-scroll thead th {background:var(--club-tint);color:var(--club-ink)}
 [data-theme="dark"] :is(.season-hpi-chart,.radar-modal-content svg) text {fill:var(--muted)}
@@ -68,9 +68,9 @@ html[data-theme="dark"] {
   border-color:var(--line);
   color:var(--ink);
 }
-[data-theme="dark"] :is(.ehf-match:hover,.prediction-matrix-cell:hover) {background:#30464a}
-[data-theme="dark"] .prediction-tabs button[aria-selected="true"] {background:#a1e7c4;color:#152820}
-[data-theme="dark"] :is(.tag.pending,.tag.live) {background:#30464a;color:var(--ink)}
+[data-theme="dark"] :is(.ehf-match:hover,.prediction-matrix-cell:hover) {background:#3d3d3d}
+[data-theme="dark"] .prediction-tabs button[aria-selected="true"] {background:#9fe9ba;color:#171717}
+[data-theme="dark"] :is(.tag.pending,.tag.live) {background:#3d3d3d;color:var(--ink)}
 [data-theme="dark"] #update-progress.update-failed {background:#421f27;color:#ffdadf}
 [data-theme="dark"] #quick-nav .bottom-items {background:var(--white);border-color:var(--line)}
 [data-theme="dark"] #quick-nav :is(a,button):not([aria-current="page"]):not([aria-expanded="true"]):not([data-current-group]) {color:var(--ink)}

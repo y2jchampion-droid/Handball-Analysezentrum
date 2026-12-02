@@ -64,19 +64,19 @@ function radar(keys,values,placements,teamValues) {
   const rad=v=>r0+(R-r0)*Math.max(0,Math.min(100,v))/100;
   const sector=(a0,a1,ri,ro)=>{const [x0,y0]=pt(a0,ri),[x1,y1]=pt(a0,ro),[x2,y2]=pt(a1,ro),[x3,y3]=pt(a1,ri),large=a1-a0>Math.PI?1:0;
     return `M${x0},${y0}L${x1},${y1}A${ro},${ro} 0 ${large} 1 ${x2},${y2}L${x3},${y3}A${ri},${ri} 0 ${large} 0 ${x0},${y0}Z`};
-  const rings=[25,50,75,100].map(v=>`<circle cx="${cx}" cy="${cy}" r="${rad(v)}" fill="none" stroke="${v===50?'#8a9a94':'#dfe7e2'}" ${v===50?'stroke-dasharray="4 3"':''}/>`).join('');
-  const scale=[0,50,100].map(v=>`<text x="${cx+3}" y="${cy-rad(v)+3}" font-size="7.5" fill="#8a9a94">${v}</text>`).join('');
+  const rings=[25,50,75,100].map(v=>`<circle cx="${cx}" cy="${cy}" r="${rad(v)}" fill="none" stroke="${v===50?'#929292':'#e3e3e3'}" ${v===50?'stroke-dasharray="4 3"':''}/>`).join('');
+  const scale=[0,50,100].map(v=>`<text x="${cx+3}" y="${cy-rad(v)+3}" font-size="7.5" fill="#929292">${v}</text>`).join('');
   const parts=keys.map((key,i)=>{
     const a=ang(i), a0=a-step/2+gap/2, a1=a+step/2-gap/2, v=values[i], t=tierFor(v);
-    const color=t?.color||'#9aa6a0';
-    const track=`<path d="${sector(a0,a1,r0,R)}" fill="#f3f6f4"/>`;
+    const color=t?.color||'#a0a0a0';
+    const track=`<path d="${sector(a0,a1,r0,R)}" fill="#f4f4f4"/>`;
     const bar=Number.isFinite(v)?`<path d="${sector(a0,a1,r0,rad(v))}" fill="${color}" fill-opacity=".22" stroke="${color}" stroke-width="1.4"><title>${escape(metrics[key][0])} · ${raw(teamValues[i],key)} · ${placeText(placements[i])} · ${t.label}</title></path>`:'';
     const [bx,by]=pt(a,Number.isFinite(v)?Math.max(rad(v)-9,r0+10):r0+12);
     const txt=raw(teamValues[i],key).replace(' / Spiel','').replace(' Pkt.','');
     const bw=Math.max(24,txt.length*5.6+8);
-    const badge=`<rect x="${bx-bw/2}" y="${by-7.5}" width="${bw}" height="15" rx="3" fill="${Number.isFinite(v)?color:'#e4e9e6'}"/><text x="${bx}" y="${by+3.4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${Number.isFinite(v)?'#fff':'#5f6f68'}">${escape(Number.isFinite(teamValues[i])?txt:'–')}</text>`;
+    const badge=`<rect x="${bx-bw/2}" y="${by-7.5}" width="${bw}" height="15" rx="3" fill="${Number.isFinite(v)?color:'#e6e6e6'}"/><text x="${bx}" y="${by+3.4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${Number.isFinite(v)?'#fff':'#676767'}">${escape(Number.isFinite(teamValues[i])?txt:'–')}</text>`;
     const [lx,ly]=pt(a,R+16), align=lx<cx-8?'end':lx>cx+8?'start':'middle';
-    const label=`<text x="${lx}" y="${ly-4}" text-anchor="${align}" dominant-baseline="middle" fill="${color}" font-size="11.5" font-weight="700">${metrics[key][1]}${metrics[key][2]===-1?' ↓':''}<tspan x="${lx}" dy="13" font-size="9.5" font-weight="600" fill="#5f6f68">${placeText(placements[i])}</tspan></text>`;
+    const label=`<text x="${lx}" y="${ly-4}" text-anchor="${align}" dominant-baseline="middle" fill="${color}" font-size="11.5" font-weight="700">${metrics[key][1]}${metrics[key][2]===-1?' ↓':''}<tspan x="${lx}" dy="13" font-size="9.5" font-weight="600" fill="#676767">${placeText(placements[i])}</tspan></text>`;
     return track+bar+badge+label;
   }).join('');
   return `<svg viewBox="0 0 400 300" role="img" aria-label="Team-Radar im Ligavergleich">${rings}${parts}</svg>`;
@@ -86,16 +86,16 @@ const chip = rank => {const t=tierFor(rank);return t?`<span class="chip" style="
 const options = (entries,selected) => entries.map(([k,v])=>`<option value="${escape(k)}" ${k===selected?'selected':''}>${escape(v)}</option>`).join('');
 const counts = (name,value) => `<div><span>${name}</span><strong>${fmt(value)}</strong></div>`;
 const styles = `
-:host{display:block;color:#193b30;font:inherit;--line:#dce6df}
+:host{display:block;color:#202020;font:inherit;--line:#e1e1e1}
 *{box-sizing:border-box}h2,h3,h4,p,figure{margin:0} h2{font-size:1.3rem} h3{font-size:1rem} h4{font-size:.9rem}
 section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,24px);margin:12px 0}
 .top,.filters,.columns,.score,.numbers>div,.bars li{display:flex;gap:12px;align-items:center}
 .top{justify-content:space-between;flex-wrap:wrap}.filters{flex-wrap:wrap;align-items:end}
 label{display:grid;gap:4px;font-size:.76rem;font-weight:650}
-select{font:inherit;font-size:1rem;color:inherit;max-width:100%;background:#fff;border:1px solid #a9bdb2;border-radius:7px;padding:8px}
-p,figcaption,.hint{color:#53695e;font-size:.85rem;line-height:1.55}
-.columns{align-items:center;flex-wrap:wrap;margin-top:12px}.columns>*{flex:1 1 270px;min-width:0}figure{padding:4px;text-align:center} svg{width:100%;display:block;max-height:380px}.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:6px 0 4px;font-size:.72rem;color:#3c5a4e}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:14px;height:6px;border-radius:3px;display:inline-block}.legend small{color:#7a8a83}.chip{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.7rem;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border:1px solid color-mix(in srgb,var(--c) 35%,#fff);white-space:nowrap}td:nth-child(2){white-space:nowrap}@media(max-width:600px){.chip{font-size:0;width:12px;height:12px;padding:0;border-radius:50%;background:var(--c);border:0;vertical-align:middle}table{font-size:.78rem}}table{width:100%;border-collapse:collapse;font-size:.83rem;color:#213e32}td,th{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
-thead{color:#53695e} .down{color:#526a5c;font-size:.8rem}summary{cursor:pointer;font-weight:650;font-size:.9rem;padding:6px 0}details{margin-top:10px}details>p{margin:5px 0}a{color:#285d4d}.score{gap:18px}.score b{font-size:2rem;letter-spacing:-.05em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin:14px 0}.numbers>div{justify-content:space-between;border-bottom:1px solid var(--line);font-size:.82rem;padding:6px 0}.bars{padding:0;margin:8px 0;list-style:none}.bars li{font-size:.77rem;gap:6px}.bars i{display:block;flex:1;background:#edf2ee;height:6px;border-radius:3px;overflow:hidden}.bars b{display:block;background:#347b57;height:100%}.bars span{width:63px}.bars strong{min-width:25px;text-align:right}.method{max-width:66ch}button{font:inherit;cursor:pointer} .duel{margin:8px 0;table-layout:fixed}.duel th:first-child,.duel td:first-child{width:40%;overflow-wrap:anywhere}.duel th{overflow-wrap:anywhere}.duel td,.duel th{vertical-align:top}@media(max-width:430px){.score{align-items:flex-start}section{padding:12px}td,th{font-size:.78rem}.filters>*{max-width:100%}}
+select{font:inherit;font-size:1rem;color:inherit;max-width:100%;background:#fff;border:1px solid #b3b3b3;border-radius:7px;padding:8px}
+p,figcaption,.hint{color:#5e5e5e;font-size:.85rem;line-height:1.55}
+.columns{align-items:center;flex-wrap:wrap;margin-top:12px}.columns>*{flex:1 1 270px;min-width:0}figure{padding:4px;text-align:center} svg{width:100%;display:block;max-height:380px}.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:6px 0 4px;font-size:.72rem;color:#4b4b4b}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:14px;height:6px;border-radius:3px;display:inline-block}.legend small{color:#828282}.chip{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.7rem;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border:1px solid color-mix(in srgb,var(--c) 35%,#fff);white-space:nowrap}td:nth-child(2){white-space:nowrap}@media(max-width:600px){.chip{font-size:0;width:12px;height:12px;padding:0;border-radius:50%;background:var(--c);border:0;vertical-align:middle}table{font-size:.78rem}}table{width:100%;border-collapse:collapse;font-size:.83rem;color:#242424}td,th{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
+thead{color:#5e5e5e} .down{color:#5e5e5e;font-size:.8rem}summary{cursor:pointer;font-weight:650;font-size:.9rem;padding:6px 0}details{margin-top:10px}details>p{margin:5px 0}a{color:#275e3b}.score{gap:18px}.score b{font-size:2rem;letter-spacing:-.05em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin:14px 0}.numbers>div{justify-content:space-between;border-bottom:1px solid var(--line);font-size:.82rem;padding:6px 0}.bars{padding:0;margin:8px 0;list-style:none}.bars li{font-size:.77rem;gap:6px}.bars i{display:block;flex:1;background:#f0f0f0;height:6px;border-radius:3px;overflow:hidden}.bars b{display:block;background:#327d4e;height:100%}.bars span{width:63px}.bars strong{min-width:25px;text-align:right}.method{max-width:66ch}button{font:inherit;cursor:pointer} .duel{margin:8px 0;table-layout:fixed}.duel th:first-child,.duel td:first-child{width:40%;overflow-wrap:anywhere}.duel th{overflow-wrap:anywhere}.duel td,.duel th{vertical-align:top}@media(max-width:430px){.score{align-items:flex-start}section{padding:12px}td,th{font-size:.78rem}.filters>*{max-width:100%}}
 `;
 let request;
 class TeamRadar extends HTMLElement {

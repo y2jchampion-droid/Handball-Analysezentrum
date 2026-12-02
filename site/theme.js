@@ -10,7 +10,7 @@
     const updateToggle = () => {
       const dark = root.dataset.theme === 'dark';
       toggle.setAttribute('aria-pressed', String(dark));
-      document.querySelector('meta[name="theme-color"]').content = dark ? '#111a1c' : '#102d32';
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#111111' : '#191919';
     };
     updateToggle();
     toggle.addEventListener('click', () => {

@@ -16,9 +16,9 @@ const format = new Intl.NumberFormat('de-DE', {maximumFractionDigits: 2});
 
 function performanceCurve(player, keeper) {
   const series = keeper ? [
-    {label:'Paraden', values:player.phaseSaves, color:'#177666'}
+    {label:'Paraden', values:player.phaseSaves, color:'#157839'}
   ] : [
-    {label:'Torbeteiligungen', values:player.phaseGoals.map((goals,i)=>goals+player.phaseAssists[i]), color:'#177666'},
+    {label:'Torbeteiligungen', values:player.phaseGoals.map((goals,i)=>goals+player.phaseAssists[i]), color:'#157839'},
     {label:'Tore', values:player.phaseGoals, color:'#1466aa'},
     {label:'Assists', values:player.phaseAssists, color:'#8a4905'},
     {label:'Würfe', values:player.phaseShots, color:'#605878'}
@@ -34,7 +34,7 @@ function performanceCurve(player, keeper) {
     <figcaption>${label}</figcaption>
     <svg viewBox="0 0 300 105" role="img" aria-label="${label} je Spiel in sechs Zehn-Minuten-Abschnitten">
       ${[0,.5,1].map(f=>`<path d="M36 ${80-60*f}H288" stroke="currentColor" opacity=".2"/><text x="31" y="${84-60*f}" text-anchor="end">${format.format(maximum*f)}</text>`).join('')}
-      ${peaks.map(phase=>`<rect x="${x(intervals.indexOf(phase))-16}" y="6" width="32" height="75" fill="#d6eade"/>`).join('')}
+      ${peaks.map(phase=>`<rect x="${x(intervals.indexOf(phase))-16}" y="6" width="32" height="75" fill="#d5ebdd"/>`).join('')}
       <polyline points="${values.map((v,i)=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2.5"/>
       ${values.map((value,i)=>`<circle cx="${x(i)}" cy="${y(value)}" r="3" fill="${color}"/><text x="${x(i)}" y="${y(value)-6}" text-anchor="middle">${format.format(value/player.games)}</text>`).join('')}
       ${intervals.map((phase,i)=>`<text x="${x(i)}" y="98" text-anchor="middle">${phase}</text>`).join('')}
