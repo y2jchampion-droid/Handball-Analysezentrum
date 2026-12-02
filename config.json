@@ -11,7 +11,8 @@
       "hpi": {
         "tournament_id": 1,
         "season_year": "26/27"
-      }
+      },
+      "spieler": true
     }
   },
   "points_win": 2,

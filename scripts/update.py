@@ -161,33 +161,84 @@ def spieltag_facts(matches, tab):
         "letzte3": [r["team"] for r in tab[-3:]],
     }
 
-POSITIONEN = {"Right Back": "Rückraum Rechts", "Left Back": "Rückraum Links", "Center Back": "Rückraum Mitte", "Centre Back": "Rückraum Mitte",
-              "Playmaker": "Rückraum Mitte", "Left Wing": "Linksaußen", "Right Wing": "Rechtsaußen",
-              "Pivot": "Kreisläufer", "Goalkeeper": "Torwart"}
+POSITIONEN = {"Right Back": "Rückraum Rechts", "Left Back": "Rückraum Links", "Center Back": "Rückraum Mitte",
+              "Centre Back": "Rückraum Mitte", "Playmaker": "Rückraum Mitte", "Left Wing": "Linksaußen",
+              "Right Wing": "Rechtsaußen", "Pivot": "Kreisläufer", "Goalkeeper": "Torwart"}
 
-def fetch_hpi(cfg):
-    """HPI-Saisonwerte von hpi.handball-bundesliga.de (öffentliche JSON-Schnittstelle der Webseite).
-    Angezeigter HPI = Durchschnitt aller Spieltage (index.avg), gerundet. Nur 2 Anfragen pro Lauf."""
+def norm_name(txt):
+    """Vergleichsschlüssel für Spielernamen: ohne Akzente/Satzzeichen, kleingeschrieben, Wörter sortiert."""
+    import unicodedata, re
+    t = unicodedata.normalize("NFKD", txt or "").encode("ascii", "ignore").decode().lower()
+    return " ".join(sorted(re.findall(r"[a-z0-9]+", t)))
+
+# ---------- Sportradar: Spielerstatistiken je Verein ----------
+STAT_MAP = {"games_played": "spiele", "goals_scored": "tore", "field_goals": "feldtore", "seven_m_goals": "siebenmeter_tore",
+            "assists": "assists", "steals": "ballgewinne", "blocks": "blocks", "saves": "paraden",
+            "goals_conceded": "gegentore", "suspensions": "zeitstrafen", "yellow_cards": "gelb",
+            "red_cards": "rot", "technical_fouls": "technische_fehler"}
+
+def fetch_player_stats(src):
+    """Season Competitors + Seasonal Competitor Statistics (je Verein eine Anfrage, ca. 19 Anfragen).
+    Liefert (spielerliste, {numerische Sportradar-Vereins-ID: Vereinsname})."""
+    import time, requests
+    key = os.environ.get("SPORTRADAR_KEY")
+    if not key:
+        raise RuntimeError("Umgebungsvariable SPORTRADAR_KEY fehlt")
+    levels = [src.get("access_level", "trial")]
+    levels.append("production" if levels[0] == "trial" else "trial")
+    state = {"level": None}
+    def get(path):
+        for level in ([state["level"]] if state["level"] else levels):
+            for attempt in range(3):
+                time.sleep(1.1)
+                r = requests.get(f"https://api.sportradar.com/handball/{level}/v2/en/{path}",
+                                 headers={"x-api-key": key}, timeout=60)
+                if r.status_code != 429:
+                    break
+                time.sleep(3 + attempt * 3)
+            if r.status_code in (401, 403) and not state["level"]:
+                continue
+            r.raise_for_status()
+            state["level"] = level
+            return r.json()
+        raise RuntimeError("Sportradar-Zugriff abgelehnt (Key/Zugriffsstufe prüfen)")
+    sid = src["season_id"]
+    comps = get(f"seasons/{sid}/competitors.json")["season_competitors"]
+    rows, teams = [], {}
+    for c in comps:
+        data = get(f"seasons/{sid}/competitors/{c['id']}/statistics.json")
+        team = data["competitor"]["name"]
+        teams[c["id"].split(":")[-1]] = team
+        for pl in data["statistics"].get("players", []):
+            st = pl.get("statistics", {})
+            last, _, first = (pl["name"] or "").partition(", ")
+            row = {"id": pl["id"], "name": f"{first} {last}".strip() if first else last, "team": team}
+            for k, v in STAT_MAP.items():
+                row[v] = st.get(k, 0)
+            rows.append(row)
+    print(f"Spielerstatistik: {len(rows)} Spieler von {len(comps)} Vereinen")
+    return rows, teams
+
+# ---------- HBL-HPI: Saisonwerte, Bilder, frühere Saisons ----------
+def _hpi_get(url):
     import requests
-    base = cfg.get("base_url", "https://hpi.handball-bundesliga.de/api")
     hdr = {"User-Agent": "hbl-analysezentrum/1.0 (taeglicher Abruf, kontakt: github.com/y2jchampion-droid)"}
-    t = requests.get(f"{base}/tournament/{cfg.get('tournament_id', 1)}", headers=hdr, timeout=30)
-    t.raise_for_status()
-    seasons = [x for x in t.json()["data"]["seasons"] if x.get("year") == cfg["season_year"]]
-    if not seasons:
-        raise RuntimeError(f"HPI-Saison {cfg['season_year']} nicht gefunden")
-    sid = seasons[-1]["id"]
-    r = requests.get(f"{base}/index/season/{sid}", headers=hdr, timeout=60)
+    r = requests.get(url, headers=hdr, timeout=60)
     r.raise_for_status()
+    return r.json()
+
+def _hpi_rows(data, team_names=None):
+    team_names = team_names or {}
     rows = []
-    for pl in r.json()["data"]:
+    for pl in data:
         ix = pl.get("index") or {}
         if ix.get("avg") is None:
             continue
         ex7 = pl.get("index_ex7m") or {}
+        tm = pl.get("team") or {}
         rows.append({
             "name": f'{pl["firstname"]} {pl["lastname"]}'.strip(),
-            "team": (pl.get("team") or {}).get("name", ""),
+            "team": team_names.get(str(tm.get("sportradar_id")), tm.get("name", "")),
             "position": POSITIONEN.get(pl.get("position"), pl.get("position") or ""),
             "spieltage": ix.get("matchdays"),
             "hpi": round(ix["avg"], 1),
@@ -196,10 +247,59 @@ def fetch_hpi(cfg):
             "letzter": round(ix["last"], 1) if ix.get("last") is not None else None,
             "trend": ix.get("trend"),
             "qualifiziert": (ix.get("matchdays") or 0) >= (ix.get("matchdays_needed") or 0),
+            "bild": pl.get("image") or "",
+            "logo": tm.get("logo") or "",
         })
     rows.sort(key=lambda x: -x["hpi"])
-    print(f"HPI: {len(rows)} Spieler (Saison-ID {sid})")
     return rows
+
+def fetch_hpi(cfg, team_names=None):
+    """Aktuelle HPI-Saisonwerte (angezeigter HPI = Durchschnitt aller Spieltage, gerundet).
+    Liefert (zeilen, saisonliste[{year,id}])."""
+    base = cfg.get("base_url", "https://hpi.handball-bundesliga.de/api")
+    t = _hpi_get(f"{base}/tournament/{cfg.get('tournament_id', 1)}")
+    seasons = [{"year": x["year"], "id": x["id"]} for x in t["data"]["seasons"]]
+    cur = [x for x in seasons if x["year"] == cfg["season_year"]]
+    if not cur:
+        raise RuntimeError(f"HPI-Saison {cfg['season_year']} nicht gefunden")
+    rows = _hpi_rows(_hpi_get(f"{base}/index/season/{cur[-1]['id']}")["data"], team_names)
+    print(f"HPI: {len(rows)} Spieler (Saison-ID {cur[-1]['id']})")
+    return rows, seasons
+
+def fetch_hpi_history(key, cfg, seasons):
+    """Frühere Saisons einmalig laden (Dateien bleiben danach unverändert). Gibt die Saisonliste zurück."""
+    import time
+    base = cfg.get("base_url", "https://hpi.handball-bundesliga.de/api")
+    out = []
+    for s in sorted(seasons, key=lambda x: x["year"], reverse=True):
+        if s["year"] == cfg["season_year"]:
+            out.append({"year": s["year"], "datei": f"{key}_hpi.json"}); continue
+        fn = f"{key}_hpi_{s['year'].replace('/', '-')}.json"
+        if not (OUT / fn).exists():
+            time.sleep(1)
+            rows = _hpi_rows(_hpi_get(f"{base}/index/season/{s['id']}")["data"])
+            dump(OUT / fn, rows)
+            print(f"HPI-Historie {s['year']}: {len(rows)} Spieler")
+        out.append({"year": s["year"], "datei": fn})
+    return out
+
+def enrich_players(spieler, hpi):
+    """Position und Bild aus den HPI-Daten zu den Sportradar-Spielern ergänzen (Abgleich über den Namen)."""
+    idx = {}
+    for h in hpi:
+        idx.setdefault(norm_name(h["name"]), []).append(h)
+    hit = 0
+    for p in spieler:
+        c = idx.get(norm_name(p["name"]), [])
+        if len(c) > 1:
+            c = [h for h in c if norm_name(h["team"]) == norm_name(p["team"])] or c[:1]
+        if c:
+            p["position"], p["bild"] = c[0]["position"], c[0]["bild"]
+            p["hpi"] = c[0]["hpi"]
+            hit += 1
+        else:
+            p["position"] = "Torwart" if p["paraden"] > 0 else ""
+    print(f"Abgleich Spieler/HPI: {hit} von {len(spieler)}")
 
 def dump(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -217,11 +317,30 @@ def main():
         dump(mf, matches)
         dump(OUT / f"{key}_tabelle.json", tab)
         dump(OUT / f"{key}_fakten.json", spieltag_facts(matches, tab))
+        spieler, team_names = None, {}
+        if lg.get("spieler") and lg["source"]["type"] in ("sportradar_season",):
+            try:
+                spieler, team_names = fetch_player_stats(lg["source"])
+            except Exception as e:
+                print(f"[{key}] WARNUNG: Spielerstatistik fehlgeschlagen, alter Stand bleibt: {e}")
+        hpi = None
         if lg.get("hpi"):
             try:
-                dump(OUT / f"{key}_hpi.json", fetch_hpi(lg["hpi"]))
+                hpi, seasons = fetch_hpi(lg["hpi"], team_names)
+                dump(OUT / f"{key}_hpi.json", hpi)
+                dump(OUT / f"{key}_hpi_saisons.json", fetch_hpi_history(key, lg["hpi"], seasons))
+                teams = {}
+                for h in hpi:
+                    teams.setdefault(h["team"], h["logo"])
+                dump(OUT / f"{key}_teams.json", [{"name": n, "logo": l} for n, l in sorted(teams.items())])
             except Exception as e:
                 print(f"[{key}] WARNUNG: HPI-Abruf fehlgeschlagen, alter Stand bleibt: {e}")
+                hp = OUT / f"{key}_hpi.json"
+                hpi = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else None
+        if spieler:
+            if hpi:
+                enrich_players(spieler, hpi)
+            dump(OUT / f"{key}_spieler.json", spieler)
         meta[key] = {"name": lg["name"], "spiele": len(matches), "geaendert": changed}
         print(f"[{key}] {len(matches)} Spiele, {changed} neu/geändert")
     dump(OUT / "meta.json", {"season": CFG["season"], "stand": date.today().isoformat(), "ligen": meta})
