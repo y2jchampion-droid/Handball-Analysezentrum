@@ -1,0 +1,10 @@
+{
+  "error": true,
+  "url": "https://www.opel-hbl.de/api/synergy/player-profile?personId=f6ee8ec4-3955-11ef-9446-e79bf7b1fa4b&seasonId=c4a3125f-79f2-11f1-9a19-5f7c8c2ed877",
+  "statusCode": 404,
+  "statusMessage": "Page Not Found: /api/synergy/player-profile?personId=f6ee8ec4-3955-11ef-9446-e79bf7b1fa4b&seasonId=c4a3125f-79f2-11f1-9a19-5f7c8c2ed877",
+  "message": "Page Not Found: /api/synergy/player-profile?personId=f6ee8ec4-3955-11ef-9446-e79bf7b1fa4b&seasonId=c4a3125f-79f2-11f1-9a19-5f7c8c2ed877",
+  "data": {
+    "path": "/api/synergy/player-profile?personId=f6ee8ec4-3955-11ef-9446-e79bf7b1fa4b&seasonId=c4a3125f-79f2-11f1-9a19-5f7c8c2ed877"
+  }
+}
