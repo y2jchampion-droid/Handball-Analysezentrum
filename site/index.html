@@ -129,10 +129,14 @@ function players(){
   return `<h2>Spieler</h2>`+tbl("t_pl",cols,p);
 }
 function hpiView(){
-  const p=S.d.hpi;if(!p?.length)return none("Noch keine HPI-Daten vorhanden.");
-  const keys=Object.keys(p[0]);const cols=keys.map(k=>[k,k==="hpi"?"HPI":k[0].toUpperCase()+k.slice(1),["name","team"].includes(k)]);
+  let p=S.d.hpi;if(!p?.length)return none("Noch keine HPI-Daten vorhanden.");
+  const L={name:"Name",team:"Team",position:"Position",spieltage:"Spieltage",hpi:"HPI",hpi_max:"Max",hpi_ohne_7m:"Ohne 7m",letzter:"Letzter"};
+  const cols=Object.keys(L).filter(k=>p.some(r=>r[k]!=null)).map(k=>[k,L[k],["name","team","position"].includes(k)]);
+  if(p.some(r=>r.trend!=null))cols.push(["trendTxt","Trend"]);
+  p=p.map(r=>({...r,trendTxt:r.trend>0?"▲":r.trend<0?"▼":"–"}));
   if(!S.sort.t_hpi)S.sort.t_hpi={k:"hpi",dir:-1};
-  return `<h2>HPI</h2>`+tbl("t_hpi",cols,p);
+  const q=p.some(r=>r.qualifiziert===false);
+  return `<h2>HPI</h2>`+tbl("t_hpi",cols,p)+(q?`<p class="foot">Alle Spieler mit mindestens einem Einsatz. Für die offizielle Rangliste zählen nur Spieler mit mehr als der Hälfte der Spieltage.</p>`:"");
 }
 function tracking(){
   const p=S.d.tracking;if(!p?.length)return none("Noch keine Tracking-Daten vorhanden.");

@@ -7,6 +7,10 @@
         "type": "sportradar_season",
         "season_id": "sr:season:143352",
         "access_level": "trial"
+      },
+      "hpi": {
+        "tournament_id": 1,
+        "season_year": "26/27"
       }
     }
   },

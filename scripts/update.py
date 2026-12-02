@@ -161,6 +161,46 @@ def spieltag_facts(matches, tab):
         "letzte3": [r["team"] for r in tab[-3:]],
     }
 
+POSITIONEN = {"Right Back": "Rückraum Rechts", "Left Back": "Rückraum Links", "Center Back": "Rückraum Mitte",
+              "Playmaker": "Rückraum Mitte", "Left Wing": "Linksaußen", "Right Wing": "Rechtsaußen",
+              "Pivot": "Kreisläufer", "Goalkeeper": "Torwart"}
+
+def fetch_hpi(cfg):
+    """HPI-Saisonwerte von hpi.handball-bundesliga.de (öffentliche JSON-Schnittstelle der Webseite).
+    Angezeigter HPI = Durchschnitt aller Spieltage (index.avg), gerundet. Nur 2 Anfragen pro Lauf."""
+    import requests
+    base = cfg.get("base_url", "https://hpi.handball-bundesliga.de/api")
+    hdr = {"User-Agent": "hbl-analysezentrum/1.0 (taeglicher Abruf, kontakt: github.com/y2jchampion-droid)"}
+    t = requests.get(f"{base}/tournament/{cfg.get('tournament_id', 1)}", headers=hdr, timeout=30)
+    t.raise_for_status()
+    seasons = [x for x in t.json()["data"]["seasons"] if x.get("year") == cfg["season_year"]]
+    if not seasons:
+        raise RuntimeError(f"HPI-Saison {cfg['season_year']} nicht gefunden")
+    sid = seasons[-1]["id"]
+    r = requests.get(f"{base}/index/season/{sid}", headers=hdr, timeout=60)
+    r.raise_for_status()
+    rows = []
+    for pl in r.json()["data"]:
+        ix = pl.get("index") or {}
+        if ix.get("avg") is None:
+            continue
+        ex7 = pl.get("index_ex7m") or {}
+        rows.append({
+            "name": f'{pl["firstname"]} {pl["lastname"]}'.strip(),
+            "team": (pl.get("team") or {}).get("name", ""),
+            "position": POSITIONEN.get(pl.get("position"), pl.get("position") or ""),
+            "spieltage": ix.get("matchdays"),
+            "hpi": round(ix["avg"], 1),
+            "hpi_max": round(ix["max"], 1) if ix.get("max") is not None else None,
+            "hpi_ohne_7m": round(ex7["avg"], 1) if ex7.get("avg") is not None else None,
+            "letzter": round(ix["last"], 1) if ix.get("last") is not None else None,
+            "trend": ix.get("trend"),
+            "qualifiziert": (ix.get("matchdays") or 0) >= (ix.get("matchdays_needed") or 0),
+        })
+    rows.sort(key=lambda x: -x["hpi"])
+    print(f"HPI: {len(rows)} Spieler (Saison-ID {sid})")
+    return rows
+
 def dump(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -177,6 +217,11 @@ def main():
         dump(mf, matches)
         dump(OUT / f"{key}_tabelle.json", tab)
         dump(OUT / f"{key}_fakten.json", spieltag_facts(matches, tab))
+        if lg.get("hpi"):
+            try:
+                dump(OUT / f"{key}_hpi.json", fetch_hpi(lg["hpi"]))
+            except Exception as e:
+                print(f"[{key}] WARNUNG: HPI-Abruf fehlgeschlagen, alter Stand bleibt: {e}")
         meta[key] = {"name": lg["name"], "spiele": len(matches), "geaendert": changed}
         print(f"[{key}] {len(matches)} Spiele, {changed} neu/geändert")
     dump(OUT / "meta.json", {"season": CFG["season"], "stand": date.today().isoformat(), "ligen": meta})
