@@ -1,0 +1,277 @@
+
+--- ANTWORT GET 200 https://hpi.handball-bundesliga.de/api/tournament/1 
+    content-type: application/json 
+    Beginn: {"data":{"id":1,"name":"1. Handball-Bundesliga","abbreviation":"1BL","seasons":[{"id":86,"name":"LIQUI MOLY HBL 2020\/2021","year":"20\/21","matchdays":[{"id":1847,"external_id":1847,"number":1,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1850,"external_id":1850,"number":2,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1853,"external_id":1853,"number":3,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1856,"external_id":1856,"number":4,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1859,"external_id":1859,"number":5,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1862,"external_id":1862,"number":6,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1865,"external_id":1865,"number":7,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1868,"external_id":1868,"number":8,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1871,"external_id":1871,"number":9,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1874,"external_id":1874,"number":10,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1877,"external_id":1877,"number":11,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1880,"external_id":1880,"number":12,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1883,"external_id":1883,"number":13,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1886,"external_id":1886,"number":14,"live":false,"started":true,"season":"HBL 20\/21"},{"id":1889,"external_id":1889,"number":15,"live":false
+
+--- ANTWORT GET 200 https://hpi.handball-bundesliga.de/api/index/season/260 
+    content-type: application/json 
+    Beginn: {"data":[{"id":27642,"external_id":27642,"sr_id":"1515701","dc_id":"f6ee8ec4-3955-11ef-9446-e79bf7b1fa4b","url":"https:\/\/www.opel-hbl.de\/de\/player\/f6ee8ec4-3955-11ef-9446-e79bf7b1fa4b","firstname":"Mathias","lastname":"Gidsel","index":{"avg":95.502,"max":100,"max_unweighted":"198.0","events":176,"stddev":5.2229,"matchdays":13,"matchdays_needed":6,"max_matchday":10,"last":83.05,"trend":-1},"index_ex7m":{"avg":95.502,"max":100,"max_unweighted":"198.0","events":176,"stddev":5.2229,"matchdays":13,"matchdays_needed":6,"max_matchday":10,"last":83.05,"trend":-1},"team":{"id":2,"external_id":2,"sportradar_id":5453,"dc_id":"fe7bdd16-3952-11ef-b585-af5c55c3771d","name":"F\u00fcchse Berlin","abbr":"BER","logo":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp","url":"https:\/\/www.opel-hbl.de\/de\/team\/fe7bdd16-3952-11ef-b585-af5c55c3771d"},"position":"Right Back","image":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/b0e8bea8298c491ea12f1c803c02eb0d?size=800&format=webp"},{"id":11438,"external_id":11438,"sr_id":"1639730","dc_id":"c26cc485-3954-11ef-b1b6-791010fc8985","url":"https:\/\/www.opel-hbl.de\/de\/player\/c26cc485-3954-11ef-b1b6-791010fc8985","firstname":"Miro","lastname":"Schluroff","index":{"avg":86.5617,"max":100,"max_unweighted":"184.0","events":150,"stddev":7.2715,"matchdays":14,"matchdays_needed":6,"max_matchday":8,"last":95.76,"trend":1},"index_ex7m":{"avg":86.2591,"max":100,"max_unweighted":"184.0","event
+
+--- ANTWORT GET 200 https://hpi.handball-bundesliga.de/api/player-progress/season/260/player/27642 
+    content-type: application/json 
+    Beginn: {"data":[{"matchday":1,"index":83},{"matchday":2,"index":94},{"matchday":3,"index":90},{"matchday":4,"index":98},{"matchday":5,"index":93},{"matchday":6,"index":null},{"matchday":7,"index":90},{"matchday":8,"index":94},{"matchday":9,"index":100},{"matchday":10,"index":100},{"matchday":11,"index":100},{"matchday":12,"index":100},{"matchday":13,"index":100},{"matchday":14,"index":100},{"matchday":15,"index":null},{"matchday":16,"index":null},{"matchday":17,"index":null},{"matchday":18,"index":null},{"matchday":19,"index":null},{"matchday":20,"index":null},{"matchday":21,"index":null},{"matchday":22,"index":null},{"matchday":23,"index":null},{"matchday":24,"index":null},{"matchday":25,"index":null},{"matchday":26,"index":null},{"matchday":27,"index":null},{"matchday":28,"index":null},{"matchday":29,"index":null},{"matchday":30,"index":null},{"matchday":31,"index":null},{"matchday":32,"index":null},{"matchday":33,"index":null},{"matchday":34,"index":null}]}
+
+--- ANTWORT GET 200 https://hpi.handball-bundesliga.de/api/player-compare/season/260?player1=27642 
+    content-type: application/json 
+    Beginn: {"data":{"player1":[{"matchday":1,"index":83},{"matchday":2,"index":94},{"matchday":3,"index":90},{"matchday":4,"index":98},{"matchday":5,"index":93},{"matchday":6,"index":null},{"matchday":7,"index":90},{"matchday":8,"index":94},{"matchday":9,"index":100},{"matchday":10,"index":100},{"matchday":11,"index":100},{"matchday":12,"index":100},{"matchday":13,"index":100},{"matchday":14,"index":100},{"matchday":15,"index":null},{"matchday":16,"index":null},{"matchday":17,"index":null},{"matchday":18,"index":null},{"matchday":19,"index":null},{"matchday":20,"index":null},{"matchday":21,"index":null},{"matchday":22,"index":null},{"matchday":23,"index":null},{"matchday":24,"index":null},{"matchday":25,"index":null},{"matchday":26,"index":null},{"matchday":27,"index":null},{"matchday":28,"index":null},{"matchday":29,"index":null},{"matchday":30,"index":null},{"matchday":31,"index":null},{"matchday":32,"index":null},{"matchday":33,"index":null},{"matchday":34,"index":null}],"player2":null}}
+
+--- ANTWORT GET 200 https://hpi.handball-bundesliga.de/api/team-of-matchday/season/260/matchday/7153 
+    content-type: application/json 
+    Beginn: {"data":{"goalkeeper":{"id":28615,"external_id":28558,"sr_id":"2147794","dc_id":"536547a7-4284-11ef-8ab4-2557a7dbe645","url":"https:\/\/www.opel-hbl.de\/de\/player\/536547a7-4284-11ef-8ab4-2557a7dbe645","firstname":"Dominik","lastname":"Kuzmanovi\u0107","index":{"avg":77.4074,"max":77.4074,"max_unweighted":"134.0","events":10,"stddev":0,"matchdays":1,"matchdays_needed":0,"max_matchday":16,"last":77.41,"trend":1},"index_ex7m":null,"team":{"id":4,"external_id":4,"sportradar_id":3982,"dc_id":"fe848316-3952-11ef-8185-af5c55c3771d","name":"SC Magdeburg","abbr":"SCM","logo":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/dca9750f50c14df6b47c68490bf32eb0?size=100&format=webp","url":"https:\/\/www.opel-hbl.de\/de\/team\/fe848316-3952-11ef-8185-af5c55c3771d"},"position":"Goalkeeper","image":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/27ab2440a6cd46c0b9e05df47338657f?size=800&format=webp"},"pivot":{"id":27625,"external_id":27625,"sr_id":"904802","dc_id":"eec47037-3955-11ef-9230-a32b26a416b7","url":"https:\/\/www.opel-hbl.de\/de\/player\/eec47037-3955-11ef-9230-a32b26a416b7","firstname":"Oscar","lastname":"Bergendahl","index":{"avg":75.5435,"max":75.5435,"max_unweighted":"114.0","events":2,"stddev":0,"matchdays":1,"matchdays_needed":0,"max_matchday":16,"last":75.54,"trend":-1},"index_ex7m":null,"team":{"id":4,"external_id":4,"sportradar_id":3982,"dc_id":"fe848316-3952-11ef-8185-af5c55c3771d","name":"SC Magdeburg","abbr":"SCM","logo":"https:\/\/images.dc.connect.sportradar.co
+
+--- ANTWORT GET 200 https://hpi.handball-bundesliga.de/api/index/season/260 
+    content-type: application/json 
+    Beginn: {"data":[{"id":27642,"external_id":27642,"sr_id":"1515701","dc_id":"f6ee8ec4-3955-11ef-9446-e79bf7b1fa4b","url":"https:\/\/www.opel-hbl.de\/de\/player\/f6ee8ec4-3955-11ef-9446-e79bf7b1fa4b","firstname":"Mathias","lastname":"Gidsel","index":{"avg":95.502,"max":100,"max_unweighted":"198.0","events":176,"stddev":5.2229,"matchdays":13,"matchdays_needed":6,"max_matchday":10,"last":83.05,"trend":-1},"index_ex7m":{"avg":95.502,"max":100,"max_unweighted":"198.0","events":176,"stddev":5.2229,"matchdays":13,"matchdays_needed":6,"max_matchday":10,"last":83.05,"trend":-1},"team":{"id":2,"external_id":2,"sportradar_id":5453,"dc_id":"fe7bdd16-3952-11ef-b585-af5c55c3771d","name":"F\u00fcchse Berlin","abbr":"BER","logo":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp","url":"https:\/\/www.opel-hbl.de\/de\/team\/fe7bdd16-3952-11ef-b585-af5c55c3771d"},"position":"Right Back","image":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/b0e8bea8298c491ea12f1c803c02eb0d?size=800&format=webp"},{"id":11438,"external_id":11438,"sr_id":"1639730","dc_id":"c26cc485-3954-11ef-b1b6-791010fc8985","url":"https:\/\/www.opel-hbl.de\/de\/player\/c26cc485-3954-11ef-b1b6-791010fc8985","firstname":"Miro","lastname":"Schluroff","index":{"avg":86.5617,"max":100,"max_unweighted":"184.0","events":150,"stddev":7.2715,"matchdays":14,"matchdays_needed":6,"max_matchday":8,"last":95.76,"trend":1},"index_ex7m":{"avg":86.2591,"max":100,"max_unweighted":"184.0","event
+
+--- ANTWORT GET 200 https://hpi.handball-bundesliga.de/api/crunchtime/season/260 
+    content-type: application/json 
+    Beginn: {"data":[{"id":13601,"external_id":13601,"sr_id":"1341258","dc_id":"e82d384c-3954-11ef-a205-0119270b4993","url":"https:\/\/www.opel-hbl.de\/de\/player\/e82d384c-3954-11ef-a205-0119270b4993","firstname":"Doruk","lastname":"Pehlivan","crunchtime":{"avg":23,"sum":46,"index_matchdays":2,"matchdays":2},"team":{"id":1,"external_id":1,"sportradar_id":3984,"dc_id":"fe73c376-3952-11ef-8a18-af5c55c3771d","name":"HSG Wetzlar","abbr":"WET","logo":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/114f788edd02413fb8120ccee0a2483c?size=100&format=webp","url":"https:\/\/www.opel-hbl.de\/de\/team\/fe73c376-3952-11ef-8a18-af5c55c3771d"},"position":"Left Back","image":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/6f644f157ad14bb88f3fdb2af0c9f0e4?size=800&format=webp"},{"id":28818,"external_id":28979,"sr_id":"1879310","dc_id":"a9b06a96-6e2f-11f0-8fba-5dfe11ef4dfc","url":"https:\/\/www.opel-hbl.de\/de\/player\/a9b06a96-6e2f-11f0-8fba-5dfe11ef4dfc","firstname":"Krist\u00f3f","lastname":"Palasics","crunchtime":{"avg":20,"sum":60,"index_matchdays":3,"matchdays":3},"team":{"id":15,"external_id":15,"sportradar_id":4007,"dc_id":"feb41b46-3952-11ef-9df6-af5c55c3771d","name":"MT Melsungen","abbr":"MTM","logo":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/2f9a96a1ce524896b1ed29deda809fdd?size=100&format=webp","url":"https:\/\/www.opel-hbl.de\/de\/team\/feb41b46-3952-11ef-9df6-af5c55c3771d"},"position":"Goalkeeper","image":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/b35783d4fa0f4563b4
+
+--- ANTWORT GET 200 https://hpi.handball-bundesliga.de/api/index/season/260 
+    content-type: application/json 
+    Beginn: {"data":[{"id":27642,"external_id":27642,"sr_id":"1515701","dc_id":"f6ee8ec4-3955-11ef-9446-e79bf7b1fa4b","url":"https:\/\/www.opel-hbl.de\/de\/player\/f6ee8ec4-3955-11ef-9446-e79bf7b1fa4b","firstname":"Mathias","lastname":"Gidsel","index":{"avg":95.502,"max":100,"max_unweighted":"198.0","events":176,"stddev":5.2229,"matchdays":13,"matchdays_needed":6,"max_matchday":10,"last":83.05,"trend":-1},"index_ex7m":{"avg":95.502,"max":100,"max_unweighted":"198.0","events":176,"stddev":5.2229,"matchdays":13,"matchdays_needed":6,"max_matchday":10,"last":83.05,"trend":-1},"team":{"id":2,"external_id":2,"sportradar_id":5453,"dc_id":"fe7bdd16-3952-11ef-b585-af5c55c3771d","name":"F\u00fcchse Berlin","abbr":"BER","logo":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/855fb51a89ee4142b79ec71fc79fda7d?size=100&format=webp","url":"https:\/\/www.opel-hbl.de\/de\/team\/fe7bdd16-3952-11ef-b585-af5c55c3771d"},"position":"Right Back","image":"https:\/\/images.dc.connect.sportradar.com\/h1s44\/b0e8bea8298c491ea12f1c803c02eb0d?size=800&format=webp"},{"id":11438,"external_id":11438,"sr_id":"1639730","dc_id":"c26cc485-3954-11ef-b1b6-791010fc8985","url":"https:\/\/www.opel-hbl.de\/de\/player\/c26cc485-3954-11ef-b1b6-791010fc8985","firstname":"Miro","lastname":"Schluroff","index":{"avg":86.5617,"max":100,"max_unweighted":"184.0","events":150,"stddev":7.2715,"matchdays":14,"matchdays_needed":6,"max_matchday":8,"last":95.76,"trend":1},"index_ex7m":{"avg":86.2591,"max":100,"max_unweighted":"184.0","event
+
+=== Titel: HPI
+
+=== Sichtbarer Text (Anfang) ===
+ HANDBALL PERFORMANCE INDEX
+20/21
+21/22
+22/23
+23/24
+24/25
+25/26
+26/27
+Alle Spieltage
+Spieltag 16
+Spieltag 14
+Spieltag 13
+Spieltag 12
+Spieltag 11
+Spieltag 10
+Spieltag 9
+Spieltag 8
+Spieltag 7
+Spieltag 6
+Spieltag 5
+Spieltag 4
+Spieltag 3
+Spieltag 2
+Spieltag 1
+ZEITRAUM AUSWÄHLEN
+Alle Positionen
+Torwart
+Kreisläufer
+Rechtsaußen
+Linksaußen
+Rückraum Mitte
+Rückraum Rechts
+Rückraum Links
+Alle Vereine
+Füchse Berlin
+VfL Gummersbach
+SG Flensburg-Handewitt
+HC Erlangen
+MT Melsungen
+SC Magdeburg
+Handball Club Hamburg
+TSV Hannover-Burgdorf
+SG BBM Bietigheim
+HSG Wetzlar
+TBV Lemgo Lippe
+Rhein-Neckar Löwen
+THW Kiel
+FRISCH AUF! Göppingen
+Bergischer HC
+ThSV Eisenach
+TVB Stuttgart
+HBW Balingen-Weilstetten
+Alle Aktionen
+Ohne 7m
+Ø-HPI
+MAX-HPI
+#	NAME	POSITION	VEREIN	SPIELTAGE	HPI
+1	Gidsel, Mathias	Rückraum Rechts	 Füchse Berlin	13	96
+2	Schluroff, Miro	Rückraum Links	 VfL Gummersbach	14	87
+3	Pytlick, Simon	Rückraum Links	 SG Flensburg-Handewitt	14	83
+4	Nissen, Marek	Rückraum Links	 HC Erlangen	14	83
+5	Golla, Johannes	Kreisläufer	 MT Melsungen	14	82
+6	Magnusson, Omar Ingi	Rückraum Rechts	 SC Magdeburg	10	82
+7	Jakobsen, Emil	Linksaußen	 SG Flensburg-Handewitt	14	82
+8	Claar, Felix	Rückraum Links	 SC Magdeburg	14	81
+9	Stefansson, Reynir Thor	Rückraum Links	 MT Melsungen	14	81
+10	Hovde, Martin	Kreisläufer	 Handball Club Hamburg	14	81
+11	Scheerer, Florian	Kreisläufer	 HC Erlangen	6	81
+12	Roganovic, Nikola	Rückraum Links	 VfL Gummersbach	9	80
+13	Fischer, Justus	Kreisläufer	 TSV Hannover-Burgdorf	14	80
+14	Horzen, Kristjan	Kreisläufer	 VfL Gummersbach	14	80
+15	Pedersen, August	Linksaußen	 TSV Hannover-Burgdorf	14	79
+16	Bader, Jona	Rechtsaußen	 SG BBM Bietigheim	1	79
+17	Theiss, Niklas	Rückraum Rechts	 HSG Wetzlar	13	79
+18	Suton, Tim	Rückraum Mitte	 TBV Lemgo Lippe	4	79
+19	Seesing, Aron	Kreisläufer	 Rhein-Neckar Löwen	14	79
+20	Bergholt, Emil	Kreisläufer	 SG Flensburg-Handewitt	14	79
+« ZURÜCK
+WEITER »
+MANNSCHAFT DES SPIELTAGS
+20/21
+21/22
+22/23
+23/24
+24/25
+25/26
+26/27
+Spieltag 16
+Spieltag 14
+Spieltag 13
+Spieltag 12
+Spieltag 11
+Spieltag 10
+Spieltag 9
+Spieltag 8
+Spieltag 7
+Spieltag 6
+Spieltag 5
+Spieltag 4
+Spieltag 3
+Spieltag 2
+Spieltag 1
+KUZMANOVIĆ
+HPI: 77
+BERGENDAHL
+HPI: 76
+ZERBE
+HPI: 68
+BÜCHNER
+HPI: 74
+MAKUC
+HPI: 83
+MAGNUSSON
+HPI: 98
+KÖSTER
+HPI: 74
+TOP-SPIELER
+ALLE POSITIONEN
+20/21
+21/22
+22/23
+23/24
+24/25
+25/26
+26/27
+Alle Positionen
+Torwart
+Kreisläufer
+Rechtsaußen
+Linksaußen
+Rückraum Mitte
+Rückraum Rechts
+Rückraum Links
+MATHIAS GIDSEL
+FÜCHSE BERLIN
+HPI: 96
+MIRO SCHLUROFF
+VFL GUMMERSBACH
+HPI: 87
+SIMON PYTLICK
+SG FLENSBURG-HANDEWITT
+HPI: 83
+« ZURÜCK
+WEITER »
+SPIELER PERFORMANCE
+MATHIAS GIDSEL
+20/21
+21/22
+22/23
+23/24
+24/25
+25/26
+26/27
+GIDSEL, MATHIAS
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+Spieltag
+100
+95
+90
+85
+80
+75
+70
+65
+60
+55
+50
+HANDBALL PERFORMANCE INDEX
+SPIELERVERGLEICH
+MATHIAS GIDSEL
+FÜCHSE BERLIN
+HPI: 96 
+WÄHLE EINEN SPIELER
+20/21
+21/22
+22/23
+23/24
+24/25
+25/26
+26/27
+Alle Spieltage
+Spieltag 16
+Spieltag 14
+Spieltag 13
+Spieltag 12
+Spieltag 11
+Spieltag 10
+Spieltag 9
+Spieltag 8
+Spieltag 7
+
+
+=== Auswahlfelder/Buttons ===
+select | 20/21 21/22 22/23 23/24 24/25 25/26 26/27
+select | Alle Spieltage Spieltag 16 Spieltag 14 Spieltag 13 Spieltag 
+select | Alle Positionen Torwart Kreisläufer Rechtsaußen Linksaußen R
+select | Alle Vereine Füchse Berlin VfL Gummersbach SG Flensburg-Hand
+select | Alle Aktionen Ohne 7m
+select | Ø-HPI MAX-HPI
+select | 20/21 21/22 22/23 23/24 24/25 25/26 26/27
+select | Spieltag 16 Spieltag 14 Spieltag 13 Spieltag 12 Spieltag 11 
+select | 20/21 21/22 22/23 23/24 24/25 25/26 26/27
+select | Alle Positionen Torwart Kreisläufer Rechtsaußen Linksaußen R
+select | 20/21 21/22 22/23 23/24 24/25 25/26 26/27
+select | 20/21 21/22 22/23 23/24 24/25 25/26 26/27
+select | Alle Spieltage Spieltag 16 Spieltag 14 Spieltag 13 Spieltag 
+select | 23/24 24/25 25/26 26/27
+select | Alle Positionen Torwart Kreisläufer Rechtsaußen Linksaußen R
+select | Alle Vereine HSG Wetzlar MT Melsungen Füchse Berlin TSV Hann
+button | ZEITRAUM AUSWÄHLEN
+button | « ZURÜCK
+button | WEITER »
+button | « ZURÜCK
+button | WEITER »
+button | GIDSEL, MATHIAS
+button | MATHIAS GIDSEL FÜCHSE BERLIN HPI: 96
+button | WÄHLE EINEN SPIELER
+button | ZEITRAUM AUSWÄHLEN
+button | PUNKTE
+button | PUNKTESCHNITT
+button | SPIELE
+button | « ZURÜCK
+button | WEITER »
+
+=== Skripte ===
+/js/app.js?id=9b577465185efa330c10df12a7162562
