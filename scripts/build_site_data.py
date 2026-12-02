@@ -19,6 +19,7 @@ import derive  # noqa: E402
 import predict_live  # noqa: E402
 import timeline_stats  # noqa: E402
 import archive_season  # noqa: E402
+import crests  # noqa: E402
 import subprocess  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -379,6 +380,12 @@ def main():
         dump(f'history/{season_file.name}', archive_season.archive(main))
         WARN.append(f'Saisonarchiv {season_file.name} angelegt – Saisonliste in season-history.mjs ergänzen.')
 
+    try:
+        nc = crests.update(teams, ASSETS / 'crests', S)
+        if nc:
+            print(f'{nc} Vereinswappen aktualisiert')
+    except Exception as e:
+        WARN.append(f'Wappen: {e}')
     added = player_images(players)
     print(f'Fertig: {len(matches)} Spiele ({finished} beendet), {len(players)} Spieler, {len(reports)} Spielberichte '
           f'({len(new_reports)} neu), Spieltage {rounds} (wiederverwendet {reused}), {added} neue Spielerbilder.')
