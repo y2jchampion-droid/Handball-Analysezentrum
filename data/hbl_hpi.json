@@ -206,7 +206,7 @@
  {
   "name": "Tim Suton",
   "team": "TBV Lemgo Lippe",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 4,
   "hpi": 79.1,
   "hpi_max": 83.5,
@@ -302,7 +302,7 @@
  {
   "name": "Elias Newel",
   "team": "FRISCH AUF! Göppingen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 77.4,
   "hpi_max": 89.4,
@@ -314,7 +314,7 @@
  {
   "name": "Fynn Hangstein",
   "team": "Bergischer HC",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 77.3,
   "hpi_max": 96.2,
@@ -338,7 +338,7 @@
  {
   "name": "Gisli Thorgeir Kristjansson",
   "team": "SC Magdeburg",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 77.1,
   "hpi_max": 91.5,
@@ -350,7 +350,7 @@
  {
   "name": "Aymeric Minne",
   "team": "SG Flensburg-Handewitt",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 77.1,
   "hpi_max": 100,
@@ -422,7 +422,7 @@
  {
   "name": "Marko Grgić",
   "team": "SG Flensburg-Handewitt",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 76.0,
   "hpi_max": 88.6,
@@ -446,7 +446,7 @@
  {
   "name": "Nicolaj Jørgensen",
   "team": "Handball Club Hamburg",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 11,
   "hpi": 76.0,
   "hpi_max": 100,
@@ -470,7 +470,7 @@
  {
   "name": "Domen Makuc",
   "team": "THW Kiel",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 15,
   "hpi": 75.6,
   "hpi_max": 95.3,
@@ -530,7 +530,7 @@
  {
   "name": "Haukur Thrastarson",
   "team": "Rhein-Neckar Löwen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 75.1,
   "hpi_max": 91.5,
@@ -566,7 +566,7 @@
  {
   "name": "Leif Tissier",
   "team": "TSV Hannover-Burgdorf",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 9,
   "hpi": 74.9,
   "hpi_max": 88.6,
@@ -686,7 +686,7 @@
  {
   "name": "Mohamed Amine Darmoul",
   "team": "TVB Stuttgart",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 74.5,
   "hpi_max": 90.3,
@@ -782,7 +782,7 @@
  {
   "name": "Eloy Morante Maldonado",
   "team": "HC Erlangen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 11,
   "hpi": 74.0,
   "hpi_max": 82.6,
@@ -818,7 +818,7 @@
  {
   "name": "Felix Aellen",
   "team": "ThSV Eisenach",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 73.8,
   "hpi_max": 93.6,
@@ -962,7 +962,7 @@
  {
   "name": "Fabrice-Joel Wolf",
   "team": "TSV Hannover-Burgdorf",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 1,
   "hpi": 72.9,
   "hpi_max": 72.9,
@@ -998,7 +998,7 @@
  {
   "name": "Tobias Grøndahl",
   "team": "Füchse Berlin",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 72.7,
   "hpi_max": 79.2,
@@ -1022,7 +1022,7 @@
  {
   "name": "Moritz Sauter",
   "team": "Handball Club Hamburg",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 3,
   "hpi": 72.6,
   "hpi_max": 78.4,
@@ -1034,7 +1034,7 @@
  {
   "name": "Christian O'Sullivan",
   "team": "TBV Lemgo Lippe",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 72.6,
   "hpi_max": 85.2,
@@ -1130,7 +1130,7 @@
  {
   "name": "Olle Forsell Schefvert",
   "team": "MT Melsungen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 72.3,
   "hpi_max": 80.9,
@@ -1178,7 +1178,7 @@
  {
   "name": "Yonatan Dayan",
   "team": "HBW Balingen-Weilstetten",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 72.3,
   "hpi_max": 84.3,
@@ -1226,7 +1226,7 @@
  {
   "name": "Magnus Grupe",
   "team": "HBW Balingen-Weilstetten",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 72.2,
   "hpi_max": 84.3,
@@ -1370,7 +1370,7 @@
  {
   "name": "Nils Lichtlein",
   "team": "Füchse Berlin",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 3,
   "hpi": 71.6,
   "hpi_max": 76.3,
@@ -1406,7 +1406,7 @@
  {
   "name": "Erik Balenciaga",
   "team": "MT Melsungen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 71.5,
   "hpi_max": 90.3,
@@ -1514,7 +1514,7 @@
  {
   "name": "Rasmus Ankermann",
   "team": "THW Kiel",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 71.2,
   "hpi_max": 81.8,
@@ -1910,7 +1910,7 @@
  {
   "name": "Dani Baijens",
   "team": "Rhein-Neckar Löwen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 70.0,
   "hpi_max": 89.8,
@@ -1922,7 +1922,7 @@
  {
   "name": "Dominik Mappes",
   "team": "HSG Wetzlar",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 70.0,
   "hpi_max": 93.6,
@@ -1946,7 +1946,7 @@
  {
   "name": "Luca Sigrist",
   "team": "MT Melsungen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 9,
   "hpi": 69.9,
   "hpi_max": 83.1,
@@ -2102,7 +2102,7 @@
  {
   "name": "Marian Michalczik",
   "team": "TSV Hannover-Burgdorf",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 12,
   "hpi": 69.6,
   "hpi_max": 80.9,
@@ -2246,7 +2246,7 @@
  {
   "name": "Torben Matzken",
   "team": "TVB Stuttgart",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 12,
   "hpi": 69.4,
   "hpi_max": 80.5,
@@ -2270,7 +2270,7 @@
  {
   "name": "Ole Pregler",
   "team": "FRISCH AUF! Göppingen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 4,
   "hpi": 69.3,
   "hpi_max": 75.4,
@@ -2366,7 +2366,7 @@
  {
   "name": "Ludvig Hallbäck",
   "team": "VfL Gummersbach",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 11,
   "hpi": 69.0,
   "hpi_max": 78.0,
@@ -2402,7 +2402,7 @@
  {
   "name": "Max Häfner",
   "team": "TVB Stuttgart",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 11,
   "hpi": 69.0,
   "hpi_max": 74.2,
@@ -2426,7 +2426,7 @@
  {
   "name": "Andri Mar Runarsson",
   "team": "HC Erlangen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 4,
   "hpi": 68.8,
   "hpi_max": 73.7,
@@ -2486,7 +2486,7 @@
  {
   "name": "Alem Hadzic",
   "team": "Handball Club Hamburg",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 10,
   "hpi": 68.6,
   "hpi_max": 80.1,
@@ -2570,7 +2570,7 @@
  {
   "name": "Tim Hilding",
   "team": "Bergischer HC",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 68.5,
   "hpi_max": 75.8,
@@ -2594,7 +2594,7 @@
  {
   "name": "Kentin Mahé",
   "team": "Rhein-Neckar Löwen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 11,
   "hpi": 68.5,
   "hpi_max": 79.7,
@@ -2630,7 +2630,7 @@
  {
   "name": "Vukasin Antonijevic",
   "team": "ThSV Eisenach",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 68.5,
   "hpi_max": 85.2,
@@ -2750,7 +2750,7 @@
  {
   "name": "Luca Witzke",
   "team": "Handball Club Hamburg",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 2,
   "hpi": 68.2,
   "hpi_max": 68.6,
@@ -2882,7 +2882,7 @@
  {
   "name": "Einar Olafsson",
   "team": "Handball Club Hamburg",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 10,
   "hpi": 67.9,
   "hpi_max": 73.3,
@@ -2906,7 +2906,7 @@
  {
   "name": "Paul Kompenhans",
   "team": "HSG Wetzlar",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 11,
   "hpi": 67.8,
   "hpi_max": 80.9,
@@ -2942,7 +2942,7 @@
  {
   "name": "Julian Kusche",
   "team": "Füchse Berlin",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 1,
   "hpi": 67.8,
   "hpi_max": 67.8,
@@ -3014,7 +3014,7 @@
  {
   "name": "Mathias Rohde Larson",
   "team": "SG BBM Bietigheim",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 67.7,
   "hpi_max": 88.1,
@@ -3098,7 +3098,7 @@
  {
   "name": "Sander Andreassen Øverjordet",
   "team": "HC Erlangen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 67.4,
   "hpi_max": 74.2,
@@ -3146,7 +3146,7 @@
  {
   "name": "Elias Huber",
   "team": "HBW Balingen-Weilstetten",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 8,
   "hpi": 67.2,
   "hpi_max": 73.3,
@@ -3158,7 +3158,7 @@
  {
   "name": "Garðar Ingi Sindrason",
   "team": "VfL Gummersbach",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 9,
   "hpi": 67.1,
   "hpi_max": 80.5,
@@ -3218,7 +3218,7 @@
  {
   "name": "Lucca Bialowas",
   "team": "HC Erlangen",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 6,
   "hpi": 66.9,
   "hpi_max": 72.5,
@@ -3290,7 +3290,7 @@
  {
   "name": "Azat Valiullin",
   "team": "Handball Club Hamburg",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 5,
   "hpi": 66.7,
   "hpi_max": 70.8,
@@ -3302,7 +3302,7 @@
  {
   "name": "Jonáš Josef",
   "team": "SG BBM Bietigheim",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 66.7,
   "hpi_max": 73.3,
@@ -3314,7 +3314,7 @@
  {
   "name": "Jonathan Edvardsson",
   "team": "TSV Hannover-Burgdorf",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 14,
   "hpi": 66.6,
   "hpi_max": 83.5,
@@ -3398,7 +3398,7 @@
  {
   "name": "Tomas Babak",
   "team": "Bergischer HC",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 7,
   "hpi": 66.2,
   "hpi_max": 68.2,
@@ -3494,7 +3494,7 @@
  {
   "name": "Tim Bennet Thielicke",
   "team": "SC Magdeburg",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 3,
   "hpi": 65.8,
   "hpi_max": 67.8,
@@ -3542,7 +3542,7 @@
  {
   "name": "Alois Mraz",
   "team": "HSG Wetzlar",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 2,
   "hpi": 65.7,
   "hpi_max": 66.5,
@@ -3758,7 +3758,7 @@
  {
   "name": "Elias Ellefsen á Skipagøtu",
   "team": "THW Kiel",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 13,
   "hpi": 64.3,
   "hpi_max": 76.3,
@@ -3770,7 +3770,7 @@
  {
   "name": "Jannis Schneibel",
   "team": "ThSV Eisenach",
-  "position": "Centre Back",
+  "position": "Rückraum Mitte",
   "spieltage": 3,
   "hpi": 64.3,
   "hpi_max": 66.5,
