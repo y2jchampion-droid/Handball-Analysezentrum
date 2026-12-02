@@ -33,9 +33,14 @@ pr = get('player_page.html', f'{H}/de/player/f6ee8ec4-3955-11ef-9446-e79bf7b1fa4
 eps = set()
 if pr is not None:
     eps |= set(re.findall(r'/api/[a-zA-Z0-9_/\-]+', pr.text))
-    for js in set(re.findall(r'(?:src|href)="(/[^"]+\.js)"', pr.text))[:60] if False else list(set(re.findall(r'(?:src|href)="(/[^"]+\.js)"', pr.text)))[:60]:
+    ctx = []
+    for js in list(set(re.findall(r'(?:src|href)="(/[^"]+\.js)"', pr.text)))[:60]:
         jr = get('js', H + js, save=False)
-        if jr is not None: eps |= set(re.findall(r'/api/[a-zA-Z0-9_/\-]+', jr.text))
+        if jr is not None:
+            eps |= set(re.findall(r'/api/[a-zA-Z0-9_/\-]+', jr.text))
+            for m in re.finditer(r'api/synergy/player/[a-z\-]+', jr.text):
+                ctx.append(jr.text[max(0, m.start()-300):m.end()+300])
+    (OUT / 'js_context.txt').write_text('\n\n=====\n'.join(ctx))
     m = re.search(r'(?:height|groesse|größe)[^0-9]{0,40}(\d{3})', pr.text, re.I); log.append(f'HEIGHT-IN-HTML {m.group(0) if m else None}')
 log.append('ENDPOINTS ' + json.dumps(sorted(eps)))
 for cand in ['person', 'player', 'season/player', 'player-profile', 'person-profile']:
@@ -55,5 +60,9 @@ for lvl in ['trial', 'production']:
     r = get(f'sr_timeline_{lvl}.json', f'https://api.sportradar.com/handball/{lvl}/v2/en/sport_events/sr:sport_event:72473056/timeline.json', headers={'x-api-key': key})
     time.sleep(1.2)
     if r is not None and r.ok: break
+for ep in ['season-info', 'statistics-season-matches']:
+    for prm in ['personId', 'playerId', 'id']:
+        get(f'player_{ep}_{prm}.json', f'{H}/api/synergy/player/{ep}?{prm}=f6ee8ec4-3955-11ef-9446-e79bf7b1fa4b&seasonId={SEASON}')
+(OUT / 'player_page.html').unlink(missing_ok=True)
 (OUT / 'log.txt').write_text('\n'.join(log))
 print('\n'.join(l[:300] for l in log))

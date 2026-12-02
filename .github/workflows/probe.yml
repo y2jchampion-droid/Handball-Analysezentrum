@@ -1,5 +1,6 @@
 name: Quellen-Test (einmalig)
 on: { workflow_dispatch: {} }
+permissions: { contents: write }
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -10,5 +11,9 @@ jobs:
       - run: pip install requests
       - run: python scripts/probe_sources.py
         env: { SPORTRADAR_KEY: '${{ secrets.SPORTRADAR_KEY }}' }
-      - uses: actions/upload-artifact@v4
-        with: { name: probe, path: probe_out }
+      - name: Rohdaten auf Branch probe-data ablegen
+        run: |
+          cd probe_out && git init -q && git checkout -q -b probe-data
+          git config user.name "hbl-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A && git commit -q -m "Rohdaten Quellen-Test"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe-data
