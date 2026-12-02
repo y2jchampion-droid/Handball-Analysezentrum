@@ -39,7 +39,7 @@ Der Sportradar-Schlüssel liegt nur als GitHub-Secret `SPORTRADAR_KEY` vor. Aktu
 | `timeline-stats.json` | Team- und Spielerkennzahlen aus der Timeline plus offizielle HBL-Quoten |
 | `half-scores.json` | Halbzeitstände |
 | `player-bios.json` | Größe und Gewicht |
-| `predictions.json` | Prognosen: feste Modellparameter vom Training, täglich neu berechnete Merkmale und Wahrscheinlichkeiten |
+| `predictions.json` | Prognosen: Modell bei jedem Lauf neu trainiert |
 | `history/*.json` | Frühere Saisons (statisch) |
 
 ### Berechnung
