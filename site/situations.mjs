@@ -7,7 +7,7 @@ class Situations extends HTMLElement {
     this.textContent='Wurfszenen werden geladen …';
     this.state={from:'55',to:'60',margin:'1',kind:'field',opponent:'',role:'shooter',duel:'',page:0};
     try {
-      pending??=fetch('/data/situations.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{pending=null;throw e});
+      pending??=fetch('data/situations.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{pending=null;throw e});
       this.data=await pending;
       if(this.isConnected)this.draw();
     } catch {this.textContent='Wurfszenen konnten nicht geladen werden.'}
@@ -60,7 +60,7 @@ customElements.define('shot-situations',Situations);
 class EventSequences extends HTMLElement {
   async connectedCallback(){
     try{
-      pending??=fetch('/data/situations.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{pending=null;throw e});
+      pending??=fetch('data/situations.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{pending=null;throw e});
       const data=await pending;
       const render=(type)=>{
         const team=this.getAttribute('team');

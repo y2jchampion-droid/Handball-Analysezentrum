@@ -106,7 +106,7 @@ class TeamRadar extends HTMLElement {
   async connectedCallback(){
     this.shadowRoot.textContent='Teamprofil wird geladen …';
     try{
-      request ??= fetch('/data/timeline-stats.json?v=hbl-115').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{request=null;throw e});
+      request ??= fetch('data/timeline-stats.json?v=hbl-115').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{request=null;throw e});
       this.data=await request;
       if(this.isConnected)this.selectClub();
     }catch{

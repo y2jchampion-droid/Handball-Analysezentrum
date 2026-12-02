@@ -2,7 +2,7 @@ import {analysisViews} from './analysis-views.mjs';
 import {goalKinds} from './assist-network.mjs?v=passkarten-2';
 
 export async function timelineStats() {
-  const response = await fetch('/data/timeline-stats.json?v=hbl-115');
+  const response = await fetch('data/timeline-stats.json?v=hbl-115');
   if (!response.ok) throw new Error('Spielverlaufsdaten sind nicht verfügbar.');
   return response.json();
 }

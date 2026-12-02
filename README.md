@@ -41,3 +41,12 @@ Beendet: `status: closed`, `home_score`, `away_score` (Unentschieden: `match_tie
 - HPI wird nicht berechnet, sondern täglich von `hpi.handball-bundesliga.de` (öffentliche JSON-Schnittstelle der HPI-Seite) abgerufen, inklusive Spielerbildern und früherer Saisons.
 - Spielerstatistiken kommen von Sportradar (je Verein eine Anfrage). Den Radar rechnet die Seite aus Prozenträngen im Vergleich zur Position.
 - Ausfälle einer Quelle lassen den letzten guten Stand stehen; der Lauf läuft weiter.
+
+## Oberfläche (Stand 2.12.2026)
+`site/` enthält die ursprüngliche HBL-Analysezentrum-Oberfläche (16 Bereiche, Radar, Prognosen, Spielberichte), für statisches Hosting angepasst:
+- Alle Pfade sind relativ; `/api/data?file=X` wird in `site/league.mjs` auf `data/X` umgeleitet, andere `/api/`-Aufrufe liefern eine Fehlermeldung.
+- Spielerbilder und Wappen liegen lokal unter `site/assets/`.
+- Der Button „Daten aktualisieren“ lädt nur die Seite neu; die Daten werden vom täglichen Lauf erneuert.
+- Die Daten in `site/data/` sind der gespiegelte Stand vom 30.11.2026 (22:31). Die tägliche Erneuerung dieser Dateien (main.json, predictions.json, round-N.json, timeline-stats.json, situations.json, assist-network.json, half-scores.json, player-bios.json, match-reports/, history/) muss noch nachgebaut werden. Quellen laut Original: opel-hbl.de/api/synergy, hpi.handball-bundesliga.de, Sportradar embed-api (fixture_detail, Wurfzonen).
+- Nur die 1. Bundesliga ist aktiv; 2. Bundesliga, EHF und Quickline sind ausgeblendet.
+- `docs/original/` enthält Screenshots der Original-Seite als Referenz, `scripts/mirror_original.py` die einmalige Spiegelung.

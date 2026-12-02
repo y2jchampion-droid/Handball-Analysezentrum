@@ -31,7 +31,7 @@ function load(season) {
       matches:current.matches.filter(m=>m.status==='CONFIRMED').map(m=>({spieltag:m.spieltag,datum_utc:m.anwurf_utc,heim_id:m.homeId,gast_id:m.awayId,heim:teams.get(m.homeId),gast:teams.get(m.awayId),heimtore:m.heimtore,gasttore:m.auswaertstore,zuschauer:m.zuschauer}))
     });
   }
-  if(!pending.has(season)) pending.set(season,fetch('/data/history/'+season.replace('/','-')+'.json?v=season-photos').then(r=>{
+  if(!pending.has(season)) pending.set(season,fetch('data/history/'+season.replace('/','-')+'.json?v=season-photos').then(r=>{
     if(!r.ok)throw Error('Saison fehlt');
     return r.json();
   }).catch(error=>{pending.delete(season);throw error;}));
@@ -197,7 +197,7 @@ class SeasonHistory extends HTMLElement {
       const seasonControl=comparison||kind==='compare'||kind==='ranks'?'':control('season','Saison',seasons.map(s=>[s,s===seasons[0]?s+' · laufend':s]),this.season);
       const queryControl=cols&&!comparison?`<form><label>Spieler oder Verein <input type="search" name="query" value="${esc(this.query)}"></label><button class="btn light">Suchen</button></form>`:'';
       const sortControl=cols?control('sort',comparison?'Zusätzliche Kennzahl':'Sortieren nach',comparison?[['','Standard'],...extra.map(([k,l])=>[k,l])]:[...defaults,...extra].map(([k,l])=>[k,l]),this.sort||(comparison?'':cols[0][0])):'';
-      this.innerHTML=`<section class="profile-section"><h2>${comparison?'Saisonverlauf':'HBL-Saisonarchiv'}</h2><div class="filters">${filters}${seasonControl}${basisControl}${sortControl}${queryControl}${comparison&&!this.embedded?'<button type="button" class="btn light" data-history-reset>Zur Saisonübersicht</button>':''}</div>${content}<p class="sub">${cols?'Quoten, HPI und Crunchtime stehen in ihrer Originaleinheit. Striche kennzeichnen fehlende Werte oder fehlende Bezugsgrößen.':''}</p>${!comparison&&kind!=='compare'&&kind!=='ranks'&&this.season!==seasons[0]?'<a download href="/data/history/'+this.season.replace('/','-')+'.json">Saisondaten als JSON laden</a>':''}</section>`;
+      this.innerHTML=`<section class="profile-section"><h2>${comparison?'Saisonverlauf':'HBL-Saisonarchiv'}</h2><div class="filters">${filters}${seasonControl}${basisControl}${sortControl}${queryControl}${comparison&&!this.embedded?'<button type="button" class="btn light" data-history-reset>Zur Saisonübersicht</button>':''}</div>${content}<p class="sub">${cols?'Quoten, HPI und Crunchtime stehen in ihrer Originaleinheit. Striche kennzeichnen fehlende Werte oder fehlende Bezugsgrößen.':''}</p>${!comparison&&kind!=='compare'&&kind!=='ranks'&&this.season!==seasons[0]?'<a download href="data/history/'+this.season.replace('/','-')+'.json">Saisondaten als JSON laden</a>':''}</section>`;
     } catch {
       if(request===this.request)this.textContent='Die Saisondaten konnten nicht geladen werden.';
     }

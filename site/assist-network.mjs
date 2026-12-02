@@ -13,7 +13,7 @@ class AssistNetwork extends HTMLElement{
  async connectedCallback(){
   this.textContent='Vorlagen werden geladen …';
   try{
-   dataset??=fetch('/data/assist-network.json?v=hbl-115').then(r=>{if(!r.ok)throw Error();return r.json()}).then(applyNetworkRoles).catch(e=>{dataset=null;throw e});
+   dataset??=fetch('data/assist-network.json?v=hbl-115').then(r=>{if(!r.ok)throw Error();return r.json()}).then(applyNetworkRoles).catch(e=>{dataset=null;throw e});
    this.d=await dataset;
    if(!this.isConnected)return;
    const d=this.d;

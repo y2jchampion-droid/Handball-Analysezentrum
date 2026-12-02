@@ -1,7 +1,7 @@
 import {matchTeamScores} from './match-team-score.mjs?v=hbl-115';
 import {viewSwitch,bindViewSwitch} from './analysis-views.mjs';
 // Match detail is fetched per game so the season menu stays small.
-const base = '/data/match-reports/';
+const base = 'data/match-reports/';
 const sample = 'sr:sport_event:72473280';
 const number = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
 const dateLabel = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' });

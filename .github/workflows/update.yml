@@ -35,7 +35,7 @@ jobs:
           git diff --staged --quiet || (git commit -m "Daten aktualisiert" && git pull --rebase -q && git push)
       - name: Seite bauen
         run: |
-          mkdir _site && cp site/index.html _site/ && mkdir _site/data
+          mkdir _site && cp -r site/. _site/ && mkdir -p _site/data
           cp data/*.json _site/data/ 2>/dev/null || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

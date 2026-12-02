@@ -1,10 +1,10 @@
 import {clubStyle} from './club-colors.mjs';
 import {renderMobileNavigation} from './mobile-navigation.mjs';
-import {buildVolatility} from '/volatility.mjs?v=20261120';
-import {createPerformanceScores,conditionValue,matchesConditions,validateConditions,SCORE_VERSION} from '/ehf-score.mjs?v=20261115-score';
-import {leagueFetch,LEAGUE_NAME} from '/league.mjs';
-import {installUpdateUI,updateTimestamps} from '/update-client.js?v=20261120-incremental';
-import {metricGroups,allMetrics,statValue,percentile,tier,standings,predict} from '/ehf-core.mjs?v=20261120-volatility';
+import {buildVolatility} from './volatility.mjs?v=20261120';
+import {createPerformanceScores,conditionValue,matchesConditions,validateConditions,SCORE_VERSION} from './ehf-score.mjs?v=20261115-score';
+import {leagueFetch,LEAGUE_NAME} from './league.mjs';
+import {installUpdateUI,updateTimestamps} from './update-client.js?v=20261120-incremental';
+import {metricGroups,allMetrics,statValue,percentile,tier,standings,predict} from './ehf-core.mjs?v=20261120-volatility';
 const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=v=>v==null?'–':new Intl.NumberFormat('de-DE',{maximumFractionDigits:2}).format(v),date=v=>v?new Date(v).toLocaleString('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'Termin offen';
 const names={'Back':'Rückraum (unspezifisch)','Wing':'Außen (unspezifisch)','Field Player':'Feldspieler (unspezifisch)','Goalkeeper':'Tor','Left Wing':'Linksaußen','Right Wing':'Rechtsaußen','Left Back':'Rückraum links','Right Back':'Rückraum rechts','Centre Back':'Rückraum Mitte','Center Back':'Rückraum Mitte','Line Player':'Kreis'};
 const nav=[['overview','Überblick'],['matches','Spielplan & Ergebnisse'],['standings','Gruppentabellen'],['teams','Teams'],['players','Feldspieler'],['keepers','Torhüter'],['compare','Spielervergleich'],['predictions','Prognosen'],['quality','Daten & Quellen']];

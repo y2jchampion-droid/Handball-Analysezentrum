@@ -11,11 +11,11 @@ const table = (headers, rows) => '<div class="card"><div class="table-scroll"><t
 let reports;
 const htmlCell = html => ({html});
 function teamCell(team) {
-  return htmlCell(`<a href="#team/${team.id}"><img width="28" height="28" style="object-fit:contain;vertical-align:middle" alt="" src="/assets/qhl/team-${team.id}.webp"> ${esc(team.name)}</a>`);
+  return htmlCell(`<a href="#team/${team.id}"><img width="28" height="28" style="object-fit:contain;vertical-align:middle" alt="" src="assets/qhl/team-${team.id}.webp"> ${esc(team.name)}</a>`);
 }
 function playerCell(key) {
   const p=reports.players[key];
-  const photo=p.photo ? `<img loading="lazy" width="32" height="40" style="object-fit:contain;vertical-align:middle" src="/assets/qhl/p-${key}.webp" alt=""> ` : '';
+  const photo=p.photo ? `<img loading="lazy" width="32" height="40" style="object-fit:contain;vertical-align:middle" src="assets/qhl/p-${key}.webp" alt=""> ` : '';
   return htmlCell(`<a href="#player/${key}">${photo}${esc(p.name)}</a>`);
 }
 const ratio=(a,b)=>b ? (100*a/b).toLocaleString('de-DE',{maximumFractionDigits:1})+' %' : '–';
@@ -48,7 +48,7 @@ function profile(key,games) {
     const row=reports.matches[g.id]?.lines.find(r=>r.key===key);
     return row?[{g,row}]:[];
   });
-  const portrait=p.photo?`<img width="120" height="150" alt="${esc(p.name)}" src="/assets/qhl/p-${key}.webp">`:'';
+  const portrait=p.photo?`<img width="120" height="150" alt="${esc(p.name)}" src="assets/qhl/p-${key}.webp">`:'';
   return portrait+statTable(totals(history.map(x=>x.row)),p.keeper)+
     '<h2>Spielverlauf der Saison</h2>'+table(['Datum','Begegnung','Tore / Würfe',...(p.keeper?['Paraden / Würfe']:[]),'TF','2 Min.'],history.reverse().map(({g,row:r})=>
     [date.format(new Date(g.date)),htmlCell(`<a href="#match/${esc(g.id)}">${esc(g.home)} – ${esc(g.away)}</a>`),r.goals+'/'+r.shots,...(p.keeper?[r.saves+'/'+r.faced]:[]),r.errors,r.penalties]));
@@ -85,10 +85,10 @@ export async function startQHL() {
   $('#refresh-data').hidden=true;
   $('footer').textContent='Spielplan: Sportradar · Spielerstatistiken und Bilder: Schweizerischer Handball-Verband';
   try {
-    const response=await fetch('/data/qhl/season.json');
+    const response=await fetch('data/qhl/season.json');
     if (!response.ok) throw Error();
     const data=await response.json(), games=data.games.sort((a,b)=>a.date.localeCompare(b.date));
-    const responseStats=await fetch('/data/qhl/players.json');
+    const responseStats=await fetch('data/qhl/players.json');
     if (!responseStats.ok) throw Error();
     reports=await responseStats.json();
     const lines=Object.values(reports.matches).flatMap(m=>m.lines);

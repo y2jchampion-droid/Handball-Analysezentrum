@@ -57,7 +57,7 @@ const requests=new Map();
 function report(id){
   if(!requests.has(id))requests.set(id,(async()=>{
     try {
-      const local=await json('/data/history-matches/'+id+'.json');
+      const local=await json('data/history-matches/'+id+'.json');
       if(local.id===id)return local;
     } catch {}
     const raw=(await json(endpoint+'?fixtureId='+id)).data;

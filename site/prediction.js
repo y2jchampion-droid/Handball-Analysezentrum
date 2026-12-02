@@ -1,5 +1,5 @@
 import {buildVolatility,fixtureVolatility} from './volatility.mjs?v=20261120';
-import {LEAGUE,LEAGUE_NAME,apiUrl,leagueFetch} from '/league.mjs';
+import {LEAGUE,LEAGUE_NAME,apiUrl,leagueFetch} from './league.mjs';
 import {simulate,interval,scenarioShift,starShift,markets,wilson} from './prediction-engine.mjs?v=20261120-volatility';
 export function createPredictionUI(ctx){
  const {D,TM,teamCrest,esc,fmt,icon,date,tlink,plink,toast,rerender}=ctx;
