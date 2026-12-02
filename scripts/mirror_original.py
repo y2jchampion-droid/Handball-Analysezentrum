@@ -22,6 +22,8 @@ def get(url, **kw):
 
 def save(rel, content):
     rel = rel.lstrip("/")
+    if not rel or rel.endswith("/"):
+        return False
     dest = SITE / rel; dest.parent.mkdir(parents=True, exist_ok=True)
     h = hashlib.md5(content).hexdigest()
     if rel in saved and saved[rel] != h:
