@@ -40,3 +40,14 @@ footer nav{display:flex;gap:16px}footer a{color:var(--accent);text-decoration:no
 @media print{#sidebar,.topbar,#quick-nav,footer{display:none}#shell{margin:0}}
 .standings-mini table{table-layout:auto}.standings-mini th:first-child,.standings-mini td:first-child{width:44px;color:var(--muted)}.standings-mini td:nth-child(2){width:100%}.standings-mini .num{white-space:nowrap;width:1%}
 @media(max-width:820px){.standings-mini th:nth-child(4),.standings-mini td:nth-child(4){display:none}.standings-mini .team-crest{width:24px;height:24px}.standings-mini th{font-size:10px}}
+/* Vorlagenkarte */
+.assist-pane svg{width:100%;height:auto;max-width:760px;display:block;margin:6px auto}
+.assist-pane svg .assist-link{cursor:pointer;transition:opacity .15s}
+.assist-pane svg:hover .assist-link{opacity:.25}.assist-pane svg .assist-link:hover{opacity:1!important}
+.assist-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:8px 0 4px;font-size:12px;color:var(--muted)}
+.assist-legend span{display:inline-flex;align-items:center;gap:6px}.assist-legend b{color:var(--ink);font-weight:600}
+.assist-legend i,.assist-dot{display:inline-block;width:18px;height:6px;border-radius:3px}
+.assist-dot{width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.assist-pane li small{color:var(--muted);margin-left:4px}
+.assist-meta{font-size:12px;line-height:1.6;color:var(--muted)}
+[data-theme="dark"] .assist-legend b{color:#e6efec}

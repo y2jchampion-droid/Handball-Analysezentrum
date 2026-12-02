@@ -1,10 +1,14 @@
 import {applyNetworkRoles} from './role-overrides.mjs';
+import {TIERS} from './benchmarks.mjs';
 let dataset;
 export const goalKinds={wing:'Außen',fast:'Gegenstoß',pivot:'Kreis (Pivot)',nine:'9 Meter',six:'6 Meter',breakthrough:'Durchbruch',seven:'Siebenmeter',free:'Direkter Freiwurf',back:'Eigene Hälfte',unknown:'Unbekannt'};
-const arrowWidth=count=>0.48 + 0.56*Math.min(16,count-1) + 1.2*Math.log1p(Math.max(0,count-17));
-const point={LW:[30,44],RW:[330,44],P:[180,82],LB:[56,150],CB:[180,183],RB:[304,150],G:[180,246],unknown:[55,246]};
+const arrowWidth=count=>1.1 + 0.62*Math.min(14,count-1) + 1.1*Math.log1p(Math.max(0,count-15));
+// Perzentilrang wie bei Spieler- und Teamwertung: 100*(kleiner + 0,5*gleich)/n
+const pct=(sorted,v)=>{let lo=0,eq=0;for(const x of sorted){if(x<v)lo++;else if(x===v)eq++;}return sorted.length?100*(lo+.5*eq)/sorted.length:50};
+const tierOf=p=>TIERS.find(t=>p>=t.min)||TIERS[TIERS.length-1];
+const point={LW:[36,100],RW:[324,100],P:[180,108],LB:[50,168],CB:[180,204],RB:[310,168],G:[180,252],unknown:[55,252]};
 const labels={LW:'LA',RW:'RA',P:'Kreis',LB:'RL',CB:'RM',RB:'RR',G:'TW',unknown:'Offen'};
-const zone={wing_left:[25,35],wing_right:[335,35],six_meter_left:[97,65],six_meter_centre:[180,80],six_meter_right:[263,65],nine_meter_left:[65,147],nine_meter_centre:[180,165],nine_meter_right:[295,147],back_court:[130,226],unknown:[50,230]};
+const zone={wing_left:[36,30],wing_right:[324,30],six_meter_left:[100,56],six_meter_centre:[180,62],six_meter_right:[260,56],nine_meter_left:[96,132],nine_meter_centre:[180,150],nine_meter_right:[264,132],back_court:[110,236],unknown:[290,236]};
 const zoneName={wing_left:'Außen links',wing_right:'Außen rechts',six_meter_left:'6 m links',six_meter_centre:'6 m Mitte',six_meter_right:'6 m rechts',nine_meter_left:'9 m links',nine_meter_centre:'9 m Mitte',nine_meter_right:'9 m rechts',back_court:'Eigene Hälfte',unknown:'Unbekannt'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const name=s=>s?.split(', ').reverse().join(' ')||'Unbekannt';
@@ -37,7 +41,13 @@ class AssistNetwork extends HTMLElement{
    const k=a+'|'+b;
    if(!edges.has(k))edges.set(k,{k,a,b,events:[]});edges.get(k).events.push(g);
   }
-  const list=[...edges.values()].sort((a,b)=>b.events.length-a.events.length||a.k.localeCompare(b.k));
+  const all=[...edges.values()];
+  const base=this.baseline(targetZone,this.kind,!!this.game);
+  for(const e of all){e.tier=tierOf(pct(base,e.events.length));}
+  if(this.min==null)this.min=(!player&&!this.game&&all.length>30)?2:1;
+  const list=all.filter(e=>e.events.length>=this.min).sort((a,b)=>b.events.length-a.events.length||a.k.localeCompare(b.k));
+  const hidden=all.length-list.length;
+  const ranges=TIERS.map(t=>{const vals=base.filter(v=>tierOf(pct(base,v))===t);return [t,vals.length?Math.min(...vals):null,vals.length?Math.max(...vals):null]});
   const selected=list.find(e=>e.k===this.selected);
 
   const label=id=>labels[id]||zoneName[id]||name(d.players[id]);
@@ -58,19 +68,23 @@ class AssistNetwork extends HTMLElement{
   const paths=list.map(e=>{
    const start=src(e.a),end=targetZone?(zone[e.b]||zone.unknown):src(e.b);
    const [x,y]=start,[u,v]=end;
-   if(targetZone)nodes.set(end.join(),[end,zoneName[e.b]||e.b]);
+   if(targetZone)nodes.set(end.join(),[end,zoneName[e.b]||e.b,1]);
    const dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
    const group=lanes.get(start.join()+':'+end.join());
    const fraction=(group.indexOf(e)+1)/(group.length+1);
    const bend=group.length===1?13:4+68*fraction;
    const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
-   let path;
-   if(len){const nx=dx/len,ny=dy/len;path=`M${x+nx*12},${y+ny*12} Q${clamp((x+u)/2-ny*bend,8,352)},${clamp((y+v)/2+nx*bend,17,260)} ${u-nx*15},${v-ny*15}`;}
+   let path,hx,hy,ex,ey;const w=arrowWidth(e.events.length),head=Math.min(15,Math.max(7,w*2)),c=e.tier.color;
+   if(len){const nx=dx/len,ny=dy/len,sx=x+nx*13,sy=y+ny*13;ex=u-nx*14;ey=v-ny*14;const cx=clamp((x+u)/2-ny*bend,8,352),cy=clamp((y+v)/2+nx*bend,17,260);
+    const tx=ex-cx,ty=ey-cy,tl=Math.hypot(tx,ty)||1;hx=tx/tl;hy=ty/tl;const bx=ex-hx*head*.8,by=ey-hy*head*.8;
+    path=`M${sx},${sy} Q${cx},${cy} ${bx},${by}`;e.start=[sx,sy];}
    else {
-    const span=15+26*fraction, h=22+24*fraction;
-    path=`M${x-9},${y-5} Q${clamp(x-span,5,355)},${Math.max(17,y-h)} ${x},${Math.max(16,y-h)} T${x+9},${y-5}`;
+    const span=15+26*fraction, h=22+24*fraction;ex=x+9;ey=y-5;hx=.45;hy=.89;
+    path=`M${x-9},${y-5} Q${clamp(x-span,5,355)},${Math.max(17,y-h)} ${x},${Math.max(16,y-h)} T${ex-hx*head*.8},${ey-hy*head*.8}`;e.start=[x-9,y-5];
    }
-   return `<path data-link="${esc(e.k)}" d="${path}" marker-end="url(#${this.marker}-${e.events.length<=2?3:e.events.length<=6?5:9})" fill="none" stroke="#227262" opacity="${selected?(selected===e?1:.15):.67}" stroke-width="${arrowWidth(e.events.length)}"><title>${esc(pair(e))} · ${e.events.length}</title></path>`;
+   const px=-hy,py=hx,tip=`${ex},${ey} ${ex-hx*head+px*head*.55},${ey-hy*head+py*head*.55} ${ex-hx*head-px*head*.55},${ey-hy*head-py*head*.55}`;
+   const op=selected?(selected===e?1:.12):.9;
+   return `<g class="assist-link" data-link="${esc(e.k)}" opacity="${op}"><title>${esc(pair(e))} · ${e.events.length} Vorlage${e.events.length===1?'':'n'} · ${e.tier.label} im Ligavergleich</title><path d="${path}" fill="none" stroke="#fff" stroke-width="${w+2.2}" stroke-linecap="round" opacity=".85"/><path d="${path}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><circle cx="${e.start[0]}" cy="${e.start[1]}" r="${Math.max(2.6,w*.75)}" fill="#fff" stroke="${c}" stroke-width="1.6"/><polygon points="${tip}" fill="${c}" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/></g>`;
   });
   const ids=[...new Set(linked.flatMap(g=>[g.assist,g.scorer]))].sort((a,b)=>name(d.players[a]).localeCompare(name(d.players[b]),'de'));
   this.innerHTML=`<section class="assist-pane"><div class="assist-controls">${selectable?field('team','Verein',options(Object.entries(teams).sort((a,b)=>a[1].localeCompare(b[1])),team)):''}
@@ -78,16 +92,24 @@ class AssistNetwork extends HTMLElement{
   ${!this.hasAttribute('player')?field('player','Spieler',option('','Gesamter Verein',player)+options(ids.map(id=>[id,name(d.players[id])]),player)):''}
   ${player?field('direction','Vorlagen',options([['out','Gegeben'],['in','Erhalten']],this.direction)):''}
   ${field('mode','Ansicht',options([['zones','Spieler → Abschlusszone'],['players','Spieler → Spieler']],this.mode))}
+  ${field('min','Mindestens',options([['1','Alle Verbindungen'],['2','ab 2 Vorlagen'],['3','ab 3 Vorlagen'],['5','ab 5 Vorlagen']],String(this.min??1)))}
   ${field('kind','Trefferart',option('','Alle Trefferarten',this.kind)+options(Object.entries(goalKinds),this.kind))}</div>
-  <p><strong>${events.length} Vorlagen</strong> · ${esc(teams[team])} · Daten bis 21.11.2026</p>
-  <svg viewBox="0 0 360 270" role="img" aria-label="Vorlagen auf dem schematischen Handballfeld"><defs> ${[3,5,9].map(size=>`<marker id="${this.marker}-${size}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#227262"/></marker>`).join('')}</defs>
-  <rect x="1" y="12" width="358" height="256" rx="6" fill="#edf5ef" stroke="#acc2b7"/><path d="M152 12V4H208V12 M21 12Q40 129 180 129T339 12" fill="none" stroke="#99b8a8"/>${paths.filter((_,i)=>list[i]!==selected).join('')}${selected?paths[list.indexOf(selected)]:''}
-  ${[...nodes.values()].map(([[x,y],s])=>`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" stroke="#edf5ef" stroke-width="4" paint-order="stroke" fill="#173e36">${esc(s)}</text>`).join('')}</svg>
-  <p class="assist-meta">Pfeilstärke nach Vorlagenzahl. Die Startpunkte zeigen schematische Kaderpositionen. Der tatsächliche Passort fehlt im Export. ${list.length} Verbindungen im Feld.${selected?' Gewählte Verbindung hervorgehoben.':''}</p>
+  <p><strong>${events.length} Vorlagen</strong> · ${esc(teams[team])} · Daten bis ${esc(this.until())}</p>
+  <svg viewBox="0 0 360 270" role="img" aria-label="Vorlagen auf dem schematischen Handballfeld">
+  <rect x="1" y="12" width="358" height="256" rx="6" fill="#edf5ef" stroke="#acc2b7"/><path d="M152 12V4H208V12 M21 12Q40 129 180 129T339 12" fill="none" stroke="#99b8a8"/>${list.map((e,i)=>[e,paths[i]]).filter(([e])=>e!==selected).reverse().map(([,p])=>p).join('')}${selected?paths[list.indexOf(selected)]:''}
+  ${[...nodes.values()].map(([[x,y],s,z])=>{const w=Math.max(26,s.length*6.4+12);return `<g class="assist-node" pointer-events="none"><rect x="${x-w/2}" y="${y-9}" width="${w}" height="18" rx="${z?4:9}" fill="${z?'#e9f2ff':'#ffffff'}" fill-opacity=".95" stroke="${z?'#7d9cc8':'#9fb9ad'}" ${z?'stroke-dasharray="3 2"':''}/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="600" fill="#173e36">${esc(s)}</text></g>`}).join('')}</svg>
+  <div class="assist-legend" aria-label="Farblegende">${ranges.filter(([,lo])=>lo!=null).map(([t,lo,hi])=>`<span><i style="background:${t.color}"></i><b>${t.label}</b>${lo==null?'':` ${lo===hi?lo:lo+'–'+hi}`}</span>`).join('')}</div>
+  <p class="assist-meta"><b>So liest du die Karte:</b> ○ Kreis = Vorlagengeber (rundes Feld), ▶ Spitze = ${targetZone?'Abschlusszone (eckiges, gestricheltes Feld)':'Torschütze'}. Dicke = Anzahl Vorlagen. Farbe = Häufigkeit im Vergleich mit allen ${base.length} Verbindungen der Liga${this.game?' in einzelnen Spielen':''}${this.kind?' dieser Trefferart':''}, gleiche Stufen wie in der Spieler- und Teamwertung. Startpunkte sind schematische Kaderpositionen; der echte Passort fehlt in den Daten. ${list.length} Verbindungen sichtbar${hidden?`, ${hidden} seltene ausgeblendet`:''}.${selected?' Gewählte Verbindung hervorgehoben.':''}</p>
   ${field('selected','Verbindung und Spielszenen',option('','Alle Verbindungen',selected?.k||'')+options(list.map(e=>[e.k,pair(e)+' · '+e.events.length]),selected?.k))}
-  ${selected?`<ol>${selected.events.slice().sort((a,b)=>d.game_coverage[a.game].date.localeCompare(d.game_coverage[b.game].date)).map(g=>{const m=d.game_coverage[g.game];return `<li>${m.date} · ${esc(teams[m.home===team?m.away:m.home])} · ${esc(g.clock||'–')} · ${esc(name(d.players[g.assist]))} → ${esc(name(d.players[g.scorer]))} · ${esc(zoneName[g.zone]||g.zone)}</li>`}).join('')}</ol>`:`<details><summary>Alle ${list.length} Verbindungen</summary><ol>${list.map(e=>`<li><button type="button" data-edge="${esc(e.k)}">${esc(pair(e))} · ${e.events.length}</button></li>`).join('')}</ol></details>`}</section>`;
-  this.querySelectorAll('select').forEach(s=>s.onchange=()=>{const key=s.dataset.field;this[key]=s.value;if(key!=='selected')this.selected=null;if(key==='team'){this.player='';this.game=''}if(key==='game'&&!this.hasAttribute('player'))this.player='';this.draw()});
+  ${selected?`<ol>${selected.events.slice().sort((a,b)=>d.game_coverage[a.game].date.localeCompare(d.game_coverage[b.game].date)).map(g=>{const m=d.game_coverage[g.game];return `<li>${m.date} · ${esc(teams[m.home===team?m.away:m.home])} · ${esc(g.clock||'–')} · ${esc(name(d.players[g.assist]))} → ${esc(name(d.players[g.scorer]))} · ${esc(zoneName[g.zone]||g.zone)}</li>`}).join('')}</ol>`:`<details><summary>Alle ${list.length} Verbindungen</summary><ol>${list.map(e=>`<li><button type="button" data-edge="${esc(e.k)}"><i class="assist-dot" style="background:${e.tier.color}"></i>${esc(pair(e))} · ${e.events.length} <small>${e.tier.label}</small></button></li>`).join('')}</ol></details>`}</section>`;
+  this.querySelectorAll('select').forEach(s=>s.onchange=()=>{const key=s.dataset.field;this[key]=key==='min'?+s.value:s.value;if(key!=='selected')this.selected=null;if(key==='team'){this.player='';this.game='';this.min=null}if(key==='game'&&!this.hasAttribute('player'))this.player='';this.draw()});
   this.querySelectorAll('[data-edge], [data-link]').forEach(b=>b.onclick=()=>{this.selected=b.dataset.edge||b.dataset.link;this.draw()});
+ }
+ until(){const ds=Object.values(this.d.game_coverage).map(m=>m.date).sort();return (ds.at(-1)||'').split('-').reverse().join('.')}
+ baseline(zones,kind,perGame){
+  const key=[zones,kind,perGame].join('|');this.cache??={};if(this.cache[key])return this.cache[key];
+  const m=new Map;for(const g of this.d.goals){if(!g.assist||!g.scorer)continue;if(kind&&(g.kind||'unknown')!==kind)continue;const k=(perGame?g.game+'|':'')+g.team+'|'+g.assist+'|'+(zones?g.zone:g.scorer);m.set(k,(m.get(k)||0)+1)}
+  return this.cache[key]=[...m.values()].sort((a,b)=>a-b);
  }
  constructor(){super();this.marker='assist-'+(++AssistNetwork.sequence)}
 }
