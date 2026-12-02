@@ -1,0 +1,52 @@
+[
+ {
+  "id": "sr:sport_event:72473436",
+  "spieltag": 1,
+  "date": "2027-03-04",
+  "home": "THW Kiel",
+  "away": "SC Magdeburg",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473440",
+  "spieltag": 1,
+  "date": "2027-03-04",
+  "home": "Rhein-Neckar Lowen",
+  "away": "HSG Wetzlar",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473442",
+  "spieltag": 1,
+  "date": "2027-03-04",
+  "home": "HC Hamburg",
+  "away": "HBW Balingen-Weilstetten",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473446",
+  "spieltag": 1,
+  "date": "2027-03-04",
+  "home": "HC Erlangen",
+  "away": "SG BBM Bietigheim",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ },
+ {
+  "id": "sr:sport_event:72473448",
+  "spieltag": 1,
+  "date": "2027-03-04",
+  "home": "ThSV Eisenach",
+  "away": "SG Flensburg-Handewitt",
+  "home_goals": null,
+  "away_goals": null,
+  "status": "not_started"
+ }
+]
