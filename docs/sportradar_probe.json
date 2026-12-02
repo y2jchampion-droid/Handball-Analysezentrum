@@ -1,0 +1,557 @@
+{
+ "level": "trial",
+ "competitors_status": 200,
+ "competitors": {
+  "generated_at": "2026-12-02T18:31:44+00:00",
+  "season_competitors": [
+   {
+    "id": "sr:competitor:3980",
+    "name": "THW Kiel",
+    "short_name": "Kiel",
+    "long_name": "THW Kiel",
+    "abbreviation": "THW"
+   },
+   {
+    "id": "sr:competitor:3981",
+    "name": "ThSV Eisenach",
+    "short_name": "Eisenach",
+    "long_name": "ThSV Eisenach",
+    "abbreviation": "EIS"
+   },
+   {
+    "id": "sr:competitor:3982",
+    "name": "SC Magdeburg",
+    "short_name": "Magdeburg",
+    "long_name": "SC Magdeburg",
+    "abbreviation": "SCM"
+   },
+   {
+    "id": "sr:competitor:3984",
+    "name": "HSG Wetzlar",
+    "short_name": "Wetzlar",
+    "long_name": "HSG Wetzlar",
+    "abbreviation": "WET"
+   },
+   {
+    "id": "sr:competitor:3993",
+    "name": "SG Flensburg-Handewitt",
+    "short_name": "Flensburg-Handewitt",
+    "long_name": "SG Flensburg-Handewitt",
+    "abbreviation": "SGF"
+   },
+   {
+    "id": "sr:competitor:3994",
+    "name": "VfL Gummersbach",
+    "short_name": "Gummersbach",
+    "long_name": "VfL Gummersbach",
+    "abbreviation": "GUM"
+   },
+   {
+    "id": "sr:competitor:3995",
+    "name": "FRISCH AUF! Goppingen",
+    "short_name": "Goppingen",
+    "long_name": "FRISCH AUF! Goppingen",
+    "abbreviation": "FAG"
+   },
+   {
+    "id": "sr:competitor:3996",
+    "name": "TBV Lemgo Lippe",
+    "short_name": "Lemgo Lippe",
+    "long_name": "TBV Lemgo Lippe",
+    "abbreviation": "TBV"
+   },
+   {
+    "id": "sr:competitor:3997",
+    "name": "HC Hamburg",
+    "short_name": "HCH",
+    "long_name": "HC Hamburg",
+    "abbreviation": "HCH"
+   },
+   {
+    "id": "sr:competitor:4004",
+    "name": "Rhein-Neckar Lowen",
+    "short_name": "RN Lowen",
+    "long_name": "Rhein-Neckar Lowen",
+    "abbreviation": "RNL"
+   },
+   {
+    "id": "sr:competitor:4007",
+    "name": "MT Melsungen",
+    "short_name": "Melsungen",
+    "long_name": "MT Melsungen",
+    "abbreviation": "MTM"
+   },
+   {
+    "id": "sr:competitor:5447",
+    "name": "TSV Hannover-Burgdorf",
+    "short_name": "Hannover-Burgdorf",
+    "long_name": "TSV Hannover-Burgdorf",
+    "abbreviation": "HAN"
+   },
+   {
+    "id": "sr:competitor:5453",
+    "name": "Fuchse Berlin",
+    "short_name": "Fuchse Berlin",
+    "long_name": "Fuchse Berlin",
+    "abbreviation": "BER"
+   },
+   {
+    "id": "sr:competitor:5462",
+    "name": "SG BBM Bietigheim",
+    "short_name": "BBM Bietigheim",
+    "long_name": "SG BBM Bietigheim",
+    "abbreviation": "SGB"
+   },
+   {
+    "id": "sr:competitor:5463",
+    "name": "HBW Balingen-Weilstetten",
+    "short_name": "Balingen-Weilstetten",
+    "long_name": "HBW Balingen-Weilstetten",
+    "abbreviation": "HBW"
+   },
+   {
+    "id": "sr:competitor:6268",
+    "name": "Bergischer HC",
+    "short_name": "Bergischer HC",
+    "long_name": "Bergischer HC",
+    "abbreviation": "BHC"
+   },
+   {
+    "id": "sr:competitor:6272",
+    "name": "TVB Stuttgart",
+    "short_name": "Stuttgart",
+    "long_name": "TVB Stuttgart",
+    "abbreviation": "TVB"
+   },
+   {
+    "id": "sr:competitor:6288",
+    "name": "HC Erlangen",
+    "short_name": "Erlangen",
+    "long_name": "HC Erlangen",
+    "abbreviation": "HCE"
+   }
+  ]
+ },
+ "first_competitor": "sr:competitor:3980",
+ "statistics_status": 200,
+ "statistics": {
+  "generated_at": "2026-12-02T18:36:17+00:00",
+  "season": {
+   "id": "sr:season:143352",
+   "name": "Bundesliga 26/27",
+   "start_date": "2026-08-26",
+   "end_date": "2027-06-06",
+   "year": "26/27",
+   "competition_id": "sr:competition:149",
+   "sport": {
+    "id": "sr:sport:6",
+    "name": "Handball"
+   }
+  },
+  "competitor": {
+   "id": "sr:competitor:3980",
+   "name": "THW Kiel",
+   "country": "Germany",
+   "country_code": "DEU",
+   "abbreviation": "THW",
+   "gender": "male"
+  },
+  "statistics": {
+   "blocks": 21,
+   "field_goals": 416,
+   "goals_conceded": 412,
+   "goals_scored": 468,
+   "red_cards": 1,
+   "saves": 190,
+   "seven_m_goals": 52,
+   "steals": 36,
+   "suspensions": 36,
+   "yellow_cards": 4,
+   "players": [
+    {
+     "id": "sr:player:124630",
+     "name": "Duvnjak, Domagoj",
+     "statistics": {
+      "assists": 2,
+      "blocks": 0,
+      "field_goals": 7,
+      "games_played": 15,
+      "goals_conceded": 0,
+      "goals_scored": 7,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 2,
+      "suspensions": 1,
+      "technical_fouls": 0,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:125213",
+     "name": "Wolff, Andreas",
+     "statistics": {
+      "assists": 1,
+      "blocks": 0,
+      "field_goals": 2,
+      "games_played": 15,
+      "goals_conceded": 249,
+      "goals_scored": 2,
+      "red_cards": 0,
+      "saves": 124,
+      "seven_m_goals": 0,
+      "steals": 0,
+      "suspensions": 0,
+      "technical_fouls": 0,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:176857",
+     "name": "Pekeler, Hendrik",
+     "statistics": {
+      "assists": 5,
+      "blocks": 5,
+      "field_goals": 16,
+      "games_played": 14,
+      "goals_conceded": 0,
+      "goals_scored": 16,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 2,
+      "suspensions": 4,
+      "technical_fouls": 2,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:345575",
+     "name": "Dahmke, Rune",
+     "statistics": {
+      "assists": 3,
+      "blocks": 1,
+      "field_goals": 21,
+      "games_played": 12,
+      "goals_conceded": 0,
+      "goals_scored": 21,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 1,
+      "suspensions": 0,
+      "technical_fouls": 1,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:604492",
+     "name": "Reinkind, Harald",
+     "statistics": {
+      "assists": 12,
+      "blocks": 0,
+      "field_goals": 38,
+      "games_played": 15,
+      "goals_conceded": 0,
+      "goals_scored": 38,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 1,
+      "suspensions": 4,
+      "technical_fouls": 4,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:918114",
+     "name": "Zerbe, Lukas",
+     "statistics": {
+      "assists": 2,
+      "blocks": 0,
+      "field_goals": 31,
+      "games_played": 15,
+      "goals_conceded": 0,
+      "goals_scored": 71,
+      "red_cards": 1,
+      "saves": 0,
+      "seven_m_goals": 40,
+      "steals": 4,
+      "suspensions": 4,
+      "technical_fouls": 1,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:1262014",
+     "name": "Buchner, Vincent",
+     "statistics": {
+      "assists": 1,
+      "blocks": 0,
+      "field_goals": 24,
+      "games_played": 12,
+      "goals_conceded": 0,
+      "goals_scored": 24,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 6,
+      "suspensions": 1,
+      "technical_fouls": 0,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:1290972",
+     "name": "Makuc, Domen",
+     "statistics": {
+      "assists": 32,
+      "blocks": 1,
+      "field_goals": 72,
+      "games_played": 15,
+      "goals_conceded": 0,
+      "goals_scored": 78,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 6,
+      "steals": 6,
+      "suspensions": 3,
+      "technical_fouls": 15,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:1293830",
+     "name": "Perez de Vargas, Gonzalo",
+     "statistics": {
+      "assists": 2,
+      "blocks": 0,
+      "field_goals": 1,
+      "games_played": 15,
+      "goals_conceded": 162,
+      "goals_scored": 1,
+      "red_cards": 0,
+      "saves": 63,
+      "seven_m_goals": 0,
+      "steals": 1,
+      "suspensions": 0,
+      "technical_fouls": 0,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:1554855",
+     "name": "Koster, Julian",
+     "statistics": {
+      "assists": 20,
+      "blocks": 13,
+      "field_goals": 47,
+      "games_played": 14,
+      "goals_conceded": 0,
+      "goals_scored": 47,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 5,
+      "suspensions": 7,
+      "technical_fouls": 3,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:1560210",
+     "name": "Johansson, Eric",
+     "statistics": {
+      "assists": 30,
+      "blocks": 1,
+      "field_goals": 48,
+      "games_played": 13,
+      "goals_conceded": 0,
+      "goals_scored": 51,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 3,
+      "steals": 2,
+      "suspensions": 2,
+      "technical_fouls": 3,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:1560410",
+     "name": "Nacinovic, Veron",
+     "statistics": {
+      "assists": 0,
+      "blocks": 4,
+      "field_goals": 24,
+      "games_played": 15,
+      "goals_conceded": 0,
+      "goals_scored": 24,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 1,
+      "suspensions": 7,
+      "technical_fouls": 1,
+      "yellow_cards": 2
+     }
+    },
+    {
+     "id": "sr:player:1875608",
+     "name": "Madsen, Emil Wernsdorf",
+     "statistics": {
+      "assists": 13,
+      "blocks": 0,
+      "field_goals": 27,
+      "games_played": 10,
+      "goals_conceded": 0,
+      "goals_scored": 30,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 3,
+      "steals": 0,
+      "suspensions": 2,
+      "technical_fouls": 2,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:1890154",
+     "name": "Ellefsen a Skipagotu, Elias",
+     "statistics": {
+      "assists": 13,
+      "blocks": 0,
+      "field_goals": 27,
+      "games_played": 14,
+      "goals_conceded": 0,
+      "goals_scored": 27,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 0,
+      "suspensions": 1,
+      "technical_fouls": 10,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:2091597",
+     "name": "Laube, Lukas",
+     "statistics": {
+      "assists": 0,
+      "blocks": 0,
+      "field_goals": 8,
+      "games_played": 10,
+      "goals_conceded": 0,
+      "goals_scored": 8,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 0,
+      "suspensions": 0,
+      "technical_fouls": 2,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:2372869",
+     "name": "Faust, Jarnes",
+     "statistics": {
+      "assists": 0,
+      "blocks": 0,
+      "field_goals": 8,
+      "games_played": 14,
+      "goals_conceded": 0,
+      "goals_scored": 8,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 1,
+      "suspensions": 0,
+      "technical_fouls": 0,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:2747935",
+     "name": "Szilagyi, Ben",
+     "statistics": {
+      "assists": 0,
+      "blocks": 0,
+      "field_goals": 4,
+      "games_played": 5,
+      "goals_conceded": 0,
+      "goals_scored": 4,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 0,
+      "suspensions": 0,
+      "technical_fouls": 0,
+      "yellow_cards": 0
+     }
+    },
+    {
+     "id": "sr:player:2819273",
+     "name": "Ankermann, Rasmus",
+     "statistics": {
+      "assists": 3,
+      "blocks": 1,
+      "field_goals": 11,
+      "games_played": 15,
+      "goals_conceded": 0,
+      "goals_scored": 11,
+      "red_cards": 0,
+      "saves": 0,
+      "seven_m_goals": 0,
+      "steals": 4,
+      "suspensions": 0,
+      "technical_fouls": 4,
+      "yellow_cards": 0
+     }
+    }
+   ]
+  }
+ },
+ "players_status": 200,
+ "players": {
+  "generated_at": "2026-12-02T18:36:18+00:00",
+  "season_players": [
+   {
+    "id": "sr:player:118998",
+    "name": "Heinevetter, Silvio",
+    "first_name": "Silvio",
+    "last_name": "Heinevetter",
+    "jersey_number": 12
+   },
+   {
+    "id": "sr:player:119021",
+    "name": "Schagen, Bobby",
+    "first_name": "Bobby",
+    "last_name": "Schagen",
+    "jersey_number": 14
+   },
+   {
+    "id": "sr:player:119029",
+    "name": "Mahe, Kentin",
+    "first_name": "Kentin",
+    "last_name": "Mahe",
+    "jersey_number": 35
+   },
+   {
+    "id": "sr:player:124190",
+    "name": "Hafner, Kai",
+    "first_name": "Kai",
+    "last_name": "Hafner",
+    "jersey_number": 34
+   },
+   {
+    "id": "sr:player:124630",
+    "name": "Duvnjak, Domagoj",
+    "first_name": "Domagoj",
+    "last_name": "Duvnjak",
+    "jersey_number": 4
+   }
+  ]
+ }
+}
