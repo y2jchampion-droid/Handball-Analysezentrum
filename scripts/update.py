@@ -26,11 +26,47 @@ def fetch_matches(league_key, src):
         r = requests.get(src["url"], headers={"x-api-key": key}, timeout=30)
         r.raise_for_status()
         return parse_sportradar(r.json())
+    if t == "sportradar_season":
+        return parse_sportradar({"summaries": fetch_season_summaries(src)})
     if t == "local_csv":
         p = ROOT / src["path"]
         with p.open(encoding="utf-8") as f:
             return [normalize(r) for r in csv.DictReader(f)]
     raise ValueError(f"Unbekannter Quellentyp: {t}")
+
+def fetch_season_summaries(src):
+    """Sportradar Handball v2: GET /{access_level}/v2/{lang}/seasons/{season_id}/summaries.json
+    Paginierung: limit max. 100, start = Offset. Key aus SPORTRADAR_KEY (Header x-api-key).
+    Bei 401/403 wird einmal die andere Zugriffsstufe (trial/production) probiert."""
+    import time, requests
+    key = os.environ.get("SPORTRADAR_KEY")
+    if not key:
+        raise RuntimeError("Umgebungsvariable SPORTRADAR_KEY fehlt")
+    levels = [src.get("access_level", "trial")]
+    levels.append("production" if levels[0] == "trial" else "trial")
+    lang = src.get("language", "en")
+    for li, level in enumerate(levels):
+        base = f"https://api.sportradar.com/handball/{level}/v2/{lang}/seasons/{src['season_id']}/summaries.json"
+        out, start = [], 0
+        while True:
+            for attempt in range(3):
+                r = requests.get(base, params={"start": start, "limit": 100},
+                                 headers={"x-api-key": key}, timeout=60)
+                if r.status_code != 429:
+                    break
+                time.sleep(2 + attempt * 3)
+            if r.status_code in (401, 403) and li == 0 and start == 0:
+                print(f"Zugriffsstufe '{level}' abgelehnt ({r.status_code}), versuche '{levels[1]}'")
+                break
+            r.raise_for_status()
+            page = r.json().get("summaries", [])
+            out += page
+            if len(page) < 100:
+                print(f"Sportradar ({level}): {len(out)} Spiele geladen")
+                return out
+            start += 100
+            time.sleep(1.1)           # Trial-Limit: ca. 1 Anfrage pro Sekunde
+    raise RuntimeError("Sportradar-Abruf fehlgeschlagen (Key, Zugriffsstufe oder Season-ID prüfen)")
 
 def parse_sportradar(data):
     """Sportradar-Handball 'summaries' -> Normalformat.

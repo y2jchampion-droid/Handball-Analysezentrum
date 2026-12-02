@@ -15,6 +15,7 @@ Ablauf: Sportradar -> `scripts/update.py` -> `data/*.json` -> `site/index.html` 
 5. Actions > "HBL Update und Veröffentlichung" > Run workflow.
 
 ## Quellen (`config.json`, `source.type`)
+- `sportradar_season` (aktiv): `{ "type": "sportradar_season", "season_id": "sr:season:143352", "access_level": "trial" }`. Ruft `/handball/{trial|production}/v2/en/seasons/{season_id}/summaries.json` seitenweise ab (limit 100), Key aus `SPORTRADAR_KEY` (Header x-api-key). Bei 401/403 wird die andere Zugriffsstufe einmal probiert.
 - `sportradar_url`: `{ "type": "sportradar_url", "url": "<Endpunkt>" }`, Key nur aus Umgebungsvariable `SPORTRADAR_KEY`.
 - `sportradar_file`: gespeicherte Antwort (zum Testen, Beispiele in `data/input/`).
 - `local_csv`: einfache CSV.

@@ -3,7 +3,11 @@
   "leagues": {
     "hbl": {
       "name": "1. Bundesliga · Opel HBL",
-      "source": { "type": "sportradar_file", "path": "data/input/sportradar_beispiel.json" }
+      "source": {
+        "type": "sportradar_season",
+        "season_id": "sr:season:143352",
+        "access_level": "trial"
+      }
     }
   },
   "points_win": 2,
