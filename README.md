@@ -1,4 +1,4 @@
-# HBL Analysezentrum
+# 7Scouting
 
 Statische Analyse-Seite zur Handball-Bundesliga, veröffentlicht über GitHub Pages:
 https://y2jchampion-droid.github.io/Handball-Analysezentrum/

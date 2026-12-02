@@ -51,3 +51,11 @@ footer nav{display:flex;gap:16px}footer a{color:var(--accent);text-decoration:no
 .assist-pane li small{color:var(--muted);margin-left:4px}
 .assist-meta{font-size:12px;line-height:1.6;color:var(--muted)}
 [data-theme="dark"] .assist-legend b{color:#e6efec}
+/* Marke 7Scouting */
+.brand-7s{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand-7s img{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.brand-7s span{display:flex;flex-direction:column;line-height:1.15}
+.brand-7s b{font-size:19px;font-weight:750;letter-spacing:-.4px;color:#fff}
+.brand-7s b em{font-style:normal;color:#c8e86b;margin-right:1px}
+.brand-7s small{font-size:9.5px;letter-spacing:.9px;white-space:nowrap;text-transform:uppercase;color:#9fb8b0;margin-top:2px}
+@media(max-width:820px){.brand-7s img{width:32px;height:32px;border-radius:8px}.brand-7s b{font-size:17px}}
