@@ -1,4 +1,4 @@
-import {midrank} from './benchmarks.mjs';
+import {midrank,tierFor,TIERS} from './benchmarks.mjs';
 
 const groups = {
   'Teamprofil': ['goals','conceded','shootPct','assists','savePct','errors'],
@@ -56,23 +56,33 @@ export function teamPerformance(team,clubs,keys=Object.keys(weights)) {
   return {parts, score:totalWeight && parts.every(p=>Number.isFinite(p.rank))
     ? 50+parts.reduce((sum,p)=>sum+p.weight*p.rank,0)/(2*totalWeight) : null};
 }
-function radar(keys,values,placements) {
-  const point = (index,radius) => {
-    const angle = (index/keys.length-.25)*2*Math.PI;
-    return [200+radius*Math.cos(angle),131+radius*Math.sin(angle)];
-  };
-  const points = (radius) => keys.map((_,i)=>point(i,radius).join(',')).join(' ');
-  const dots = values.map((value,i)=>Number.isFinite(value)?point(i,.92*value):null);
-  const ring = [25,50,75,100].map(n=>`<polygon points="${points(.92*n)}" fill="none" stroke="${n===50?'#758882':'#dce5df'}" ${n===50?'stroke-dasharray="4 3"':''}/>`).join('');
-  const axes = keys.map((key,i)=>{
-    const [x,y] = point(i,92), [lx,ly]=point(i,104), align=lx<190?'end':lx>210?'start':'middle';
-    return `<line x1="200" y1="131" x2="${x}" y2="${y}" stroke="#dce5df"/><text x="${lx}" y="${ly}" text-anchor="${align}" dominant-baseline="middle" fill="#25473b" font-size="12">${metrics[key][1]}<tspan x="${lx}" dy="13" font-size="10">${placeText(placements[i])}</tspan></text>`;
+function radar(keys,values,placements,teamValues) {
+  // Segment je Kennzahl: Länge = Perzentilrang im Ligavergleich, Farbe = Stufe wie in der Spielerwertung
+  const cx=200, cy=152, r0=22, R=104, n=keys.length, step=2*Math.PI/n, gap=step*.12;
+  const pt=(a,r)=>[cx+r*Math.cos(a), cy+r*Math.sin(a)];
+  const ang=i=>i*step-Math.PI/2;
+  const rad=v=>r0+(R-r0)*Math.max(0,Math.min(100,v))/100;
+  const sector=(a0,a1,ri,ro)=>{const [x0,y0]=pt(a0,ri),[x1,y1]=pt(a0,ro),[x2,y2]=pt(a1,ro),[x3,y3]=pt(a1,ri),large=a1-a0>Math.PI?1:0;
+    return `M${x0},${y0}L${x1},${y1}A${ro},${ro} 0 ${large} 1 ${x2},${y2}L${x3},${y3}A${ri},${ri} 0 ${large} 0 ${x0},${y0}Z`};
+  const rings=[25,50,75,100].map(v=>`<circle cx="${cx}" cy="${cy}" r="${rad(v)}" fill="none" stroke="${v===50?'#8a9a94':'#dfe7e2'}" ${v===50?'stroke-dasharray="4 3"':''}/>`).join('');
+  const scale=[0,50,100].map(v=>`<text x="${cx+3}" y="${cy-rad(v)+3}" font-size="7.5" fill="#8a9a94">${v}</text>`).join('');
+  const parts=keys.map((key,i)=>{
+    const a=ang(i), a0=a-step/2+gap/2, a1=a+step/2-gap/2, v=values[i], t=tierFor(v);
+    const color=t?.color||'#9aa6a0';
+    const track=`<path d="${sector(a0,a1,r0,R)}" fill="#f3f6f4"/>`;
+    const bar=Number.isFinite(v)?`<path d="${sector(a0,a1,r0,rad(v))}" fill="${color}" fill-opacity=".22" stroke="${color}" stroke-width="1.4"><title>${escape(metrics[key][0])} · ${raw(teamValues[i],key)} · ${placeText(placements[i])} · ${t.label}</title></path>`:'';
+    const [bx,by]=pt(a,Number.isFinite(v)?Math.max(rad(v)-9,r0+10):r0+12);
+    const txt=raw(teamValues[i],key).replace(' / Spiel','').replace(' Pkt.','');
+    const bw=Math.max(24,txt.length*5.6+8);
+    const badge=`<rect x="${bx-bw/2}" y="${by-7.5}" width="${bw}" height="15" rx="3" fill="${Number.isFinite(v)?color:'#e4e9e6'}"/><text x="${bx}" y="${by+3.4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${Number.isFinite(v)?'#fff':'#5f6f68'}">${escape(Number.isFinite(teamValues[i])?txt:'–')}</text>`;
+    const [lx,ly]=pt(a,R+16), align=lx<cx-8?'end':lx>cx+8?'start':'middle';
+    const label=`<text x="${lx}" y="${ly-4}" text-anchor="${align}" dominant-baseline="middle" fill="${color}" font-size="11.5" font-weight="700">${metrics[key][1]}${metrics[key][2]===-1?' ↓':''}<tspan x="${lx}" dy="13" font-size="9.5" font-weight="600" fill="#5f6f68">${placeText(placements[i])}</tspan></text>`;
+    return track+bar+badge+label;
   }).join('');
-  const shape = dots.every(Boolean) ? `<polygon points="${dots.map(p=>p.join(',')).join(' ')}" fill="#227453" fill-opacity=".15" stroke="#227453" stroke-width="2.5"/>` :
-    dots.map((p,i)=>{const q=dots[(i+1)%dots.length]; return p&&q?`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#227453" stroke-width="2.5"/>`:''}).join('');
-  const markers=dots.map(p=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#176845"/>`:'').join('');
-  return `<svg viewBox="0 0 400 260" aria-hidden="true">${ring}${axes}${shape}${markers}</svg>`;
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Team-Radar im Ligavergleich">${rings}${parts}</svg>`;
 }
+const legend = () => `<div class="legend">${TIERS.map(t=>`<span><i style="background:${t.color}"></i>${t.label} <small>${({elite:'Top 10 %',above:'Top 10–35 %',average:'mittlere 30 %',below:'untere 10–35 %',poor:'untere 10 %'})[t.id]}</small></span>`).join('')}</div>`;
+const chip = rank => {const t=tierFor(rank);return t?`<span class="chip" style="--c:${t.color}">${t.label}</span>`:''};
 const options = (entries,selected) => entries.map(([k,v])=>`<option value="${escape(k)}" ${k===selected?'selected':''}>${escape(v)}</option>`).join('');
 const counts = (name,value) => `<div><span>${name}</span><strong>${fmt(value)}</strong></div>`;
 const styles = `
@@ -84,7 +94,7 @@ section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 label{display:grid;gap:4px;font-size:.76rem;font-weight:650}
 select{font:inherit;font-size:1rem;color:inherit;max-width:100%;background:#fff;border:1px solid #a9bdb2;border-radius:7px;padding:8px}
 p,figcaption,.hint{color:#53695e;font-size:.85rem;line-height:1.55}
-.columns{align-items:center;flex-wrap:wrap;margin-top:12px}.columns>*{flex:1 1 270px;min-width:0}figure{padding:4px;text-align:center} svg{width:100%;display:block;max-height:300px}table{width:100%;border-collapse:collapse;font-size:.83rem;color:#213e32}td,th{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
+.columns{align-items:center;flex-wrap:wrap;margin-top:12px}.columns>*{flex:1 1 270px;min-width:0}figure{padding:4px;text-align:center} svg{width:100%;display:block;max-height:380px}.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:6px 0 4px;font-size:.72rem;color:#3c5a4e}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:14px;height:6px;border-radius:3px;display:inline-block}.legend small{color:#7a8a83}.chip{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.7rem;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border:1px solid color-mix(in srgb,var(--c) 35%,#fff);white-space:nowrap}td:nth-child(2){white-space:nowrap}@media(max-width:600px){.chip{font-size:0;width:12px;height:12px;padding:0;border-radius:50%;background:var(--c);border:0;vertical-align:middle}table{font-size:.78rem}}table{width:100%;border-collapse:collapse;font-size:.83rem;color:#213e32}td,th{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}
 thead{color:#53695e} .down{color:#526a5c;font-size:.8rem}summary{cursor:pointer;font-weight:650;font-size:.9rem;padding:6px 0}details{margin-top:10px}details>p{margin:5px 0}a{color:#285d4d}.score{gap:18px}.score b{font-size:2rem;letter-spacing:-.05em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin:14px 0}.numbers>div{justify-content:space-between;border-bottom:1px solid var(--line);font-size:.82rem;padding:6px 0}.bars{padding:0;margin:8px 0;list-style:none}.bars li{font-size:.77rem;gap:6px}.bars i{display:block;flex:1;background:#edf2ee;height:6px;border-radius:3px;overflow:hidden}.bars b{display:block;background:#347b57;height:100%}.bars span{width:63px}.bars strong{min-width:25px;text-align:right}.method{max-width:66ch}button{font:inherit;cursor:pointer} .duel{margin:8px 0;table-layout:fixed}.duel th:first-child,.duel td:first-child{width:40%;overflow-wrap:anywhere}.duel th{overflow-wrap:anywhere}.duel td,.duel th{vertical-align:top}@media(max-width:430px){.score{align-items:flex-start}section{padding:12px}td,th{font-size:.78rem}.filters>*{max-width:100%}}
 `;
 let request;
@@ -127,7 +137,7 @@ class TeamRadar extends HTMLElement {
     const ranks=keys.map(key=>ranked(team,key,clubs)), perf=teamPerformance(team,clubs);
     const choices=Object.entries(d.teams).map(([id,t])=>[id,t.name]).sort((a,b)=>a[1].localeCompare(b[1],'de'));
     const placements=keys.map(key=>leaguePlacement(team,key,clubs));
-    const statRows=keys.map((key,i)=>`<tr><th scope="row">${metrics[key][0]} ${metrics[key][2]===-1?'<span class="down" aria-label="niedriger ist besser">↓</span>':''}</th><td>${raw(team.metrics[key],key)}</td><td>${placeText(placements[i])}</td></tr>`).join('');
+    const statRows=keys.map((key,i)=>`<tr><th scope="row">${metrics[key][0]} ${metrics[key][2]===-1?'<span class="down" aria-label="niedriger ist besser">↓</span>':''}</th><td>${raw(team.metrics[key],key)}</td><td>${placeText(placements[i])}</td><td>${chip(ranks[i])}</td></tr>`).join('');
     const phases=team.phaseGoals || [], peak=Math.max(1,...phases);
     const bars=phases.map((v,i)=>`<li><span>${i*10}–${(i+1)*10} Min.</span><i><b style="width:${Math.max(0,100*v/peak)}%"></b></i><strong>${fmt(v)}</strong></li>`).join('');
     const timeout=team.timeout||{}, post=team.postSave||{}, attack=team.attack||{};
@@ -136,8 +146,8 @@ class TeamRadar extends HTMLElement {
     const drivers=perf.parts.filter(part=>Number.isFinite(part.rank)).map(part=>({...part,impact:part.weight*(part.rank-50)/200}));
     const impactList=(title,items)=>`<div><h4>${title}</h4><ul>${items.slice(0,3).map(part=>`<li>${metrics[part.key][0]} · ${part.impact>0?'+':''}${fmt(part.impact)} Pkt.</li>`).join('')||'<li>Kein Beitrag in dieser Richtung.</li>'}</ul></div>`;
     this.shadowRoot.innerHTML=`<style>${styles}</style><section ${show('radar')}><div class="top"><div><h2>Team-Radar</h2><p>${escape(team.name)} · ${fmt(team.games)} Spielberichte</p></div><div class="filters">${this.hasAttribute('team')?'':`<label>Verein<select data-field="club">${options(choices,this.club)}</select></label>`}<label>Kennzahlen<select data-field="group">${options(Object.keys(groups).map(x=>[x,x]),this.group)}</select></label></div></div>
-      <div class="columns"><figure>${radar(keys,ranks,placements)}<figcaption>Außen liegen die besseren Ligawerte. Die gestrichelte Linie zeigt die Mitte des Ligavergleichs.</figcaption></figure>
-      <div><table><thead><tr><th>Kennzahl</th><th>Teamwert</th><th>Ligaplatz</th></tr></thead><tbody>${statRows}</tbody></table><p>↓ Kleinere Werte sind günstiger. Fehlende Werte bleiben offen.</p></div></div>
+      <div class="columns"><figure>${radar(keys,ranks,placements,keys.map(k=>metricValue(team,k)))}${legend()}<figcaption>Je länger das Segment, desto besser der Wert im Vergleich mit den anderen Vereinen der Liga (Perzentilrang, gestrichelt = Ligamitte). Die Farbe zeigt die Stufe wie in der Spielerwertung; sie verschiebt sich mit jedem Spieltag.</figcaption></figure>
+      <div><table><thead><tr><th>Kennzahl</th><th>Teamwert</th><th>Ligaplatz</th><th>Stufe</th></tr></thead><tbody>${statRows}</tbody></table><p>↓ Kleinere Werte sind günstiger. Fehlende Werte bleiben offen.</p></div></div>
       <details><summary>Bezugsgrößen und Datenstand</summary><p class="method">${this.method()}</p></details></section>
       <section ${show('score')}><div class="score"><b>${fmt(perf.score)}</b><div><h3>Team-Score · ${escape(team.name)}</h3><p>Eigener Index auf einer Skala von 50 bis 100. Ein mittleres Ligaprofil ergibt 75 Punkte.</p></div></div>
       ${Number.isFinite(perf.score)?`<div class="grid">${impactList('Hebt den Score',drivers.filter(p=>p.impact>0).sort((a,b)=>b.impact-a.impact))}${impactList('Drückt den Score',drivers.filter(p=>p.impact<0).sort((a,b)=>a.impact-b.impact))}</div>`:''}
