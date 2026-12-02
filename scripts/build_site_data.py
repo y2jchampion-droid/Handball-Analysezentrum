@@ -130,7 +130,7 @@ def build_matches(fixtures_resp, team_names, halves):
         done = f.get('status') == 'CONFIRMED'
         num = lambda v: int(v) if v not in (None, '') else None
         row = {'spiel_id': f['fixtureId'], 'spieltag': num(f.get('roundNumber')),
-               'anwurf_utc': None if f.get('timesUnconfirmed') and not done else f.get('startTimeUTC'),
+               'anwurf_utc': f.get('startTimeUTC'),
                'status': f.get('status'), 'heimteam': team_names.get(home.get('entityId')),
                'auswaertsteam': team_names.get(away.get('entityId')),
                'heimtore': num(home.get('score')) if done or f.get('status') == 'IN_PROGRESS' else None,
@@ -288,6 +288,8 @@ def main():
                 players[pid] = person_row(pid, pers, ISO_NOW)
         except Exception as e:
             WARN.append(f'Spielerprofil {pid}: {e}')
+    for pid, p in old_players.items():  # z. B. Trainer und frühere Spieler aus älteren Ständen behalten
+        players.setdefault(pid, p)
     players = sorted(players.values(), key=lambda p: p['name'] or '')
     dump('player-bios.json', {p['id']: {'heightCm': p.get('heightCm'), 'weightKg': p.get('weightKg'),
                                          'bioSourceAt': p.get('bioSourceAt')} for p in players})
