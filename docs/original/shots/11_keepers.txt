@@ -1,0 +1,602 @@
+H.
+HANDBALL
+ANALYSEZENTRUM
+Opel HBL
+2026/27
+LIGA WÄHLEN
+1. Bundesliga · Opel HBL
+2. Bundesliga
+EHF European League
+Quickline Handball League
+
+DEIN LIGA-ÜBERBLICK
+
+Start
+Spiele
+Teams
+Spieler
+Feldspieler
+Torhüter
+Spielervergleich
+Mehr
+◷Gespeicherter Datenstand
+30.11.2026, 22:31Ursprüngliche Datenbank (14.11.) ↗
+Opel HBL / Torhüter
+Dark Mode
+DATENSTAND · 30.11.2026, 22:31
+Daten aktualisieren
+Aktueller Export
+Torhüter
+
+Paraden, Fangquoten und Wurfzonen im Vergleich.
+
+CSV exportieren
+Feldspieler
+Torhüter
+Vergleichen
+SUCHE
+TEAM
+Alle Teams
+Bergischer HC
+FRISCH AUF! Göppingen
+Füchse Berlin
+Handball Club Hamburg
+HBW Balingen-Weilstetten
+HC Erlangen
+HSG Wetzlar
+MT Melsungen
+Rhein-Neckar Löwen
+SC Magdeburg
+SG BBM Bietigheim
+SG Flensburg-Handewitt
+TBV Lemgo Lippe
+ThSV Eisenach
+THW Kiel
+TSV Hannover-Burgdorf
+TVB Stuttgart
+VfL Gummersbach
+ALTER BIS
+Keine Obergrenze
+Unter 21 Jahren
+Unter 23 Jahren
+Unter 25 Jahren
+Unter 30 Jahren
+ZEITRAUM
+Gesamte Saison
+1. Spieltag
+2. Spieltag
+3. Spieltag
+4. Spieltag
+5. Spieltag
+6. Spieltag
+7. Spieltag
+8. Spieltag
+9. Spieltag
+10. Spieltag
+11. Spieltag
+12. Spieltag
+13. Spieltag
+14. Spieltag
+16. Spieltag
+BEREICH
+Alle Bereiche
+Offensive
+Defensive
+Allgemeine Daten
+KENNZAHL
+7 Meter · Paraden
+7 Meter · Paradenquote
+9 Meter · Paraden
+9 Meter · Paradenquote
+Assists
+Außen · Paraden
+Außen · Paradenquote
+Blaue Karten
+Feldwürfe · Paraden
+Feldwürfe · Paradenquote
+Gegentore
+Gelbe Karten
+Kreis · Paraden
+Kreis · Paradenquote
+Laufdistanz
+Paraden
+Paradenquote
+Rote Karten
+Rückraum · Paraden
+Rückraum · Paradenquote
+Spiele
+Spielzeit
+Spielzeit je Spiel
+Steals
+Tempogegenstoß · Paraden
+Tempogegenstoß · Paradenquote
+Tore
+Würfe je Gegentor
+Zeitstrafen (2 Min.)
+Zurücksetzen
+Erweiterte Spielersuche
+Größe, Gewicht und kombinierte Statistikbedingungen
+OPTIONAL
+Paraden im Kontext ⓘ
+Saison · /Spiel · Opel HBL
+
+↑ Höher ist bei dieser Einzelkennzahl günstiger. Referenz: geeignete Saisonwerte der gesamten Liga.
+
+BEZUGSBASIS
+Pro Einsatz / Spiel
+Pro 60 Minuten
+Farben und Positionsvergleich verstehen
+Zahlen anklicken: Bedeutung, Datenbasis und Positionsvergleich.
+Mehr Spalten anzeigen
+Spalten auswählen
+Torhüter im Vergleich45 Einträge · Saison 2026/27
+SAISON
+#
+↕
+	Spieler
+↕
+	Team
+↕
+	Paraden · /Spiel
+↓
+ⓘ	Spiele
+↕
+ⓘ	Paradenquote · %
+↕
+ⓘ
+01	
+David Späth
+Tor
+	
+Rhein-Neckar Löwen
+	
+12,29
+Elite
+	
+14
+Kontextwert
+	
+31,44
+Überdurchschnittlich
+
+02	
+Bertram Obling
+Tor
+	
+VfL Gummersbach
+	
+11,43
+Elite
+	
+14
+Kontextwert
+	
+32,65
+Elite
+
+03	
+Martin Tomovski
+Tor
+	
+SG BBM Bietigheim
+	
+9,93
+Elite
+	
+14
+Kontextwert
+	
+26,13
+Durchschnitt
+
+04	
+Robin Paulsen Haug
+Tor
+	
+Handball Club Hamburg
+	
+9,5
+Überdurchschnittlich
+	
+14
+Kontextwert
+	
+26,87
+Durchschnitt
+
+05	
+Rubens Pierre
+Tor
+	
+HC Erlangen
+	
+9,33
+Überdurchschnittlich
+	
+12
+Kontextwert
+	
+27,72
+Durchschnitt
+
+06	
+Andreas Wolff
+Tor
+	
+THW Kiel
+	
+8,4
+Überdurchschnittlich
+	
+15
+Kontextwert
+	
+33,78
+Elite
+
+07	
+Nebojsa Simic
+Tor
+	
+MT Melsungen
+	
+7,93
+Überdurchschnittlich
+	
+14
+Kontextwert
+	
+28,32
+Überdurchschnittlich
+
+08	
+Lasse Ludwig
+Tor
+	
+Füchse Berlin
+	
+7,08
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+27,96
+Durchschnitt
+
+09	
+Matija Spikic
+Tor
+	
+ThSV Eisenach
+	
+6,71
+Überdurchschnittlich
+	
+14
+Kontextwert
+	
+24,74
+Unterdurchschnittlich
+
+10	
+Kristian van der Merwe
+Tor
+	
+Bergischer HC
+	
+6,62
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+31,73
+Elite
+
+11	
+Bart Ravensbergen
+Tor
+	
+HSG Wetzlar
+	
+6,57
+Überdurchschnittlich
+	
+14
+Kontextwert
+	
+25
+Unterdurchschnittlich
+
+12	
+Mohamed Essam Moustafa El-Tayar
+Tor
+	
+TVB Stuttgart
+	
+6,54
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+25
+Unterdurchschnittlich
+
+13	
+Vladimir Cupara
+Tor
+	
+HBW Balingen-Weilstetten
+	
+6,46
+Durchschnitt
+	
+13
+Kontextwert
+	
+25,38
+Unterdurchschnittlich
+
+14	
+Kristian Sæverås
+Tor
+	
+FRISCH AUF! Göppingen
+	
+6,15
+Durchschnitt
+	
+13
+Kontextwert
+	
+24,24
+Unterdurchschnittlich
+
+15	
+Matej Mandić
+Tor
+	
+SC Magdeburg
+	
+6,07
+Durchschnitt
+	
+14
+Kontextwert
+	
+27,6
+Durchschnitt
+
+16	
+Simon Möller
+Tor
+	
+SG Flensburg-Handewitt
+	
+6,07
+Durchschnitt
+	
+14
+Kontextwert
+	
+30,69
+Überdurchschnittlich
+
+17	
+Joel Birlehm
+Tor
+	
+TSV Hannover-Burgdorf
+	
+5,93
+Durchschnitt
+	
+14
+Kontextwert
+	
+24,85
+Unterdurchschnittlich
+
+18	
+Benjamin Burić
+Tor
+	
+SG Flensburg-Handewitt
+	
+5,43
+Durchschnitt
+	
+14
+Kontextwert
+	
+24,13
+Unterdurchschnittlich
+
+19	
+Constantin Möstl
+Tor
+	
+TBV Lemgo Lippe
+	
+5,21
+Durchschnitt
+	
+14
+Kontextwert
+	
+22,96
+Schlecht
+
+20	
+Christopher Rudeck
+Tor
+	
+Bergischer HC
+	
+5
+Durchschnitt
+	
+13
+Kontextwert
+	
+25,49
+Durchschnitt
+
+21	
+Dominik Kuzmanović
+Tor
+	
+SC Magdeburg
+	
+5
+Durchschnitt
+	
+14
+Kontextwert
+	
+29,91
+Überdurchschnittlich
+
+22	
+Domenico Ebner
+Tor
+	
+TBV Lemgo Lippe
+	
+4,71
+Unterdurchschnittlich
+	
+14
+Kontextwert
+	
+27,16
+Durchschnitt
+
+23	
+Simon Gade
+Tor
+	
+TSV Hannover-Burgdorf
+	
+4,64
+Unterdurchschnittlich
+	
+14
+Kontextwert
+	
+29,15
+Überdurchschnittlich
+
+24	
+Andreas Palicka
+Tor
+	
+Füchse Berlin
+	
+4,42
+Unterdurchschnittlich
+	
+12
+Kontextwert
+	
+25,36
+Unterdurchschnittlich
+
+25	
+Gonzalo Perez de Vargas
+Tor
+	
+THW Kiel
+	
+4,27
+Unterdurchschnittlich
+	
+15
+Kontextwert
+	
+28,57
+Überdurchschnittlich
+
+26	
+László Bartucz
+Tor
+	
+HSG Wetzlar
+	
+4,25
+Unterdurchschnittlich
+	
+12
+Kontextwert
+	
+28,33
+Überdurchschnittlich
+
+27	
+Daniel Rebmann
+Tor
+	
+HBW Balingen-Weilstetten
+	
+4,25
+Unterdurchschnittlich
+	
+12
+Kontextwert
+	
+29,82
+Überdurchschnittlich
+
+28	
+Julian Buchele
+Tor
+	
+FRISCH AUF! Göppingen
+	
+3,85
+Unterdurchschnittlich
+	
+13
+Kontextwert
+	
+26,04
+Durchschnitt
+
+29	
+Kristóf Palasics
+Tor
+	
+MT Melsungen
+	
+3
+Unterdurchschnittlich
+	
+14
+Kontextwert
+	
+30,66
+Überdurchschnittlich
+
+30	
+Mats Grupe
+Tor
+	
+ThSV Eisenach
+	
+2,71
+Unterdurchschnittlich
+	
+14
+Kontextwert
+	
+22,89
+Unterdurchschnittlich
+1–30 von 45 Einträgen
+←
+Seite 1 / 2
+→
+Hinweise zu diesen Werten
+Offizielle HBL-Daten · Saison 2026/27
+Ergebnisse und Kennzahlen aus dem gespeicherten Abrufstand.

@@ -1,0 +1,731 @@
+H.
+HANDBALL
+ANALYSEZENTRUM
+Opel HBL
+2026/27
+LIGA WÄHLEN
+1. Bundesliga · Opel HBL
+2. Bundesliga
+EHF European League
+Quickline Handball League
+
+DEIN LIGA-ÜBERBLICK
+
+Start
+Spiele
+Teams
+Spieler
+Mehr
+HPI-Mannschaften
+HPI & Crunchtime
+Tracking-Daten
+Vergleichswerte
+Datenqualität
+◷Gespeicherter Datenstand
+30.11.2026, 22:31Ursprüngliche Datenbank (14.11.) ↗
+Opel HBL / Tracking-Daten
+Dark Mode
+DATENSTAND · 30.11.2026, 22:31
+Daten aktualisieren
+Aktueller Export
+Tracking-Daten
+
+Bewegung, Geschwindigkeit und die veröffentlichten Saisonbestwerte.
+
+CSV exportieren
+Tracking hat zwei Ebenen: Veröffentlichte Saisonbestwerte stehen in den Toplisten. Darunter kannst du die zusätzlich gelieferten Bewegungs- und Zeitwerte filtern. Vollständige Rohpositionsdaten liegen nicht vor.
+Härteste Tor
+
+Spieler · Saisonbestwerte
+
+TOP 5
+01
+Miro Schluroff
+126,81
+km/h
+02
+Aaron Mensing
+122,09
+km/h
+03
+Aaron Mensing
+121,45
+km/h
+04
+Aaron Mensing
+121,18
+km/h
+05
+Aaron Mensing
+120,39
+km/h
+Laufdistanz
+
+Spieler · Saisonbestwerte
+
+TOP 5
+01
+Marius Steinhauser
+5,18
+km
+02
+Till Hermann
+5,13
+km
+03
+Till Hermann
+5,08
+km
+04
+Marti Soler
+5,07
+km
+05
+Till Hermann
+5,04
+km
+Geschwindigkeit
+
+Spieler · Saisonbestwerte
+
+TOP 5
+01
+Lukas Wucherpfennig
+32,15
+km/h
+02
+Lukas Zerbe
+32,04
+km/h
+03
+Emil Jakobsen
+31,82
+km/h
+04
+Lukas Zerbe
+31,72
+km/h
+05
+Mathis Häseler
+31,43
+km/h
+Laufdistanz
+
+Team · Saisonbestwerte
+
+TOP 5
+01
+Bergischer HC
+Bergischer HC
+34,73
+km
+02
+SG BBM Bietigheim
+SG BBM Bietigheim
+33,89
+km
+03
+Rhein-Neckar Löwen
+Rhein-Neckar Löwen
+33,57
+km
+04
+SG BBM Bietigheim
+SG BBM Bietigheim
+33,3
+km
+05
+TVB Stuttgart
+TVB Stuttgart
+33,06
+km
+Härteste Tor
+
+Team · Saisonbestwerte
+
+TOP 10
+01
+VfL Gummersbach
+VfL Gummersbach
+124
+km/h
+02
+MT Melsungen
+MT Melsungen
+909
+km/h
+03
+VfL Gummersbach
+VfL Gummersbach
+119
+km/h
+04
+TBV Lemgo Lippe
+TBV Lemgo Lippe
+900
+km/h
+05
+VfL Gummersbach
+VfL Gummersbach
+116
+km/h
+06
+ThSV Eisenach
+ThSV Eisenach
+900
+km/h
+07
+TBV Lemgo Lippe
+TBV Lemgo Lippe
+115
+km/h
+08
+TVB Stuttgart
+TVB Stuttgart
+898
+km/h
+09
+TBV Lemgo Lippe
+TBV Lemgo Lippe
+114
+km/h
+10
+HSG Wetzlar
+HSG Wetzlar
+885
+km/h
+Die Bewegungsdaten im Detail
+SUCHE
+TEAM
+Alle Teams
+Bergischer HC
+FRISCH AUF! Göppingen
+Füchse Berlin
+Handball Club Hamburg
+HBW Balingen-Weilstetten
+HC Erlangen
+HSG Wetzlar
+MT Melsungen
+Rhein-Neckar Löwen
+SC Magdeburg
+SG BBM Bietigheim
+SG Flensburg-Handewitt
+TBV Lemgo Lippe
+ThSV Eisenach
+THW Kiel
+TSV Hannover-Burgdorf
+TVB Stuttgart
+VfL Gummersbach
+POSITION
+Alle Positionen
+Tor
+Linksaußen
+Rückraum links
+Rückraum Mitte
+Rückraum rechts
+Rechtsaußen
+Kreis
+ZEITRAUM
+Gesamte Saison
+1. Spieltag
+2. Spieltag
+3. Spieltag
+4. Spieltag
+5. Spieltag
+6. Spieltag
+7. Spieltag
+8. Spieltag
+9. Spieltag
+10. Spieltag
+11. Spieltag
+12. Spieltag
+13. Spieltag
+14. Spieltag
+16. Spieltag
+KENNZAHL
+Ballbesitzzeit
+Höchstgeschwindigkeit
+Laufdistanz
+Spielzeit
+Spielzeit je Spiel
+Zurücksetzen
+Laufdistanz im Kontext ⓘ
+Saison · Quelleneinheit/Spiel · Opel HBL
+
+Kontextkennzahl: höher oder niedriger ist nicht pauschal besser. Referenz: geeignete Saisonwerte der gesamten Liga.
+
+BEZUGSBASIS
+Pro Einsatz / Spiel
+Pro 60 Minuten
+Farben und Positionsvergleich verstehen
+Tracking & Spielzeit · Positionsvergleich351 Einträge · Saison 2026/27
+SAISON
+#
+↕
+	Spieler
+↕
+	Team
+↕
+	Laufdistanz · Quelleneinheit/Spiel
+↓
+ⓘ	Spiele
+↕
+ⓘ	Spielzeit · min/Spiel
+↕
+ⓘ
+01	
+Florian Bernhard
+Rechtsaußen
+	
+HBW Balingen-Weilstetten
+	
+4.697,98
+Kontextwert
+	
+1
+Kontextwert
+	
+57,82
+Kontextwert
+
+02	
+Mathias Gidsel
+Rückraum rechts
+	
+Füchse Berlin
+	
+4.402,33
+Kontextwert
+	
+13
+Kontextwert
+	
+58,38
+Kontextwert
+
+03	
+August Pedersen
+Linksaußen
+	
+TSV Hannover-Burgdorf
+	
+4.342,05
+Kontextwert
+	
+14
+Kontextwert
+	
+55,93
+Kontextwert
+
+04	
+Levin Wanner
+Rechtsaußen
+	
+TBV Lemgo Lippe
+	
+3.973,06
+Kontextwert
+	
+14
+Kontextwert
+	
+50,68
+Kontextwert
+
+05	
+Frederik Bo Andersen
+Rechtsaußen
+	
+Handball Club Hamburg
+	
+3.912,15
+Kontextwert
+	
+14
+Kontextwert
+	
+52,91
+Kontextwert
+
+06	
+Emil Jakobsen
+Linksaußen
+	
+SG Flensburg-Handewitt
+	
+3.858,91
+Kontextwert
+	
+14
+Kontextwert
+	
+49,93
+Kontextwert
+
+07	
+Till Hermann
+Linksaußen
+	
+SG BBM Bietigheim
+	
+3.799,13
+Kontextwert
+	
+14
+Kontextwert
+	
+46,08
+Kontextwert
+
+08	
+Matthes Langhoff
+Rückraum links
+	
+Füchse Berlin
+	
+3.792,19
+Kontextwert
+	
+13
+Kontextwert
+	
+51,4
+Kontextwert
+
+09	
+Julian Fuchs
+Rechtsaußen
+	
+Bergischer HC
+	
+3.786,35
+Kontextwert
+	
+13
+Kontextwert
+	
+49,09
+Kontextwert
+
+10	
+Mathis Häseler
+Rechtsaußen
+	
+VfL Gummersbach
+	
+3.761,88
+Kontextwert
+	
+13
+Kontextwert
+	
+45,53
+Kontextwert
+
+11	
+Felix Claar
+Rückraum links
+	
+SC Magdeburg
+	
+3.756,72
+Kontextwert
+	
+14
+Kontextwert
+	
+51,29
+Kontextwert
+
+12	
+Lukas Becher
+Linksaußen
+	
+Bergischer HC
+	
+3.751,42
+Kontextwert
+	
+13
+Kontextwert
+	
+50,38
+Kontextwert
+
+13	
+Josip Simic
+Kreis
+	
+HSG Wetzlar
+	
+3.719,48
+Kontextwert
+	
+9
+Kontextwert
+	
+50,06
+Kontextwert
+
+14	
+Martin Hovde
+Kreis
+	
+Handball Club Hamburg
+	
+3.713,47
+Kontextwert
+	
+14
+Kontextwert
+	
+48,84
+Kontextwert
+
+15	
+David Móré
+Linksaußen
+	
+ThSV Eisenach
+	
+3.712,26
+Kontextwert
+	
+14
+Kontextwert
+	
+47,84
+Kontextwert
+
+16	
+Emil Bergholt
+Kreis
+	
+SG Flensburg-Handewitt
+	
+3.688,42
+Kontextwert
+	
+14
+Kontextwert
+	
+52,83
+Kontextwert
+
+17	
+Haukur Thrastarson
+Rückraum Mitte
+	
+Rhein-Neckar Löwen
+	
+3.619,31
+Kontextwert
+	
+14
+Kontextwert
+	
+43,98
+Kontextwert
+
+18	
+Milos Kos
+Rückraum links
+	
+HSG Wetzlar
+	
+3.599,97
+Kontextwert
+	
+3
+Kontextwert
+	
+44,53
+Kontextwert
+
+19	
+Dominik Claus
+Rückraum rechts
+	
+SG BBM Bietigheim
+	
+3.578,73
+Kontextwert
+	
+14
+Kontextwert
+	
+42,46
+Kontextwert
+
+20	
+Dominik Mappes
+Rückraum Mitte
+	
+HSG Wetzlar
+	
+3.532,12
+Kontextwert
+	
+13
+Kontextwert
+	
+42,95
+Kontextwert
+
+21	
+Sören Steinhaus
+Rückraum links
+	
+Bergischer HC
+	
+3.523,7
+Kontextwert
+	
+13
+Kontextwert
+	
+45,77
+Kontextwert
+
+22	
+Nicolaj Jørgensen
+Rückraum Mitte
+	
+Handball Club Hamburg
+	
+3.510,37
+Kontextwert
+	
+11
+Kontextwert
+	
+40,34
+Kontextwert
+
+23	
+Domen Novak
+Rechtsaußen
+	
+SG Flensburg-Handewitt
+	
+3.507,95
+Kontextwert
+	
+14
+Kontextwert
+	
+45,8
+Kontextwert
+
+24	
+Jannik Kohlbacher
+Kreis
+	
+Rhein-Neckar Löwen
+	
+3.473,3
+Kontextwert
+	
+13
+Kontextwert
+	
+47,59
+Kontextwert
+
+25	
+Miro Schluroff
+Rückraum links
+	
+VfL Gummersbach
+	
+3.421,38
+Kontextwert
+	
+14
+Kontextwert
+	
+44,59
+Kontextwert
+
+26	
+Felix Aellen
+Rückraum Mitte
+	
+ThSV Eisenach
+	
+3.416,16
+Kontextwert
+	
+14
+Kontextwert
+	
+41,83
+Kontextwert
+
+27	
+Tim Suton
+Rückraum Mitte
+	
+TBV Lemgo Lippe
+	
+3.412,68
+Kontextwert
+	
+4
+Kontextwert
+	
+43,7
+Kontextwert
+
+28	
+Simon Pytlick
+Rückraum links
+	
+SG Flensburg-Handewitt
+	
+3.412,03
+Kontextwert
+	
+14
+Kontextwert
+	
+45,46
+Kontextwert
+
+29	
+Stephan Seitz
+Rückraum rechts
+	
+ThSV Eisenach
+	
+3.406,12
+Kontextwert
+	
+14
+Kontextwert
+	
+40,65
+Kontextwert
+
+30	
+Christoph Steinert
+Rechtsaußen
+	
+HC Erlangen
+	
+3.398,55
+Kontextwert
+	
+14
+Kontextwert
+	
+44,77
+Kontextwert
+1–30 von 351 Einträgen
+←
+Seite 1 / 12
+→
+Einheiten beachten: Toplisten nennen km bzw. km/h. Distanz und Höchstgeschwindigkeit in der Detailtabelle bleiben in der unbestätigten Quelleneinheit. Es erfolgt keine automatische Umrechnung. Spielzeit wird aus der ISO-Dauer in Minuten:Sekunden angezeigt.
+Offizielle HBL-Daten · Saison 2026/27
+Ergebnisse und Kennzahlen aus dem gespeicherten Abrufstand.

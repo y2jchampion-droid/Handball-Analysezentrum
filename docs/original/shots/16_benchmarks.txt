@@ -1,0 +1,138 @@
+H.
+HANDBALL
+ANALYSEZENTRUM
+Opel HBL
+2026/27
+LIGA WÄHLEN
+1. Bundesliga · Opel HBL
+2. Bundesliga
+EHF European League
+Quickline Handball League
+
+DEIN LIGA-ÜBERBLICK
+
+Start
+Spiele
+Teams
+Spieler
+Mehr
+HPI-Mannschaften
+HPI & Crunchtime
+Tracking-Daten
+Vergleichswerte
+Datenqualität
+◷Gespeicherter Datenstand
+30.11.2026, 22:31Ursprüngliche Datenbank (14.11.) ↗
+Opel HBL / Vergleichswerte
+Dark Mode
+DATENSTAND · 30.11.2026, 22:31
+Daten aktualisieren
+Aktueller Export
+Vergleichswerte & Positionen
+
+Positionsmittel, Stichproben und nachvollziehbare Wertgrenzen für jede Kennzahl.
+
+Referenzen als CSV
+VERGLEICHSBEREICH
+Feldspieler nach Position
+Torhüter
+Teams
+HPI nach Position
+HPI ohne 7m
+Crunchtime nach Position
+KENNZAHL
+7 Meter · Tore
+7 Meter · Wurfquote
+9 Meter · Tore
+9 Meter · Wurfquote
+Assists
+Außen · Tore
+Außen · Wurfquote
+Ballbesitzzeit
+Blaue Karten
+Blocks
+Feldwürfe · Tore
+Feldwürfe · Wurfquote
+Gelbe Karten
+Höchstgeschwindigkeit
+Kreis · Tore
+Kreis · Wurfquote
+Laufdistanz
+Rote Karten
+Rückraum · Tore
+Rückraum · Wurfquote
+Spiele
+Spielzeit
+Spielzeit je Spiel
+Steals
+Technische Fehler
+Tempogegenstoß · Tore
+Tempogegenstoß · Wurfquote
+Tore
+Würfe
+Wurfquote
+Zeitstrafen (2 Min.)
+BEZUGSBASIS
+Pro Einsatz / Spiel
+Pro 60 Minuten
+Tore im Kontext ⓘ
+Saison · /Spiel · Opel HBL
+
+↑ Höher ist bei dieser Einzelkennzahl günstiger. Referenz: geeignete Saisonwerte der gesamten Liga.
+
+BEZUGSBASIS
+Pro Einsatz / Spiel
+Pro 60 Minuten
+Farben und Positionsvergleich verstehen
+Positionsdurchschnitte und Klassengrenzen
+
+Tore · /Spiel
+
+LIGAWEITE REFERENZ
+Position / Gruppe	n geeignet	Ø arithmetisch	Median	P10	P35	P65	P90	Leistungsnote
+Linksaußen
+12 weitere Zeilen nicht geeignet
+	32	2,66	2,38	1,09	1,74	3,1	4,43	Verfügbar
+Rückraum links
+10 weitere Zeilen nicht geeignet
+	48	2,62	2,33	0,49	1,32	3,27	5,09	Verfügbar
+Rückraum Mitte
+19 weitere Zeilen nicht geeignet
+	34	3,33	2,92	1,26	2,01	4,35	5,98	Verfügbar
+Rückraum rechts
+16 weitere Zeilen nicht geeignet
+	33	3,24	2,86	1,47	2,4	3,51	5,26	Verfügbar
+Rechtsaußen
+12 weitere Zeilen nicht geeignet
+	30	2,24	2,22	1,3	1,79	2,53	3,13	Verfügbar
+Kreis
+15 weitere Zeilen nicht geeignet
+	40	1,66	1,44	0,23	1,05	2,05	3,2	Verfügbar
+Die P-Spalten zeigen die günstigen Rangperzentile als interpolierte Wertgrenzen. Bei Quoten gelten die Grenzen für geglättete Bewertungsquoten. Bei Gleichständen entscheidet immer der mittlere Rang; einzelne Klassen können leer bleiben.
+Warum diese Grenzen sinnvoll sind
+Die Klassen bewerten eine einzelne Kennzahl relativ zu vergleichbaren Spielern derselben Position. Sie sind keine Gesamtspielernote, keine Prognose und keine offiziellen HBL-Kategorien.
+Elite
+Rang ≥ P90 · beste 10 %
+Überdurchschnittlich
+P65 bis unter P90 · nächste 25 %
+Durchschnitt
+P35 bis unter P65 · mittlere 30 %
+Unterdurchschnittlich
+P10 bis unter P35 · nächste 25 %
+Schlecht
+Unter P10 · schwächste 10 %
+Durchschnitt und Leistungsklasse sind verschieden. Ø ist der ungewichtete arithmetische Mittelwert der geeigneten individuellen Vergleichswerte. Die gelbe Klasse bezeichnet die mittlere 30%-Rangzone, nicht einen festen Prozentabstand zum Mittel. Bei schiefen Verteilungen muss der Mittelwert nicht genau in der Mitte der gelben Klasse liegen.
+Gleiche Werte, gleiche Klasse. Der Perzentilrang lautet 100 × (Anzahl ungünstigerer Werte + 0,5 × Anzahl gleicher Werte) / n. Bei Fehlern und Gegentoren wird die Richtung umgekehrt. Alle gleichen Werte landen bei P50; es werden keine künstlichen Eliteplätze erzeugt. Gleichstände können die Klassenanteile verändern.
+Faire Bezugsbasis. Tore, Assists, Paraden, Fehler und andere Mengen werden pro Einsatz gerechnet; optional pro 60 Minuten tatsächlicher Spielzeit. Teams werden pro Teamspiel verglichen. Die Originalsumme bleibt als Gesamtwert bzw. im Detail erhalten. Quoten, Höchstgeschwindigkeit und HPI werden nicht durch Spiele geteilt.
+Geeignete Stichprobe. Saison-Spielerwerte benötigen mindestens drei Einsätze und 120 Minuten. Teams benötigen drei Spiele. Jede Leistungsgruppe benötigt mindestens zwölf geeignete Vergleichswerte. Unbekannte Positionen und fehlende Werte bleiben unbenotet. Weniger Daten können dennoch als beschreibender Mittelwert angezeigt werden.
+Quoten mit Mindestversuchen. Mindestens 30 Würfe bei Gesamt-/Feldwurfquoten, 15 in einzelnen Feldwurfzonen; Torhüter mindestens 50 Würfe insgesamt und 20 je Zone. Siebenmeterquoten erfordern mindestens zehn Versuche. Nicht gelieferte Versuchszahlen werden nur aus Erfolgen/Quote abgeleitet, wenn das zuverlässig möglich ist. Bei 0 Erfolgen und 0 % ist der Nenner ohne zusätzliche Quelle unbekannt; dann keine Benotung.
+Quoten glätten. Bewertungsquote = (Erfolge + 20 × gepoolte Positionsquote) / (Versuche + 20). Die Position liefert den Prior, aus allen geeigneten Erfolgen und Versuchen gepoolt. Dies reduziert Zufallsspitzen kleiner Stichproben. Die sichtbare Originalquote und der arithmetische Ø werden nicht verändert; Farbrang und Quoten-Grenzwerte beziehen sich auf die geglätteten Quoten.
+Einzelspiele sind Momentaufnahmen. Für Mengenwerte mindestens 15 Minuten, bei Torhütern 20 Minuten. Bei Quoten mindestens fünf Versuche, zusätzlich zur Minutenhürde. Vergleich immer gegen qualifizierte Saisonwerte, nicht gegen die gerade sichtbaren Gegner. Saison-Klassengrenzen sind keine validierten Einzelspiel-Güteschwellen.
+HPI und Crunchtime. Saison-HPI benötigt drei HPI-Spiele. Ein Spieltags-HPI kann als Momentaufnahme gegen die saisonalen Positionswerte eingeordnet werden. Crunchtime benötigt drei gewertete Crunchtime-Spiele. Saisonmaxima, Spielanzahl und Punkte-Summen erhalten keine eigene Leistungsnote.
+Kontext statt Scheingenauigkeit. Spielzeit, Ballbesitzzeit, Wurfvolumen und Laufdistanz erhalten Ø und Abweichung, aber kein pauschales Elite-/Schlecht-Urteil. Höchstgeschwindigkeit misst eine physische Spitzenleistung, keine Gesamtqualität. Das unplausible Feld „Spielzeit je Spiel“ und der andere HPI-Rohwert bleiben ausgeschlossen.
+Grenzen der Daten. Positionen stammen aus der verfügbaren Kaderzuordnung; Vereinswechsel bleiben als Spieler-Team-Zeilen getrennt. Wechsel zwischen Angriffs-/Abwehrrollen, Verletzungen und taktische Aufgaben sind nicht vollständig erfasst. Quoten werden anhand des aktuellen eingefrorenen Abrufstands verglichen.
+
+Methodische Einordnung: Perzentilränge und Gleichstände ↗ · Positionsabhängige Handballprofile ↗. Die Grenzwerte P10/P35/P65/P90 und Mindestmengen sind transparente Analyseentscheidungen dieser Anwendung, keine extern validierten HBL-Leistungsnormen.
+
+Offizielle HBL-Daten · Saison 2026/27
+Ergebnisse und Kennzahlen aus dem gespeicherten Abrufstand.

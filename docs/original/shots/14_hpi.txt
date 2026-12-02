@@ -1,0 +1,650 @@
+H.
+HANDBALL
+ANALYSEZENTRUM
+Opel HBL
+2026/27
+LIGA WÄHLEN
+1. Bundesliga · Opel HBL
+2. Bundesliga
+EHF European League
+Quickline Handball League
+
+DEIN LIGA-ÜBERBLICK
+
+Start
+Spiele
+Teams
+Spieler
+Mehr
+HPI-Mannschaften
+HPI & Crunchtime
+Tracking-Daten
+Vergleichswerte
+Datenqualität
+◷Gespeicherter Datenstand
+30.11.2026, 22:31Ursprüngliche Datenbank (14.11.) ↗
+Opel HBL / HPI & Crunchtime
+Dark Mode
+DATENSTAND · 30.11.2026, 22:31
+Daten aktualisieren
+Aktueller Export
+HPI & Crunchtime
+
+Der normalisierte Handball Performance Index und die entscheidenden Minuten.
+
+CSV exportieren
+SUCHE
+TEAM
+Alle Teams
+Bergischer HC
+FRISCH AUF! Göppingen
+Füchse Berlin
+Handball Club Hamburg
+HBW Balingen-Weilstetten
+HC Erlangen
+HSG Wetzlar
+MT Melsungen
+Rhein-Neckar Löwen
+SC Magdeburg
+SG BBM Bietigheim
+SG Flensburg-Handewitt
+TBV Lemgo Lippe
+ThSV Eisenach
+THW Kiel
+TSV Hannover-Burgdorf
+TVB Stuttgart
+VfL Gummersbach
+HPI-ANSICHT
+Gesamt-HPI
+HPI ohne Siebenmeter
+Crunchtime
+Offizielle HBL-Auswahl (7)
+ZEITRAUM
+Gesamte Saison
+1. Spieltag
+2. Spieltag
+3. Spieltag
+4. Spieltag
+5. Spieltag
+6. Spieltag
+7. Spieltag
+8. Spieltag
+9. Spieltag
+10. Spieltag
+11. Spieltag
+12. Spieltag
+13. Spieltag
+14. Spieltag
+16. Spieltag
+Ranking-Mindestspiele erfüllt
+Zurücksetzen
+Ø HPI im Kontext ⓘ
+Saison · HPI · Opel HBL
+
+↑ Höher ist bei dieser Einzelkennzahl günstiger. Referenz: geeignete Saisonwerte der gesamten Liga.
+
+HPI-/Crunchtime-Werte ohne Summenumrechnung
+Farben und Positionsvergleich verstehen
+HPI-Ranking327 Einträge · Saison 2026/27
+SAISON
+#
+↕
+	Spieler
+↕
+	Team
+↕
+	Ø HPI
+↓
+ⓘ	Bester HPI · HPI
+↕
+ⓘ	Letzter HPI · HPI
+↕
+ⓘ	Spieltage · Spiele
+↕
+ⓘ
+01	
+Mathias Gidsel
+Rückraum rechts
+	
+Füchse Berlin
+	
+95,5
+Elite
+	
+100
+Kontextwert
+	
+83,05
+Überdurchschnittlich
+	
+13
+Kontextwert
+
+02	
+Miro Schluroff
+Rückraum links
+	
+VfL Gummersbach
+	
+86,56
+Elite
+	
+100
+Kontextwert
+	
+95,76
+Elite
+	
+14
+Kontextwert
+
+03	
+Simon Pytlick
+Rückraum links
+	
+SG Flensburg-Handewitt
+	
+82,9
+Elite
+	
+100
+Kontextwert
+	
+86,02
+Überdurchschnittlich
+	
+14
+Kontextwert
+
+04	
+Marek Nissen
+Rückraum links
+	
+HC Erlangen
+	
+82,84
+Elite
+	
+93,22
+Kontextwert
+	
+93,22
+Elite
+	
+14
+Kontextwert
+
+05	
+Johannes Golla
+Kreis
+	
+MT Melsungen
+	
+82,34
+Elite
+	
+92,93
+Kontextwert
+	
+89,13
+Elite
+	
+14
+Kontextwert
+
+06	
+Omar Ingi Magnusson
+Rückraum rechts
+	
+SC Magdeburg
+	
+82,29
+Elite
+	
+99,58
+Kontextwert
+	
+75,42
+Überdurchschnittlich
+	
+10
+Kontextwert
+
+07	
+Emil Jakobsen
+Linksaußen
+	
+SG Flensburg-Handewitt
+	
+82,07
+Elite
+	
+100
+Kontextwert
+	
+77,13
+Überdurchschnittlich
+	
+14
+Kontextwert
+
+08	
+Felix Claar
+Rückraum links
+	
+SC Magdeburg
+	
+81,48
+Elite
+	
+97,03
+Kontextwert
+	
+75,85
+Überdurchschnittlich
+	
+14
+Kontextwert
+
+09	
+Reynir Thor Stefansson
+Rückraum links
+	
+MT Melsungen
+	
+80,63
+Elite
+	
+97,46
+Kontextwert
+	
+66,95
+Unterdurchschnittlich
+	
+14
+Kontextwert
+
+10	
+Martin Hovde
+Kreis
+	
+Handball Club Hamburg
+	
+80,63
+Elite
+	
+95,11
+Kontextwert
+	
+77,72
+Überdurchschnittlich
+	
+14
+Kontextwert
+
+11	
+Florian Scheerer
+Kreis
+	
+HC Erlangen
+	
+80,53
+Elite
+	
+97,83
+Kontextwert
+	
+76,63
+Überdurchschnittlich
+	
+6
+Kontextwert
+
+12	
+Nikola Roganovic
+Rückraum links
+	
+VfL Gummersbach
+	
+80,23
+Überdurchschnittlich
+	
+99,15
+Kontextwert
+	
+51,69
+Schlecht
+	
+9
+Kontextwert
+
+13	
+Justus Fischer
+Kreis
+	
+TSV Hannover-Burgdorf
+	
+79,89
+Elite
+	
+100
+Kontextwert
+	
+78,8
+Überdurchschnittlich
+	
+14
+Kontextwert
+
+14	
+Kristjan Horzen
+Kreis
+	
+VfL Gummersbach
+	
+79,85
+Elite
+	
+100
+Kontextwert
+	
+69,02
+Unterdurchschnittlich
+	
+14
+Kontextwert
+
+15	
+August Pedersen
+Linksaußen
+	
+TSV Hannover-Burgdorf
+	
+79,48
+Elite
+	
+90,43
+Kontextwert
+	
+85,11
+Elite
+	
+14
+Kontextwert
+
+16	
+Jona Bader
+Rechtsaußen
+	
+SG BBM Bietigheim
+	
+79,26
+Datenbasis zu klein
+	
+79,26
+Kontextwert
+	
+79,26
+Datenbasis zu klein
+	
+1
+Kontextwert
+
+17	
+Niklas Theiß
+Rückraum rechts
+	
+HSG Wetzlar
+	
+79,24
+Elite
+	
+98,73
+Kontextwert
+	
+63,98
+Unterdurchschnittlich
+	
+13
+Kontextwert
+
+18	
+Tim Suton
+Rückraum Mitte
+	
+TBV Lemgo Lippe
+	
+79,13
+Elite
+	
+83,47
+Kontextwert
+	
+72,03
+Überdurchschnittlich
+	
+4
+Kontextwert
+
+19	
+Aron Seesing
+Kreis
+	
+Rhein-Neckar Löwen
+	
+78,65
+Überdurchschnittlich
+	
+96,74
+Kontextwert
+	
+80,98
+Überdurchschnittlich
+	
+14
+Kontextwert
+
+20	
+Emil Bergholt
+Kreis
+	
+SG Flensburg-Handewitt
+	
+78,61
+Überdurchschnittlich
+	
+98,91
+Kontextwert
+	
+82,07
+Überdurchschnittlich
+	
+14
+Kontextwert
+
+21	
+Matthes Langhoff
+Rückraum links
+	
+Füchse Berlin
+	
+78,26
+Überdurchschnittlich
+	
+96,19
+Kontextwert
+	
+88,98
+Elite
+	
+13
+Kontextwert
+
+22	
+Samuel Zehnder
+Linksaußen
+	
+TBV Lemgo Lippe
+	
+78,12
+Elite
+	
+97,87
+Kontextwert
+	
+69,68
+Durchschnitt
+	
+14
+Kontextwert
+
+23	
+Julian Köster
+Rückraum links
+	
+THW Kiel
+	
+78,09
+Überdurchschnittlich
+	
+100
+Kontextwert
+	
+78,81
+Überdurchschnittlich
+	
+14
+Kontextwert
+
+24	
+Eric Johansson
+Rückraum links
+	
+THW Kiel
+	
+77,8
+Überdurchschnittlich
+	
+97,88
+Kontextwert
+	
+97,88
+Elite
+	
+13
+Kontextwert
+
+25	
+Aaron Mensing
+Rückraum links
+	
+MT Melsungen
+	
+77,63
+Überdurchschnittlich
+	
+91,53
+Kontextwert
+	
+85,17
+Überdurchschnittlich
+	
+14
+Kontextwert
+
+26	
+Elias Newel
+Rückraum Mitte
+	
+FRISCH AUF! Göppingen
+	
+77,41
+Elite
+	
+89,41
+Kontextwert
+	
+87,71
+Elite
+	
+13
+Kontextwert
+
+27	
+Fynn Hangstein
+Rückraum Mitte
+	
+Bergischer HC
+	
+77,35
+Elite
+	
+96,19
+Kontextwert
+	
+81,78
+Überdurchschnittlich
+	
+13
+Kontextwert
+
+28	
+Renars Uscins
+Rückraum rechts
+	
+TSV Hannover-Burgdorf
+	
+77,18
+Elite
+	
+92,37
+Kontextwert
+	
+88,56
+Elite
+	
+13
+Kontextwert
+
+29	
+Aymeric Minne
+Rückraum Mitte
+	
+SG Flensburg-Handewitt
+	
+77,09
+Elite
+	
+100
+Kontextwert
+	
+83,47
+Elite
+	
+13
+Kontextwert
+
+30	
+Gisli Thorgeir Kristjansson
+Rückraum Mitte
+	
+SC Magdeburg
+	
+77
+Elite
+	
+89,83
+Kontextwert
+	
+76,27
+Überdurchschnittlich
+	
+14
+Kontextwert
+1–30 von 327 Einträgen
+←
+Seite 1 / 11
+→
+Normalisierte HPI-Werte aus dem HPI-Dashboard. Spieler unterhalb der Ranking-Mindestspiele bleiben sichtbar, solange der Filter nicht aktiv ist. Nicht mit dem HPI-Rohwert der allgemeinen Statistik gleichsetzen.
+Offizielle HBL-Daten · Saison 2026/27
+Ergebnisse und Kennzahlen aus dem gespeicherten Abrufstand.

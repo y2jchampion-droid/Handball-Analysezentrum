@@ -1,0 +1,275 @@
+H.
+HANDBALL
+ANALYSEZENTRUM
+Opel HBL
+2026/27
+LIGA WÄHLEN
+1. Bundesliga · Opel HBL
+2. Bundesliga
+EHF European League
+Quickline Handball League
+
+DEIN LIGA-ÜBERBLICK
+
+Start
+Spiele
+Spielplan & Ergebnisse
+Saisonarchiv
+Spielberichte
+Prognosen
+Teams
+Spieler
+Mehr
+◷Gespeicherter Datenstand
+30.11.2026, 22:31Ursprüngliche Datenbank (14.11.) ↗
+Opel HBL / Spielplan & Ergebnisse
+Dark Mode
+DATENSTAND · 30.11.2026, 22:31
+Daten aktualisieren
+Aktueller Export
+Spielplan & Ergebnisse
+
+Begegnungen, Endergebnisse und gespeicherte Zwischenstände.
+
+CSV exportieren
+Kommende Spiele
+Ergebnisse
+Alle Spiele
+SUCHE
+TEAM
+Alle Teams
+Bergischer HC
+FRISCH AUF! Göppingen
+Füchse Berlin
+Handball Club Hamburg
+HBW Balingen-Weilstetten
+HC Erlangen
+HSG Wetzlar
+MT Melsungen
+Rhein-Neckar Löwen
+SC Magdeburg
+SG BBM Bietigheim
+SG Flensburg-Handewitt
+TBV Lemgo Lippe
+ThSV Eisenach
+THW Kiel
+TSV Hannover-Burgdorf
+TVB Stuttgart
+VfL Gummersbach
+SPIELTAG
+Alle Spieltage
+1. Spieltag
+2. Spieltag
+3. Spieltag
+4. Spieltag
+5. Spieltag
+6. Spieltag
+7. Spieltag
+8. Spieltag
+9. Spieltag
+10. Spieltag
+11. Spieltag
+12. Spieltag
+13. Spieltag
+14. Spieltag
+15. Spieltag
+16. Spieltag
+17. Spieltag
+18. Spieltag
+19. Spieltag
+20. Spieltag
+21. Spieltag
+22. Spieltag
+23. Spieltag
+24. Spieltag
+25. Spieltag
+26. Spieltag
+27. Spieltag
+28. Spieltag
+29. Spieltag
+30. Spieltag
+31. Spieltag
+32. Spieltag
+33. Spieltag
+34. Spieltag
+SPIELSTATUS
+Alle Spiele
+Beendet
+Zwischenstände
+Angesetzt
+Offen
+Zurücksetzen
+Nächste Begegnungen182 Einträge · Saison 2026/27
+SAISON
+Anwurf · Berlin
+↑
+	ST
+↕
+	Heim
+↕
+	Ergebnis
+↕
+	Auswärts
+↕
+	Status
+↕
+	Zuschauer
+↕
+
+03.12.26, 19:00	12	
+TVB Stuttgart
+	– : –	
+FRISCH AUF! Göppingen
+	Angesetzt	–
+04.12.26, 19:00	15	
+SG BBM Bietigheim
+	– : –	
+VfL Gummersbach
+	Angesetzt	–
+05.12.26, 18:00	15	
+THW Kiel
+	– : –	
+HBW Balingen-Weilstetten
+	Angesetzt	–
+05.12.26, 19:00	15	
+HC Erlangen
+	– : –	
+Füchse Berlin
+	Angesetzt	–
+05.12.26, 20:00	15	
+SG Flensburg-Handewitt
+	– : –	
+MT Melsungen
+	Angesetzt	–
+06.12.26, 15:00	15	
+Handball Club Hamburg
+	– : –	
+ThSV Eisenach
+	Angesetzt	–
+06.12.26, 16:00	15	
+TSV Hannover-Burgdorf
+	– : –	
+HSG Wetzlar
+	Angesetzt	–
+06.12.26, 16:00	15	
+Rhein-Neckar Löwen
+	– : –	
+TVB Stuttgart
+	Angesetzt	–
+06.12.26, 17:00	15	
+FRISCH AUF! Göppingen
+	– : –	
+SC Magdeburg
+	Angesetzt	–
+06.12.26, 17:00	15	
+TBV Lemgo Lippe
+	– : –	
+Bergischer HC
+	Angesetzt	–
+10.12.26, 19:00	16	
+Rhein-Neckar Löwen
+	– : –	
+HC Erlangen
+	Angesetzt	–
+10.12.26, 19:00	16	
+Bergischer HC
+	– : –	
+FRISCH AUF! Göppingen
+	Angesetzt	–
+11.12.26, 20:00	16	
+HBW Balingen-Weilstetten
+	– : –	
+SG BBM Bietigheim
+	Angesetzt	–
+12.12.26, 19:00	16	
+ThSV Eisenach
+	– : –	
+TSV Hannover-Burgdorf
+	Angesetzt	–
+13.12.26, 15:00	16	
+HSG Wetzlar
+	– : –	
+SG Flensburg-Handewitt
+	Angesetzt	–
+13.12.26, 16:30	8	
+Bergischer HC
+	– : –	
+SC Magdeburg
+	Angesetzt	–
+13.12.26, 16:30	16	
+Füchse Berlin
+	– : –	
+Handball Club Hamburg
+	Angesetzt	–
+13.12.26, 18:00	16	
+MT Melsungen
+	– : –	
+TBV Lemgo Lippe
+	Angesetzt	–
+13.12.26, 18:00	16	
+VfL Gummersbach
+	– : –	
+TVB Stuttgart
+	Angesetzt	–
+19.12.26, 19:00	17	
+THW Kiel
+	– : –	
+MT Melsungen
+	Angesetzt	–
+19.12.26, 19:00	17	
+FRISCH AUF! Göppingen
+	– : –	
+HBW Balingen-Weilstetten
+	Angesetzt	–
+19.12.26, 20:00	17	
+Handball Club Hamburg
+	– : –	
+VfL Gummersbach
+	Angesetzt	–
+19.12.26, 20:00	17	
+Rhein-Neckar Löwen
+	– : –	
+Füchse Berlin
+	Angesetzt	–
+20.12.26, 15:00	17	
+SG BBM Bietigheim
+	– : –	
+SG Flensburg-Handewitt
+	Angesetzt	–
+20.12.26, 16:30	17	
+TSV Hannover-Burgdorf
+	– : –	
+SC Magdeburg
+	Angesetzt	–
+20.12.26, 16:30	17	
+TVB Stuttgart
+	– : –	
+HC Erlangen
+	Angesetzt	–
+20.12.26, 18:00	17	
+TBV Lemgo Lippe
+	– : –	
+ThSV Eisenach
+	Angesetzt	–
+20.12.26, 18:00	17	
+HSG Wetzlar
+	– : –	
+Bergischer HC
+	Angesetzt	–
+22.12.26, 19:00	18	
+Handball Club Hamburg
+	– : –	
+TSV Hannover-Burgdorf
+	Angesetzt	–
+22.12.26, 19:00	18	
+HC Erlangen
+	– : –	
+SC Magdeburg
+	Angesetzt	–
+1–30 von 182 Einträgen
+←
+Seite 1 / 7
+→
+Zwischenstände sind Werte vom Abrufzeitpunkt, keine Live-Ergebnisse. Termine werden in der Zeitzone Europe/Berlin dargestellt.
+Offizielle HBL-Daten · Saison 2026/27
+Ergebnisse und Kennzahlen aus dem gespeicherten Abrufstand.

@@ -1,0 +1,9 @@
+https://images.dc.connect.sportradar.com/h1s44/b0e8bea8298c491ea12f1c803c02eb0d?size=800&format=webp
+original (size=800)    Referer=nein -> 200 image/webp 80612
+original (size=800)    Referer=ja  -> 200 image/webp 80612
+size=96                Referer=nein -> 400 text/html 166
+size=96                Referer=ja  -> 400 text/html 166
+size=100               Referer=nein -> 301 application/xml 243
+size=100               Referer=ja  -> 200 image/webp 4016
+size=200               Referer=nein -> 301 application/xml 263
+size=200               Referer=ja  -> 200 image/webp 10108

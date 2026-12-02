@@ -1,0 +1,483 @@
+H.
+HANDBALL
+ANALYSEZENTRUM
+Opel HBL
+2026/27
+LIGA WÄHLEN
+1. Bundesliga · Opel HBL
+2. Bundesliga
+EHF European League
+Quickline Handball League
+
+DEIN LIGA-ÜBERBLICK
+
+Start
+Spiele
+Teams
+Teams
+Tabelle
+Team-Radar
+Vorlagennetz
+Spieler
+Mehr
+◷Gespeicherter Datenstand
+30.11.2026, 22:31Ursprüngliche Datenbank (14.11.) ↗
+Opel HBL / Teams
+Dark Mode
+DATENSTAND · 30.11.2026, 22:31
+Daten aktualisieren
+Aktueller Export
+Die Teams im Vergleich
+
+Angriff, Abwehr und individuelle Teamprofile.
+
+CSV exportieren
+Team-Rangliste
+Ligatabelle
+SUCHE
+TEAM
+Alle Teams
+Bergischer HC
+FRISCH AUF! Göppingen
+Füchse Berlin
+Handball Club Hamburg
+HBW Balingen-Weilstetten
+HC Erlangen
+HSG Wetzlar
+MT Melsungen
+Rhein-Neckar Löwen
+SC Magdeburg
+SG BBM Bietigheim
+SG Flensburg-Handewitt
+TBV Lemgo Lippe
+ThSV Eisenach
+THW Kiel
+TSV Hannover-Burgdorf
+TVB Stuttgart
+VfL Gummersbach
+ZEITRAUM
+Gesamte Saison
+1. Spieltag
+2. Spieltag
+3. Spieltag
+4. Spieltag
+5. Spieltag
+6. Spieltag
+7. Spieltag
+8. Spieltag
+9. Spieltag
+10. Spieltag
+11. Spieltag
+12. Spieltag
+13. Spieltag
+14. Spieltag
+16. Spieltag
+ANSICHT
+Angriff
+Abwehr
+KENNZAHL
+7 Meter · Tore
+7 Meter · Wurfquote
+9 Meter · Gegentore
+9 Meter · Paraden
+9 Meter · Paradenquote
+9 Meter · Tore
+9 Meter · Wurfquote
+Außen · Gegentore
+Außen · Paraden
+Außen · Paradenquote
+Außen · Tore
+Außen · Wurfquote
+Blaue Karten
+Blocks
+Feldwürfe · Tore
+Feldwürfe · Wurfquote
+Gegentore
+Gelbe Karten
+Kreis · Gegentore
+Kreis · Paraden
+Kreis · Paradenquote
+Kreis · Tore
+Kreis · Wurfquote
+Paraden
+Paradenquote
+Rote Karten
+Rückraum · Gegentore
+Rückraum · Paraden
+Rückraum · Paradenquote
+Rückraum · Tore
+Rückraum · Wurfquote
+Spiele
+Steals
+Technische Fehler
+Tempogegenstoß · Gegentore
+Tempogegenstoß · Paraden
+Tempogegenstoß · Paradenquote
+Tempogegenstoß · Tore
+Tempogegenstoß · Wurfquote
+Tore
+Tore nach Durchbrüchen
+Würfe
+Wurfquote
+Wurfquote nach Durchbrüchen
+Zeitstrafen (2 Min.)
+Zurücksetzen
+Tore im Kontext ⓘ
+Saison · /Spiel · Opel HBL
+
+↑ Höher ist bei dieser Einzelkennzahl günstiger. Referenz: geeignete Saisonwerte der gesamten Liga.
+
+Mengenwerte pro Teamspiel
+Farben und Positionsvergleich verstehen
+Teamstatistiken18 Einträge · Saison 2026/27
+SAISON
+#
+↕
+	Team
+↕
+	Tore · /Spiel
+↓
+ⓘ	Spiele
+↕
+ⓘ	Würfe · /Spiel
+↕
+ⓘ	Wurfquote · %
+↕
+ⓘ	Technische Fehler · /Spiel
+↕
+ⓘ	Tore nach Durchbrüchen
+↕
+	Wurfquote nach Durchbrüchen
+↕
+
+01	
+SG Flensburg-Handewitt
+	
+34,36
+Elite
+	
+14
+Kontextwert
+	
+49,57
+Kontextwert
+	
+69,31
+Überdurchschnittlich
+	
+6,36
+Elite
+	132	79 %
+02	
+SC Magdeburg
+	
+33,5
+Elite
+	
+14
+Kontextwert
+	
+46,79
+Kontextwert
+	
+71,6
+Elite
+	
+7,79
+Überdurchschnittlich
+	142	79,8 %
+03	
+Füchse Berlin
+	
+33,31
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+49,31
+Kontextwert
+	
+67,55
+Überdurchschnittlich
+	
+6,46
+Elite
+	131	72,4 %
+04	
+VfL Gummersbach
+	
+32,07
+Überdurchschnittlich
+	
+14
+Kontextwert
+	
+49,36
+Kontextwert
+	
+64,98
+Durchschnitt
+	
+7,93
+Überdurchschnittlich
+	84	76,4 %
+05	
+THW Kiel
+	
+31,2
+Überdurchschnittlich
+	
+15
+Kontextwert
+	
+48,6
+Kontextwert
+	
+64,2
+Durchschnitt
+	
+8,53
+Durchschnitt
+	118	76,1 %
+06	
+TBV Lemgo Lippe
+	
+30,86
+Überdurchschnittlich
+	
+14
+Kontextwert
+	
+46,71
+Kontextwert
+	
+66,06
+Überdurchschnittlich
+	
+9
+Durchschnitt
+	90	77,6 %
+07	
+TVB Stuttgart
+	
+30,62
+Durchschnitt
+	
+13
+Kontextwert
+	
+43,77
+Kontextwert
+	
+69,95
+Elite
+	
+9,85
+Unterdurchschnittlich
+	137	75,3 %
+08	
+MT Melsungen
+	
+30,5
+Durchschnitt
+	
+14
+Kontextwert
+	
+46,07
+Kontextwert
+	
+66,2
+Überdurchschnittlich
+	
+8,43
+Überdurchschnittlich
+	88	77,9 %
+09	
+HC Erlangen
+	
+30,36
+Durchschnitt
+	
+14
+Kontextwert
+	
+46,07
+Kontextwert
+	
+65,89
+Durchschnitt
+	
+10,43
+Unterdurchschnittlich
+	105	68,2 %
+10	
+TSV Hannover-Burgdorf
+	
+29,21
+Durchschnitt
+	
+14
+Kontextwert
+	
+45,57
+Kontextwert
+	
+64,11
+Durchschnitt
+	
+9,79
+Durchschnitt
+	84	65,6 %
+11	
+Handball Club Hamburg
+	
+29,07
+Durchschnitt
+	
+14
+Kontextwert
+	
+45,93
+Kontextwert
+	
+63,3
+Durchschnitt
+	
+11,36
+Schlecht
+	79	68,7 %
+12	
+HSG Wetzlar
+	
+29,07
+Durchschnitt
+	
+14
+Kontextwert
+	
+48,36
+Kontextwert
+	
+60,12
+Schlecht
+	
+8,79
+Durchschnitt
+	89	73 %
+13	
+Rhein-Neckar Löwen
+	
+29,07
+Durchschnitt
+	
+14
+Kontextwert
+	
+46,21
+Kontextwert
+	
+62,91
+Unterdurchschnittlich
+	
+9,29
+Durchschnitt
+	103	78,6 %
+14	
+SG BBM Bietigheim
+	
+28,79
+Unterdurchschnittlich
+	
+14
+Kontextwert
+	
+47,29
+Kontextwert
+	
+60,88
+Schlecht
+	
+11
+Schlecht
+	75	68,8 %
+15	
+HBW Balingen-Weilstetten
+	
+28,62
+Unterdurchschnittlich
+	
+13
+Kontextwert
+	
+45,31
+Kontextwert
+	
+63,16
+Unterdurchschnittlich
+	
+7,77
+Überdurchschnittlich
+	87	71,3 %
+16	
+FRISCH AUF! Göppingen
+	
+28
+Unterdurchschnittlich
+	
+13
+Kontextwert
+	
+45,69
+Kontextwert
+	
+61,28
+Unterdurchschnittlich
+	
+9,85
+Unterdurchschnittlich
+	104	75,9 %
+17	
+ThSV Eisenach
+	
+28
+Unterdurchschnittlich
+	
+14
+Kontextwert
+	
+42,43
+Kontextwert
+	
+65,99
+Durchschnitt
+	
+10,36
+Unterdurchschnittlich
+	93	71 %
+18	
+Bergischer HC
+	
+27,23
+Schlecht
+	
+13
+Kontextwert
+	
+43,38
+Kontextwert
+	
+62,77
+Unterdurchschnittlich
+	
+10,77
+Unterdurchschnittlich
+	83	70,3 %
+1–18 von 18 Einträgen
+←
+Seite 1 / 1
+→
+Hinweise zu diesen Werten
+Offizielle HBL-Daten · Saison 2026/27
+Ergebnisse und Kennzahlen aus dem gespeicherten Abrufstand.

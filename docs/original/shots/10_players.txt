@@ -1,0 +1,619 @@
+H.
+HANDBALL
+ANALYSEZENTRUM
+Opel HBL
+2026/27
+LIGA WÄHLEN
+1. Bundesliga · Opel HBL
+2. Bundesliga
+EHF European League
+Quickline Handball League
+
+DEIN LIGA-ÜBERBLICK
+
+Start
+Spiele
+Teams
+Spieler
+Feldspieler
+Torhüter
+Spielervergleich
+Mehr
+◷Gespeicherter Datenstand
+30.11.2026, 22:31Ursprüngliche Datenbank (14.11.) ↗
+Opel HBL / Feldspieler
+Dark Mode
+DATENSTAND · 30.11.2026, 22:31
+Daten aktualisieren
+Aktueller Export
+Feldspieler
+
+Leistungen vergleichen. Spieler entdecken. Details verstehen.
+
+CSV exportieren
+Feldspieler
+Torhüter
+Vergleichen
+SUCHE
+TEAM
+Alle Teams
+Bergischer HC
+FRISCH AUF! Göppingen
+Füchse Berlin
+Handball Club Hamburg
+HBW Balingen-Weilstetten
+HC Erlangen
+HSG Wetzlar
+MT Melsungen
+Rhein-Neckar Löwen
+SC Magdeburg
+SG BBM Bietigheim
+SG Flensburg-Handewitt
+TBV Lemgo Lippe
+ThSV Eisenach
+THW Kiel
+TSV Hannover-Burgdorf
+TVB Stuttgart
+VfL Gummersbach
+POSITION
+Alle Positionen
+Linksaußen
+Rückraum links
+Rückraum Mitte
+Rückraum rechts
+Rechtsaußen
+Kreis
+ALTER BIS
+Keine Obergrenze
+Unter 21 Jahren
+Unter 23 Jahren
+Unter 25 Jahren
+Unter 30 Jahren
+ZEITRAUM
+Gesamte Saison
+1. Spieltag
+2. Spieltag
+3. Spieltag
+4. Spieltag
+5. Spieltag
+6. Spieltag
+7. Spieltag
+8. Spieltag
+9. Spieltag
+10. Spieltag
+11. Spieltag
+12. Spieltag
+13. Spieltag
+14. Spieltag
+16. Spieltag
+BEREICH
+Alle Bereiche
+Offensive
+Defensive
+Allgemeine Daten
+KENNZAHL
+7 Meter · Tore
+7 Meter · Wurfquote
+9 Meter · Tore
+9 Meter · Wurfquote
+Assists
+Außen · Tore
+Außen · Wurfquote
+Ballbesitzzeit
+Blaue Karten
+Blocks
+Feldwürfe · Tore
+Feldwürfe · Wurfquote
+Gelbe Karten
+Höchstgeschwindigkeit
+Kreis · Tore
+Kreis · Wurfquote
+Laufdistanz
+Rote Karten
+Rückraum · Tore
+Rückraum · Wurfquote
+Spiele
+Spielzeit
+Spielzeit je Spiel
+Steals
+Technische Fehler
+Tempogegenstoß · Tore
+Tempogegenstoß · Wurfquote
+Tore
+Tore nach Durchbrüchen
+Würfe
+Wurfquote
+Wurfquote nach Durchbrüchen
+Zeitstrafen (2 Min.)
+Zurücksetzen
+Erweiterte Spielersuche
+Größe, Gewicht und kombinierte Statistikbedingungen
+OPTIONAL
+Tore im Kontext ⓘ
+Saison · /Spiel · Opel HBL
+
+↑ Höher ist bei dieser Einzelkennzahl günstiger. Referenz: geeignete Saisonwerte der gesamten Liga.
+
+BEZUGSBASIS
+Pro Einsatz / Spiel
+Pro 60 Minuten
+Farben und Positionsvergleich verstehen
+Zahlen anklicken: Bedeutung, Datenbasis und Positionsvergleich.
+Mehr Spalten anzeigen
+Spalten auswählen
+Feldspieler im Vergleich306 Einträge · Saison 2026/27
+SAISON
+#
+↕
+	Spieler
+↕
+	Team
+↕
+	Tore · /Spiel
+↓
+ⓘ	Spiele
+↕
+ⓘ	Wurfquote · %
+↕
+ⓘ	Tore nach Durchbrüchen
+↕
+	Wurfquote nach Durchbrüchen
+↕
+
+01	
+Mathias Gidsel
+Rückraum rechts
+	
+Füchse Berlin
+	
+10
+Elite
+	
+13
+Kontextwert
+	
+71,43
+Elite
+	58	74,4 %
+02	
+Nikola Roganovic
+Rückraum links
+	
+VfL Gummersbach
+	
+8
+Elite
+	
+9
+Kontextwert
+	
+59,02
+Durchschnitt
+	12	66,7 %
+03	
+Kai Häfner
+Rückraum rechts
+	
+TVB Stuttgart
+	
+7,62
+Elite
+	
+13
+Kontextwert
+	
+70,71
+Elite
+	35	63,6 %
+04	
+Omar Ingi Magnusson
+Rückraum rechts
+	
+SC Magdeburg
+	
+7,2
+Elite
+	
+10
+Kontextwert
+	
+73,47
+Elite
+	19	82,6 %
+05	
+Emil Jakobsen
+Linksaußen
+	
+SG Flensburg-Handewitt
+	
+7
+Elite
+	
+14
+Kontextwert
+	
+79,67
+Überdurchschnittlich
+	6	85,7 %
+06	
+Miro Schluroff
+Rückraum links
+	
+VfL Gummersbach
+	
+6,93
+Elite
+	
+14
+Kontextwert
+	
+62,18
+Durchschnitt
+	14	73,7 %
+07	
+Simon Pytlick
+Rückraum links
+	
+SG Flensburg-Handewitt
+	
+6,64
+Elite
+	
+14
+Kontextwert
+	
+65,96
+Überdurchschnittlich
+	36	72 %
+08	
+Fynn Hangstein
+Rückraum Mitte
+	
+Bergischer HC
+	
+6,46
+Elite
+	
+13
+Kontextwert
+	
+70
+Überdurchschnittlich
+	19	79,2 %
+09	
+Felix Aellen
+Rückraum Mitte
+	
+ThSV Eisenach
+	
+6,43
+Elite
+	
+14
+Kontextwert
+	
+70,31
+Überdurchschnittlich
+	18	78,3 %
+10	
+Marek Nissen
+Rückraum links
+	
+HC Erlangen
+	
+6,29
+Elite
+	
+14
+Kontextwert
+	
+66,17
+Überdurchschnittlich
+	27	71,1 %
+11	
+August Pedersen
+Linksaußen
+	
+TSV Hannover-Burgdorf
+	
+6,29
+Elite
+	
+14
+Kontextwert
+	
+75,86
+Überdurchschnittlich
+	2	100 %
+12	
+Nicolaj Jørgensen
+Rückraum Mitte
+	
+Handball Club Hamburg
+	
+6,27
+Elite
+	
+11
+Kontextwert
+	
+58,47
+Unterdurchschnittlich
+	18	78,3 %
+13	
+Aymeric Minne
+Rückraum Mitte
+	
+SG Flensburg-Handewitt
+	
+6,15
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+72,07
+Überdurchschnittlich
+	39	84,8 %
+14	
+Gisli Thorgeir Kristjansson
+Rückraum Mitte
+	
+SC Magdeburg
+	
+5,57
+Überdurchschnittlich
+	
+14
+Kontextwert
+	
+72,22
+Elite
+	50	80,6 %
+15	
+Niklas Theiß
+Rückraum rechts
+	
+HSG Wetzlar
+	
+5,38
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+60,34
+Durchschnitt
+	25	89,3 %
+16	
+Felix Claar
+Rückraum links
+	
+SC Magdeburg
+	
+5,29
+Elite
+	
+14
+Kontextwert
+	
+74
+Elite
+	34	87,2 %
+17	
+Domen Makuc
+Rückraum Mitte
+	
+THW Kiel
+	
+5,27
+Überdurchschnittlich
+	
+15
+Kontextwert
+	
+65,29
+Durchschnitt
+	37	78,7 %
+18	
+Haukur Thrastarson
+Rückraum Mitte
+	
+Rhein-Neckar Löwen
+	
+5,14
+Überdurchschnittlich
+	
+14
+Kontextwert
+	
+59,5
+Durchschnitt
+	32	78 %
+19	
+Elias Newel
+Rückraum Mitte
+	
+FRISCH AUF! Göppingen
+	
+5
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+71,43
+Überdurchschnittlich
+	33	78,6 %
+20	
+Tim Suton
+Rückraum Mitte
+	
+TBV Lemgo Lippe
+	
+5
+Überdurchschnittlich
+	
+4
+Kontextwert
+	
+74,07
+Datenbasis zu klein
+	7	87,5 %
+21	
+Sören Steinhaus
+Rückraum links
+	
+Bergischer HC
+	
+5
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+54,62
+Durchschnitt
+	22	61,1 %
+22	
+Samuel Zehnder
+Linksaußen
+	
+TBV Lemgo Lippe
+	
+5
+Elite
+	
+14
+Kontextwert
+	
+77,78
+Überdurchschnittlich
+	1	100 %
+23	
+Mohamed Amine Darmoul
+Rückraum Mitte
+	
+TVB Stuttgart
+	
+4,92
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+71,91
+Überdurchschnittlich
+	27	79,4 %
+24	
+Reynir Thor Stefansson
+Rückraum links
+	
+MT Melsungen
+	
+4,86
+Überdurchschnittlich
+	
+14
+Kontextwert
+	
+67,33
+Überdurchschnittlich
+	28	77,8 %
+25	
+Tobias Grøndahl
+Rückraum Mitte
+	
+Füchse Berlin
+	
+4,85
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+63
+Durchschnitt
+	19	65,5 %
+26	
+Dani Baijens
+Rückraum Mitte
+	
+Rhein-Neckar Löwen
+	
+4,79
+Überdurchschnittlich
+	
+14
+Kontextwert
+	
+58,26
+Unterdurchschnittlich
+	36	76,6 %
+27	
+Niels Gerardus Versteijnen
+Rückraum rechts
+	
+TBV Lemgo Lippe
+	
+4,79
+Überdurchschnittlich
+	
+14
+Kontextwert
+	
+52,34
+Unterdurchschnittlich
+	12	63,2 %
+28	
+Lukas Zerbe
+Rechtsaußen
+	
+THW Kiel
+	
+4,73
+Elite
+	
+15
+Kontextwert
+	
+72,45
+Überdurchschnittlich
+	1	100 %
+29	
+Renars Uscins
+Rückraum rechts
+	
+TSV Hannover-Burgdorf
+	
+4,54
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+58,42
+Durchschnitt
+	24	60 %
+30	
+Tim Freihöfer
+Linksaußen
+	
+Füchse Berlin
+	
+4,46
+Überdurchschnittlich
+	
+13
+Kontextwert
+	
+73,42
+Überdurchschnittlich
+	2	100 %
+1–30 von 306 Einträgen
+←
+Seite 1 / 11
+→
+Hinweise zu diesen Werten
+Offizielle HBL-Daten · Saison 2026/27
+Ergebnisse und Kennzahlen aus dem gespeicherten Abrufstand.
