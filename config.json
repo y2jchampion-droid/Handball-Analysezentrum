@@ -1,0 +1,11 @@
+{
+  "season": "2026/27",
+  "leagues": {
+    "hbl": {
+      "name": "1. Bundesliga · Opel HBL",
+      "source": { "type": "sportradar_file", "path": "data/input/sportradar_beispiel.json" }
+    }
+  },
+  "points_win": 2,
+  "points_draw": 1
+}

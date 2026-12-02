@@ -1,0 +1,44 @@
+name: HBL Update und Veröffentlichung
+on:
+  schedule:
+    - cron: "0 5 * * *"      # täglich 05:00 UTC; bei Bedarf auf Spieltage einschränken
+  push:
+    branches: [main]
+    paths: ["site/**", "data/**", "scripts/**", "config.json"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Daten aktualisieren
+        run: python scripts/update.py
+        env:
+          SPORTRADAR_KEY: ${{ secrets.SPORTRADAR_KEY }}
+      - name: Änderungen committen
+        run: |
+          git config user.name "hbl-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data
+          git diff --staged --quiet || (git commit -m "Daten aktualisiert" && git push)
+      - name: Seite bauen
+        run: |
+          mkdir _site && cp site/index.html _site/ && mkdir _site/data
+          cp data/*.json _site/data/ 2>/dev/null || true
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

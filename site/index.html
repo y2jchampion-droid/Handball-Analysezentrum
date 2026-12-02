@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HBL Analysezentrum</title>
+<style>
+:root{--bg:#f4f7f7;--panel:#fff;--ink:#12302f;--mute:#5d7573;--line:#d8e3e2;--acc:#0e7c7b;--acc2:#e0a526;--win:#1b9a5b;--lose:#d0443f;--draw:#8a9a99}
+:root[data-theme=dark]{--bg:#0d2226;--panel:#102d32;--ink:#e7f2f1;--mute:#8fb0ad;--line:#1f4348;--acc:#3cc4c0;--acc2:#f0bd45;--win:#3ccf8a;--lose:#f0706b;--draw:#7f9a98}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#102d32;color:#e7f2f1;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:.04em}.brand small{display:block;font-weight:500;color:#8fb0ad;letter-spacing:0}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+header select,header button{background:#1a4a50;border-color:#2c6a70;color:#e7f2f1}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 12px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+nav a{padding:12px 14px;color:var(--mute);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--acc);font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h2{margin:6px 0 12px;font-size:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.card,.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card b{display:block;font-size:24px;line-height:1.2}.card span{color:var(--mute);font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.box h3{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:600}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+th{color:var(--mute);font-weight:600;font-size:13px;user-select:none}
+th.s{cursor:pointer}th.s:hover{color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.match{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.match:last-child{border:0}.match .sc{font-weight:700;white-space:nowrap}.match .d{color:var(--mute);font-size:12px}
+.form{display:inline-flex;gap:3px}.form i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.W{background:var(--win)}.L{background:var(--lose)}.D{background:var(--draw)}
+.empty{padding:28px;text-align:center;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:12px}
+.foot{color:var(--mute);font-size:12px;margin-top:20px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">H. HANDBALL ANALYSEZENTRUM<small id="season"></small></div>
+  <div class="ctl">
+    <select id="league" aria-label="Liga"></select>
+    <span id="stand" style="font-size:13px;color:#8fb0ad"></span>
+    <button id="reload">Daten aktualisieren</button>
+    <button id="theme" aria-label="Darstellung">Dark Mode</button>
+  </div>
+</header>
+<nav id="nav"></nav>
+<main id="view"><div class="empty">Lade …</div></main>
+<script>
+const TABS=[["overview","Überblick"],["results","Ergebnisse"],["table","Tabelle"],["teams","Teams"],["players","Spieler"],["hpi","HPI"],["tracking","Tracking"]];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const S={meta:null,league:null,tab:"overview",d:{},sort:{},spieltag:null};
+async function getJSON(f){try{const r=await fetch("data/"+f+"?t="+Date.now());if(!r.ok)return null;return await r.json()}catch(e){return null}}
+async function load(){
+  S.meta=await getJSON("meta.json");
+  const ligen=S.meta?.ligen||{};const keys=Object.keys(ligen);
+  const q=new URLSearchParams(location.search).get("league");
+  S.league=keys.includes(q)?q:(keys.includes(S.league)?S.league:keys[0]||q||"hbl");
+  $("#league").innerHTML=(keys.length?keys:[S.league]).map(k=>`<option value="${esc(k)}" ${k===S.league?"selected":""}>${esc(ligen[k]?.name||k)}</option>`).join("");
+  $("#season").textContent=S.meta?`Saison ${S.meta.season}`:"";
+  $("#stand").textContent=S.meta?`Stand: ${new Date(S.meta.stand).toLocaleDateString("de-DE")}`:"";
+  const L=S.league;
+  const [spiele,tabelle,spieler,hpi,tracking]=await Promise.all(["spiele","tabelle","spieler","hpi","tracking"].map(k=>getJSON(`${L}_${k}.json`)));
+  S.d={spiele,tabelle,spieler,hpi,tracking};
+  const played=(spiele||[]).filter(m=>m.home_goals!=null);
+  S.spieltag=played.length?Math.max(...played.map(m=>m.spieltag)):(spiele?.[0]?.spieltag??null);
+  render();
+}
+function render(){
+  $("#nav").innerHTML=TABS.map(([k,t])=>`<a href="#${k}" class="${k===S.tab?"on":""}">${t}</a>`).join("");
+  const f={overview,results,table:tableView,teams,players,hpi:hpiView,tracking}[S.tab];
+  $("#view").innerHTML=f();
+  document.querySelectorAll("th.s").forEach(th=>th.onclick=()=>{const id=th.closest("table").id,k=th.dataset.k;const cur=S.sort[id];S.sort[id]={k,dir:cur&&cur.k===k?-cur.dir:-1};render()});
+  const sel=$("#spieltag");if(sel)sel.onchange=e=>{S.spieltag=+e.target.value;render()};
+}
+const none=t=>`<div class="empty">${t}</div>`;
+function tbl(id,cols,rows){ // cols: [key,label,left?]
+  const s=S.sort[id];if(s)rows=[...rows].sort((a,b)=>{const x=a[s.k],y=b[s.k];return (typeof x==="number"&&typeof y==="number"?x-y:String(x??"").localeCompare(String(y??""),"de"))*s.dir});
+  return `<div class="tw"><table id="${id}"><thead><tr>${cols.map(([k,l,left])=>`<th class="s ${left?"l":""}" data-k="${esc(k)}">${esc(l)}${s&&s.k===k?(s.dir<0?" ▼":" ▲"):""}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(([k,,left])=>`<td class="${left?"l":""}">${esc(r[k]??"–")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+const fmtDate=d=>d?new Date(d+"T12:00:00").toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"}):"";
+function matchRow(m){return `<div class="match"><span>${esc(m.home)} – ${esc(m.away)}<br><span class="d">${esc(fmtDate(m.date))}</span></span><span class="sc">${m.home_goals!=null?`${m.home_goals}:${m.away_goals}`:"–:–"}</span></div>`}
+function overview(){
+  const {spiele,tabelle,spieler,hpi}=S.d;if(!spiele&&!tabelle)return none("Für diese Liga liegen noch keine Daten vor.");
+  const pl=(spiele||[]).filter(m=>m.home_goals!=null),n=pl.length;
+  const goals=pl.reduce((a,m)=>a+m.home_goals+m.away_goals,0),hw=pl.filter(m=>m.home_goals>m.away_goals).length;
+  const last=pl.length?Math.max(...pl.map(m=>m.spieltag)):null;
+  let h=`<h2>Überblick</h2><div class="cards">
+  <div class="card"><b>${n}</b><span>Spiele gespielt${spiele?` von ${spiele.length}`:""}</span></div>
+  <div class="card"><b>${n?(goals/n).toFixed(1):"–"}</b><span>Tore pro Spiel</span></div>
+  <div class="card"><b>${n?Math.round(hw/n*100)+" %":"–"}</b><span>Heimsiege</span></div>
+  <div class="card"><b>${tabelle?.[0]?esc(tabelle[0].team):"–"}</b><span>Tabellenführer</span></div></div><div class="grid2">`;
+  if(last!=null)h+=`<div class="box"><h3>Spieltag ${last}</h3>${pl.filter(m=>m.spieltag===last).map(matchRow).join("")}</div>`;
+  if(tabelle?.length)h+=`<div class="box"><h3>Top 5</h3>${tabelle.slice(0,5).map(r=>`<div class="match"><span>${r.platz}. ${esc(r.team)}</span><span class="sc">${r.punkte} Pkt</span></div>`).join("")}</div>`;
+  if(spieler?.length&&spieler[0].tore!=null)h+=`<div class="box"><h3>Torjäger</h3>${[...spieler].sort((a,b)=>(b.tore||0)-(a.tore||0)).slice(0,5).map(r=>`<div class="match"><span>${esc(r.name)} <span class="d">${esc(r.team)}</span></span><span class="sc">${r.tore}</span></div>`).join("")}</div>`;
+  if(hpi?.length)h+=`<div class="box"><h3>HPI Spitze</h3>${[...hpi].sort((a,b)=>b.hpi-a.hpi).slice(0,5).map(r=>`<div class="match"><span>${esc(r.name)} <span class="d">${esc(r.team)}</span></span><span class="sc">${esc(r.hpi)}</span></div>`).join("")}</div>`;
+  return h+`</div>`;
+}
+function results(){
+  const sp=S.d.spiele;if(!sp?.length)return none("Keine Spieldaten vorhanden.");
+  const days=[...new Set(sp.map(m=>m.spieltag))].sort((a,b)=>a-b);
+  return `<h2>Ergebnisse</h2><p><select id="spieltag">${days.map(d=>`<option value="${d}" ${d===S.spieltag?"selected":""}>Spieltag ${d}</option>`).join("")}</select></p><div class="box">${sp.filter(m=>m.spieltag===S.spieltag).map(matchRow).join("")}</div>`;
+}
+function tableView(){
+  const t=S.d.tabelle;if(!t?.length)return none("Keine Tabelle vorhanden.");
+  return `<h2>Tabelle</h2>`+tbl("t_tab",[["platz","#"],["team","Team",1],["sp","Sp"],["s","S"],["u","U"],["n","N"],["tore","Tore"],["gegentore","Gegentore"],["diff","Diff"],["punkte","Pkt"]],t);
+}
+function teams(){
+  const sp=(S.d.spiele||[]).filter(m=>m.home_goals!=null).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+  if(!sp.length)return none("Keine Teamdaten vorhanden.");
+  const T={};
+  for(const m of sp)for(const [t,gf,ga,home] of [[m.home,m.home_goals,m.away_goals,1],[m.away,m.away_goals,m.home_goals,0]]){
+    const r=T[t]??={team:t,sp:0,tpS:0,gtpS:0,heim:0,ausw:0,form:[]};r.sp++;r.tpS+=gf;r.gtpS+=ga;
+    const res=gf>ga?"W":gf<ga?"L":"D";if(res==="W")home?r.heim++:r.ausw++;r.form.push(res)}
+  const rows=Object.values(T).map(r=>({...r,tpS:+(r.tpS/r.sp).toFixed(1),gtpS:+(r.gtpS/r.sp).toFixed(1),formHtml:r.form.slice(-5).map(x=>`<i class="${x}" title="${x}"></i>`).join("")}));
+  const sorted=rows.sort((a,b)=>b.tpS-a.tpS);
+  return `<h2>Teams</h2><div class="tw"><table><thead><tr><th class="l">Team</th><th>Sp</th><th>Tore/Sp</th><th>Gegentore/Sp</th><th>Heimsiege</th><th>Auswärtssiege</th><th>Form</th></tr></thead><tbody>${sorted.map(r=>`<tr><td class="l">${esc(r.team)}</td><td>${r.sp}</td><td>${r.tpS}</td><td>${r.gtpS}</td><td>${r.heim}</td><td>${r.ausw}</td><td><span class="form">${r.formHtml}</span></td></tr>`).join("")}</tbody></table></div>`;
+}
+function players(){
+  const p=S.d.spieler;if(!p?.length)return none("Keine Spielerdaten vorhanden.");
+  const L={name:"Name",team:"Team",position:"Pos",spiele:"Sp",tore:"Tore",wuerfe:"Würfe",siebenmeter_tore:"7m-Tore",siebenmeter_versuche:"7m-Vers.",assists:"Assists",zeitstrafen:"2 Min",rote_karten:"Rot"};
+  const cols=Object.keys(L).filter(k=>p.some(r=>r[k]!=null)).map(k=>[k,L[k],["name","team","position"].includes(k)]);
+  return `<h2>Spieler</h2>`+tbl("t_pl",cols,p);
+}
+function hpiView(){
+  const p=S.d.hpi;if(!p?.length)return none("Noch keine HPI-Daten vorhanden.");
+  const keys=Object.keys(p[0]);const cols=keys.map(k=>[k,k==="hpi"?"HPI":k[0].toUpperCase()+k.slice(1),["name","team"].includes(k)]);
+  if(!S.sort.t_hpi)S.sort.t_hpi={k:"hpi",dir:-1};
+  return `<h2>HPI</h2>`+tbl("t_hpi",cols,p);
+}
+function tracking(){
+  const p=S.d.tracking;if(!p?.length)return none("Noch keine Tracking-Daten vorhanden.");
+  return `<h2>Tracking</h2>`+tbl("t_tr",Object.keys(p[0]).map((k,i)=>[k,k,i===0]),p);
+}
+addEventListener("hashchange",()=>{S.tab=(location.hash||"#overview").slice(1);if(!TABS.some(t=>t[0]===S.tab))S.tab="overview";render()});
+$("#league").onchange=e=>{S.league=e.target.value;history.replaceState(null,"","?league="+S.league+location.hash);load()};
+$("#reload").onclick=load;
+const root=document.documentElement;
+try{root.dataset.theme=localStorage.getItem("hbl-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){root.dataset.theme="dark"}
+$("#theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("hbl-theme",root.dataset.theme)}catch(e){}};
+S.tab=(location.hash||"#overview").slice(1);if(!TABS.some(t=>t[0]===S.tab))S.tab="overview";
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+{
+  "generated_at": "2026-12-02T16:11:07+00:00",
+  "summaries": [
+    {
+      "sport_event": {
+        "id": "sr:sport_event:72473436",
+        "start_time": "2027-03-04T17:00:00+00:00",
+        "start_time_confirmed": false,
+        "sport_event_context": {
+          "sport": {
+            "id": "sr:sport:6",
+            "name": "Handball"
+          },
+          "category": {
+            "id": "sr:category:53",
+            "name": "Germany",
+            "country_code": "DEU"
+          },
+          "competition": {
+            "id": "sr:competition:149",
+            "name": "Bundesliga",
+            "gender": "men"
+          },
+          "season": {
+            "id": "sr:season:143352",
+            "name": "Bundesliga 26/27",
+            "start_date": "2026-08-26",
+            "end_date": "2027-06-06",
+            "year": "26/27",
+            "competition_id": "sr:competition:149"
+          },
+          "stage": {
+            "order": 1,
+            "type": "league",
+            "phase": "regular season",
+            "start_date": "2026-08-26",
+            "end_date": "2027-06-06",
+            "year": "26/27"
+          },
+          "round": {
+            "number": 22
+          },
+          "groups": [
+            {
+              "id": "sr:league:109208",
+              "name": "Bundesliga 26/27"
+            }
+          ]
+        },
+        "coverage": {
+          "type": "sport_event",
+          "sport_event_properties": {
+            "basic_play_by_play": true,
+            "basic_player_stats": true,
+            "basic_team_stats": true,
+            "goal_scorers": true,
+            "lineups": true,
+            "scores": "live"
+          }
+        },
+        "competitors": [
+          {
+            "id": "sr:competitor:3980",
+            "name": "THW Kiel",
+            "country": "Germany",
+            "country_code": "DEU",
+            "abbreviation": "THW",
+            "qualifier": "home",
+            "gender": "male"
+          },
+          {
+            "id": "sr:competitor:3982",
+            "name": "SC Magdeburg",
+            "country": "Germany",
+            "country_code": "DEU",
+            "abbreviation": "SCM",
+            "qualifier": "away",
+            "gender": "male"
+          }
+        ],
+        "venue": {
+          "id": "sr:venue:1998",
+          "name": "Merkur Ostseehalle",
+          "capacity": 10285,
+          "city_name": "Kiel",
+          "city_id": "sr:city:120",
+          "country_name": "Germany",
+          "map_coordinates": "54.320556, 10.130556",
+          "country_code": "DEU",
+          "timezone": "Europe/Berlin"
+        },
+        "sport_event_conditions": {
+          "ground": {
+            "neutral": false
+          }
+        }
+      },
+      "sport_event_status": {
+        "status": "not_started",
+        "match_status": "not_started"
+      }
+    },
+    {
+      "sport_event": {
+        "id": "sr:sport_event:72473442",
+        "start_time": "2027-03-04T17:00:00+00:00",
+        "start_time_confirmed": false,
+        "sport_event_context": {
+          "sport": {
+            "id": "sr:sport:6",
+            "name": "Handball"
+          },
+          "category": {
+            "id": "sr:category:53",
+            "name": "Germany",
+            "country_code": "DEU"
+          },
+          "competition": {
+            "id": "sr:competition:149",
+            "name": "Bundesliga",
+            "gender": "men"
+          },
+          "season": {
+            "id": "sr:season:143352",
+            "name": "Bundesliga 26/27",
+            "start_date": "2026-08-26",
+            "end_date": "2027-06-06",
+            "year": "26/27",
+            "competition_id": "sr:competition:149"
+          },
+          "stage": {
+            "order": 1,
+            "type": "league",
+            "phase": "regular season",
+            "start_date": "2026-08-26",
+            "end_date": "2027-06-06",
+            "year": "26/27"
+          },
+          "round": {
+            "number": 22
+          },
+          "groups": [
+            {
+              "id": "sr:league:109208",
+              "name": "Bundesliga 26/27"
+            }
+          ]
+        },
+        "coverage": {
+          "type": "sport_event",
+          "sport_event_properties": {
+            "basic_play_by_play": true,
+            "basic_player_stats": true,
+            "basic_team_stats": true,
+            "goal_scorers": true,
+            "lineups": true,
+            "scores": "live"
+          }
+        },
+        "competitors": [
+          {
+            "id": "sr:competitor:3997",
+            "name": "HC Hamburg",
+            "country": "Germany",
+            "country_code": "DEU",
+            "abbreviation": "HCH",
+            "qualifier": "home",
+            "gender": "male"
+          },
+          {
+            "id": "sr:competitor:5463",
+            "name": "HBW Balingen-Weilstetten",
+            "country": "Germany",
+            "country_code": "DEU",
+            "abbreviation": "HBW",
+            "qualifier": "away",
+            "gender": "male"
+          }
+        ],
+        "venue": {
+          "id": "sr:venue:6714",
+          "name": "Sporthalle Hamburg",
+          "capacity": 5000,
+          "city_name": "Hamburg",
+          "city_id": "sr:city:52",
+          "country_name": "Germany",
+          "map_coordinates": "53.602778, 10.001944",
+          "country_code": "DEU",
+          "timezone": "Europe/Berlin"
+        },
+        "sport_event_conditions": {
+          "ground": {
+            "neutral": false
+          }
+        }
+      },
+      "sport_event_status": {
+        "status": "not_started",
+        "match_status": "not_started"
+      }
+    },
+    {
+      "sport_event": {
+        "id": "sr:sport_event:72473446",
+        "start_time": "2027-03-04T17:00:00+00:00",
+        "start_time_confirmed": false,
+        "sport_event_context": {
+          "sport": {
+            "id": "sr:sport:6",
+            "name": "Handball"
+          },
+          "category": {
+            "id": "sr:category:53",
+            "name": "Germany",
+            "country_code": "DEU"
+          },
+          "competition": {
+            "id": "sr:competition:149",
+            "name": "Bundesliga",
+            "gender": "men"
+          },
+          "season": {
+            "id": "sr:season:143352",
+            "name": "Bundesliga 26/27",
+            "start_date": "2026-08-26",
+            "end_date": "2027-06-06",
+            "year": "26/27",
+            "competition_id": "sr:competition:149"
+          },
+          "stage": {
+            "order": 1,
+            "type": "league",
+            "phase": "regular season",
+            "start_date": "2026-08-26",
+            "end_date": "2027-06-06",
+            "year": "26/27"
+          },
+          "round": {
+            "number": 22
+          },
+          "groups": [
+            {
+              "id": "sr:league:109208",
+              "name": "Bundesliga 26/27"
+            }
+          ]
+        },
+        "coverage": {
+          "type": "sport_event",
+          "sport_event_properties": {
+            "basic_play_by_play": true,
+            "basic_player_stats": true,
+            "basic_team_stats": true,
+            "goal_scorers": true,
+            "lineups": true,
+            "scores": "live"
+          }
+        },
+        "competitors": [
+          {
+            "id": "sr:competitor:6288",
+            "name": "HC Erlangen",
+            "country": "Germany",
+            "country_code": "DEU",
+            "abbreviation": "HCE",
+            "qualifier": "home",
+            "gender": "male"
+          },
+          {
+            "id": "sr:competitor:5462",
+            "name": "SG BBM Bietigheim",
+            "country": "Germany",
+            "country_code": "DEU",
+            "abbreviation": "SGB",
+            "qualifier": "away",
+            "gender": "male"
+          }
+        ],
+        "venue": {
+          "id": "sr:venue:5582",
+          "name": "PSD Bank Nurnberg Arena",
+          "capacity": 8308,
+          "city_name": "Nuremberg",
+          "city_id": "sr:city:83",
+          "country_name": "Germany",
+          "map_coordinates": "49.4275, 11.12316",
+          "country_code": "DEU",
+          "timezone": "Europe/Berlin"
+        },
+        "sport_event_conditions": {
+          "ground": {
+            "neutral": false
+          }
+        }
+      },
+      "sport_event_status": {
+        "status": "not_started",
+        "match_status": "not_started"
+      }
+    },
+    {
+      "sport_event": {
+        "id": "sr:sport_event:72473448",
+        "start_time": "2027-03-04T17:00:00+00:00",
+        "start_time_confirmed": false,
+        "sport_event_context": {
+          "sport": {
+            "id": "sr:sport:6",
+            "name": "Handball"
+          },
+          "category": {
+            "id": "sr:category:53",
+            "name": "Germany",
+            "country_code": "DEU"
+          },
+          "competition": {
+            "id": "sr:competition:149",
+            "name": "Bundesliga",
+            "gender": "men"
+          },
+          "season": {
+            "id": "sr:season:143352",
+            "name": "Bundesliga 26/27",
+            "start_date": "2026-08-26",
+            "end_date": "2027-06-06",
+            "year": "26/27",
+            "competition_id": "sr:competition:149"
+          },
+          "stage": {
+            "order": 1,
+            "type": "league",
+            "phase": "regular season",
+            "start_date": "2026-08-26",
+            "end_date": "2027-06-06",
+            "year": "26/27"
+          },
+          "round": {
+            "number": 22
+          },
+          "groups": [
+            {
+              "id": "sr:league:109208",
+              "name": "Bundesliga 26/27"
+            }
+          ]
+        },
+        "coverage": {
+          "type": "sport_event",
+          "sport_event_properties": {
+            "basic_play_by_play": true,
+            "basic_player_stats": true,
+            "basic_team_stats": true,
+            "goal_scorers": true,
+            "lineups": true,
+            "scores": "live"
+          }
+        },
+        "competitors": [
+          {
+            "id": "sr:competitor:3981",
+            "name": "ThSV Eisenach",
+            "country": "Germany",
+            "country_code": "DEU",
+            "abbreviation": "EIS",
+            "qualifier": "home",
+            "gender": "male"
+          },
+          {
+            "id": "sr:competitor:3993",
+            "name": "SG Flensburg-Handewitt",
+            "country": "Germany",
+            "country_code": "DEU",
+            "abbreviation": "SGF",
+            "qualifier": "away",
+            "gender": "male"
+          }
+        ],
+        "venue": {
+          "id": "sr:venue:6334",
+          "name": "Werner-Assmann-Halle",
+          "capacity": 3140,
+          "city_name": "Eisenach",
+          "city_id": "sr:city:4250",
+          "country_name": "Germany",
+          "map_coordinates": "50.984695, 10.311276",
+          "country_code": "DEU",
+          "timezone": "Europe/Berlin"
+        },
+        "sport_event_conditions": {
+          "ground": {
+            "neutral": false
+          }
+        }
+      },
+      "sport_event_status": {
+        "status": "not_started",
+        "match_status": "not_started"
+      }
+    },
+    {
+      "sport_event": {
+        "id": "sr:sport_event:72473440",
+        "start_time": "2027-03-04T18:00:00+00:00",
+        "start_time_confirmed": true,
+        "sport_event_context": {
+          "sport": {
+            "id": "sr:sport:6",
+            "name": "Handball"
+          },
+          "category": {
+            "id": "sr:category:53",
+            "name": "Germany",
+            "country_code": "DEU"
+          },
+          "competition": {
+            "id": "sr:competition:149",
+            "name": "Bundesliga",
+            "gender": "men"
+          },
+          "season": {
+            "id": "sr:season:143352",
+            "name": "Bundesliga 26/27",
+            "start_date": "2026-08-26",
+            "end_date": "2027-06-06",
+            "year": "26/27",
+            "competition_id": "sr:competition:149"
+          },
+          "stage": {
+            "order": 1,
+            "type": "league",
+            "phase": "regular season",
+            "start_date": "2026-08-26",
+            "end_date": "2027-06-06",
+            "year": "26/27"
+          },
+          "round": {
+            "number": 22
+          },
+          "groups": [
+            {
+              "id": "sr:league:109208",
+              "name": "Bundesliga 26/27"
+            }
+          ]
+        },
+        "coverage": {
+          "type": "sport_event",
+          "sport_event_properties": {
+            "basic_play_by_play": true,
+            "basic_player_stats": true,
+            "basic_team_stats": true,
+            "goal_scorers": true,
+            "lineups": true,
+            "scores": "live"
+          }
+        },
+        "competitors": [
+          {
+            "id": "sr:competitor:4004",
+            "name": "Rhein-Neckar Lowen",
+            "country": "Germany",
+            "country_code": "DEU",
+            "abbreviation": "RNL",
+            "qualifier": "home",
+            "gender": "male"
+          },
+          {
+            "id": "sr:competitor:3984",
+            "name": "HSG Wetzlar",
+            "country": "Germany",
+            "country_code": "DEU",
+            "abbreviation": "WET",
+            "qualifier": "away",
+            "gender": "male"
+          }
+        ],
+        "venue": {
+          "id": "sr:venue:2010",
+          "name": "SAP Arena",
+          "capacity": 13200,
+          "city_name": "Mannheim",
+          "city_id": "sr:city:540",
+          "country_name": "Germany",
+          "map_coordinates": "49.46373, 8.51757",
+          "country_code": "DEU",
+          "timezone": "Europe/Berlin"
+        },
+        "sport_event_conditions": {
+          "ground": {
+            "neutral": false
+          }
+        }
+      },
+      "sport_event_status": {
+        "status": "not_started",
+        "match_status": "not_started"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# HBL Analysezentrum – Automatisierung
+
+Ablauf: Sportradar -> `scripts/update.py` -> `data/*.json` -> `site/index.html` liest nur diese Dateien -> GitHub Pages veröffentlicht. ChatGPT ist nicht mehr beteiligt.
+
+## Einmalige Übergabe von ChatGPT
+1. `docs/PROMPT_CHATGPT_UEBERGABE.md` in ChatGPT einfügen, ZIP mit dem Bestand herunterladen und entpacken.
+2. Prüfen: `python scripts/import_legacy.py <ordner>`; übernehmen: `... --write`.
+3. HPI-Formel (`HPI_Formel.md`) an Claude geben -> wird in `hpi()` umgesetzt.
+
+## Einrichtung
+1. Repo auf GitHub anlegen, Projektinhalt hochladen.
+2. Settings > Secrets > Actions: `SPORTRADAR_KEY` anlegen.
+3. Settings > Pages > Source: "GitHub Actions".
+4. In `config.json` pro Liga `source` auf `sportradar_url` mit Endpunkt stellen (siehe unten).
+5. Actions > "HBL Update und Veröffentlichung" > Run workflow.
+
+## Quellen (`config.json`, `source.type`)
+- `sportradar_url`: `{ "type": "sportradar_url", "url": "<Endpunkt>" }`, Key nur aus Umgebungsvariable `SPORTRADAR_KEY`.
+- `sportradar_file`: gespeicherte Antwort (zum Testen, Beispiele in `data/input/`).
+- `local_csv`: einfache CSV.
+
+## Lokal testen
+    python scripts/update.py hbl
+    mkdir -p _site/data && cp site/index.html _site/ && cp data/*.json _site/data/
+    cd _site && python -m http.server 8000      # http://localhost:8000/?league=hbl
+
+## Sportradar-Format (an echten Daten geprüft, Bundesliga und Schweizer Liga)
+Beendet: `status: closed`, `home_score`, `away_score` (Unentschieden: `match_tie: true`). Offen: `not_started`. Liefert eine Liga überall `round.number = 1`, leitet der Parser den Spieltag aus der Spielreihenfolge ab.
+
+## Dateien
+- `docs/DATENVERTRAG.md`: Format aller Datendateien.
+- `scripts/update.py`: Abruf, Zusammenführen, Tabelle.
+- `scripts/import_legacy.py`: Prüfung und Übernahme des ChatGPT-Exports.
+- `site/index.html`: Seite (Überblick, Ergebnisse, Tabelle, Teams, Spieler, HPI, Tracking, Dark Mode, Ligenwahl).
+
+## Offen
+- `hpi()` (Formel fehlt), Spielerstatistiken (Endpunkt), Live-Endpunkt, Weitere Ligen (eigene Quellen).
