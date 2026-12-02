@@ -81,7 +81,8 @@ const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const S={meta:null,league:null,tab:"overview",d:{},sort:{},spieltag:null,f:{team:"",pos:"",q:"",qual:false},hist:{},hpiYear:null,logo:{}};
 async function getJSON(f){try{const r=await fetch("data/"+f+"?t="+Date.now());if(!r.ok)return null;return await r.json()}catch(e){return null}}
 const norm=t=>(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().match(/[a-z0-9]+/g)?.sort().join(" ")||"";
-const small=u=>u?u.replace("size=800","size=96"):"";
+// Der Bild-Server liefert ohne passenden Referer nur die Originalgröße (size=800) aus; kleinere Varianten werden abgelehnt.
+const small=u=>u||"";
 async function load(){
   S.meta=await getJSON("meta.json");
   const ligen=S.meta?.ligen||{};const keys=Object.keys(ligen);
