@@ -186,6 +186,20 @@ def build_rounds(rounds_resp, matches, hpi_season, team_ids):
             except Exception as e:  # HPI kommt manchmal später
                 WARN.append(f'HPI Spieltag {n}: {e}')
         out = {'field': field, 'keeper': keeper, 'team': team, 'hpi': hpi, 'best7': best7}
+        if old:  # Teams, die die HBL nachträglich nicht mehr ausliefert, aus dem bisherigen Stand behalten
+            have = {r['team'] for r in team}
+            for k in ('field', 'keeper', 'team'):
+                kept = [r for r in old.get(k, []) if r['team'] not in have]
+                out[k] = out[k] + kept
+                if kept and k == 'team':
+                    WARN.append(f'Spieltag {n}: {len(kept)} Team(s) fehlen bei der HBL, bisherige Werte behalten')
+            ids = {h.get('dc_id') for h in hpi}
+            out['hpi'] = hpi + [h for h in old.get('hpi', []) if h.get('dc_id') not in ids]
+            if not best7 and old.get('best7'):
+                out['best7'] = old['best7']
+        played = {t for g in games if g['status'] == 'CONFIRMED' for t in (g['homeId'], g['awayId'])}
+        if {r['team'] for r in out['team']} < played:
+            complete = False  # unvollständig: beim nächsten Lauf erneut abrufen
         if complete and stale:
             out['_complete'] = True
         dump(f'round-{n}.json', out)
