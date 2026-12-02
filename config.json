@@ -12,7 +12,12 @@
         "tournament_id": 1,
         "season_year": "26/27"
       },
-      "spieler": true
+      "spieler": true,
+      "hbl_season_id": "c4a3125f-79f2-11f1-9a19-5f7c8c2ed877",
+      "sportradar": {
+        "season_id": "sr:season:143352",
+        "access_level": "trial"
+      }
     }
   },
   "points_win": 2,

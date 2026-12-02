@@ -1,10 +1,11 @@
 name: HBL Update und Veröffentlichung
 on:
   schedule:
-    - cron: "0 5 * * *"      # täglich 05:00 UTC; bei Bedarf auf Spieltage einschränken
+    - cron: "17 4 * * *"     # täglich 05:17 Uhr (MEZ)
+    - cron: "47 22 * * *"    # abends nach den Spielen, 23:47 Uhr (MEZ)
   push:
     branches: [main]
-    paths: ["site/**", "data/**", "scripts/**", "config.json"]
+    paths: ["site/**", "scripts/**", "config.json"]
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -24,19 +25,19 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
-      - name: Daten aktualisieren
-        run: python scripts/update.py
+      - name: Daten aktualisieren (HBL, HPI, Sportradar)
+        if: github.event_name != 'push'
+        run: python scripts/build_site_data.py
         env:
           SPORTRADAR_KEY: ${{ secrets.SPORTRADAR_KEY }}
       - name: Änderungen committen
+        if: github.event_name != 'push'
         run: |
           git config user.name "hbl-bot"; git config user.email "bot@users.noreply.github.com"
-          git add data
-          git diff --staged --quiet || (git commit -m "Daten aktualisiert" && git pull --rebase -q && git push)
+          git add site/data site/assets
+          git diff --staged --quiet || (git commit -q -m "Daten aktualisiert" && git pull --rebase -q && git push -q)
       - name: Seite bauen
-        run: |
-          mkdir _site && cp -r site/. _site/ && mkdir -p _site/data
-          cp data/*.json _site/data/ 2>/dev/null || true
+        run: mkdir _site && cp -r site/. _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
