@@ -20,6 +20,10 @@ def get(path):
         r = requests.get(BASE + path, headers=H, timeout=60)
         if r.status_code == 429:
             time.sleep(3 + 3 * i); continue
+        if r.status_code in (403, 404):
+            print('nicht verfügbar:', path, r.status_code)
+            time.sleep(1.2)
+            return {}
         r.raise_for_status()
         time.sleep(1.2)
         return r.json()
