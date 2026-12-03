@@ -21,6 +21,7 @@ import timeline_stats  # noqa: E402
 import archive_season  # noqa: E402
 import team_score  # noqa: E402
 import absences  # noqa: E402
+import total_calibration  # noqa: E402
 import crests  # noqa: E402
 import subprocess  # noqa: E402
 
@@ -380,6 +381,12 @@ def main():
         pred['liveUpdate'] = {'updatedAt': ISO_NOW, 'trainedAt': pred['runtime'].get('trainedAt'),
                               'method': 'Modell bei jedem Datenabruf neu trainiert (GitHub-Workflow, Originalverfahren).'}
         dump('predictions.json', pred)
+
+    # Torsumme abgleichen (vor den Ausfällen, damit „ohne Ausfälle“ den abgeglichenen Wert zeigt)
+    try:
+        dump('predictions.json', total_calibration.apply(load('predictions.json'), main, predict_live.simulate))
+    except Exception as exc:
+        WARN.append(f'Torsummen-Abgleich nicht angewendet: {exc}')
 
     # Ausfälle (gepflegte Liste + Spielberichte) in die Prognosen einrechnen
     try:

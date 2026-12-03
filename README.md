@@ -56,6 +56,9 @@ Der Sportradar-Schlüssel liegt nur als GitHub-Secret `SPORTRADAR_KEY` vor. Aktu
   gepflegt, manuelle Einträge mit `"origin": "manuell"` bleiben) plus Schlüsselspieler, die in den letzten Spielberichten
   fehlten. Effekt über die HPI-Sensitivität des Modells (Top-3-Feld-HPI bzw. Torhüter-HPI), geschrumpft und mit dem
   Einsatzanteil gewichtet; fraglich = halbes Gewicht. Ergebnis in `predictions.json` (fixtures[].absences) und `ausfaelle.json`.
+* Torsummen-Abgleich (`scripts/total_calibration.py`): Die erwartete Torsumme wird zur Hälfte durch die bisherigen
+  Torsummen beider Teams ersetzt (Tordifferenz bleibt gleich). Rücktest über 88 Spiele: Fehler der Torsumme 5,35 → 5,26 Tore;
+  sehr niedrige Modellprognosen (< 57) lagen vorher im Schnitt 6 Tore zu tief.
 * Formkurve: zusätzlich zu den Ergebnissen der letzten 3 Spiele wurden gegnerbereinigte Formmerkmale (Tordifferenz,
   Effizienz, Team Score, gewichtet) im Rücktest über 88 Spiele geprüft. Keines verbesserte die Prognosen; sie bleiben draußen.
 * Saisonarchiv: Sobald alle Spiele bestätigt sind, legt `scripts/archive_season.py` `history/<Saison>.json` an.
