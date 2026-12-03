@@ -12,7 +12,7 @@ Effekt je Spieler (in Toren, analog zu den Spieler-Szenarien des Trainings):
 """
 import json
 import statistics as st
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 STATUS_WEIGHT = {'fällt aus': 1.0, 'fraglich': 0.5, 'zurück': 0.0}
 
@@ -179,13 +179,25 @@ def build(main, timeline, reports, pred, listed, today=None):
     return list(out.values())
 
 
-def apply(pred, absences, simulate):
+def _valid_until(a, today):
+    """Bis wann ein Ausfall in Prognosen zählt: bis "until"; ohne Datum 21 Tage (Recherche) bzw. 10 Tage (Spielberichte)."""
+    u = _date(a.get('until'))
+    if u:
+        return u
+    return today + timedelta(days=10 if a.get('origin') == 'Spielberichte' else 21)
+
+
+def apply(pred, absences, simulate, today=None):
     """Prognosen um die gewichteten Ausfall-Effekte verschieben und Wahrscheinlichkeiten neu simulieren."""
+    today = today or datetime.now(timezone.utc).date()
     by_team = {}
     for a in absences:
         by_team.setdefault(a['team'], []).append(a)
     for f in pred.get('fixtures', []):
-        home, away = by_team.get(f['home'], []), by_team.get(f['away'], [])
+        day = _date(f.get('date'))
+        fits = lambda a: day is not None and day <= _valid_until(a, today)
+        home = [a for a in by_team.get(f['home'], []) if fits(a)]
+        away = [a for a in by_team.get(f['away'], []) if fits(a)]
         if not home and not away:
             continue
         dh = sum(a['weight'] * a['effect'][0] for a in home) + sum(a['weight'] * a['effect'][1] for a in away)
