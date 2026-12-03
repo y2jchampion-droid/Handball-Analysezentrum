@@ -86,7 +86,7 @@ def shot_kind(e):
     return {'pivot': 'kreis', 'fast_break': 'gegenstoss', 'direct_free_throw': 'freiwurf'}.get(e.get('shot_type'), 'position')
 
 
-KIND_LABEL = {'position': 'Positionsangriff', 'kreis': 'Kreis', 'gegenstoss': 'Gegenstoß', '7m': 'Siebenmeter', 'freiwurf': 'Freiwurf'}
+KIND_LABEL = {'position': 'Positionsangriff', 'kreis': 'Abschluss vom Kreis', 'gegenstoss': 'Gegenstoß', '7m': 'Siebenmeter', 'freiwurf': 'Freiwurf'}
 
 
 def _names():
@@ -614,7 +614,7 @@ def build(team, spiel, out):
                   f'<rect x="{CW / 2 - 70}" y="0" width="140" height="8" fill="#fff"/>'
                   f'<path d="M{CW * .12} 0 Q{CW * .16} {CH * .42} {CW / 2} {CH * .42} T{CW * .88} 0" fill="none" stroke="#3a3a3a" stroke-width="2"/>'
                   f'<path d="M0 {CH * .1} Q{CW * .06} {CH * .8} {CW / 2} {CH * .8} T{CW} {CH * .1}" fill="none" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="8 6"/>{dots}</svg>'
-                  f'<div style="font-size:17px;color:#8a8a8a;margin-top:6px">{"Ohne Zone (Siebenmeter u. a.): " + unk_txt + " · " if unk_txt else ""}Zonen gibt es nur für Tore, nicht für Fehlwürfe.</div>')
+                  f'<div style="font-size:17px;color:#8a8a8a;margin-top:6px">{"Ohne Zone (Siebenmeter u. a.): " + unk_txt + " · " if unk_txt else ""}Zonen gibt es nur für Tore, nicht für Fehlwürfe. Die Wurfart vergibt Sportradar pro Aktion, unabhängig von der Position des Spielers.</div>')
     keepers = defaultdict(lambda: [0, 0])
     for e in g.saves_against(q):
         k = next((pl['name'] for pl in e.get('players', []) if pl.get('type') == 'saved'), None)
