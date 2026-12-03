@@ -591,7 +591,7 @@ def build(team, spiel, out):
     for e in g.goals(q):
         zone_players[e.get('zone') or 'unknown'][short((e.get('scorer') or {}).get('name')) or '?'] += 1
     zones_o = Counter((e.get('zone') or 'unknown') for e in g.goals(o))
-    spots = {'wing_left': (7, 16), 'six_meter_left': (27, 30), 'six_meter_centre': (50, 36), 'six_meter_right': (73, 30), 'wing_right': (93, 16),
+    spots = {'wing_left': (7, 22), 'six_meter_left': (27, 33), 'six_meter_centre': (50, 39), 'six_meter_right': (73, 33), 'wing_right': (93, 22),
              'nine_meter_left': (20, 62), 'nine_meter_centre': (50, 77), 'nine_meter_right': (80, 62), 'back_court': (82, 92)}
     CW, CH = 952, 395
     mxz = max([sum(zone_players[k].values()) for k in spots] + [1])
@@ -606,10 +606,15 @@ def build(team, spiel, out):
         for i, line in enumerate([' · '.join(names[j:j + 2]) for j in range(0, len(names), 2)]):
             dots += f'<text x="{cx:.0f}" y="{cy + r + 22 + i * 21:.0f}" text-anchor="middle" font-size="17" fill="#e5e5e5">{line}</text>'
         if zones_o.get(k):
-            dots += f'<text x="{cx:.0f}" y="{cy - r - 8:.0f}" text-anchor="middle" font-size="15" fill="#f87171">GT {zones_o[k]}</text>'
+            lab = f'{zones_o[k]} GT'
+            bw = 22 + 12 * len(lab)
+            by = cy - 14
+            bx = cx + r + 8 if cx + r + 8 + bw < CW - 6 else cx - r - 8 - bw
+            dots += (f'<rect x="{bx:.0f}" y="{by:.0f}" width="{bw}" height="28" rx="14" fill="#dc2626"/>'
+                     f'<text x="{bx + bw / 2:.0f}" y="{by + 20:.0f}" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">{lab}</text>')
     unk = zone_players.get('unknown', Counter())
     unk_txt = ', '.join(f'{n} {c}' if c > 1 else n for n, c in unk.most_common())
-    court_html = (f'<div class="sec">Tore {A} nach Zone und Torschütze · <span style="color:#f87171">GT = Gegentore aus der Zone</span></div>'
+    court_html = (f'<div class="sec">Tore {A} nach Zone und Torschütze · <span style="background:#dc2626;color:#fff;border-radius:10px;padding:2px 10px;font-weight:800">GT</span> Gegentore aus der Zone</div>'
                   f'<svg width="{CW}" height="{CH}" style="background:#121212;border-radius:16px">'
                   f'<rect x="{CW / 2 - 70}" y="0" width="140" height="8" fill="#fff"/>'
                   f'<path d="M{CW * .12} 0 Q{CW * .16} {CH * .42} {CW / 2} {CH * .42} T{CW * .88} 0" fill="none" stroke="#3a3a3a" stroke-width="2"/>'
