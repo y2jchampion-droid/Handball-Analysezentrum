@@ -592,8 +592,8 @@ def build(team, spiel, out):
         zone_players[e.get('zone') or 'unknown'][short((e.get('scorer') or {}).get('name')) or '?'] += 1
     zones_o = Counter((e.get('zone') or 'unknown') for e in g.goals(o))
     spots = {'wing_left': (7, 16), 'six_meter_left': (27, 30), 'six_meter_centre': (50, 36), 'six_meter_right': (73, 30), 'wing_right': (93, 16),
-             'nine_meter_left': (20, 62), 'nine_meter_centre': (50, 70), 'nine_meter_right': (80, 62), 'back_court': (50, 93)}
-    CW, CH = 952, 470
+             'nine_meter_left': (20, 62), 'nine_meter_centre': (50, 77), 'nine_meter_right': (80, 62), 'back_court': (82, 92)}
+    CW, CH = 952, 430
     mxz = max([sum(zone_players[k].values()) for k in spots] + [1])
     dots = ''
     for k, (x, y) in spots.items():
@@ -626,8 +626,8 @@ def build(team, spiel, out):
             keepers[short(k)][1] += 1
     ktxt = ' · '.join(f'{k} {v[0]} Paraden / {v[0] + v[1]} Würfe ({de(pct(v[0], v[0] + v[1]), 0)} %)' for k, v in sorted(keepers.items(), key=lambda x: -(x[1][0] + x[1][1])) if v[0] + v[1])
     body = (f'<div style="position:absolute;top:385px;left:64px;right:64px"><table class="t" style="font-size:21px"><tr><th>Treffer / Würfe</th><th>{A}</th><th>{B}</th></tr>{krows}</table></div>'
-            f'<div style="position:absolute;top:640px;left:64px;right:64px">{court_html}</div>')
-    notes = f'<div class="note" style="top:1185px;font-size:19px">Torhüter {A}: {ktxt or "keine Daten"}</div>'
+            f'<div style="position:absolute;top:662px;left:64px;right:64px">{court_html}</div>')
+    notes = f'<div class="note" style="top:1212px;font-size:19px">Torhüter {A}: {ktxt or "keine Daten"}</div>'
     deck.add('06_wurfbild', 'Spielanalyse · 6/7 · Wurfbild', title, 'Abschlüsse, Zonen und Torhüter', body, notes)
 
     # ---------- 07 Spieler
