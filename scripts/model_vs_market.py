@@ -155,7 +155,156 @@ def run(out):
         w.writerows(rows)
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and not os.environ.get('DIAGNOSE'):
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     run(Path(ap.parse_args().out))
+
+
+# ---------------------------------------------------------------- Diagnose
+def _logit(p):
+    p = min(max(p, 1e-3), 1 - 1e-3)
+    return math.log(p / (1 - p))
+
+
+def _fit_logistic(xs, ys, iters=200):
+    """Logistische Regression y ~ a + b·x (Newton), gibt (a, b) zurück."""
+    X = np.column_stack([np.ones(len(xs)), np.array(xs)])
+    y = np.array(ys, float)
+    w = np.zeros(2)
+    for _ in range(iters):
+        p = 1 / (1 + np.exp(-X @ w))
+        H = X.T @ (X * (p * (1 - p))[:, None]) + 1e-6 * np.eye(2)
+        w -= np.linalg.solve(H, X.T @ (p - y))
+    return w
+
+
+def _roi(items):
+    n = len(items)
+    return (n, 100 * sum(items) / n) if n else (0, 0.0)
+
+
+def diagnose(out):
+    main = json.loads((DATA / 'main.json').read_text(encoding='utf-8'))
+    tl = json.loads((DATA / 'timeline-stats.json').read_text(encoding='utf-8'))
+    noise = np.array(json.loads((DATA / 'predictions.json').read_text(encoding='utf-8'))['noiseSamples'])
+    closing = json.loads((out / 'odds' / 'pinnacle_closing.json').read_text(encoding='utf-8'))
+    sr2hbl_team = {sr: h for h, sr in (tl.get('teamMap') or {}).items()}
+    by_key = {}
+    for m in main['matches']:
+        by_key.setdefault((m['homeId'], m['awayId']), []).append(m)
+    raw = oos_predictions()
+    cal = calibrate_totals(raw, main['matches'])
+    G = []
+    for sr, c in closing.items():
+        p = DATA / 'match-reports' / f'{sr.rsplit(":", 1)[-1]}.json'
+        if not p.exists():
+            continue
+        rep = json.loads(p.read_text(encoding='utf-8'))
+        comps = {x['qualifier']: x['id'] for x in rep['sport_event']['competitors']}
+        key = (sr2hbl_team.get(comps.get('home')), sr2hbl_team.get(comps.get('away')))
+        cand = [m for m in by_key.get(key, []) if m.get('anwurf_utc') and abs((datetime.fromisoformat(m['anwurf_utc'][:19]) - datetime.fromisoformat(rep['sport_event']['start_time'][:19])).total_seconds()) < 172800]
+        if cand and cand[0]['spiel_id'] in cal and cand[0].get('heimtore') is not None:
+            G.append((cand[0], c))
+    G.sort(key=lambda x: x[0]['anwurf_utc'])
+    print(f'\n=========== DIAGNOSE ({len(G)} Spiele) ===========')
+
+    # B) Streuung: Rücktest-Fehler gegen die Streuung der Simulation
+    em = [ (m['heimtore'] - m['auswaertstore']) - (raw[m['spiel_id']][0] - raw[m['spiel_id']][1]) for m, _ in G]
+    et = [ (m['heimtore'] + m['auswaertstore']) - sum(cal[m['spiel_id']]) for m, _ in G]
+    print('\n[Streuung]')
+    print(f'  Tordifferenz: Rücktest-Fehler SD {np.std(em):.2f}  |  Simulation SD {np.std(noise[:,0]-noise[:,1]):.2f}  |  Ø Fehler {np.mean(em):+.2f}')
+    print(f'  Torsumme:     Rücktest-Fehler SD {np.std(et):.2f}  |  Simulation SD {np.std(noise[:,0]+noise[:,1]):.2f}  |  Ø Fehler {np.mean(et):+.2f}')
+
+    # A) Richtung bei Sieg und Handicap
+    print('\n[Sieg und Handicap: Richtung]')
+    mm, mk, act, home_fav = [], [], [], []
+    wl_m, wl_k, wl_y = [], [], []
+    fav_bets, dog_bets, home_bets, away_bets = [], [], [], []
+    for m, c in G:
+        pred = raw[m['spiel_id']]
+        margin_model = pred[0] - pred[1]
+        L, q = main_line(c.get('spreads') or {})
+        actual = m['heimtore'] - m['auswaertstore']
+        if L is not None:
+            mm.append(margin_model); mk.append(-L); act.append(actual)
+        if c.get('winner') and actual != 0:
+            S = sim(cal[m['spiel_id']], noise)
+            d = S[:, 0] - S[:, 1]
+            pm = (d > 0).mean() / ((d > 0).mean() + (d < 0).mean())
+            pk = nv(*c['winner'])
+            wl_m.append(pm); wl_k.append(pk); wl_y.append(int(actual > 0))
+            for side, p_mod, odds, won, fav in ((0, pm, c['winner'][0], actual > 0, pk > 0.5), (1, 1 - pm, c['winner'][1], actual < 0, pk < 0.5)):
+                if p_mod * odds > 1:
+                    r = odds - 1 if won else -1
+                    (fav_bets if fav else dog_bets).append(r)
+                    (home_bets if side == 0 else away_bets).append(r)
+    if mm:
+        mm, mk, act = map(np.array, (mm, mk, act))
+        print(f'  Ø erwartete Tordifferenz (Heim):  Modell {mm.mean():+.2f}  |  Pinnacle-Handicap {mk.mean():+.2f}  |  tatsächlich {act.mean():+.2f}')
+        print(f'  Ø Betrag der Tordifferenz:        Modell {np.abs(mm).mean():.2f}  |  Pinnacle {np.abs(mk).mean():.2f}  |  tatsächlich {np.abs(act).mean():.2f}')
+        A = np.column_stack([np.ones(len(mm)), mm, mk])
+        coef = np.linalg.lstsq(A, act, rcond=None)[0]
+        print(f'  Regression tatsächlich = {coef[0]:+.2f} + {coef[1]:.2f}·Modell + {coef[2]:.2f}·Pinnacle  (Gewicht des Modells neben dem Markt)')
+        k = float(np.dot(mm, act) / np.dot(mm, mm))
+        print(f'  Bester Dämpfungsfaktor für die Modell-Tordifferenz allein: {k:.2f}  (1 = ungedämpft)')
+    if wl_m:
+        a, b = _fit_logistic([_logit(p) for p in wl_m], wl_y)
+        a2, b2 = _fit_logistic([_logit(p) for p in wl_k], wl_y)
+        print(f'  Kalibrierung Sieg: Steigung Modell {b:.2f}, Pinnacle {b2:.2f}  (unter 1 = zu selbstsicher)')
+        n, r = _roi(fav_bets); print(f'  EV-Wetten auf Favoriten (laut Pinnacle): {n} Wetten, Rendite {r:+.1f} %')
+        n, r = _roi(dog_bets); print(f'  EV-Wetten auf Außenseiter:               {n} Wetten, Rendite {r:+.1f} %')
+        n, r = _roi(home_bets); print(f'  EV-Wetten auf Heimteams: {n}, Rendite {r:+.1f} %  |  auf Auswärtsteams: ', end='')
+        n, r = _roi(away_bets); print(f'{n}, Rendite {r:+.1f} %')
+        conf = sum(1 for pm, pk in zip(wl_m, wl_k) if abs(pm - .5) > abs(pk - .5)) / len(wl_m)
+        print(f'  Modell extremer als Pinnacle in {100 * conf:.0f} % der Spiele')
+
+    # C) Torsumme
+    print('\n[Torsumme]')
+    lines, acts = [], []
+    variants = {'mit Abgleich': cal, 'ohne Abgleich': raw}
+    res = {v: {'ueber': [], 'unter': [], 'h1': [], 'h2': [], 'brier': [], 'n': 0} for v in variants}
+    half = len(G) // 2
+    for i, (m, c) in enumerate(G):
+        L, q = main_line(c.get('totals') or {})
+        if L is None:
+            continue
+        tot = m['heimtore'] + m['auswaertstore']
+        lines.append(L); acts.append(tot)
+        if tot == L:
+            continue
+        for v, P in variants.items():
+            S = sim(P[m['spiel_id']], noise).sum(1)
+            po, pu = (S > L).mean(), (S < L).mean()
+            pov = po / (po + pu)
+            res[v]['brier'].append((pov - (tot > L)) ** 2)
+            for name, p_side, odds, won in (('ueber', po, q[0], tot > L), ('unter', pu, q[1], tot < L)):
+                if p_side * odds - 1 > 0:
+                    r = odds - 1 if won else -1
+                    res[v][name].append(r)
+                    res[v]['h1' if i < half else 'h2'].append(r)
+    lines, acts = np.array(lines), np.array(acts)
+    print(f'  Ø Pinnacle-Linie {lines.mean():.2f}  |  Ø tatsächliche Tore {acts.mean():.2f}  |  Differenz {acts.mean() - lines.mean():+.2f}')
+    print(f'  Anteil Spiele unter der Linie: {100 * np.mean(acts < lines):.0f} %  (über: {100 * np.mean(acts > lines):.0f} %)')
+    for v, r in res.items():
+        print(f'  {v}: Brier {np.mean(r["brier"]):.4f}')
+        for name in ('ueber', 'unter', 'h1', 'h2'):
+            n, roi = _roi(r[name])
+            label = {'ueber': 'Über-Wetten', 'unter': 'Unter-Wetten', 'h1': '1. Hälfte der Spiele', 'h2': '2. Hälfte der Spiele'}[name]
+            print(f'     {label:22s} {n:3d} Wetten, Rendite {roi:+.1f} %')
+    # Vergleich: immer "unter" bzw. immer "über" an der Hauptlinie
+    under_all, over_all = [], []
+    for m, c in G:
+        L, q = main_line(c.get('totals') or {})
+        if L is None:
+            continue
+        tot = m['heimtore'] + m['auswaertstore']
+        if tot != L:
+            under_all.append(q[1] - 1 if tot < L else -1)
+            over_all.append(q[0] - 1 if tot > L else -1)
+    n, r = _roi(under_all); print(f'  Zum Vergleich immer „unter“: {n} Wetten, Rendite {r:+.1f} %')
+    n, r = _roi(over_all); print(f'  Zum Vergleich immer „über“:  {n} Wetten, Rendite {r:+.1f} %')
+
+
+if __name__ == '__main__' and os.environ.get('DIAGNOSE'):
+    diagnose(Path(os.environ['DIAGNOSE']))

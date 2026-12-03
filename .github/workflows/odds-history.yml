@@ -26,6 +26,12 @@ jobs:
         run: python scripts/model_vs_market.py --out _intern
         env:
           DATA_DIR: site/data
+      - name: Diagnose
+        continue-on-error: true
+        run: python scripts/model_vs_market.py
+        env:
+          DATA_DIR: site/data
+          DIAGNOSE: _intern
       - name: Speichern
         if: always()
         run: |
