@@ -25,7 +25,7 @@ DATA = Path(os.environ['DATA_DIR'])
 
 def oos_predictions():
     src = (ROOT / 'scripts' / 'train_model.py').read_text(encoding='utf-8')
-    g = {'__name__': 'oos'}
+    g = {'__name__': 'oos', '__file__': str(ROOT / 'scripts' / 'train_model.py')}
     exec(src.split('candidates={};tune_predictions={}')[0], g)
     alpha = json.loads((DATA / 'predictions.json').read_text(encoding='utf-8')).get('regularization', 400)
     out = {}
