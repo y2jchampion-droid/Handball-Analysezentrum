@@ -77,10 +77,10 @@ def logloss(p, y):
     return -(y * math.log(p) + (1 - y) * math.log(1 - p))
 
 
-def run(out):
+def run(out, noise_override=None, label=''):
     main = json.loads((DATA / 'main.json').read_text(encoding='utf-8'))
     tl = json.loads((DATA / 'timeline-stats.json').read_text(encoding='utf-8'))
-    noise = json.loads((DATA / 'predictions.json').read_text(encoding='utf-8'))['noiseSamples']
+    noise = noise_override if noise_override is not None else json.loads((DATA / 'predictions.json').read_text(encoding='utf-8'))['noiseSamples']
     closing = json.loads((out / 'odds' / 'pinnacle_closing.json').read_text(encoding='utf-8'))
     sr2hbl_team = {sr: h for h, sr in (tl.get('teamMap') or {}).items()}
     matches = main['matches']
@@ -121,6 +121,7 @@ def run(out):
                         'hc_p_markt': nv(*q), 'hc_heim': int(hs - as_ + L > 0)})
         rows.append(row)
 
+    print(f'\n##### {label or "Standard"} #####')
     print(f'Spiele mit Modell-Rücktest und Pinnacle-Schlussquoten: {len(rows)}')
     for key, label in (('sieg', 'Sieg (ohne Remis)'), ('tore', 'Torsumme (Hauptlinie)'), ('hc', 'Handicap (Hauptlinie)')):
         rs = [r for r in rows if f'{key}_p_modell' in r]
@@ -148,6 +149,8 @@ def run(out):
                         profit += (odds - 1) if win else -1
             if n:
                 print(f'  Wetten bei Modell-EV > {int(thr * 100)} % zur Pinnacle-Schlussquote: {int(n)} Wetten, Rendite {100 * profit / n:+.1f} %')
+    if label:
+        return
     keys = list(dict.fromkeys(k for r in rows for k in r))
     with open(out / 'odds' / 'modell_vs_pinnacle.csv', 'w', newline='', encoding='utf-8') as fh:
         w = csv.DictWriter(fh, fieldnames=keys, delimiter=';')
@@ -155,7 +158,7 @@ def run(out):
         w.writerows(rows)
 
 
-if __name__ == '__main__' and not os.environ.get('DIAGNOSE'):
+if __name__ == '__main__' and not os.environ.get('DIAGNOSE') and not os.environ.get('NOISE_TEST'):
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     run(Path(ap.parse_args().out))
@@ -308,3 +311,18 @@ def diagnose(out):
 
 if __name__ == '__main__' and os.environ.get('DIAGNOSE'):
     diagnose(Path(os.environ['DIAGNOSE']))
+
+
+def scaled_noise(sd_margin, sd_total):
+    n = np.array(json.loads((DATA / 'predictions.json').read_text(encoding='utf-8'))['noiseSamples'])
+    m, t = n[:, 0] - n[:, 1], n[:, 0] + n[:, 1]
+    m = (m - m.mean()) * sd_margin / m.std() + m.mean()
+    t = (t - t.mean()) * sd_total / t.std() + t.mean()
+    return np.column_stack([(t + m) / 2, (t - m) / 2]).tolist()
+
+
+if __name__ == '__main__' and os.environ.get('NOISE_TEST'):
+    out_ = Path(os.environ['NOISE_TEST'])
+    run(out_, None, 'Streuung wie bisher')
+    run(out_, scaled_noise(4.31, 6.35), 'Streuung an Rücktest-Fehler angepasst (±4,3 / ±6,4)')
+    run(out_, scaled_noise(4.31, 7.20), 'nur Tordifferenz angepasst (±4,3 / ±7,2)')
