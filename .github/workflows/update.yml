@@ -39,14 +39,16 @@ jobs:
           git add site/data site/assets
           git diff --staged --quiet || (git commit -q -m "Daten aktualisiert" && git pull --rebase -q && git push -q)
       - name: Privates Repo für Quoten holen
+        id: intern
         if: github.event_name != 'push' && env.INTERN_TOKEN != ''
+        continue-on-error: true
         uses: actions/checkout@v4
         with:
           repository: y2jchampion-droid/7scouting-intern
           token: ${{ secrets.INTERN_TOKEN }}
           path: _intern
       - name: Pinnacle-Linien abrufen und vergleichen (intern)
-        if: github.event_name != 'push' && env.INTERN_TOKEN != ''
+        if: github.event_name != 'push' && steps.intern.outcome == 'success'
         continue-on-error: true
         run: |
           python scripts/odds_pinnacle.py --out _intern
