@@ -49,6 +49,9 @@ Der Sportradar-Schlüssel liegt nur als GitHub-Secret `SPORTRADAR_KEY` vor. Aktu
 * Prognosen: Das Modell wird bei jedem Datenabruf mit dem Originalcode neu trainiert (`scripts/train_model.py`,
   Ridge-Regression, numpy 2.3.5, deterministisch). Schlägt das Training fehl, schreibt `scripts/predict_live.py`
   die Prognosen mit den letzten Parametern fort.
+* Team Score v2 (`scripts/team_score.py`, in `timeline-stats.json` → `teamScores`): Tore je Angriff und Gegentore je
+  Gegenangriff (gegnerbereinigt, Faktor = Zuverlässigkeit der Gegnermittel), Paraden-, Ballverlust-, Ballgewinnquote, HPI;
+  robuste z-Werte über alle Team-Spiele, Skala 50–100 wie beim HPI. Saisonwert = Mittel der Spielwerte.
 * Saisonarchiv: Sobald alle Spiele bestätigt sind, legt `scripts/archive_season.py` `history/<Saison>.json` an.
   Danach muss die Saisonliste in `site/season-history.mjs` ergänzt werden.
 
