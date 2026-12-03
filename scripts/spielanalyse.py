@@ -524,18 +524,27 @@ def build(team, spiel, out):
 
     # ---------- 04 Auszeiten
     trs = ''
+    to_sum = {'home': [0, 0], 'away': [0, 0]}
+    sgn0 = lambda d: ('+' if d > 0 else '') + str(d) if d else '±0'
     for e in sorted(g.timeouts(q) + g.timeouts(o), key=lambda e: e['_t']):
         t = e['_t']
         tq = e['competitor']
         nxt = window(g, tq, t, min(60, t + 5))
         s_ = score_at(g, t)
         s_ = s_ if q == 'home' else s_[::-1]
+        d = nxt[0] - nxt[1]
+        to_sum[tq][0] += d
+        to_sum[tq][1] += 1
         trs += (f'<tr><td>{g.abbr(tq)}</td><td>{de(t, 0)}.</td><td>{s_[0]}:{s_[1]}</td>'
-                f'<td style="font-weight:800">{nxt[0]}:{nxt[1]}</td></tr>')
+                f'<td>{nxt[0]}:{nxt[1]}</td><td class="{"pos" if d > 0 else "neg" if d < 0 else ""}">{sgn0(d)}</td></tr>')
     body = (f'<div style="position:absolute;top:400px;left:64px;right:64px"><table class="t"><tr><th>Auszeit</th><th>Minute</th><th>Stand ({A}:{B})</th>'
-            f'<th>Nächste 5 Minuten</th></tr>{trs or "<tr><td colspan=4>Keine Auszeiten erfasst.</td></tr>"}</table></div>')
+            f'<th>Nächste 5 Min.</th><th>Bilanz</th></tr>{trs or "<tr><td colspan=5>Keine Auszeiten erfasst.</td></tr>"}</table>'
+            + ''.join(f'<div style="display:flex;justify-content:space-between;background:#1f1f1f;border-radius:14px;padding:16px;margin-top:10px;font-size:25px">'
+                      f'<b>Summe {g.abbr(x)} ({to_sum[x][1]} Auszeit{"en" if to_sum[x][1] != 1 else ""})</b>'
+                      f'<b class="{"pos" if to_sum[x][0] > 0 else "neg" if to_sum[x][0] < 0 else ""}">{sgn0(to_sum[x][0])}</b></div>'
+                      for x in (q, o) if to_sum[x][1]) + '</div>')
     notes = (f'<div class="note" style="top:1080px">„Nächste 5 Minuten“ = Tore : Gegentore des Teams, das die Auszeit genommen hat, '
-             f'in den fünf Minuten nach der Auszeit (bei Auszeiten nach der 55. Minute bis Spielende).</div>')
+             f'in den fünf Minuten nach der Auszeit (bei Auszeiten nach der 55. Minute bis Spielende). Bilanz = Tordifferenz dieser fünf Minuten, Summe = alle Auszeiten eines Teams zusammen.</div>')
     deck.add('04_auszeiten', 'Spielanalyse · 4/7 · Auszeiten', title, 'Torverhältnis nach den Auszeiten', body, notes)
 
     # ---------- 05 Über-/Unterzahl
