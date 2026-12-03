@@ -63,6 +63,14 @@ Der Sportradar-Schlüssel liegt nur als GitHub-Secret `SPORTRADAR_KEY` vor. Aktu
 
 Die vollständige Übergabe von ChatGPT (Code, Definitionen, Saison-IDs, weitere Ligen) liegt in `docs/chatgpt/`.
 
+## Spielanalyse als Grafikserie
+
+    python3 scripts/spielanalyse.py [--team Hannover] [--spiel sr:sport_event:…] [--out analyse]
+
+Erzeugt 1080×1350-Grafiken (Überblick, Phasenprofil mit Auszeiten, Spielverlauf und Serien, Auszeiten-Wirkung,
+Über-/Unterzahl, Wurfbild und Torhüter, Spielerwerte, Spieltags-Radare der drei HPI-stärksten Spieler) und `post.txt`.
+Datenlücken (Tore ohne Ereignis) werden gegen den Endstand geprüft und ausgewiesen.
+
 ## Lokal testen
 
     cd site && python3 -m http.server 8000      # http://localhost:8000/
