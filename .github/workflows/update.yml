@@ -53,7 +53,7 @@ jobs:
         run: |
           python scripts/odds_pinnacle.py --out _intern
           cd _intern && git config user.name "hbl-bot" && git config user.email "bot@users.noreply.github.com"
-          git add -A && (git diff --staged --quiet || (git commit -q -m "Pinnacle-Linien $(date -u +%FT%H%MZ)" && git push -q))
+          git add -A && (git diff --staged --quiet || (git commit -q -m "Pinnacle-Linien $(date -u +%FT%H%MZ)" && git pull --rebase -q && git push -q))
         env:
           PINNACLE_KEY: ${{ secrets.PINNACLE_KEY }}
       - name: Seite bauen

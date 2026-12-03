@@ -1,0 +1,47 @@
+name: Pinnacle-Linien vor dem Anpfiff (intern)
+on:
+  schedule:
+    - cron: "40 12-18 * * *"   # stündlich 13:40–19:40 Uhr MEZ, für Schlusslinien vor 15–20-Uhr-Spielen
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: odds
+  cancel-in-progress: false
+jobs:
+  odds:
+    runs-on: ubuntu-latest
+    env:
+      INTERN_TOKEN: ${{ secrets.INTERN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Spiele in den nächsten 7 Stunden?
+        id: due
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          now = datetime.now(timezone.utc)
+          fx = json.load(open('site/data/predictions.json')).get('fixtures', [])
+          due = any(f.get('date') and now < datetime.fromisoformat(f['date']).replace(tzinfo=timezone.utc) <= now + timedelta(hours=7) for f in fx)
+          print('Spiele anstehend:', due)
+          open(os.environ['GITHUB_OUTPUT'], 'a').write(f'due={str(due).lower()}\n')
+          PY
+      - name: Privates Repo holen
+        if: steps.due.outputs.due == 'true' && env.INTERN_TOKEN != ''
+        uses: actions/checkout@v4
+        with:
+          repository: y2jchampion-droid/7scouting-intern
+          token: ${{ secrets.INTERN_TOKEN }}
+          path: _intern
+      - name: Linien abrufen und speichern
+        if: steps.due.outputs.due == 'true' && env.INTERN_TOKEN != ''
+        run: |
+          python scripts/odds_pinnacle.py --out _intern
+          cd _intern && git config user.name "hbl-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A && (git diff --staged --quiet || (git commit -q -m "Pinnacle-Linien $(date -u +%FT%H%MZ)" && git pull --rebase -q && git push -q))
+        env:
+          PINNACLE_KEY: ${{ secrets.PINNACLE_KEY }}
