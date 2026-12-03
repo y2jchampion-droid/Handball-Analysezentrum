@@ -15,13 +15,13 @@ def get(path, **params):
     except ValueError:
         print(r.text[:300]); return None
 
-s = get('/kit/v1/sports')
+s = None
 print(json.dumps(s, ensure_ascii=False)[:800])
 hid = None
 if isinstance(s, list):
     hid = next((x.get('id') for x in s if 'handball' in str(x.get('name', '')).lower()), None)
 if hid is None:
-    for sid in (6, 18, 7, 5):
+    for sid in (8, 9, 10, 11, 12, 13, 14):
         d = get('/kit/v1/prematch/fixtures', sport_id=sid)
         name = (d or {}).get('sport_name') if isinstance(d, dict) else None
         print('sport_id', sid, '->', name)
