@@ -65,3 +65,8 @@ footer nav{display:flex;gap:16px}footer a{color:var(--accent);text-decoration:no
 .radar-period select{height:36px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:12px;background:#fff;max-width:280px}
 .radar-period-note{font-size:12px;color:var(--muted);margin:6px 28px 0;line-height:1.5}
 [data-theme="dark"] .radar-period select{background:#1a1a1a;color:#eee;border-color:#333}
+
+.team-score-track:after{left:var(--ref,50%)}
+.mr-score-parts{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem}
+.mr-score-parts th,.mr-score-parts td{padding:5px 8px;border-bottom:1px solid var(--line,#e5e5e5);text-align:right}
+.mr-score-parts th[scope=row],.mr-score-parts thead th:first-child{text-align:left;font-weight:500}

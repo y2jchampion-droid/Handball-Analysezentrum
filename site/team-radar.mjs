@@ -1,4 +1,5 @@
 import {midrank,tierFor,TIERS} from './benchmarks.mjs';
+import {teamScoreMethod} from './match-team-score.mjs?v=hbl-115';
 
 const groups = {
   'Teamprofil': ['goals','conceded','shootPct','assists','savePct','errors'],
@@ -134,7 +135,7 @@ class TeamRadar extends HTMLElement {
     const d=this.data, team=d.teams[this.club];
     if(!team){this.shadowRoot.textContent='Für dieses Team liegen keine zugeordneten Spielberichte vor.';return}
     const clubs=Object.values(d.teams), keys=groups[this.group];
-    const ranks=keys.map(key=>ranked(team,key,clubs)), perf=teamPerformance(team,clubs);
+    const ranks=keys.map(key=>ranked(team,key,clubs));
     const choices=Object.entries(d.teams).map(([id,t])=>[id,t.name]).sort((a,b)=>a[1].localeCompare(b[1],'de'));
     const placements=keys.map(key=>leaguePlacement(team,key,clubs));
     const statRows=keys.map((key,i)=>`<tr><th scope="row">${metrics[key][0]} ${metrics[key][2]===-1?'<span class="down" aria-label="niedriger ist besser">↓</span>':''}</th><td>${raw(team.metrics[key],key)}</td><td>${placeText(placements[i])}</td><td>${chip(ranks[i])}</td></tr>`).join('');
@@ -143,17 +144,30 @@ class TeamRadar extends HTMLElement {
     const timeout=team.timeout||{}, post=team.postSave||{}, attack=team.attack||{};
     const view=this.getAttribute('view');
     const show=section=>!view||view===section?'':'hidden';
-    const drivers=perf.parts.filter(part=>Number.isFinite(part.rank)).map(part=>({...part,impact:part.weight*(part.rank-50)/200}));
-    const impactList=(title,items)=>`<div><h4>${title}</h4><ul>${items.slice(0,3).map(part=>`<li>${metrics[part.key][0]} · ${part.impact>0?'+':''}${fmt(part.impact)} Pkt.</li>`).join('')||'<li>Kein Beitrag in dieser Richtung.</li>'}</ul></div>`;
     this.shadowRoot.innerHTML=`<style>${styles}</style><section ${show('radar')}><div class="top"><div><h2>Team-Radar</h2><p>${escape(team.name)} · ${fmt(team.games)} Spielberichte</p></div><div class="filters">${this.hasAttribute('team')?'':`<label>Verein<select data-field="club">${options(choices,this.club)}</select></label>`}<label>Kennzahlen<select data-field="group">${options(Object.keys(groups).map(x=>[x,x]),this.group)}</select></label></div></div>
       <div class="columns"><figure>${radar(keys,ranks,placements,keys.map(k=>metricValue(team,k)))}${legend()}<figcaption>Je länger das Segment, desto besser der Wert im Vergleich mit den anderen Vereinen der Liga (Perzentilrang, gestrichelt = Ligamitte). Die Farbe zeigt die Stufe wie in der Spielerwertung; sie verschiebt sich mit jedem Spieltag.</figcaption></figure>
       <div><table><thead><tr><th>Kennzahl</th><th>Teamwert</th><th>Ligaplatz</th><th>Stufe</th></tr></thead><tbody>${statRows}</tbody></table><p>↓ Kleinere Werte sind günstiger. Fehlende Werte bleiben offen.</p></div></div>
       <details><summary>Bezugsgrößen und Datenstand</summary><p class="method">${this.method()}</p></details></section>
-      <section ${show('score')}><div class="score"><b>${fmt(perf.score)}</b><div><h3>Team-Score · ${escape(team.name)}</h3><p>Eigener Index auf einer Skala von 50 bis 100. Ein mittleres Ligaprofil ergibt 75 Punkte.</p></div></div>
-      ${Number.isFinite(perf.score)?`<div class="grid">${impactList('Hebt den Score',drivers.filter(p=>p.impact>0).sort((a,b)=>b.impact-a.impact))}${impactList('Drückt den Score',drivers.filter(p=>p.impact<0).sort((a,b)=>a.impact-b.impact))}</div>`:''}
-      <details><summary>Gewichte und Berechnung</summary><p class="method">Der Index verbindet positive und negative Aktionen nach dem Grundgedanken des HPI. Für jedes Merkmal erhält das Team einen Perzentilrang unter den Vereinen mit Daten. Gleichstände teilen sich einen Rang. Der Teamwert entspricht 50 plus der Hälfte des gewichteten Perzentilmittels. Alle elf Kennzahlen müssen vorliegen. Tore nach eigener Auszeit gehen als Durchschnitt je erfasstem Spiel ein.</p><table><thead><tr><th>Bestandteil</th><th>Gewicht</th><th>Ligaplatz</th></tr></thead><tbody>${perf.parts.map(p=>`<tr><th scope="row">${metrics[p.key][0]} ${metrics[p.key][2]===-1?'↓':''}</th><td>${p.weight} %</td><td>${placeText(leaguePlacement(team,p.key,clubs))}</td></tr>`).join('')}</tbody></table><p><a href="https://www.opel-hbl.de/de/more/content/77606" target="_blank" rel="noopener noreferrer">HBL-Hintergrund zur Bewertung von Spielaktionen</a></p></details></section>
+      ${this.scoreView(show('score'))}
       <section ${show('phases')}><h3>Angriffsphasen</h3><div class="grid"><div><h4>Tore nach Spielzeit</h4><ul class="bars">${bars}</ul></div><div><h4>Nach eigener Auszeit</h4><div class="numbers">${counts('Torerfolge',timeout.goals)}${counts('Auswertbare Auszeiten',timeout.known)}${counts('Ausgang offen',timeout.unknown)}</div><p>${raw(team.metrics.timeoutPct,'timeoutPct')} Torerfolg in auswertbaren Situationen.</p></div><div><h4>Nach eigener Parade</h4><div class="numbers">${counts('Nächstes Tor selbst erzielt',post.goalsFor)}${counts('Nächstes Tor kassiert',post.goalsAgainst)}${counts('Ausgang offen',post.unresolved)}</div></div><div><h4>Ø Angriffsdauer</h4><div class="numbers">${counts('Sekunden',team.metrics.attackSeconds)}${counts('Messbare Angriffe',attack.count)}</div></div></div>
       ${this.duels(team)}</section>`;
+  }
+  scoreView(hidden){
+    const d=this.data, ts=d.teamScores, team=d.teams[this.club];
+    if(!ts?.teams?.[this.club])return `<section ${hidden}><h3>Team-Score</h3><p>Für dieses Team liegt noch kein Team Score vor.</p></section>`;
+    const own=ts.teams[this.club], all=Object.values(ts.teams).map(t=>t.score), place=1+all.filter(v=>v>own.score+1e-9).length;
+    const names=Object.fromEntries(Object.entries(d.teams).map(([id,t])=>[id,t.name]));
+    const parts=[['offA','Angriff · Tore je Angriff, gegnerbereinigt'],['defA','Abwehr · Gegentore je Gegenangriff, gegnerbereinigt'],['hpi','HPI der eingesetzten Spieler'],['savePct','Paradenquote'],['tovRate','Ballverluste je Angriff'],['stealRate','Ballgewinne je Gegenangriff']];
+    const w=ts.method.weights, sign=v=>(Math.round(v*10)>0?'+':'')+fmt(Math.round(v*10)/10||0);
+    const rows=parts.filter(([k])=>Number.isFinite(own.parts[k])).map(([k,l])=>({k,l,v:own.parts[k]}));
+    const list=(title,items)=>`<div><h4>${title}</h4><ul>${items.slice(0,3).map(p=>`<li>${p.l.split(' · ')[0]} · ${sign(p.v)} Pkt.</li>`).join('')||'<li>Kein Beitrag in dieser Richtung.</li>'}</ul></div>`;
+    const games=Object.values(ts.games).flatMap(g=>[g.home,g.away]).filter(g=>g.team===this.club).sort((a,b)=>a.round-b.round);
+    const val=(k,v)=>!Number.isFinite(v)?'–':k==='savePct'||k==='hpi'?fmt(Math.round(v*10)/10)+(k==='savePct'?' %':''):k==='tovRate'||k==='stealRate'?fmt(Math.round(v*1000)/10)+' %':v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' Tore';
+    return `<section ${hidden}><div class="score"><b>${fmt(own.score)}</b><div><h3>Team-Score · ${escape(team?.name||'')}</h3><p>Platz ${place} von ${all.length} · Mittel aus ${own.games} Spielen auf einer Skala von 50 bis 100. Ein Spiel im Ligamittel aller Kennzahlen ergibt ${fmt(ts.method.median)} Punkte.</p></div></div>
+      <div class="grid">${list('Hebt den Score',rows.filter(p=>p.v>0).sort((a,b)=>b.v-a.v))}${list('Drückt den Score',rows.filter(p=>p.v<0).sort((a,b)=>a.v-b.v))}</div>
+      <table><thead><tr><th>Bestandteil</th><th>Gewicht</th><th>Teamwert</th><th>Beitrag</th></tr></thead><tbody>${rows.map(p=>`<tr><th scope="row">${p.l}</th><td>${Math.abs(w[p.k])} %</td><td>${p.k==='offA'||p.k==='defA'?val(p.k,own.values[p.k]):val(p.k,own.values[p.k])}</td><td>${sign(p.v)}</td></tr>`).join('')}</tbody></table>
+      <details><summary>Team Score je Spiel</summary><table><thead><tr><th>Spieltag</th><th>Gegner</th><th>Ergebnis</th><th>Score</th></tr></thead><tbody>${games.map(g=>`<tr><td>${g.round}.</td><th scope="row">${escape(names[g.opp]||'')}</th><td>${g.result.join(':')}</td><td>${fmt(g.score)}</td></tr>`).join('')}</tbody></table></details>
+      <details><summary>Gewichte und Berechnung</summary><p class="method">${escape(teamScoreMethod(ts.method))} Der Saisonwert ist das Mittel der Spielwerte. Beitrag = Punkte gegenüber einem Spiel im Ligamittel.</p></details></section>`;
   }
   method(){
     return 'Die Teamwerte stammen aus den zugeordneten Spielberichten sowie dem HBL-Datenbestand. Ereignishäufigkeiten sind je Spiel angegeben. Quoten verwenden die zuordenbaren Versuche. Für die Durchbruchquote zählen die als Durchbruch markierten Würfe der erfassten Spielberichte. Die Angriffsdauer ist aus Zeitabständen zwischen Ereignissen geschätzt. HPI und Crunchtime verwenden die verfügbaren Spielerwerte. Der Ligaplatz berücksichtigt je Kennzahl die Teams mit einem verfügbaren Wert. Bei Gleichstand teilen sich Teams den Platz.';

@@ -163,16 +163,16 @@ const teamScoreFilter={min:'',max:''};
 const displayScore=new Intl.NumberFormat('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1});
 function teamRanking(){
  if(!D.timeline)return '<h1>Team-Radar</h1><p>Team-Scores sind derzeit nicht verfügbar.</p>';
- const teams=rankedTeams(D.timeline);
+ const teams=rankedTeams(D.timeline),ref=D.timeline.teamScores?.method?.median??75;
  return `<header class="workspace-heading"><p>HBL · Vereinsvergleich</p><h1>Team-Rangliste</h1><span>Team-Score auf einer Skala von 50 bis 100</span></header>
  <details class="team-filter-panel"><summary><span>Score filtern</span><span data-team-score-range>50–100 Punkte</span></summary><div class="team-score-filters" data-team-score-filter>
  <label>Score von<input name="min" type="number" min="50" max="100" step="0.1" inputmode="decimal" placeholder="50" value="${esc(teamScoreFilter.min)}"></label>
  <label>Score bis<input name="max" type="number" min="50" max="100" step="0.1" inputmode="decimal" placeholder="100" value="${esc(teamScoreFilter.max)}"></label>
  <button class="btn light" type="button">Filter zurücksetzen</button></div></details>
- <div class="team-ranking-meta"><span data-team-score-count role="status"></span><span><i></i> 75 · Ligareferenz</span></div>
+ <div class="team-ranking-meta"><span data-team-score-count role="status"></span><span><i></i> ${displayScore.format(ref)} · Spiel im Ligamittel</span></div>
  <ol class="team-score-list" aria-label="Team-Rangliste">${teams.map(team=>{
   const score=Number.isFinite(team.score)?displayScore.format(team.score):'–';
-  const bar=Number.isFinite(team.score)?`<span class="team-score-track" aria-hidden="true"><span style="width:${2*(team.score-50)}%"></span></span>`:'';
+  const bar=Number.isFinite(team.score)?`<span class="team-score-track" aria-hidden="true" style="--ref:${2*(ref-50)}%"><span style="width:${2*(team.score-50)}%"></span></span>`:'';
   const details=`<span class="team-score-rank">${team.rank??'–'}</span><span class="team-score-name">${team.id?teamCrest(team.id):''}<span><strong>${esc(team.name)}</strong><small>${team.games} Spielberichte</small></span></span><strong class="team-score-value">${score}</strong>${bar}`;
   return `<li data-team-score="${Number.isFinite(team.score)?team.score.toFixed(1):''}">${team.id?`<a href="#team/${esc(team.id)}">${details}</a>`:`<div>${details}</div>`}</li>`;
  }).join('')}</ol>`;

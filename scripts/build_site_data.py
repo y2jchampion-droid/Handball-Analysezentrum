@@ -19,6 +19,7 @@ import derive  # noqa: E402
 import predict_live  # noqa: E402
 import timeline_stats  # noqa: E402
 import archive_season  # noqa: E402
+import team_score  # noqa: E402
 import crests  # noqa: E402
 import subprocess  # noqa: E402
 
@@ -354,7 +355,12 @@ def main():
     net = derive.assist_network(reports, main, LCFG['sportradar']['season_id'])
     dump('assist-network.json', net)
     dump('situations.json', derive.situations(reports))
-    dump('timeline-stats.json', timeline_stats.build_from(reports, main, net))
+    tl_stats = timeline_stats.build_from(reports, main, net)
+    try:
+        tl_stats['teamScores'] = team_score.build(reports, main, tl_stats)
+    except Exception as exc:  # Team Score darf den Datenabruf nicht blockieren
+        WARN.append(f'Team Score nicht berechnet: {exc}')
+    dump('timeline-stats.json', tl_stats)
 
     # Prognosemodell bei jedem Lauf neu trainieren (Originalcode, deterministisch);
     # bei einem Fehler mit festen Parametern fortschreiben
