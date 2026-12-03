@@ -21,7 +21,7 @@ hid = None
 if isinstance(s, list):
     hid = next((x.get('id') for x in s if 'handball' in str(x.get('name', '')).lower()), None)
 if hid is None:
-    for sid in (8, 9, 10, 11, 12, 13, 14):
+    for sid in (15, 16, 17, 19, 20, 21, 22, 23):
         d = get('/kit/v1/prematch/fixtures', sport_id=sid)
         name = (d or {}).get('sport_name') if isinstance(d, dict) else None
         print('sport_id', sid, '->', name)
