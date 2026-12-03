@@ -101,16 +101,28 @@ def rest_cap(d):
     return 5.0 if d is None else float(min(8, max(2, d)))
 
 
-def add_rest(games):
-    """Ruhetage je Team vor jedem Spiel (aus dem Ligaspielplan)."""
-    last = {}
+EC_FROM = '2024-08-01'   # ab hier liegen Europapokal-Termine vor (site/data/ec-games.json)
+
+
+def add_rest(games, data_dir=DATA):
+    """Ruhetage je Team vor jedem Spiel aus Liga- und Europapokalspielen (nur ab EC_FROM, sonst unbekannt)."""
+    try:
+        ec = json.loads((data_dir / 'ec-games.json').read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        ec = []
+    events = [(g['date'], (g['home'], g['away'])) for g in games] + [(e['date'], tuple(e['teams'])) for e in ec]
+    events.sort()
+    last, i = {}, 0
     for g in sorted(games, key=lambda g: g['date']):
+        while i < len(events) and events[i][0] < g['date']:
+            for t in events[i][1]:
+                last[t] = datetime.fromisoformat(events[i][0][:19])
+            i += 1
         d = datetime.fromisoformat(g['date'])
         for side, key in (('home', 'rest_h'), ('away', 'rest_a')):
             t = g[side]
-            g[key] = (d - last[t]).total_seconds() / 86400 if t in last and (d - last[t]).days < 40 else None
-        last[g['home']] = d
-        last[g['away']] = d
+            ok = g['date'] >= EC_FROM and t in last and (d - last[t]).days < 40
+            g[key] = (d - last[t]).total_seconds() / 86400 if ok else None
     return games
 
 

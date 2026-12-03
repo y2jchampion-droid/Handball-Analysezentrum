@@ -329,7 +329,7 @@ if __name__ == '__main__' and os.environ.get('NOISE_TEST'):
 
 
 # ---------------------------------------------------------------- Ergebnismodell (alle Saisons) gegen Pinnacle
-def results_compare(out, half_life=180, lam=2, sd_m=4.25, sd_t=6.08):
+def results_compare(out, half_life=180, lam=2, sd_m=4.25, sd_t=6.08, lam_home=8):
     import results_model as RM
     main = json.loads((DATA / 'main.json').read_text(encoding='utf-8'))
     tl = json.loads((DATA / 'timeline-stats.json').read_text(encoding='utf-8'))
@@ -356,7 +356,8 @@ def results_compare(out, half_life=180, lam=2, sd_m=4.25, sd_t=6.08):
         if cand and cand[0]['spiel_id'] in old and cand[0].get('heimtore') is not None:
             pairs.append((cand[0], c))
     targets = [{'id': m['spiel_id'], 'date': m['anwurf_utc'][:19], 'home': m['homeId'], 'away': m['awayId']} for m, _ in pairs]
-    new = RM.rolling(games, targets, half_life, lam)
+    new = RM.rolling(games, targets, half_life, lam, lam_home)
+    base = RM.rolling(games, targets, half_life, lam)
 
     def sim_new(mean):
         M = mean[0] - mean[1] + sd_m * z[:, 0]
@@ -366,6 +367,7 @@ def results_compare(out, half_life=180, lam=2, sd_m=4.25, sd_t=6.08):
 
     variants = {
         'Altes Modell': lambda m: sim(old[m['spiel_id']], noise),
+        'Ergebnismodell ohne Heim je Team': lambda m: sim_new(base[m['spiel_id']]),
         'Ergebnismodell': lambda m: sim_new(new[m['spiel_id']]),
         'Ergebnismodell + alte Torsumme': lambda m: sim_new([new[m['spiel_id']][0] - (new[m['spiel_id']][0] + new[m['spiel_id']][1] - sum(old[m['spiel_id']])) / 2,
                                                             new[m['spiel_id']][1] - (new[m['spiel_id']][0] + new[m['spiel_id']][1] - sum(old[m['spiel_id']])) / 2]),
