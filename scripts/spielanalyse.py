@@ -593,7 +593,7 @@ def build(team, spiel, out):
     zones_o = Counter((e.get('zone') or 'unknown') for e in g.goals(o))
     spots = {'wing_left': (7, 16), 'six_meter_left': (27, 30), 'six_meter_centre': (50, 36), 'six_meter_right': (73, 30), 'wing_right': (93, 16),
              'nine_meter_left': (20, 62), 'nine_meter_centre': (50, 77), 'nine_meter_right': (80, 62), 'back_court': (82, 92)}
-    CW, CH = 952, 430
+    CW, CH = 952, 395
     mxz = max([sum(zone_players[k].values()) for k in spots] + [1])
     dots = ''
     for k, (x, y) in spots.items():
@@ -615,6 +615,7 @@ def build(team, spiel, out):
                   f'<path d="M{CW * .12} 0 Q{CW * .16} {CH * .42} {CW / 2} {CH * .42} T{CW * .88} 0" fill="none" stroke="#3a3a3a" stroke-width="2"/>'
                   f'<path d="M0 {CH * .1} Q{CW * .06} {CH * .8} {CW / 2} {CH * .8} T{CW} {CH * .1}" fill="none" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="8 6"/>{dots}</svg>'
                   f'<div style="font-size:17px;color:#8a8a8a;margin-top:6px">{"Ohne Zone (Siebenmeter u. a.): " + unk_txt + " · " if unk_txt else ""}Zonen gibt es nur für Tore, nicht für Fehlwürfe. Die Wurfart vergibt Sportradar pro Aktion, unabhängig von der Position des Spielers.</div>')
+    court_top = 395 + 34 + krows.count('<tr>') * 48 + 18
     keepers = defaultdict(lambda: [0, 0])
     for e in g.saves_against(q):
         k = next((pl['name'] for pl in e.get('players', []) if pl.get('type') == 'saved'), None)
@@ -625,9 +626,9 @@ def build(team, spiel, out):
         if k:
             keepers[short(k)][1] += 1
     ktxt = ' · '.join(f'{k} {v[0]} Paraden / {v[0] + v[1]} Würfe ({de(pct(v[0], v[0] + v[1]), 0)} %)' for k, v in sorted(keepers.items(), key=lambda x: -(x[1][0] + x[1][1])) if v[0] + v[1])
-    body = (f'<div style="position:absolute;top:385px;left:64px;right:64px"><table class="t" style="font-size:21px"><tr><th>Treffer / Würfe</th><th>{A}</th><th>{B}</th></tr>{krows}</table></div>'
-            f'<div style="position:absolute;top:662px;left:64px;right:64px">{court_html}</div>')
-    notes = f'<div class="note" style="top:1212px;font-size:19px">Torhüter {A}: {ktxt or "keine Daten"}</div>'
+    body = (f'<div style="position:absolute;top:385px;left:64px;right:64px"><table class="t" style="font-size:20px;border-spacing:0 5px"><tr><th>Treffer / Würfe</th><th>{A}</th><th>{B}</th></tr>{krows}</table></div>'
+            f'<div style="position:absolute;top:{court_top}px;left:64px;right:64px">{court_html}</div>')
+    notes = f'<div class="note" style="top:{court_top + 515}px;font-size:19px">Torhüter {A}: {ktxt or "keine Daten"}</div>'
     deck.add('06_wurfbild', 'Spielanalyse · 6/7 · Wurfbild', title, 'Abschlüsse, Zonen und Torhüter', body, notes)
 
     # ---------- 07 Spieler
