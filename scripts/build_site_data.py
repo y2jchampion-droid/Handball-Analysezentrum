@@ -22,6 +22,7 @@ import archive_season  # noqa: E402
 import team_score  # noqa: E402
 import absences  # noqa: E402
 import total_calibration  # noqa: E402
+import margin_model  # noqa: E402
 import crests  # noqa: E402
 import subprocess  # noqa: E402
 
@@ -387,6 +388,12 @@ def main():
         dump('predictions.json', total_calibration.apply(load('predictions.json'), main, predict_live.simulate))
     except Exception as exc:
         WARN.append(f'Torsummen-Abgleich nicht angewendet: {exc}')
+
+    # Tordifferenz aus dem Ergebnismodell über alle Saisons (Torsumme bleibt)
+    try:
+        dump('predictions.json', margin_model.apply(load('predictions.json'), DATA, main['meta']['abruf_utc'], predict_live.simulate))
+    except Exception as exc:
+        WARN.append(f'Ergebnismodell nicht angewendet: {exc}')
 
     # Ausfälle (gepflegte Liste + Spielberichte) in die Prognosen einrechnen
     try:
