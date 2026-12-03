@@ -1,8 +1,8 @@
 """Erwartete Tordifferenz aus dem Ergebnismodell über alle Saisons (scripts/results_model.py).
 
 Rücktest gegen Pinnacle-Schlussquoten (77 Spiele der laufenden Saison, Parameter vorher an 2025/26 abgestimmt):
-  Tordifferenz-MAE  altes Modell 3,54 · Ergebnismodell 3,18 · Pinnacle-Handicap 3,08
-  Brier Sieg        0,185 · 0,161 · Pinnacle 0,158
+  Tordifferenz-MAE  altes Modell 3,54 · Ergebnismodell 3,14 · Pinnacle-Handicap 3,08
+  Brier Sieg        0,185 · 0,153 · Pinnacle 0,158  (mit Heimvorteil je Team)
   Brier Handicap    0,279 · 0,248 · Pinnacle 0,251
 Heimvorteil je Team (gedämpft, λ = 8): an 2025/26 Log-Loss Sieg 0,465 → 0,461, laufende Saison 0,506 → 0,492.
 Geprüft und verworfen: Streuung abhängig vom Favoritenvorsprung bzw. echte Fehlerverteilung, Ruhetage inkl.

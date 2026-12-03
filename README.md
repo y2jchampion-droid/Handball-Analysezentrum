@@ -61,8 +61,9 @@ Der Sportradar-Schlüssel liegt nur als GitHub-Secret `SPORTRADAR_KEY` vor. Aktu
   sehr niedrige Modellprognosen (< 57) lagen vorher im Schnitt 6 Tore zu tief.
 * Ergebnismodell über alle Saisons (`scripts/results_model.py`, `scripts/margin_model.py`): Die erwartete Tordifferenz
   kommt aus einer zeitlich gewichteten Ridge-Regression über alle Spiele seit 2018/19 (Halbwertszeit 180 Tage, λ = 2,
-  abgestimmt an 2025/26). Rücktest gegen Pinnacle-Schlussquoten: Tordifferenz-MAE 3,18 (alt 3,54, Pinnacle 3,08),
-  Brier Sieg 0,161 (alt 0,185, Pinnacle 0,158), Handicap 0,248 (alt 0,279, Pinnacle 0,251). Torsumme bleibt beim alten Modell.
+  abgestimmt an 2025/26, Heimvorteil je Team mit λ = 8). Rücktest gegen Pinnacle-Schlussquoten: Tordifferenz-MAE 3,14 (alt 3,54, Pinnacle 3,08),
+  Brier Sieg 0,153 (alt 0,185, Pinnacle 0,158), Handicap 0,248 (alt 0,279, Pinnacle 0,251). Geprüft, nicht übernommen:
+  Streuung je Favoritenvorsprung, Ruhetage inkl. Europapokal (site/data/ec-games.json), Mischung mit dem alten Modell. Torsumme bleibt beim alten Modell.
 * Interner Marktvergleich: `scripts/odds_pinnacle.py` (PinnOdds, laufend), `scripts/odds_history.py` (OddsPapi, Schlussquoten),
   `scripts/model_vs_market.py` (Rücktest und Diagnose). Quoten liegen nur im privaten Repo `7scouting-intern`.
 * Formkurve: zusätzlich zu den Ergebnissen der letzten 3 Spiele wurden gegnerbereinigte Formmerkmale (Tordifferenz,
