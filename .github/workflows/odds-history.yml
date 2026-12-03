@@ -1,0 +1,33 @@
+name: Pinnacle-Schlussquoten nachladen und Modell vergleichen (intern)
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: odds
+  cancel-in-progress: false
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/checkout@v4
+        with:
+          repository: y2jchampion-droid/7scouting-intern
+          token: ${{ secrets.INTERN_TOKEN }}
+          path: _intern
+      - name: Schlussquoten holen
+        run: python scripts/odds_history.py --out _intern --max 160
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+      - name: Modell gegen Pinnacle
+        run: python scripts/model_vs_market.py --out _intern
+        env:
+          DATA_DIR: site/data
+      - name: Speichern
+        if: always()
+        run: |
+          cd _intern && git config user.name "hbl-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A && (git diff --staged --quiet || (git commit -q -m "Pinnacle-Schlussquoten (OddsPapi) und Modellvergleich" && git pull --rebase -q && git push -q))
