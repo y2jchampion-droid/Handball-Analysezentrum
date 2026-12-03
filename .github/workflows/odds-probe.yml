@@ -11,7 +11,3 @@ jobs:
       - run: python scripts/odds_probe.py
         env:
           PINNACLE_KEY: ${{ secrets.PINNACLE_KEY }}
-          PINNACLE_API_KEY: ${{ secrets.PINNACLE_API_KEY }}
-          PINNACLE_ODDS_KEY: ${{ secrets.PINNACLE_ODDS_KEY }}
-          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
-          PINNACLE: ${{ secrets.PINNACLE }}
