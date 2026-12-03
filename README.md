@@ -52,6 +52,12 @@ Der Sportradar-Schlüssel liegt nur als GitHub-Secret `SPORTRADAR_KEY` vor. Aktu
 * Team Score v2 (`scripts/team_score.py`, in `timeline-stats.json` → `teamScores`): Tore je Angriff und Gegentore je
   Gegenangriff (gegnerbereinigt, Faktor = Zuverlässigkeit der Gegnermittel), Paraden-, Ballverlust-, Ballgewinnquote, HPI;
   robuste z-Werte über alle Team-Spiele, Skala 50–100 wie beim HPI. Saisonwert = Mittel der Spielwerte.
+* Ausfälle (`scripts/absences.py`): `config/ausfaelle.json` (täglich per geplanter Claude-Aufgabe aus Medienberichten
+  gepflegt, manuelle Einträge mit `"origin": "manuell"` bleiben) plus Schlüsselspieler, die in den letzten Spielberichten
+  fehlten. Effekt über die HPI-Sensitivität des Modells (Top-3-Feld-HPI bzw. Torhüter-HPI), geschrumpft und mit dem
+  Einsatzanteil gewichtet; fraglich = halbes Gewicht. Ergebnis in `predictions.json` (fixtures[].absences) und `ausfaelle.json`.
+* Formkurve: zusätzlich zu den Ergebnissen der letzten 3 Spiele wurden gegnerbereinigte Formmerkmale (Tordifferenz,
+  Effizienz, Team Score, gewichtet) im Rücktest über 88 Spiele geprüft. Keines verbesserte die Prognosen; sie bleiben draußen.
 * Saisonarchiv: Sobald alle Spiele bestätigt sind, legt `scripts/archive_season.py` `history/<Saison>.json` an.
   Danach muss die Saisonliste in `site/season-history.mjs` ergänzt werden.
 

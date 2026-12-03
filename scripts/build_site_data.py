@@ -20,6 +20,7 @@ import predict_live  # noqa: E402
 import timeline_stats  # noqa: E402
 import archive_season  # noqa: E402
 import team_score  # noqa: E402
+import absences  # noqa: E402
 import crests  # noqa: E402
 import subprocess  # noqa: E402
 
@@ -379,6 +380,16 @@ def main():
         pred['liveUpdate'] = {'updatedAt': ISO_NOW, 'trainedAt': pred['runtime'].get('trainedAt'),
                               'method': 'Modell bei jedem Datenabruf neu trainiert (GitHub-Workflow, Originalverfahren).'}
         dump('predictions.json', pred)
+
+    # Ausfälle (gepflegte Liste + Spielberichte) in die Prognosen einrechnen
+    try:
+        listed = absences.load_list(ROOT / 'config' / 'ausfaelle.json')
+        pred = load('predictions.json')
+        active = absences.build(main, tl_stats, reports, pred, listed)
+        dump('predictions.json', absences.apply(pred, active, predict_live.simulate))
+        dump('ausfaelle.json', {'updatedAt': ISO_NOW, 'listUpdatedAt': listed.get('updatedAt'), 'entries': active})
+    except Exception as exc:
+        WARN.append(f'Ausfälle nicht berücksichtigt: {exc}')
 
     # Saisonarchiv automatisch anlegen, sobald alle Spiele bestätigt sind
     season_file = DATA / 'history' / (CFG['season'].replace('/', '-') + '.json')
