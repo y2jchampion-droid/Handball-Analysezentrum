@@ -38,6 +38,12 @@ jobs:
         env:
           DATA_DIR: site/data
           NOISE_TEST: _intern
+      - name: Ergebnismodell gegen Pinnacle
+        continue-on-error: true
+        run: python scripts/model_vs_market.py
+        env:
+          DATA_DIR: site/data
+          RESULTS_TEST: _intern
       - name: Speichern
         if: always()
         run: |

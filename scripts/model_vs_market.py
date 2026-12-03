@@ -158,7 +158,7 @@ def run(out, noise_override=None, label=''):
         w.writerows(rows)
 
 
-if __name__ == '__main__' and not os.environ.get('DIAGNOSE') and not os.environ.get('NOISE_TEST'):
+if __name__ == '__main__' and not os.environ.get('DIAGNOSE') and not os.environ.get('NOISE_TEST') and not os.environ.get('RESULTS_TEST'):
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     run(Path(ap.parse_args().out))
@@ -326,3 +326,110 @@ if __name__ == '__main__' and os.environ.get('NOISE_TEST'):
     run(out_, None, 'Streuung wie bisher')
     run(out_, scaled_noise(4.31, 6.35), 'Streuung an Rücktest-Fehler angepasst (±4,3 / ±6,4)')
     run(out_, scaled_noise(4.31, 7.20), 'nur Tordifferenz angepasst (±4,3 / ±7,2)')
+
+
+# ---------------------------------------------------------------- Ergebnismodell (alle Saisons) gegen Pinnacle
+def results_compare(out, half_life=180, lam=2, sd_m=4.25, sd_t=6.08):
+    import results_model as RM
+    main = json.loads((DATA / 'main.json').read_text(encoding='utf-8'))
+    tl = json.loads((DATA / 'timeline-stats.json').read_text(encoding='utf-8'))
+    noise = json.loads((DATA / 'predictions.json').read_text(encoding='utf-8'))['noiseSamples']
+    closing = json.loads((out / 'odds' / 'pinnacle_closing.json').read_text(encoding='utf-8'))
+    sr2hbl_team = {sr: h for h, sr in (tl.get('teamMap') or {}).items()}
+    by_key = {}
+    for m in main['matches']:
+        by_key.setdefault((m['homeId'], m['awayId']), []).append(m)
+    old_raw = oos_predictions()
+    old = calibrate_totals(old_raw, main['matches'])
+    games = RM.load_games(DATA)
+    rng = np.random.default_rng(7)
+    z = rng.standard_normal((20000, 2))
+    pairs = []
+    for sr, c in closing.items():
+        p = DATA / 'match-reports' / f'{sr.rsplit(":", 1)[-1]}.json'
+        if not p.exists():
+            continue
+        rep = json.loads(p.read_text(encoding='utf-8'))
+        comps = {x['qualifier']: x['id'] for x in rep['sport_event']['competitors']}
+        key = (sr2hbl_team.get(comps.get('home')), sr2hbl_team.get(comps.get('away')))
+        cand = [m for m in by_key.get(key, []) if m.get('anwurf_utc') and abs((datetime.fromisoformat(m['anwurf_utc'][:19]) - datetime.fromisoformat(rep['sport_event']['start_time'][:19])).total_seconds()) < 172800]
+        if cand and cand[0]['spiel_id'] in old and cand[0].get('heimtore') is not None:
+            pairs.append((cand[0], c))
+    targets = [{'id': m['spiel_id'], 'date': m['anwurf_utc'][:19], 'home': m['homeId'], 'away': m['awayId']} for m, _ in pairs]
+    new = RM.rolling(games, targets, half_life, lam)
+
+    def sim_new(mean):
+        M = mean[0] - mean[1] + sd_m * z[:, 0]
+        T = mean[0] + mean[1] + sd_t * z[:, 1]
+        h, a = np.round((T + M) / 2), np.round((T - M) / 2)
+        return np.column_stack([h, a])
+
+    variants = {
+        'Altes Modell': lambda m: sim(old[m['spiel_id']], noise),
+        'Ergebnismodell': lambda m: sim_new(new[m['spiel_id']]),
+        'Ergebnismodell + alte Torsumme': lambda m: sim_new([new[m['spiel_id']][0] - (new[m['spiel_id']][0] + new[m['spiel_id']][1] - sum(old[m['spiel_id']])) / 2,
+                                                            new[m['spiel_id']][1] - (new[m['spiel_id']][0] + new[m['spiel_id']][1] - sum(old[m['spiel_id']])) / 2]),
+    }
+    print(f'\n=========== ERGEBNISMODELL (alle Saisons, Halbwertszeit {half_life} Tage, λ={lam}) gegen Pinnacle: {len(pairs)} Spiele ===========')
+    stats = {}
+    for name, f in list(variants.items()) + [('Pinnacle', None)]:
+        acc = {'sieg': [[], []], 'hc': [[], []], 'tore': [[], []]}
+        for m, c in pairs:
+            hs, as_ = m['heimtore'], m['auswaertstore']
+            S = f(m) if f else None
+            if c.get('winner') and hs != as_:
+                if S is not None:
+                    d = S[:, 0] - S[:, 1]
+                    p = (d > 0).mean() / max(1e-9, (d > 0).mean() + (d < 0).mean())
+                else:
+                    p = nv(*c['winner'])
+                acc['sieg'][0].append(brier(p, hs > as_))
+                if S is not None:
+                    for side_p, odds, won in ((p, c['winner'][0], hs > as_), (1 - p, c['winner'][1], hs < as_)):
+                        if side_p * odds > 1.0:
+                            acc['sieg'][1].append(odds - 1 if won else -1)
+            L, q = main_line(c.get('spreads') or {})
+            if L is not None and hs - as_ + L != 0:
+                if S is not None:
+                    d = S[:, 0] - S[:, 1]
+                    ph, pa = (d + L > 0).mean(), (d + L < 0).mean()
+                    p = ph / (ph + pa)
+                else:
+                    p = nv(*q)
+                acc['hc'][0].append(brier(p, hs - as_ + L > 0))
+                if S is not None:
+                    for side_p, odds, won in ((p, q[0], hs - as_ + L > 0), (1 - p, q[1], hs - as_ + L < 0)):
+                        if side_p * odds > 1.0:
+                            acc['hc'][1].append(odds - 1 if won else -1)
+            L, q = main_line(c.get('totals') or {})
+            if L is not None and hs + as_ != L:
+                if S is not None:
+                    t = S.sum(1)
+                    po, pu = (t > L).mean(), (t < L).mean()
+                    p = po / (po + pu)
+                else:
+                    p = nv(*q)
+                acc['tore'][0].append(brier(p, hs + as_ > L))
+                if S is not None:
+                    for side_p, odds, won in ((p, q[0], hs + as_ > L), (1 - p, q[1], hs + as_ < L)):
+                        if side_p * odds > 1.0:
+                            acc['tore'][1].append(odds - 1 if won else -1)
+        stats[name] = acc
+    for key, label in (('sieg', 'Sieg (ohne Remis)'), ('hc', 'Handicap'), ('tore', 'Torsumme')):
+        print(f'\n{label}:')
+        for name, acc in stats.items():
+            b = np.mean(acc[key][0]) if acc[key][0] else float('nan')
+            bets = acc[key][1]
+            roi = f'{len(bets)} EV-Wetten, Rendite {100 * sum(bets) / len(bets):+.1f} %' if bets else ''
+            print(f'  {name:32s} Brier {b:.4f}  {roi}')
+    em_old = [abs((m['heimtore'] - m['auswaertstore']) - (old_raw[m['spiel_id']][0] - old_raw[m['spiel_id']][1])) for m, _ in pairs]
+    em_new = [abs((m['heimtore'] - m['auswaertstore']) - (new[m['spiel_id']][0] - new[m['spiel_id']][1])) for m, _ in pairs]
+    em_pin = [abs((m['heimtore'] - m['auswaertstore']) + main_line(c['spreads'])[0]) for m, c in pairs if c.get('spreads')]
+    print(f'\nTordifferenz-MAE: altes Modell {np.mean(em_old):.2f} | Ergebnismodell {np.mean(em_new):.2f} | Pinnacle-Handicap {np.mean(em_pin):.2f}')
+
+
+if __name__ == '__main__' and os.environ.get('RESULTS_TEST'):
+    sys_path = str(ROOT / 'scripts')
+    import sys
+    sys.path.insert(0, sys_path)
+    results_compare(Path(os.environ['RESULTS_TEST']))
