@@ -83,10 +83,10 @@ def b64(path, mime='image/png'):
 def shot_kind(e):
     if e['type'] == 'seven_m_missed' or e.get('method') == 'penalty':
         return '7m'
-    return {'pivot': 'kreis', 'fast_break': 'gegenstoss', 'direct_free_throw': 'freiwurf'}.get(e.get('shot_type'), 'position')
+    return {'pivot': 'kreis', 'breakthrough': 'durchbruch', 'fast_break': 'gegenstoss', 'direct_free_throw': 'freiwurf'}.get(e.get('shot_type'), 'position')
 
 
-KIND_LABEL = {'position': 'Positionsangriff', 'kreis': 'Abschluss vom Kreis', 'gegenstoss': 'Gegenstoß', '7m': 'Siebenmeter', 'freiwurf': 'Freiwurf'}
+KIND_LABEL = {'position': 'Rückraum / Außen', 'durchbruch': 'Durchbruch', 'kreis': 'Abschluss vom Kreis', 'gegenstoss': 'Gegenstoß', '7m': 'Siebenmeter', 'freiwurf': 'Freiwurf'}
 
 
 def _names():
@@ -582,7 +582,7 @@ def build(team, spiel, out):
         return c
     ka, kb = by_kind(q), by_kind(o)
     krows = ''
-    for k in ('position', 'kreis', 'gegenstoss', '7m', 'freiwurf'):
+    for k in ('position', 'durchbruch', 'kreis', 'gegenstoss', '7m', 'freiwurf'):
         if not ka[k][1] and not kb[k][1]:
             continue
         f = lambda c: f'{c[0]}/{c[1]} <small style="color:#9a9a9a">({de(pct(c[0], c[1]), 0)} %)</small>' if c[1] else '–'
