@@ -41,9 +41,15 @@ for c in comps:
     for s in get(f'/competitions/{c["id"]}/seasons.json').get('seasons', []):
         if (s.get('year') or s.get('name', ''))[:2] < '18' and not any(y in s.get('name', '') for y in ('2018', '2019', '202')):
             continue
-        sch = get(f'/seasons/{s["id"]}/schedules.json')
+        items, start = [], 0
+        while True:
+            page = get(f'/seasons/{s["id"]}/summaries.json?start={start}&limit=100').get('summaries', [])
+            items += page
+            if len(page) < 100:
+                break
+            start += 100
         n = 0
-        for item in sch.get('schedules', []):
+        for item in items:
             ev = item.get('sport_event', item)
             teams = [sr2hbl.get(x['id']) for x in ev.get('competitors', []) if sr2hbl.get(x['id'])]
             if teams and ev.get('start_time'):
