@@ -57,6 +57,14 @@ def short(name):
     return (name or '').split(',')[0].strip()
 
 
+def initial(name):
+    """'Pedersen, August Baskar' -> 'A. Pedersen'."""
+    if ',' in (name or ''):
+        last, first = [x.strip() for x in name.split(',', 1)]
+        return f'{first[:1]}. {last}'
+    return name or ''
+
+
 def full(name):
     if ',' in (name or ''):
         last, first = [x.strip() for x in name.split(',', 1)]
@@ -275,8 +283,8 @@ h1{{position:absolute;top:210px;left:64px;right:300px;font-size:54px;line-height
 .note{{position:absolute;left:64px;right:64px;font-size:21px;color:#a3a3a3;line-height:1.5}}
 .sec{{font-size:20px;letter-spacing:2px;text-transform:uppercase;color:#9a9a9a;margin-bottom:12px}}
 table.t{{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:25px}}
-table.t th{{font-size:17px;color:#8a8a8a;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;text-align:right;padding:0 16px}}table.t th:first-child{{text-align:left}}
-table.t td{{background:#161616;padding:13px 16px;text-align:right;font-variant-numeric:tabular-nums}}table.t td:first-child{{text-align:left;font-weight:700;border-radius:14px 0 0 14px}}table.t td:last-child{{border-radius:0 14px 14px 0}}
+table.t th{{white-space:nowrap;font-size:17px;color:#8a8a8a;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;text-align:right;padding:0 16px}}table.t th:first-child{{text-align:left}}
+table.t td{{background:#161616;padding:11px 14px;text-align:right;font-variant-numeric:tabular-nums}}table.t td:first-child{{text-align:left;font-weight:700;border-radius:14px 0 0 14px}}table.t td:last-child{{border-radius:0 14px 14px 0}}
 .pos{{color:{G};font-weight:800}}.neg{{color:#f87171;font-weight:800}}
 .hm{{display:grid;grid-template-columns:180px repeat(6,1fr);gap:8px;align-items:center}}
 .hm .h{{font-size:18px;color:#8a8a8a;text-align:center}}.hm .h.l{{text-align:left}}
@@ -518,19 +526,17 @@ def build(team, spiel, out):
     trs = ''
     for e in sorted(g.timeouts(q) + g.timeouts(o), key=lambda e: e['_t']):
         t = e['_t']
-        b5 = window(g, q, max(0, t - 5), t)
-        a5 = window(g, q, t, min(60, t + 5))
-        s = score_at(g, t)
-        s = s if q == 'home' else s[::-1]
-        eff = (a5[0] - a5[1]) - (b5[0] - b5[1])
-        mine = e['competitor'] == q
-        good = eff > 0 if mine else eff < 0
-        trs += (f'<tr><td>{g.abbr(e["competitor"])}</td><td>{de(t, 0)}.</td><td>{s[0]}:{s[1]}</td><td>{b5[0]}:{b5[1]}</td><td>{a5[0]}:{a5[1]}</td>'
-                f'<td class="{"pos" if good else "neg" if eff else ""}">{("+" if eff > 0 else "") + str(eff) if eff else "±0"}</td></tr>')
-    body = (f'<div style="position:absolute;top:400px;left:64px;right:64px"><table class="t"><tr><th>Auszeit</th><th>Minute</th><th>Stand</th><th>5 Min. davor</th><th>5 Min. danach</th><th>Wende</th></tr>{trs or "<tr><td colspan=6>Keine Auszeiten erfasst.</td></tr>"}</table></div>')
-    notes = (f'<div class="note" style="top:1080px">Alle Torverhältnisse aus Sicht von {A}. „Wende“ = Tordifferenz der 5 Minuten danach minus der 5 Minuten davor; '
-             f'grün, wenn sich das Spiel für das Team gedreht hat, das die Auszeit genommen hat.</div>')
-    deck.add('04_auszeiten', 'Spielanalyse · 4/7 · Auszeiten', title, 'Was die Auszeiten bewirkt haben', body, notes)
+        tq = e['competitor']
+        nxt = window(g, tq, t, min(60, t + 5))
+        s_ = score_at(g, t)
+        s_ = s_ if q == 'home' else s_[::-1]
+        trs += (f'<tr><td>{g.abbr(tq)}</td><td>{de(t, 0)}.</td><td>{s_[0]}:{s_[1]}</td>'
+                f'<td style="font-weight:800">{nxt[0]}:{nxt[1]}</td></tr>')
+    body = (f'<div style="position:absolute;top:400px;left:64px;right:64px"><table class="t"><tr><th>Auszeit</th><th>Minute</th><th>Stand ({A}:{B})</th>'
+            f'<th>Nächste 5 Minuten</th></tr>{trs or "<tr><td colspan=4>Keine Auszeiten erfasst.</td></tr>"}</table></div>')
+    notes = (f'<div class="note" style="top:1080px">„Nächste 5 Minuten“ = Tore : Gegentore des Teams, das die Auszeit genommen hat, '
+             f'in den fünf Minuten nach der Auszeit (bei Auszeiten nach der 55. Minute bis Spielende).</div>')
+    deck.add('04_auszeiten', 'Spielanalyse · 4/7 · Auszeiten', title, 'Torverhältnis nach den Auszeiten', body, notes)
 
     # ---------- 05 Über-/Unterzahl
     base_pp = defaultdict(lambda: [0, 0, 0.0])
@@ -572,23 +578,34 @@ def build(team, spiel, out):
             continue
         f = lambda c: f'{c[0]}/{c[1]} <small style="color:#9a9a9a">({de(pct(c[0], c[1]), 0)} %)</small>' if c[1] else '–'
         krows += f'<tr><td>{KIND_LABEL[k]}</td><td>{f(ka[k])}</td><td>{f(kb[k])}</td></tr>'
-    zones = Counter((e.get('zone') or 'unknown') for e in g.goals(q))
+    zone_players = defaultdict(Counter)
+    for e in g.goals(q):
+        zone_players[e.get('zone') or 'unknown'][short((e.get('scorer') or {}).get('name')) or '?'] += 1
     zones_o = Counter((e.get('zone') or 'unknown') for e in g.goals(o))
-    def court(z, label):
-        spots = {'wing_left': (8, 22), 'six_meter_left': (28, 30), 'six_meter_centre': (50, 33), 'six_meter_right': (72, 30), 'wing_right': (92, 22),
-                 'nine_meter_left': (22, 62), 'nine_meter_centre': (50, 68), 'nine_meter_right': (78, 62), 'back_court': (50, 90)}
-        mxz = max([z.get(k, 0) for k in spots] + [1])
-        dots = ''
-        for k, (x, y) in spots.items():
-            v = z.get(k, 0)
-            r = 16 + 22 * v / mxz
-            dots += (f'<circle cx="{x * 4.4}" cy="{y * 3.2}" r="{r if v else 12}" fill="{G if v else "#2a2a2a"}" opacity="{0.35 + 0.65 * v / mxz if v else 1}"/>'
-                     f'<text x="{x * 4.4}" y="{y * 3.2 + 7}" text-anchor="middle" font-size="20" font-weight="800" fill="{"#0a0a0a" if v else "#777"}">{v}</text>')
-        unk = z.get('unknown', 0)
-        return (f'<div style="width:450px"><div class="sec">{label}</div><svg width="440" height="320" style="background:#121212;border-radius:16px">'
-                f'<rect x="176" y="0" width="88" height="8" fill="#fff"/><path d="M40 0 Q60 115 220 115 T400 0" fill="none" stroke="#3a3a3a" stroke-width="2"/>'
-                f'<path d="M0 30 Q30 205 220 205 T440 30" fill="none" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="8 6"/>{dots}</svg>'
-                f'<div style="font-size:17px;color:#8a8a8a;margin-top:6px">{"Ohne Zone (meist Siebenmeter): " + str(unk) if unk else ""}</div></div>')
+    spots = {'wing_left': (7, 16), 'six_meter_left': (27, 30), 'six_meter_centre': (50, 36), 'six_meter_right': (73, 30), 'wing_right': (93, 16),
+             'nine_meter_left': (20, 62), 'nine_meter_centre': (50, 70), 'nine_meter_right': (80, 62), 'back_court': (50, 93)}
+    CW, CH = 952, 470
+    mxz = max([sum(zone_players[k].values()) for k in spots] + [1])
+    dots = ''
+    for k, (x, y) in spots.items():
+        v = sum(zone_players[k].values())
+        cx, cy = x / 100 * CW, y / 100 * CH
+        r = (18 + 18 * v / mxz) if v else 13
+        dots += (f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r:.0f}" fill="{G if v else "#2a2a2a"}" opacity="{0.45 + 0.55 * v / mxz if v else 1}"/>'
+                 f'<text x="{cx:.0f}" y="{cy + 7:.0f}" text-anchor="middle" font-size="21" font-weight="900" fill="{"#0a0a0a" if v else "#777"}">{v}</text>')
+        names = [f'{n} {c}' if c > 1 else n for n, c in zone_players[k].most_common()]
+        for i, line in enumerate([' · '.join(names[j:j + 2]) for j in range(0, len(names), 2)]):
+            dots += f'<text x="{cx:.0f}" y="{cy + r + 22 + i * 21:.0f}" text-anchor="middle" font-size="17" fill="#e5e5e5">{line}</text>'
+        if zones_o.get(k):
+            dots += f'<text x="{cx:.0f}" y="{cy - r - 8:.0f}" text-anchor="middle" font-size="15" fill="#f87171">GT {zones_o[k]}</text>'
+    unk = zone_players.get('unknown', Counter())
+    unk_txt = ', '.join(f'{n} {c}' if c > 1 else n for n, c in unk.most_common())
+    court_html = (f'<div class="sec">Tore {A} nach Zone und Torschütze · <span style="color:#f87171">GT = Gegentore aus der Zone</span></div>'
+                  f'<svg width="{CW}" height="{CH}" style="background:#121212;border-radius:16px">'
+                  f'<rect x="{CW / 2 - 70}" y="0" width="140" height="8" fill="#fff"/>'
+                  f'<path d="M{CW * .12} 0 Q{CW * .16} {CH * .42} {CW / 2} {CH * .42} T{CW * .88} 0" fill="none" stroke="#3a3a3a" stroke-width="2"/>'
+                  f'<path d="M0 {CH * .1} Q{CW * .06} {CH * .8} {CW / 2} {CH * .8} T{CW} {CH * .1}" fill="none" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="8 6"/>{dots}</svg>'
+                  f'<div style="font-size:17px;color:#8a8a8a;margin-top:6px">{"Ohne Zone (Siebenmeter u. a.): " + unk_txt + " · " if unk_txt else ""}Zonen gibt es nur für Tore, nicht für Fehlwürfe.</div>')
     keepers = defaultdict(lambda: [0, 0])
     for e in g.saves_against(q):
         k = next((pl['name'] for pl in e.get('players', []) if pl.get('type') == 'saved'), None)
@@ -599,36 +616,63 @@ def build(team, spiel, out):
         if k:
             keepers[short(k)][1] += 1
     ktxt = ' · '.join(f'{k} {v[0]} Paraden / {v[0] + v[1]} Würfe ({de(pct(v[0], v[0] + v[1]), 0)} %)' for k, v in sorted(keepers.items(), key=lambda x: -(x[1][0] + x[1][1])) if v[0] + v[1])
-    body = (f'<div style="position:absolute;top:385px;left:64px;right:64px"><table class="t" style="font-size:23px"><tr><th>Treffer / Würfe</th><th>{A}</th><th>{B}</th></tr>{krows}</table></div>'
-            f'<div style="position:absolute;top:735px;left:64px;right:64px;display:flex;justify-content:space-between">{court(zones, f"Tore {A} nach Zone")}{court(zones_o, f"Gegentore {A} nach Zone")}</div>')
-    notes = f'<div class="note" style="top:1150px;font-size:20px">Torhüter {A}: {ktxt or "keine Daten"}</div>'
+    body = (f'<div style="position:absolute;top:385px;left:64px;right:64px"><table class="t" style="font-size:21px"><tr><th>Treffer / Würfe</th><th>{A}</th><th>{B}</th></tr>{krows}</table></div>'
+            f'<div style="position:absolute;top:640px;left:64px;right:64px">{court_html}</div>')
+    notes = f'<div class="note" style="top:1185px;font-size:19px">Torhüter {A}: {ktxt or "keine Daten"}</div>'
     deck.add('06_wurfbild', 'Spielanalyse · 6/7 · Wurfbild', title, 'Abschlüsse, Zonen und Torhüter', body, notes)
 
     # ---------- 07 Spieler
     pmap = {sr: hbl for hbl, sr in (tl.get('playerMap') or {}).items()}
-    trends = main.get('hpiTrends') or {}
+    hpi_rows = []  # (Runde, Spieler, HPI, Position) nur mit erfassten Aktionen (events > 0)
+    for rp in DATA.glob('round-*.json'):
+        rnd = int(rp.stem.split('-')[1])
+        for h in json.loads(rp.read_text(encoding='utf-8')).get('hpi', []):
+            ix = h.get('index') or {}
+            if ix.get('avg') is not None and (ix.get('events') or 0) > 0:
+                hpi_rows.append((rnd, h['dc_id'], ix['avg'], h.get('position')))
+    hpi_now = {pid: (v, pos) for rnd, pid, v, pos in hpi_rows if rnd == g.round}
+    season_by = defaultdict(list)
+    pos_vals = defaultdict(list)
+    for rnd, pid, v, pos in hpi_rows:
+        if rnd < g.round:
+            season_by[pid].append(v)
+            pos_vals[pos].append(v)
+    POS_DE = {'Left Wing': 'LA', 'Right Wing': 'RA', 'Left Back': 'RL', 'Right Back': 'RR', 'Centre Back': 'RM', 'Pivot': 'KM', 'Goalkeeper': 'TW'}
     players = []
     for pl in g.stats[q].get('players', []):
-        s = pl.get('statistics') or {}
+        s_ = pl.get('statistics') or {}
         hbl = pmap.get(pl['id'])
-        hpi = next((x[1] for x in trends.get(hbl, []) if x[0] == g.round), None)
+        hpi, pos = hpi_now.get(hbl, (None, None))
         pf = Counter(phase(e['_t']) for e in g.faults(q) if (e.get('player') or {}).get('id') == pl['id'])
-        rf = sum(1 for e in g.faults(q) if (e.get('player') or {}).get('id') == pl['id'])
-        keeper = (s.get('saves') or 0) > 0
-        if not (s.get('shots') or s.get('assists') or rf or keeper or hpi):
+        rf = sum(pf.values())
+        if hpi is None and not (s_.get('shots') or s_.get('assists') or rf or s_.get('saves') or s_.get('suspensions')):
             continue
-        players.append({'id': hbl, 'name': pl['name'], 'goals': s.get('goals_scored', 0), 'shots': s.get('shots', 0), 'assists': s.get('assists', 0),
-                        'faults': rf, 'fault_phase': pf, 'susp': s.get('suspensions', 0), 'saves': s.get('saves', 0), 'hpi': hpi})
+        ss = season_by.get(hbl, [])
+        players.append({'id': hbl, 'name': pl['name'], 'goals': s_.get('goals_scored', 0), 'shots': s_.get('shots', 0), 'assists': s_.get('assists', 0),
+                        'faults': rf, 'fault_phase': pf, 'susp': s_.get('suspensions', 0), 'saves': s_.get('saves', 0), 'hpi': hpi, 'pos': pos,
+                        'season': st.mean(ss) if ss else None, 'season_n': len(ss), 'league': st.mean(pos_vals[pos]) if pos_vals.get(pos) else None})
     players.sort(key=lambda x: -(x['hpi'] if x['hpi'] is not None else -1))
+    def hcell(v, ref, scale):
+        if v is None:
+            return '<td style="color:#6b6b6b">–</td>'
+        if ref is None:
+            return f'<td>{de(v)}</td>'
+        bg, col = cell_color((v - ref) / scale)
+        return f'<td style="background:{bg};color:{col};font-weight:800">{de(v)}</td>'
     prow = ''
-    for x in players[:11]:
+    for x in players:
         worst_ph = (PHASES[x['fault_phase'].most_common(1)[0][0]] if x['fault_phase'] else '')
-        prow += (f'<tr><td>{full(x["name"])}</td><td>{x["goals"]}/{x["shots"]}' + (f' <small style="color:#9a9a9a">· {x["saves"]} P.</small>' if x['saves'] else '') +
+        prow += (f'<tr><td style="white-space:nowrap">{initial(x["name"])} <small style="color:#8a8a8a;font-weight:500">{POS_DE.get(x["pos"], "")}</small></td>'
+                 f'<td>{x["goals"]}/{x["shots"]}' + (f' <small style="color:#9a9a9a">· {x["saves"]} P.</small>' if x['saves'] else '') +
                  f'</td><td>{x["assists"]}</td><td>{x["faults"]}{f" <small style=color:#9a9a9a>({worst_ph})</small>" if worst_ph and x["faults"] > 1 else ""}</td><td>{x["susp"]}</td>'
-                 f'<td class="{"pos" if (x["hpi"] or 0) >= 60 else ""}">{de(x["hpi"]) if x["hpi"] is not None else "–"}</td></tr>')
-    body = (f'<div style="position:absolute;top:390px;left:64px;right:64px"><table class="t" style="font-size:22px"><tr><th>Spieler</th><th>Tore/Würfe</th><th>Assists</th>'
-            f'<th>Techn. Fehler</th><th>2 Min.</th><th>HPI</th></tr>{prow}</table></div>')
-    notes = '<div class="note" style="top:1180px;font-size:19px">HPI des Spieltags (HBL). Techn. Fehler = Ball- und Regelfehler, in Klammern die Phase mit den meisten. P. = Paraden.</div>'
+                 + hcell(x['hpi'], x['season'], 12) + hcell(x['season'], x['league'], 10)
+                 + (f'<td style="color:#bdbdbd">{de(x["league"])}</td>' if x['league'] is not None else '<td style="color:#6b6b6b">–</td>') + '</tr>')
+    body = (f'<div style="position:absolute;top:375px;left:64px;right:64px"><table class="t" style="font-size:19px;border-spacing:0 5px"><tr><th>Spieler</th><th>Tore/Würfe</th><th>Ass.</th>'
+            f'<th>TF</th><th>2′</th><th>HPI</th><th>Saison Ø</th><th>Liga Ø</th></tr>{prow}</table></div>')
+    notes = ('<div class="note" style="top:1170px;font-size:17px;line-height:1.45"><span class="lg" style="background:#067832"></span>besser &nbsp;'
+             '<span class="lg" style="background:#ecece8"></span>gleich &nbsp;<span class="lg" style="background:#aa1226"></span>schlechter. '
+             'HPI (Spieltag) im Vergleich zum eigenen Saisonschnitt, Saisonschnitt im Vergleich zum Ligaschnitt der Position (jeweils bisherige Spieltage). '
+             'Liga Ø = Schnitt der Position. HPI nur bei erfassten Aktionen. TF = technische Fehler (Ball + Regel; Klammer: Phase mit den meisten), 2′ = Zeitstrafen.</div>')
     deck.add('07_spieler', 'Spielanalyse · 7/7 · Spieler', title, f'Team Score {de(ts[q]["score"]) if q in ts else "–"} · Einzelwerte', body, notes)
 
     # ---------- 08–10 Radare
