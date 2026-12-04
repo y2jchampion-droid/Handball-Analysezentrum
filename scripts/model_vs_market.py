@@ -158,7 +158,7 @@ def run(out, noise_override=None, label=''):
         w.writerows(rows)
 
 
-if __name__ == '__main__' and not os.environ.get('DIAGNOSE') and not os.environ.get('NOISE_TEST') and not os.environ.get('RESULTS_TEST'):
+if __name__ == '__main__' and not os.environ.get('DIAGNOSE') and not os.environ.get('NOISE_TEST') and not os.environ.get('RESULTS_TEST') and not os.environ.get('TOTALS_TEST'):
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     run(Path(ap.parse_args().out))
@@ -435,3 +435,159 @@ if __name__ == '__main__' and os.environ.get('RESULTS_TEST'):
     import sys
     sys.path.insert(0, sys_path)
     results_compare(Path(os.environ['RESULTS_TEST']))
+
+
+# ---------------------------------------------------------------- Torsumme: robuste Teamschnitte und Markt-Mischung
+def _p_over_under(mu, L, sd):
+    from math import erf, sqrt, floor, ceil
+    Phi = lambda x: 0.5 * (1 + erf(x / sqrt(2)))
+    return 1 - Phi((floor(L) + 0.5 - mu) / sd), Phi((ceil(L) - 0.5 - mu) / sd)
+
+
+def _team_avg(prev, team, league, prior, kind, clip=10):
+    v = [x['heimtore'] + x['auswaertstore'] for x in prev if team in (x['homeId'], x['awayId'])]
+    if not v:
+        return league
+    if kind == 'clip':
+        v = [min(league + clip, max(league - clip, t)) for t in v]
+    elif kind == 'median':
+        med = st.median(v)
+        return (med * len(v) + league * prior) / (len(v) + prior)
+    elif kind == 'trim' and len(v) >= 5:
+        v = sorted(v)[1:-1]
+    return (sum(v) + league * prior) / (len(v) + prior)
+
+
+def totals_test(out, sd=6.08):
+    """Schritt 2: Varianten des Torsummen-Abgleichs (öffentlich nutzbar) an allen Rücktest-Spielen,
+    Schritt 1: Mischung mit der Pinnacle-Linie an den Spielen mit Schlussquote (nur intern)."""
+    main = json.loads((DATA / 'main.json').read_text(encoding='utf-8'))
+    tl = json.loads((DATA / 'timeline-stats.json').read_text(encoding='utf-8'))
+    closing = json.loads((out / 'odds' / 'pinnacle_closing.json').read_text(encoding='utf-8'))
+    raw = oos_predictions()
+    games = sorted([m for m in main['matches'] if m.get('status') == 'CONFIRMED' and m.get('heimtore') is not None], key=lambda m: m['anwurf_utc'])
+    gid = {m['spiel_id']: m for m in games}
+
+    # Pinnacle-Hauptlinie je Spiel
+    sr2hbl_team = {sr: h for h, sr in (tl.get('teamMap') or {}).items()}
+    by_key = {}
+    for m in games:
+        by_key.setdefault((m['homeId'], m['awayId']), []).append(m)
+    market = {}
+    for sr, c in closing.items():
+        p = DATA / 'match-reports' / f'{sr.rsplit(":", 1)[-1]}.json'
+        if not p.exists() or not c.get('totals'):
+            continue
+        rep = json.loads(p.read_text(encoding='utf-8'))
+        comps = {x['qualifier']: x['id'] for x in rep['sport_event']['competitors']}
+        key = (sr2hbl_team.get(comps.get('home')), sr2hbl_team.get(comps.get('away')))
+        cand = [m for m in by_key.get(key, []) if abs((datetime.fromisoformat(m['anwurf_utc'][:19]) - datetime.fromisoformat(rep['sport_event']['start_time'][:19])).total_seconds()) < 172800]
+        if cand and cand[0]['spiel_id'] in raw:
+            market[cand[0]['spiel_id']] = main_line(c['totals'])
+
+    def build(weight, prior, kind):
+        out_ = {}
+        for m in games:
+            if m['spiel_id'] not in raw:
+                continue
+            prev = [x for x in games if x['anwurf_utc'] < m['anwurf_utc']]
+            if not prev:
+                continue
+            lg = st.mean(x['heimtore'] + x['auswaertstore'] for x in prev)
+            base = (_team_avg(prev, m['homeId'], lg, prior, kind) + _team_avg(prev, m['awayId'], lg, prior, kind)) / 2
+            mt = sum(raw[m['spiel_id']])
+            out_[m['spiel_id']] = mt + weight * (base - mt)
+        return out_
+
+    def score(T, ids):
+        err = [gid[i]['heimtore'] + gid[i]['auswaertstore'] - T[i] for i in ids]
+        mae = np.mean(np.abs(err))
+        nll = np.mean([0.5 * (e / sd) ** 2 for e in err])
+        br, bets = [], []
+        for i in ids:
+            if i not in market:
+                continue
+            L, q = market[i]
+            tot = gid[i]['heimtore'] + gid[i]['auswaertstore']
+            if tot == L:
+                continue
+            po, pu = _p_over_under(T[i], L, sd)
+            br.append((po / (po + pu) - (tot > L)) ** 2)
+            for ps, odds, won in ((po, q[0], tot > L), (pu, q[1], tot < L)):
+                if ps * odds > 1:
+                    bets.append(odds - 1 if won else -1)
+        return mae, nll, (np.mean(br) if br else float('nan')), bets
+
+    ids_all = sorted(i for i in raw if i in gid)
+    ids_all = [i for i in ids_all if any(x['anwurf_utc'] < gid[i]['anwurf_utc'] for x in games)]
+    half = len(ids_all) // 2
+    print(f'\n=========== TORSUMME: robuste Teamschnitte ({len(ids_all)} Rücktest-Spiele, davon {len(market)} mit Pinnacle-Linie) ===========')
+    print('Variante                          MAE alle  MAE 1.H  MAE 2.H  Brier@Pinnacle  EV-Wetten Rendite')
+    results = []
+    for kind in ('mean', 'clip', 'trim', 'median'):
+        for prior in (2, 4, 8, 12):
+            for weight in (0.0, 0.25, 0.5, 0.75, 1.0):
+                if weight == 0 and (kind != 'mean' or prior != 4):
+                    continue
+                T = build(weight, prior, kind)
+                mae, nll, br, bets = score(T, ids_all)
+                m1 = score(T, ids_all[:half])[0]
+                m2 = score(T, ids_all[half:])[0]
+                results.append((mae, kind, prior, weight, m1, m2, br, bets))
+    results.sort()
+    cur = [r for r in results if r[1] == 'mean' and r[2] == 4 and r[3] == 0.5][0]
+    raw_ = [r for r in results if r[3] == 0.0][0]
+    for r in [raw_, cur] + [r for r in results[:12] if r not in (raw_, cur)]:
+        mae, kind, prior, weight, m1, m2, br, bets = r
+        tag = ' (bisher)' if r is cur else (' (ohne Abgleich)' if r is raw_ else '')
+        roi = f'{len(bets):3d}  {100 * sum(bets) / len(bets):+6.1f} %' if bets else ''
+        print(f'{kind:7s} Prior {prior:2d} Anteil {weight:.2f}{tag:16s} {mae:6.3f}  {m1:6.3f}  {m2:6.3f}   {br:.4f}        {roi}')
+
+    # ---- Schritt 1: Mischung mit dem Markt (nur Spiele mit Pinnacle-Linie)
+    best = results[0]
+    variants = {'bisheriger Abgleich': build(0.5, 4, 'mean'), f'bester robuster ({best[1]}, Prior {best[2]}, Anteil {best[3]:.2f})': build(best[3], best[2], best[1])}
+    ids_m = [i for i in ids_all if i in market]
+    print(f'\n=========== TORSUMME: Mischung mit der Pinnacle-Linie ({len(ids_m)} Spiele) ===========')
+    for vname, T in variants.items():
+        mod = np.array([T[i] for i in ids_m])
+        lin = np.array([market[i][0] for i in ids_m])
+        act = np.array([gid[i]['heimtore'] + gid[i]['auswaertstore'] for i in ids_m], float)
+        A = np.column_stack([np.ones(len(mod)), mod, lin])
+        coef = np.linalg.lstsq(A, act, rcond=None)[0]
+        # w ohne Achsenabschnitt, mit Bootstrap-Unsicherheit
+        def best_w(idx):
+            d = mod[idx] - lin[idx]
+            return float(np.clip(np.dot(d, act[idx] - lin[idx]) / max(np.dot(d, d), 1e-9), 0, 1.5))
+        rng = np.random.default_rng(3)
+        boots = [best_w(rng.integers(0, len(mod), len(mod))) for _ in range(2000)]
+        print(f'\n[{vname}]  MAE Modell {np.mean(np.abs(act - mod)):.2f} | Pinnacle-Linie {np.mean(np.abs(act - lin)):.2f}')
+        print(f'  Regression tatsächlich = {coef[0]:+.1f} + {coef[1]:.2f}·Modell + {coef[2]:.2f}·Pinnacle')
+        print(f'  Bestes Modellgewicht w: {best_w(np.arange(len(mod))):.2f}  (Bootstrap 80 %: {np.percentile(boots, 10):.2f}–{np.percentile(boots, 90):.2f})')
+        print('  w      MAE   Brier   EV-Wetten  Rendite   (1.H / 2.H Rendite)')
+        for w in (0.0, 0.25, 0.4, 0.5, 0.6, 0.75, 1.0):
+            Tm = {i: w * T[i] + (1 - w) * market[i][0] for i in ids_m}
+            mae, _, br, bets = score(Tm, ids_m)
+            h = len(ids_m) // 2
+            b1, b2 = score(Tm, ids_m[:h])[3], score(Tm, ids_m[h:])[3]
+            f = lambda b: f'{100 * sum(b) / len(b):+.1f} %' if b else '–'
+            print(f'  {w:.2f}  {mae:5.2f}  {br:.4f}   {len(bets):3d}      {f(bets):>8s}   ({f(b1)} / {f(b2)})')
+        # Treffsicherheit nach Abstand Modell–Linie
+        print('  Abstand |Modell − Linie|   Spiele  Modellseite trifft  Rendite (Modellseite zur Schlussquote)')
+        for lo, hi in ((0, 1.5), (1.5, 3), (3, 4.5), (4.5, 99)):
+            hits, rets = [], []
+            for i in ids_m:
+                L, q = market[i]
+                tot = gid[i]['heimtore'] + gid[i]['auswaertstore']
+                d = T[i] - L
+                if not (lo <= abs(d) < hi) or tot == L:
+                    continue
+                over = d > 0
+                won = (tot > L) if over else (tot < L)
+                hits.append(won)
+                rets.append((q[0] if over else q[1]) - 1 if won else -1)
+            if hits:
+                print(f'  {lo:>4.1f}–{hi if hi < 99 else "∞":<5}                  {len(hits):3d}     {100 * np.mean(hits):5.1f} %          {100 * np.mean(rets):+6.1f} %')
+
+
+if __name__ == '__main__' and os.environ.get('TOTALS_TEST'):
+    totals_test(Path(os.environ['TOTALS_TEST']))

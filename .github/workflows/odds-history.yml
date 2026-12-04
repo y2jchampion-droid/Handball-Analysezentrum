@@ -44,6 +44,12 @@ jobs:
         env:
           DATA_DIR: site/data
           RESULTS_TEST: _intern
+      - name: Torsumme – robuste Schnitte und Markt-Mischung
+        continue-on-error: true
+        run: python scripts/model_vs_market.py
+        env:
+          DATA_DIR: site/data
+          TOTALS_TEST: _intern
       - name: Speichern
         if: always()
         run: |
