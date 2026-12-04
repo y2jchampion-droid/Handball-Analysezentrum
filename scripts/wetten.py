@@ -9,7 +9,7 @@ Eingabe  wetten/wetten.csv  (Semikolon getrennt)
   markt   = sieg | handicap | tore
   auswahl = heim | gast (sieg, handicap) · ueber | unter (tore)
   linie   = Handicap aus Sicht der gewählten Mannschaft (z. B. -4.5) bzw. Torlinie (62.5); bei sieg leer
-  einsatz = Einheiten (Standard 1)
+  einsatz = Einsatz in Euro (Standard 1)
 Ausgabe  wetten/auswertung.csv (je Wette) und wetten/zusammenfassung.json
 
 Schlussquote: zuerst odds/closing.json (letzter PinnOdds-Abruf vor Anpfiff), sonst odds/pinnacle_closing.json (OddsPapi).
