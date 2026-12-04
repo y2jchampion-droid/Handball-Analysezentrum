@@ -146,6 +146,8 @@ def run(out):
         outc = settle(b, match)
         profit = None if outc is None else (st * (q - 1) if outc == 'gewonnen' else (0.0 if outc == 'push' else -st))
         pc, note, stamp = closing_for(b, match, closing, pin_hist)
+        if pc and outc is None:
+            note += ' · vorläufig (letzter Abruf vor Anpfiff steht noch aus)'
         fair = 1 / pc if pc else None
         res.append({**b, 'ergebnis': f"{match['heimtore']}:{match['auswaertstore']}" if outc else '', 'ausgang': outc or 'offen',
                     'gewinn': '' if profit is None else round(profit, 2), 'pinnacle_fair_schluss': round(fair, 3) if fair else '',
