@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T11:02:46Z",
+  "updatedAt": "2026-12-04T11:45:35Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -28,11 +28,11 @@
       "player": "e66fbddb-3954-11ef-bbb2-0119270b4993",
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Ymir Örn Gislason",
-      "status": "fraglich",
-      "reason": "Beschwerden an der operierten Hand, zuletzt kurzfristig ausgefallen",
+      "status": "fällt aus",
+      "reason": "Probleme an der operierten Wurfhand; fehlt laut Bericht nach dem Wetzlar-Spiel weiterhin, Rückkehr offen",
       "until": null,
-      "reported": "2026-11-27",
-      "source": "https://www.stuttgarter-zeitung.de/sport/frisch-auf-goeppingen-verliert-in-wetzlar-newels-ausfall-bringt-frisch-auf-voellig-aus-der-spur-79717256.html",
+      "reported": "2026-11-28",
+      "source": "https://www.handball-world.news/artikel/wegen-newel-verletzung-goeppingen-muss-im-angriff-umstellen-1277270",
       "origin": "recherche"
     },
     {
@@ -99,6 +99,17 @@
       "until": "2027-06-30",
       "reported": "2026-09-08",
       "source": "https://www.flashscore.de/news/handball-hbl-verdacht-bestatigt-saisonaus-fur-hamburgs-sauter/llun397M/",
+      "origin": "recherche"
+    },
+    {
+      "player": "b9e07020-3954-11ef-885e-35f0fd7e8878",
+      "team": "ff49c9b8-3952-11ef-b8c6-af5c55c3771d",
+      "name": "Alexander Pfeifer",
+      "status": "fällt aus",
+      "reason": "Kreuzbandriss; Saisonaus",
+      "until": "2027-06-30",
+      "reported": "2026-11-15",
+      "source": "https://www.stuttgarter-zeitung.de/sport/handball-bundesliga-sg-bbm-bietigheim-mit-neuem-trainer-zum-auswaertspuntk-bei-der-mt-melsungen-79686544.html",
       "origin": "recherche"
     }
   ]
