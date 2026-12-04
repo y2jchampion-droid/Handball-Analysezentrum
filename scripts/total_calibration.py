@@ -6,12 +6,18 @@ Die erwartete Torsumme wird deshalb zur Hälfte durch die durchschnittliche Tors
 ersetzt (je Team zum Ligaschnitt geschrumpft, Gewicht von 4 Spielen). Im Rücktest sank der mittlere Fehler der Torsumme
 damit von 5,35 auf 5,26 Tore, auch die Über/Unter-Wahrscheinlichkeiten wurden etwas treffsicherer.
 
+Dezember 2026, Rücktest gegen Pinnacle (89 Spiele, 78 mit Schlussquote): Einzelne Torsummen werden auf ±10 Tore um den
+Ligaschnitt begrenzt (MAE 5,234 → 5,231, Brier an der Pinnacle-Linie 0,2326 → 0,2322). Stärkere Gewichte, Median oder
+gestutzte Schnitte waren nur im Rahmen des Zufalls besser und wurden nicht übernommen. Eine Mischung mit der
+Pinnacle-Linie bringt nichts: bestes Modellgewicht 0,9, Brier am besten mit dem Modell allein.
+
 Die erwartete Tordifferenz bleibt unverändert: beide Teams werden um denselben Betrag verschoben.
 """
 import statistics as st
 
 WEIGHT = 0.5    # Anteil der Teamdurchschnitte an der Torsumme
 PRIOR = 4       # Schrumpfung je Team: Gewicht des Ligaschnitts in Spielen
+CLIP = 10       # einzelne Torsummen höchstens so weit vom Ligaschnitt (dämpft Ausreißer wie ein 45-Tore-Spiel)
 
 
 def team_totals(main):
@@ -21,7 +27,7 @@ def team_totals(main):
     league = st.mean(m['heimtore'] + m['auswaertstore'] for m in games)
     acc = {}
     for m in games:
-        t = m['heimtore'] + m['auswaertstore']
+        t = min(league + CLIP, max(league - CLIP, m['heimtore'] + m['auswaertstore']))
         for team in (m['homeId'], m['awayId']):
             acc.setdefault(team, []).append(t)
     return league, {team: (sum(v) + league * PRIOR) / (len(v) + PRIOR) for team, v in acc.items()}
@@ -43,6 +49,6 @@ def apply(pred, main, simulate):
         f['contributions'][0]['Torsummen-Abgleich'] = delta
         f['contributions'][1]['Torsummen-Abgleich'] = delta
         f['probabilities'] = simulate(f['mean'], pred['noiseSamples'])
-    pred['totalCalibration'] = {'weight': WEIGHT, 'prior': PRIOR, 'league': round(league, 2),
+    pred['totalCalibration'] = {'weight': WEIGHT, 'prior': PRIOR, 'clip': CLIP, 'league': round(league, 2),
                                 'method': 'Torsumme zur Hälfte aus den bisherigen Torsummen beider Teams; Tordifferenz unverändert.'}
     return pred

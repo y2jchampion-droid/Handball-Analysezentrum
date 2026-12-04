@@ -58,7 +58,9 @@ Der Sportradar-Schlüssel liegt nur als GitHub-Secret `SPORTRADAR_KEY` vor. Aktu
   Einsatzanteil gewichtet; fraglich = halbes Gewicht. Ergebnis in `predictions.json` (fixtures[].absences) und `ausfaelle.json`.
 * Torsummen-Abgleich (`scripts/total_calibration.py`): Die erwartete Torsumme wird zur Hälfte durch die bisherigen
   Torsummen beider Teams ersetzt (Tordifferenz bleibt gleich). Rücktest über 88 Spiele: Fehler der Torsumme 5,35 → 5,26 Tore;
-  sehr niedrige Modellprognosen (< 57) lagen vorher im Schnitt 6 Tore zu tief.
+  sehr niedrige Modellprognosen (< 57) lagen vorher im Schnitt 6 Tore zu tief. Einzelne Torsummen zählen höchstens
+  ±10 Tore um den Ligaschnitt. Geprüft (Dez. 2026, intern `TOTALS_TEST`): Median, gestutzte Schnitte, andere Gewichte und
+  eine Mischung mit der Pinnacle-Linie – keine Variante war messbar besser (bestes Modellgewicht neben dem Markt 0,9).
 * Ergebnismodell über alle Saisons (`scripts/results_model.py`, `scripts/margin_model.py`): Die erwartete Tordifferenz
   kommt aus einer zeitlich gewichteten Ridge-Regression über alle Spiele seit 2018/19 (Halbwertszeit 180 Tage, λ = 2,
   abgestimmt an 2025/26, Heimvorteil je Team mit λ = 8). Rücktest gegen Pinnacle-Schlussquoten: Tordifferenz-MAE 3,14 (alt 3,54, Pinnacle 3,08),

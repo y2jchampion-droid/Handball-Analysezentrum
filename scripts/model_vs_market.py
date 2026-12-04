@@ -45,7 +45,7 @@ def calibrate_totals(preds, matches):
         prev = [x for x in games if x['anwurf_utc'] < m['anwurf_utc']]
         lg = st.mean(x['heimtore'] + x['auswaertstore'] for x in prev)
         def tav(t):
-            v = [x['heimtore'] + x['auswaertstore'] for x in prev if t in (x['homeId'], x['awayId'])]
+            v = [min(lg + 10, max(lg - 10, x['heimtore'] + x['auswaertstore'])) for x in prev if t in (x['homeId'], x['awayId'])]
             return (sum(v) + lg * 4) / (len(v) + 4)
         h, a = preds[m['spiel_id']]
         delta = 0.5 * ((tav(m['homeId']) + tav(m['awayId'])) / 2 - (h + a)) / 2
