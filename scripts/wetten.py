@@ -6,7 +6,7 @@ Nur intern: Eingabe und Ausgabe liegen im privaten Repo, nichts davon gelangt au
 
 Eingabe  wetten/wetten.csv  (Semikolon getrennt)
   datum;heim;gast;markt;auswahl;linie;quote;einsatz;notiz
-  markt   = sieg | handicap | tore
+  markt   = sieg (1X2, Remis verliert) | handicap | tore
   auswahl = heim | gast (sieg, handicap) · ueber | unter (tore)
   linie   = Handicap aus Sicht der gewählten Mannschaft (z. B. -4.5) bzw. Torlinie (62.5); bei sieg leer
   einsatz = Einsatz in Euro (Standard 1)
@@ -53,8 +53,8 @@ def closing_for(bet, match, closing, pin_hist):
         if mk == 'sieg':
             ml = pin.get('money_line') or {}
             if ml.get('home') and ml.get('away'):
-                p = no_vig(ml['home'], ml['away'])
-                return (p if bet['auswahl'] == 'heim' else 1 - p), 'Pinnacle Sieg (2-Wege)', g.get('fetchedAt')
+                p = three_way(no_vig(ml['home'], ml['away']), bet['auswahl'])
+                return p, 'Pinnacle Sieg, auf 3-Wege umgerechnet (Remis verliert)', g.get('fetchedAt')
         if mk == 'tore' and pin.get('totals'):
             L = float(bet['linie'])
             lines = {float(k): v for k, v in pin['totals'].items() if v.get('over') and v.get('under')}
@@ -85,8 +85,8 @@ def closing_for(bet, match, closing, pin_hist):
         for sr, c in pin_hist.items():
             if c.get('start', '')[:10] == (match.get('anwurf_utc') or '')[:10] and norm(c.get('home')) & norm(match['heimteam']):
                 if mk == 'sieg' and c.get('winner'):
-                    p = no_vig(*c['winner'])
-                    return (p if bet['auswahl'] == 'heim' else 1 - p), 'Pinnacle Sieg (OddsPapi)', c.get('start')
+                    p = three_way(no_vig(*c['winner']), bet['auswahl'])
+                    return p, 'Pinnacle Sieg (OddsPapi), auf 3-Wege umgerechnet', c.get('start')
                 if mk == 'tore' and c.get('totals'):
                     L = float(bet['linie']); lines = {float(k): v for k, v in c['totals'].items()}
                     k = min(lines, key=lambda x: abs(x - L)); po = no_vig(*lines[k])
@@ -101,6 +101,17 @@ def closing_for(bet, match, closing, pin_hist):
                         mu = -k - SD_M * inv_phi(1 - ph); ph = 1 - Phi((-Lh - mu) / SD_M)
                     return (ph if bet['auswahl'] == 'heim' else 1 - ph), f'Pinnacle Heim {k:+g} (OddsPapi)', c.get('start')
     return None, 'keine Pinnacle-Schlussquote', None
+
+
+def three_way(p_home_2way, side):
+    """Pinnacle bietet nur 2-Wege (Remis = Einsatz zurück). Für eine 1X2-Wette (Remis verliert) die Siegchance
+    über die Tordifferenz-Verteilung (Normal, ±4,25) bestimmen: Mittelwert so, dass P(Heim | kein Remis) = p_home_2way."""
+    lo, hi = -25.0, 25.0
+    for _ in range(80):
+        mu = (lo + hi) / 2
+        ph, pa = 1 - Phi((0.5 - mu) / SD_M), Phi((-0.5 - mu) / SD_M)
+        lo, hi = (mu, hi) if ph / (ph + pa) < p_home_2way else (lo, mu)
+    return ph if side == 'heim' else pa
 
 
 def inv_phi(p):
