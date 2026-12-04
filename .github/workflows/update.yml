@@ -1,7 +1,6 @@
 name: HBL Update und Veröffentlichung
 on:
   schedule:
-    - cron: "17 4 * * *"     # täglich 05:17 Uhr (MEZ)
     - cron: "47 22 * * *"    # abends nach den Spielen, 23:47 Uhr (MEZ)
   push:
     branches: [main]

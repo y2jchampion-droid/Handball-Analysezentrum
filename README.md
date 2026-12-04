@@ -3,7 +3,7 @@
 Statische Analyse-Seite zur Handball-Bundesliga, veröffentlicht über GitHub Pages:
 https://y2jchampion-droid.github.io/Handball-Analysezentrum/
 
-Die Daten werden zweimal täglich automatisch neu erzeugt (05:17 und 23:47 Uhr MEZ). ChatGPT ist nicht mehr beteiligt.
+Die Daten werden einmal täglich automatisch neu erzeugt (23:47 Uhr MEZ, abends nach den Spielen; GitHub startet oft bis zu 1,5 Stunden später). ChatGPT ist nicht mehr beteiligt.
 
 ## Ablauf
 
