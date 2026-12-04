@@ -68,6 +68,8 @@ Der Sportradar-Schlüssel liegt nur als GitHub-Secret `SPORTRADAR_KEY` vor. Aktu
   Streuung je Favoritenvorsprung, Ruhetage inkl. Europapokal (site/data/ec-games.json), Mischung mit dem alten Modell. Torsumme bleibt beim alten Modell.
 * Interner Marktvergleich: `scripts/odds_pinnacle.py` (PinnOdds, laufend), `scripts/odds_history.py` (OddsPapi, Schlussquoten),
   `scripts/model_vs_market.py` (Rücktest und Diagnose). Quoten liegen nur im privaten Repo `7scouting-intern`.
+* Wett-Tagebuch (intern): `wetten/wetten.csv` im privaten Repo; `scripts/wetten.py` rechnet bei jedem Daten- und Quotenlauf
+  Ausgang, Gewinn und Closing Line Value gegen die Pinnacle-Schlussquote aus (`wetten/auswertung.csv`, `wetten/zusammenfassung.json`).
 * Formkurve: zusätzlich zu den Ergebnissen der letzten 3 Spiele wurden gegnerbereinigte Formmerkmale (Tordifferenz,
   Effizienz, Team Score, gewichtet) im Rücktest über 88 Spiele geprüft. Keines verbesserte die Prognosen; sie bleiben draußen.
 * Saisonarchiv: Sobald alle Spiele bestätigt sind, legt `scripts/archive_season.py` `history/<Saison>.json` an.
