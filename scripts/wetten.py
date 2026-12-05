@@ -14,7 +14,7 @@ Ausgabe  wetten/auswertung.csv (je Wette) und wetten/zusammenfassung.json
 
 Schlussquote: zuerst odds/closing.json (letzter PinnOdds-Abruf vor Anpfiff), sonst odds/pinnacle_closing.json (OddsPapi).
 Fair = ohne Marge (Zwei-Wege-Normierung). Gibt es die Linie der Wette bei Pinnacle zum Schluss nicht, wird die
-nächstgelegene Linie genommen und die Wahrscheinlichkeit mit einer Normalverteilung (Tordifferenz ±4,25,
+ausgeglichenste Linie (Hauptlinie) genommen und die Wahrscheinlichkeit mit einer Normalverteilung (Tordifferenz ±4,25,
 Torsumme ±6,1) auf die Linie der Wette umgerechnet; das steht dann in der Spalte clv_hinweis.
 CLV = Quote / faire Schlussquote − 1.
 """
@@ -59,7 +59,7 @@ def closing_for(bet, match, closing, pin_hist):
             L = float(bet['linie'])
             lines = {float(k): v for k, v in pin['totals'].items() if v.get('over') and v.get('under')}
             if lines:
-                k = min(lines, key=lambda x: abs(x - L)); v = lines[k]
+                k = L if L in lines else min(lines, key=lambda x: abs(lines[x]['over'] - lines[x]['under'])); v = lines[k]
                 p_over = no_vig(v['over'], v['under'])
                 note = f'Pinnacle {k:g}'
                 if k != L:
@@ -72,7 +72,7 @@ def closing_for(bet, match, closing, pin_hist):
             L = float(bet['linie']); Lh = L if bet['auswahl'] == 'heim' else -L   # Linie aus Heimsicht
             lines = {float(k): v for k, v in pin['spreads'].items() if v.get('home') and v.get('away')}
             if lines:
-                k = min(lines, key=lambda x: abs(x - Lh)); v = lines[k]
+                k = Lh if Lh in lines else min(lines, key=lambda x: abs(lines[x]['home'] - lines[x]['away'])); v = lines[k]
                 p_home = no_vig(v['home'], v['away'])
                 note = f'Pinnacle Heim {k:+g}'
                 if k != Lh:
@@ -89,14 +89,14 @@ def closing_for(bet, match, closing, pin_hist):
                     return p, 'Pinnacle Sieg (OddsPapi), auf 3-Wege umgerechnet', c.get('start')
                 if mk == 'tore' and c.get('totals'):
                     L = float(bet['linie']); lines = {float(k): v for k, v in c['totals'].items()}
-                    k = min(lines, key=lambda x: abs(x - L)); po = no_vig(*lines[k])
+                    k = L if L in lines else min(lines, key=lambda x: abs(lines[x][0] - lines[x][1])); po = no_vig(*lines[k])
                     if k != L:
                         mu = k - SD_T * inv_phi(1 - po); po = 1 - Phi((L - mu) / SD_T)
                     return (po if bet['auswahl'] == 'ueber' else 1 - po), f'Pinnacle {k:g} (OddsPapi)', c.get('start')
                 if mk == 'handicap' and c.get('spreads'):
                     L = float(bet['linie']); Lh = L if bet['auswahl'] == 'heim' else -L
                     lines = {float(k): v for k, v in c['spreads'].items()}
-                    k = min(lines, key=lambda x: abs(x - Lh)); ph = no_vig(*lines[k])
+                    k = Lh if Lh in lines else min(lines, key=lambda x: abs(lines[x][0] - lines[x][1])); ph = no_vig(*lines[k])
                     if k != Lh:
                         mu = -k - SD_M * inv_phi(1 - ph); ph = 1 - Phi((-Lh - mu) / SD_M)
                     return (ph if bet['auswahl'] == 'heim' else 1 - ph), f'Pinnacle Heim {k:+g} (OddsPapi)', c.get('start')
