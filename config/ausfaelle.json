@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T11:45:35Z",
+  "updatedAt": "2026-12-05T11:40:25Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -110,6 +110,39 @@
       "until": "2027-06-30",
       "reported": "2026-11-15",
       "source": "https://www.stuttgarter-zeitung.de/sport/handball-bundesliga-sg-bbm-bietigheim-mit-neuem-trainer-zum-auswaertspuntk-bei-der-mt-melsungen-79686544.html",
+      "origin": "recherche"
+    },
+    {
+      "player": "0e85363c-3956-11ef-bb8b-63392ed267d4",
+      "team": "0045fbc4-3953-11ef-a217-af5c55c3771d",
+      "name": "Elias Kofler",
+      "status": "fällt aus",
+      "reason": "Mittelfußbruch im Training; laut Verein mindestens bis zur WM-Pause, Comeback im Februar angestrebt",
+      "until": "2027-02-07",
+      "reported": "2026-11-30",
+      "source": "https://www.handball-world.news/artikel/wiegt-besonders-schwer-hch-kapitaen-kofler-faellt-wochenlang-aus-1276469",
+      "origin": "recherche"
+    },
+    {
+      "player": "610d9c1c-686f-11f0-a394-db25dbf7fdbd",
+      "team": "0045fbc4-3953-11ef-a217-af5c55c3771d",
+      "name": "Nicolaj Jørgensen",
+      "status": "fällt aus",
+      "reason": "Knieverletzung, längerfristiger Ausfall; Rückkehr frühestens zu den Spielen kurz vor Weihnachten angepeilt",
+      "until": "2026-12-22",
+      "reported": "2026-11-30",
+      "source": "https://www.handball-world.news/artikel/wiegt-besonders-schwer-hch-kapitaen-kofler-faellt-wochenlang-aus-1276469",
+      "origin": "recherche"
+    },
+    {
+      "player": "254f59f5-4299-11ef-ab45-d791ce441af3",
+      "team": "0045fbc4-3953-11ef-a217-af5c55c3771d",
+      "name": "Leon Nowottny",
+      "status": "fraglich",
+      "reason": "Verletzung im Spiel bei MT Melsungen, Diagnose stand noch aus",
+      "until": null,
+      "reported": "2026-11-30",
+      "source": "https://www.handball-world.news/artikel/wiegt-besonders-schwer-hch-kapitaen-kofler-faellt-wochenlang-aus-1276469",
       "origin": "recherche"
     }
   ]
