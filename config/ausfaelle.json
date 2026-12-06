@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T11:40:25Z",
+  "updatedAt": "2026-12-06T11:46:15Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -144,6 +144,39 @@
       "reported": "2026-11-30",
       "source": "https://www.handball-world.news/artikel/wiegt-besonders-schwer-hch-kapitaen-kofler-faellt-wochenlang-aus-1276469",
       "origin": "recherche"
+    },
+    {
+      "player": "4f686756-3953-11ef-8e04-a9530db97767",
+      "team": "fe73c376-3952-11ef-8a18-af5c55c3771d",
+      "name": "Jona Schoch",
+      "status": "fällt aus",
+      "reason": "Ausfall laut Hinweis des Seitenbetreibers (Grund nicht angegeben)",
+      "until": null,
+      "reported": "2026-12-06",
+      "source": null,
+      "origin": "manuell"
+    },
+    {
+      "player": "e82d384c-3954-11ef-a205-0119270b4993",
+      "team": "fe73c376-3952-11ef-8a18-af5c55c3771d",
+      "name": "Doruk Pehlivan",
+      "status": "fällt aus",
+      "reason": "Ausfall laut Hinweis des Seitenbetreibers (Grund nicht angegeben)",
+      "until": null,
+      "reported": "2026-12-06",
+      "source": null,
+      "origin": "manuell"
+    },
+    {
+      "player": "dd9e1c17-3954-11ef-b529-0119270b4993",
+      "team": "fe73c376-3952-11ef-8a18-af5c55c3771d",
+      "name": "Tristan Kirschner",
+      "status": "fraglich",
+      "reason": "Nach Krankheit wieder im Mannschaftstraining, Einsatz offen",
+      "until": null,
+      "reported": "2026-12-06",
+      "source": null,
+      "origin": "manuell"
     }
   ]
 }
