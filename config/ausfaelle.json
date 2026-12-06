@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T11:46:15Z",
+  "updatedAt": "2026-12-06T11:48:47Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -150,10 +150,10 @@
       "team": "fe73c376-3952-11ef-8a18-af5c55c3771d",
       "name": "Jona Schoch",
       "status": "fällt aus",
-      "reason": "Ausfall laut Hinweis des Seitenbetreibers (Grund nicht angegeben)",
+      "reason": "Gehirnerschütterung (Spiel in Lemgo, September), wiederholte Rückschläge; Rückkehr laut Verein offen",
       "until": null,
       "reported": "2026-12-06",
-      "source": null,
+      "source": "https://www.hsg-wetzlar.de/news/detail/verletzungssorgen-bei-der-hsg-wetzlar-halten-an",
       "origin": "manuell"
     },
     {
@@ -161,10 +161,10 @@
       "team": "fe73c376-3952-11ef-8a18-af5c55c3771d",
       "name": "Doruk Pehlivan",
       "status": "fällt aus",
-      "reason": "Ausfall laut Hinweis des Seitenbetreibers (Grund nicht angegeben)",
-      "until": null,
+      "reason": "Riss des vorderen Syndesmosebands, am 08.10. operiert; laut Verein mindestens zwölf Wochen Pause",
+      "until": "2027-01-31",
       "reported": "2026-12-06",
-      "source": null,
+      "source": "https://www.hsg-wetzlar.de/news/detail/verletzungssorgen-bei-der-hsg-wetzlar-halten-an",
       "origin": "manuell"
     },
     {
