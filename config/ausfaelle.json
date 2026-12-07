@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T11:48:47Z",
+  "updatedAt": "2026-12-07T11:47:59Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -40,10 +40,10 @@
       "team": "febf038e-3952-11ef-b7c2-af5c55c3771d",
       "name": "Julian Köster",
       "status": "fällt aus",
-      "reason": "Muskelverletzung in der rechten Wade; mehrwöchiger Ausfall, Comeback möglichst noch im Dezember",
-      "until": "2026-12-20",
-      "reported": "2026-11-27",
-      "source": "https://thw-handball.de/weitere/2026/11/thw-kiel-handball-bundesliga-saison-2026-2027-verletzung-julian-koester-dhb/",
+      "reason": "Muskelfaserverletzung in der rechten Wade; laut THW Comeback im Dezember möglich, aber eng, kein Risiko",
+      "until": "2026-12-31",
+      "reported": "2026-12-01",
+      "source": "https://www.handball-world.news/artikel/szilagyi-gibt-koester-update-so-steht-es-um-die-wm-1277287",
       "origin": "recherche"
     },
     {
@@ -128,21 +128,21 @@
       "team": "0045fbc4-3953-11ef-a217-af5c55c3771d",
       "name": "Nicolaj Jørgensen",
       "status": "fällt aus",
-      "reason": "Knieverletzung, längerfristiger Ausfall; Rückkehr frühestens zu den Spielen kurz vor Weihnachten angepeilt",
+      "reason": "Hartnäckige Knieverletzung (Knorpelschaden); Rückkehr frühestens kurz vor Weihnachten angepeilt",
       "until": "2026-12-22",
-      "reported": "2026-11-30",
-      "source": "https://www.handball-world.news/artikel/wiegt-besonders-schwer-hch-kapitaen-kofler-faellt-wochenlang-aus-1276469",
+      "reported": "2026-12-06",
+      "source": "https://www.handball-world.news/artikel/verletzte-und-fehler-ernste-lage-beim-hc-hamburg-1278813",
       "origin": "recherche"
     },
     {
       "player": "254f59f5-4299-11ef-ab45-d791ce441af3",
       "team": "0045fbc4-3953-11ef-a217-af5c55c3771d",
       "name": "Leon Nowottny",
-      "status": "fraglich",
-      "reason": "Verletzung im Spiel bei MT Melsungen, Diagnose stand noch aus",
+      "status": "fällt aus",
+      "reason": "Meniskusschaden; fällt laut Verein noch lange aus",
       "until": null,
-      "reported": "2026-11-30",
-      "source": "https://www.handball-world.news/artikel/wiegt-besonders-schwer-hch-kapitaen-kofler-faellt-wochenlang-aus-1276469",
+      "reported": "2026-12-06",
+      "source": "https://www.handball-world.news/artikel/verletzte-und-fehler-ernste-lage-beim-hc-hamburg-1278813",
       "origin": "recherche"
     },
     {
@@ -177,6 +177,171 @@
       "reported": "2026-12-06",
       "source": null,
       "origin": "manuell"
+    },
+    {
+      "player": "4fcf4e71-3953-11ef-ad69-a9530db97767",
+      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
+      "name": "Timo Kastening",
+      "status": "fällt aus",
+      "reason": "Nach Fersen-OP (Verletzung im Mai) noch ohne Einsatz; Comeback zweimal verschoben, für Dezember angepeilt",
+      "until": "2026-12-15",
+      "reported": "2026-11-13",
+      "source": "https://www.hessenschau.de/sport/handball/mt-melsungen/drei-hessen-im-35er-kader-melsungens-timo-kastening-verpasst-heim-wm-v1,handball-kader-102.html",
+      "origin": "recherche"
+    },
+    {
+      "player": "a081845e-3954-11ef-bddf-85d73a57ae73",
+      "team": "fe88f93b-3952-11ef-aa5d-af5c55c3771d",
+      "name": "Patrick Volz",
+      "status": "fällt aus",
+      "reason": "Mittelhandbruch links (EL-Spiel in Granollers), wird operiert; Rückkehr voraussichtlich erst nach der WM-Pause",
+      "until": "2027-02-07",
+      "reported": "2026-12-04",
+      "source": "https://www.handball-world.news/artikel/tut-mir-fuer-ihn-unglaublich-leid-flensburgs-volz-muss-operiert-werden-1277788",
+      "origin": "recherche"
+    },
+    {
+      "player": "9070766f-01d0-11f1-aa39-21cb756e84f1",
+      "team": "fef51771-3952-11ef-97b4-af5c55c3771d",
+      "name": "Dominik Solak",
+      "status": "fällt aus",
+      "reason": "Fußverletzung (Spiel gegen Magdeburg); laut Verein in diesem Kalenderjahr kein Einsatz mehr",
+      "until": "2026-12-31",
+      "reported": "2026-12-04",
+      "source": "https://www.handball-world.news/artikel/hiobsbotschaft-fuer-eisenach-solak-ausfall-ein-ganz-herber-verlust-1277803",
+      "origin": "recherche"
+    },
+    {
+      "player": "dc445392-3954-11ef-aff3-0119270b4993",
+      "team": "fef51771-3952-11ef-97b4-af5c55c3771d",
+      "name": "Jannis Schneibel",
+      "status": "fällt aus",
+      "reason": "Laut Verein auf der Verletztenliste; Art und Dauer nicht genannt",
+      "until": null,
+      "reported": "2026-12-04",
+      "source": "https://www.handball-world.news/artikel/hiobsbotschaft-fuer-eisenach-solak-ausfall-ein-ganz-herber-verlust-1277803",
+      "origin": "recherche"
+    },
+    {
+      "player": "bc056458-63ab-11f0-81cc-17445caeb4a0",
+      "team": "fef51771-3952-11ef-97b4-af5c55c3771d",
+      "name": "Marec Stupka",
+      "status": "fällt aus",
+      "reason": "Laut Verein auf der Verletztenliste; Art und Dauer nicht genannt",
+      "until": null,
+      "reported": "2026-12-04",
+      "source": "https://www.handball-world.news/artikel/hiobsbotschaft-fuer-eisenach-solak-ausfall-ein-ganz-herber-verlust-1277803",
+      "origin": "recherche"
+    },
+    {
+      "player": "0ec51bb7-3956-11ef-a089-63392ed267d4",
+      "team": "fef51771-3952-11ef-97b4-af5c55c3771d",
+      "name": "Bastian Freitag",
+      "status": "fällt aus",
+      "reason": "Laut Verein auf der Verletztenliste; Art und Dauer nicht genannt",
+      "until": null,
+      "reported": "2026-12-04",
+      "source": "https://www.handball-world.news/artikel/hiobsbotschaft-fuer-eisenach-solak-ausfall-ein-ganz-herber-verlust-1277803",
+      "origin": "recherche"
+    },
+    {
+      "player": "f52ffb1e-3954-11ef-ae6c-4143a9146400",
+      "team": "fe99a935-3952-11ef-9dd4-af5c55c3771d",
+      "name": "Adam Nyfjäll",
+      "status": "fällt aus",
+      "reason": "Operation am linken Knie; laut Verein in diesem Jahr kein Spiel mehr",
+      "until": "2026-12-31",
+      "reported": "2026-12-07",
+      "source": "https://www.handball-world.news/artikel/nyfjaell-wagner-schagen-lemgo-gibt-verletzungsupdate-1278790",
+      "origin": "recherche"
+    },
+    {
+      "player": "ac2f59b3-3954-11ef-b777-8165bb7d37eb",
+      "team": "fe99a935-3952-11ef-9dd4-af5c55c3771d",
+      "name": "Hendrik Wagner",
+      "status": "fällt aus",
+      "reason": "Verletzung an der rechten Fußwurzel (kein Bruch); muss vorerst pausieren",
+      "until": null,
+      "reported": "2026-12-07",
+      "source": "https://www.handball-world.news/artikel/nyfjaell-wagner-schagen-lemgo-gibt-verletzungsupdate-1278790",
+      "origin": "recherche"
+    },
+    {
+      "player": "517f024b-3953-11ef-8587-a9530db97767",
+      "team": "fe99a935-3952-11ef-9dd4-af5c55c3771d",
+      "name": "Bobby Schagen",
+      "status": "fällt aus",
+      "reason": "Anhaltende Knieprobleme; belastbare Rückkehr laut Verein derzeit nicht möglich",
+      "until": null,
+      "reported": "2026-12-07",
+      "source": "https://www.handball-world.news/artikel/nyfjaell-wagner-schagen-lemgo-gibt-verletzungsupdate-1278790",
+      "origin": "recherche"
+    },
+    {
+      "player": "1a08f068-3956-11ef-97e6-1fafd93a56d6",
+      "team": "fe99a935-3952-11ef-9dd4-af5c55c3771d",
+      "name": "Jan Mudrow",
+      "status": "fällt aus",
+      "reason": "Laut Verein langzeitverletzt",
+      "until": null,
+      "reported": "2026-12-07",
+      "source": "https://www.handball-world.news/artikel/nyfjaell-wagner-schagen-lemgo-gibt-verletzungsupdate-1278790",
+      "origin": "recherche"
+    },
+    {
+      "player": "cedbe2ed-3954-11ef-bc93-0d6c0b831129",
+      "team": "fe8d1885-3952-11ef-9130-af5c55c3771d",
+      "name": "Viggó Kristjánsson",
+      "status": "fällt aus",
+      "reason": "Schwere Knieprobleme, fällt seit Längerem aus; Rückkehr offen",
+      "until": null,
+      "reported": "2026-11-30",
+      "source": "https://www.handball-world.news/slideshow/koester-lichtlein-und-co-diese-spieler-bangen-um-wm-2027-1276576",
+      "origin": "recherche"
+    },
+    {
+      "player": "e7b68b08-3954-11ef-8a39-0119270b4993",
+      "team": "fe848316-3952-11ef-8185-af5c55c3771d",
+      "name": "Omar Ingi Magnusson",
+      "status": "fällt aus",
+      "reason": "Verletzung Mitte November (CL-Spiel gegen GOG); längerer Ausfall, keine Prognose",
+      "until": null,
+      "reported": "2026-11-30",
+      "source": "https://www.handball-world.news/slideshow/koester-lichtlein-und-co-diese-spieler-bangen-um-wm-2027-1276576",
+      "origin": "recherche"
+    },
+    {
+      "player": "6c2e3883-9555-11f1-bbde-f3d6bde57e8e",
+      "team": "fea93a14-3952-11ef-a7e0-af5c55c3771d",
+      "name": "Sigvaldi Gudjonsson",
+      "status": "fraglich",
+      "reason": "Verletzung am rechten hinteren Oberschenkel (20.11. gegen Stuttgart), Verdacht auf Muskelfaserriss; Dauer unbekannt",
+      "until": null,
+      "reported": "2026-11-30",
+      "source": "https://www.handball-world.news/slideshow/koester-lichtlein-und-co-diese-spieler-bangen-um-wm-2027-1276576",
+      "origin": "recherche"
+    },
+    {
+      "player": "0f14168c-3956-11ef-8ddc-63392ed267d4",
+      "team": "febb3114-3952-11ef-b6f7-af5c55c3771d",
+      "name": "Kai Häfner",
+      "status": "fraglich",
+      "reason": "Im Spiel bei den Rhein-Neckar Löwen verletzt, Diagnose offen",
+      "until": null,
+      "reported": "2026-12-06",
+      "source": "https://www.handball-world.news/artikel/tvb-niederlage-trotz-neun-tore-fuehrung-wir-verlieren-den-kopf-1278840",
+      "origin": "recherche"
+    },
+    {
+      "player": "c24d4155-3954-11ef-bc36-791010fc8985",
+      "team": "febb3114-3952-11ef-b6f7-af5c55c3771d",
+      "name": "Torben Matzken",
+      "status": "fraglich",
+      "reason": "Im Spiel bei den Rhein-Neckar Löwen verletzt, Diagnose offen",
+      "until": null,
+      "reported": "2026-12-06",
+      "source": "https://www.handball-world.news/artikel/tvb-niederlage-trotz-neun-tore-fuehrung-wir-verlieren-den-kopf-1278840",
+      "origin": "recherche"
     }
   ]
 }
