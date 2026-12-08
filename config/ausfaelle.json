@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T11:47:59Z",
+  "updatedAt": "2026-12-08T11:41:52Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -304,10 +304,10 @@
       "team": "fe848316-3952-11ef-8185-af5c55c3771d",
       "name": "Omar Ingi Magnusson",
       "status": "fällt aus",
-      "reason": "Verletzung Mitte November (CL-Spiel gegen GOG); längerer Ausfall, keine Prognose",
-      "until": null,
-      "reported": "2026-11-30",
-      "source": "https://www.handball-world.news/slideshow/koester-lichtlein-und-co-diese-spieler-bangen-um-wm-2027-1276576",
+      "reason": "Verletzung seit Ende November, trainiert nur individuell; laut Trainer 2026 kein Einsatz mehr",
+      "until": "2026-12-31",
+      "reported": "2026-12-08",
+      "source": "https://www.handball-world.news/artikel/wiegert-stellt-klar-kein-magnusson-comeback-in-2026-1279131",
       "origin": "recherche"
     },
     {
@@ -326,10 +326,10 @@
       "team": "febb3114-3952-11ef-b6f7-af5c55c3771d",
       "name": "Kai Häfner",
       "status": "fraglich",
-      "reason": "Im Spiel bei den Rhein-Neckar Löwen verletzt, Diagnose offen",
+      "reason": "Verletzung am rechten Sprunggelenk im Spiel bei den Rhein-Neckar Löwen (06.12.), Ausfalldauer offen",
       "until": null,
       "reported": "2026-12-06",
-      "source": "https://www.handball-world.news/artikel/tvb-niederlage-trotz-neun-tore-fuehrung-wir-verlieren-den-kopf-1278840",
+      "source": "https://www.handball-world.news/spiel/rhein-neckar-loewen-gegen-tvb-1898-stuttgart-5213880/bericht",
       "origin": "recherche"
     },
     {
@@ -337,10 +337,21 @@
       "team": "febb3114-3952-11ef-b6f7-af5c55c3771d",
       "name": "Torben Matzken",
       "status": "fraglich",
-      "reason": "Im Spiel bei den Rhein-Neckar Löwen verletzt, Diagnose offen",
+      "reason": "Verletzung am linken Knie im Spiel bei den Rhein-Neckar Löwen (06.12.), Ausfalldauer offen",
       "until": null,
       "reported": "2026-12-06",
-      "source": "https://www.handball-world.news/artikel/tvb-niederlage-trotz-neun-tore-fuehrung-wir-verlieren-den-kopf-1278840",
+      "source": "https://www.handball-world.news/spiel/rhein-neckar-loewen-gegen-tvb-1898-stuttgart-5213880/bericht",
+      "origin": "recherche"
+    },
+    {
+      "player": "a26a44b6-3954-11ef-8627-85d73a57ae73",
+      "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
+      "name": "Dani Baijens",
+      "status": "fraglich",
+      "reason": "Oberschenkelverletzung, fehlte im Derby gegen Stuttgart (06.12.); Dauer unbekannt",
+      "until": null,
+      "reported": "2026-12-06",
+      "source": "https://www.handball-world.news/spiel/rhein-neckar-loewen-gegen-tvb-1898-stuttgart-5213880/bericht",
       "origin": "recherche"
     }
   ]
