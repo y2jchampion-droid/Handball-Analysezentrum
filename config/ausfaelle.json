@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T11:41:52Z",
+  "updatedAt": "2026-12-09T11:48:03Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -29,10 +29,10 @@
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Ymir Örn Gislason",
       "status": "fällt aus",
-      "reason": "Probleme an der operierten Wurfhand; fehlt laut Bericht nach dem Wetzlar-Spiel weiterhin, Rückkehr offen",
+      "reason": "Platte und Schrauben aus der operierten Hand entfernt; fehlt vorerst weiter, Rückkehr offen",
       "until": null,
-      "reported": "2026-11-28",
-      "source": "https://www.handball-world.news/artikel/wegen-newel-verletzung-goeppingen-muss-im-angriff-umstellen-1277270",
+      "reported": "2026-12-04",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-empfaengt-den-sc-magdeburg-5/",
       "origin": "recherche"
     },
     {
@@ -62,10 +62,10 @@
       "team": "fe7bdd16-3952-11ef-b585-af5c55c3771d",
       "name": "Nils Lichtlein",
       "status": "fällt aus",
-      "reason": "Schulterverletzung (konservativ behandelt); mehrere Wochen, Rückkehr etwa Mitte Dezember",
-      "until": "2026-12-15",
-      "reported": "2026-10-27",
-      "source": "https://www.volksstimme.de/panorama/heim-wm-in-gefahr-handballer-lichtlein-fallt-verletzt-aus-4345851",
+      "reason": "Verletzung der linken Wurfschulter (Ende Oktober, ohne OP, Reha); laut Trainer Anfang Dezember noch nicht einsatzbereit, WM wird knapp",
+      "until": "2026-12-31",
+      "reported": "2026-11-24",
+      "source": "https://www.mainpost.de/sport/handball-fuechse-star-lichtlein-droht-wm-aus-das-wird-knapp-115757612",
       "origin": "recherche"
     },
     {
@@ -73,10 +73,10 @@
       "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
       "name": "Dainis Krištopāns",
       "status": "fällt aus",
-      "reason": "Arthroskopie am rechten Knie Ende September; mehrere Wochen, Rückkehr frühestens Mitte November angekündigt, bislang nicht zurück",
-      "until": "2026-12-15",
-      "reported": "2026-09-30",
-      "source": "https://www.hessenschau.de/sport/handball/mt-melsungen/mt-melsungen-handball-riese-kristopans-faellt-lange-aus-v1,kristopans-faellt-lange-aus-100.html",
+      "reason": "Nach Knie-OP (rechts, September) geplante Rückkehr ab Mitte November gescheitert; fällt länger aus, Ersatzspieler bis Jahresende ausgeliehen",
+      "until": "2026-12-31",
+      "reported": "2026-12-06",
+      "source": "https://www.welt.de/regionales/hessen/article6b159a5a054a9871c77f4856/personalnot-melsungen-leiht-spanier-fuer-wenige-wochen-aus.html",
       "origin": "recherche"
     },
     {
@@ -352,6 +352,127 @@
       "until": null,
       "reported": "2026-12-06",
       "source": "https://www.handball-world.news/spiel/rhein-neckar-loewen-gegen-tvb-1898-stuttgart-5213880/bericht",
+      "origin": "recherche"
+    },
+    {
+      "player": "8857c9cf-739b-11f0-80a4-4b2d3b5cb7b0",
+      "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
+      "name": "Edwin Aspenbäck",
+      "status": "fällt aus",
+      "reason": "Operation am Kiefer; fehlt laut Bericht voraussichtlich bis Jahresende",
+      "until": "2026-12-31",
+      "reported": "2026-12-06",
+      "source": "https://www.wochenblatt-reporter.de/mannheim/c-sport/rhein-neckar-loewen-siegen-nach-irrer-aufholjagd-gegen-stuttgart-noch-mit-3130-am-donnerstag-kommt-erlangen_a963961",
+      "origin": "recherche"
+    },
+    {
+      "player": "f8b0333d-9631-11f0-81e0-690e308cf78d",
+      "team": "fe8d1885-3952-11ef-9130-af5c55c3771d",
+      "name": "Maxsim Lochman",
+      "status": "fällt aus",
+      "reason": "Laut Vereinsbericht weiterhin nicht dabei; Grund und Dauer nicht genannt",
+      "until": null,
+      "reported": "2026-12-05",
+      "source": "https://www.hc-erlangen.de/news/trotz-starker-erster-halbzeit-hce-unterl",
+      "origin": "recherche"
+    },
+    {
+      "player": "875a23a5-53d3-11ef-98da-6f3fc5764b90",
+      "team": "fe8d1885-3952-11ef-9130-af5c55c3771d",
+      "name": "Khalifa Ghedbane",
+      "status": "fällt aus",
+      "reason": "Torhüter; laut Vereinsbericht weiterhin nicht dabei, Grund und Dauer nicht genannt",
+      "until": null,
+      "reported": "2026-12-05",
+      "source": "https://www.hc-erlangen.de/news/trotz-starker-erster-halbzeit-hce-unterl",
+      "origin": "recherche"
+    },
+    {
+      "player": "9f9676b1-3954-11ef-bb81-85d73a57ae73",
+      "team": "feb06aa9-3952-11ef-ada1-af5c55c3771d",
+      "name": "Janik Schrader",
+      "status": "fraglich",
+      "reason": "Angeschlagen, konnte in der Vorwoche kaum trainieren; Einsatz offen",
+      "until": null,
+      "reported": "2026-12-08",
+      "source": "https://bhc06.de/news/zwei-heimspiele-in-72-stunden/",
+      "origin": "recherche"
+    },
+    {
+      "player": "f4d50281-3954-11ef-a9dc-4143a9146400",
+      "team": "feb06aa9-3952-11ef-ada1-af5c55c3771d",
+      "name": "Gabriel Da Rocha Viana",
+      "status": "fällt aus",
+      "reason": "Länger anhaltende Schulterprobleme, zuletzt nicht im Kader; Rückkehr offen",
+      "until": null,
+      "reported": "2026-12-08",
+      "source": "https://bhc06.de/news/zwei-heimspiele-in-72-stunden/",
+      "origin": "recherche"
+    },
+    {
+      "player": "c2431b6c-3954-11ef-8cd5-791010fc8985",
+      "team": "fe94eb8c-3952-11ef-bf8a-af5c55c3771d",
+      "name": "Tobias Heinzelmann",
+      "status": "fraglich",
+      "reason": "Fehlte zuletzt; Trainer hofft auf Rückkehr gegen Bietigheim (11.12.), Grund nicht genannt",
+      "until": null,
+      "reported": "2026-12-09",
+      "source": "https://www.schwaebische.de/sport/regionalsport/flohr-warnt-vor-bietigheim-und-setzt-auf-die-wucht-der-hoelle-sued-5067586",
+      "origin": "recherche"
+    },
+    {
+      "player": "0db79bb3-3956-11ef-9c9b-63392ed267d4",
+      "team": "fe94eb8c-3952-11ef-bf8a-af5c55c3771d",
+      "name": "Csaba Leimeter",
+      "status": "fraglich",
+      "reason": "Fehlte zuletzt; Trainer hofft auf Rückkehr gegen Bietigheim (11.12.), Grund nicht genannt",
+      "until": null,
+      "reported": "2026-12-09",
+      "source": "https://www.schwaebische.de/sport/regionalsport/flohr-warnt-vor-bietigheim-und-setzt-auf-die-wucht-der-hoelle-sued-5067586",
+      "origin": "recherche"
+    },
+    {
+      "player": "52790037-3953-11ef-8268-a9530db97767",
+      "team": "ff49c9b8-3952-11ef-b8c6-af5c55c3771d",
+      "name": "Dominik Claus",
+      "status": "fraglich",
+      "reason": "Fehlte am 04.12. gegen Gummersbach; Grund und Dauer nicht genannt",
+      "until": null,
+      "reported": "2026-12-04",
+      "source": "https://www.stuttgarter-zeitung.de/sport/handball-bundesliga-was-fuer-ein-drama-sg-bbm-bietigheim-verspielt-fuehrung-gegen-vfl-gummersbach-79814673.html",
+      "origin": "recherche"
+    },
+    {
+      "player": "1237a16c-48ec-11ef-84f3-9dbb61b880c9",
+      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
+      "name": "Nikolaj Enderleit",
+      "status": "fällt aus",
+      "reason": "Verletzt (Diagnose nicht genannt); Melsungen hat Ersatz bis Jahresende ausgeliehen",
+      "until": "2026-12-31",
+      "reported": "2026-12-06",
+      "source": "https://www.welt.de/regionales/hessen/article6b159a5a054a9871c77f4856/personalnot-melsungen-leiht-spanier-fuer-wenige-wochen-aus.html",
+      "origin": "recherche"
+    },
+    {
+      "player": "1d7939e6-7b5c-11f1-828a-b5a62ff168a4",
+      "team": "fe911367-3952-11ef-9131-af5c55c3771d",
+      "name": "Nikola Roganovic",
+      "status": "fraglich",
+      "reason": "Ermüdungsbruch im Mittelfuß; Ende Oktober fünf bis sechs Wochen Pause angekündigt, Rückkehr bislang nicht gemeldet",
+      "until": null,
+      "reported": "2026-10-29",
+      "source": "https://www.vfl-gummersbach.de/fuenf-bis-sechs-wochen-pause-fuer-nikola-roganovic/",
+      "origin": "recherche"
+    },
+    {
+      "player": "5c830a14-3953-11ef-9735-a9530db97767",
+      "team": "fe911367-3952-11ef-9131-af5c55c3771d",
+      "name": "Kay Smits",
+      "status": "fraglich",
+      "reason": "Rückenbeschwerden (Ende Oktober gemeldet), seitdem ohne Rückkehrmeldung",
+      "until": null,
+      "reported": "2026-10-29",
+      "source": "https://www.vfl-gummersbach.de/fuenf-bis-sechs-wochen-pause-fuer-nikola-roganovic/",
       "origin": "recherche"
     }
   ]
