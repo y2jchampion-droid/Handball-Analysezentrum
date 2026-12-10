@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T11:48:03Z",
+  "updatedAt": "2026-12-10T11:49:53Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -18,10 +18,10 @@
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Ole Pregler",
       "status": "fällt aus",
-      "reason": "Schulteroperation, fehlt seit September; Rückkehr offen",
+      "reason": "Nach Schulteroperation weiterhin nicht dabei (Vorbericht 09.12.); Rückkehr offen",
       "until": null,
-      "reported": "2026-11-27",
-      "source": "https://www.stuttgarter-zeitung.de/sport/frisch-auf-goeppingen-verliert-in-wetzlar-newels-ausfall-bringt-frisch-auf-voellig-aus-der-spur-79717256.html",
+      "reported": "2026-12-09",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-reist-zum-bergischen-hc-1/",
       "origin": "recherche"
     },
     {
@@ -66,17 +66,6 @@
       "until": "2026-12-31",
       "reported": "2026-11-24",
       "source": "https://www.mainpost.de/sport/handball-fuechse-star-lichtlein-droht-wm-aus-das-wird-knapp-115757612",
-      "origin": "recherche"
-    },
-    {
-      "player": "e67d367c-3954-11ef-ae9b-0119270b4993",
-      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
-      "name": "Dainis Krištopāns",
-      "status": "fällt aus",
-      "reason": "Nach Knie-OP (rechts, September) geplante Rückkehr ab Mitte November gescheitert; fällt länger aus, Ersatzspieler bis Jahresende ausgeliehen",
-      "until": "2026-12-31",
-      "reported": "2026-12-06",
-      "source": "https://www.welt.de/regionales/hessen/article6b159a5a054a9871c77f4856/personalnot-melsungen-leiht-spanier-fuer-wenige-wochen-aus.html",
       "origin": "recherche"
     },
     {
@@ -128,10 +117,10 @@
       "team": "0045fbc4-3953-11ef-a217-af5c55c3771d",
       "name": "Nicolaj Jørgensen",
       "status": "fällt aus",
-      "reason": "Hartnäckige Knieverletzung (Knorpelschaden); Rückkehr frühestens kurz vor Weihnachten angepeilt",
-      "until": "2026-12-22",
-      "reported": "2026-12-06",
-      "source": "https://www.handball-world.news/artikel/verletzte-und-fehler-ernste-lage-beim-hc-hamburg-1278813",
+      "reason": "Knieverletzung (Knorpelschaden); laut Verein auf unbestimmte Zeit raus, Rückkehr zur Rückrunde angepeilt",
+      "until": "2027-02-07",
+      "reported": "2026-12-09",
+      "source": "https://hamburg-handball.de/2026/12/09/nicolaj-jorgensen-wechselt-im-sommer-zu-hoj-handbold/",
       "origin": "recherche"
     },
     {
@@ -183,10 +172,10 @@
       "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
       "name": "Timo Kastening",
       "status": "fällt aus",
-      "reason": "Nach Fersen-OP (Verletzung im Mai) noch ohne Einsatz; Comeback zweimal verschoben, für Dezember angepeilt",
-      "until": "2026-12-15",
-      "reported": "2026-11-13",
-      "source": "https://www.hessenschau.de/sport/handball/mt-melsungen/drei-hessen-im-35er-kader-melsungens-timo-kastening-verpasst-heim-wm-v1,handball-kader-102.html",
+      "reason": "Nach Fersen-OP (Verletzung im Mai) weiter ohne Einsatz, auch am 05. und 09.12. nicht im Kader; Comeback für Dezember angepeilt",
+      "until": "2026-12-31",
+      "reported": "2026-12-09",
+      "source": "https://www.mt-melsungen.de/news/details/3128-mt-festspiele-gegen-aalborg",
       "origin": "recherche"
     },
     {
@@ -216,10 +205,10 @@
       "team": "fef51771-3952-11ef-97b4-af5c55c3771d",
       "name": "Jannis Schneibel",
       "status": "fällt aus",
-      "reason": "Laut Verein auf der Verletztenliste; Art und Dauer nicht genannt",
+      "reason": "Laut Verein verletzt, fehlte am 06.12. in Hamburg; Art und Dauer nicht genannt",
       "until": null,
-      "reported": "2026-12-04",
-      "source": "https://www.handball-world.news/artikel/hiobsbotschaft-fuer-eisenach-solak-ausfall-ein-ganz-herber-verlust-1277803",
+      "reported": "2026-12-07",
+      "source": "https://www.thsv-eisenach.de/aktuelles/detail/bann-gebrochen-thsv-siegt-erstmals-in-hamburg",
       "origin": "recherche"
     },
     {
@@ -315,10 +304,10 @@
       "team": "fea93a14-3952-11ef-a7e0-af5c55c3771d",
       "name": "Sigvaldi Gudjonsson",
       "status": "fraglich",
-      "reason": "Verletzung am rechten hinteren Oberschenkel (20.11. gegen Stuttgart), Verdacht auf Muskelfaserriss; Dauer unbekannt",
+      "reason": "Oberschenkelverletzung (20.11. gegen Stuttgart), Verdacht auf Muskelfaserriss; fehlte auch am 30.11. und 06.12., keine Prognose",
       "until": null,
-      "reported": "2026-11-30",
-      "source": "https://www.handball-world.news/slideshow/koester-lichtlein-und-co-diese-spieler-bangen-um-wm-2027-1276576",
+      "reported": "2026-12-06",
+      "source": "https://www.die-recken.de/heimniederlage-trotz-halbzeitfuehrung/",
       "origin": "recherche"
     },
     {
@@ -348,10 +337,10 @@
       "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
       "name": "Dani Baijens",
       "status": "fraglich",
-      "reason": "Oberschenkelverletzung, fehlte im Derby gegen Stuttgart (06.12.); Dauer unbekannt",
+      "reason": "Muskelprobleme am Oberschenkel, fehlte am 06.12.; Trainer hofft auf Einsatz gegen Erlangen, will aber nichts riskieren",
       "until": null,
-      "reported": "2026-12-06",
-      "source": "https://www.handball-world.news/spiel/rhein-neckar-loewen-gegen-tvb-1898-stuttgart-5213880/bericht",
+      "reported": "2026-12-08",
+      "source": "https://www.rhein-neckar-loewen.de/unser-anspruch-ist-klar-loewen-wollen-naechsten-heimsieg-977329",
       "origin": "recherche"
     },
     {
@@ -359,10 +348,10 @@
       "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
       "name": "Edwin Aspenbäck",
       "status": "fällt aus",
-      "reason": "Operation am Kiefer; fehlt laut Bericht voraussichtlich bis Jahresende",
+      "reason": "Nach Kiefer-OP laut Trainer weiterhin nicht dabei; bisher hieß es bis Jahresende",
       "until": "2026-12-31",
-      "reported": "2026-12-06",
-      "source": "https://www.wochenblatt-reporter.de/mannheim/c-sport/rhein-neckar-loewen-siegen-nach-irrer-aufholjagd-gegen-stuttgart-noch-mit-3130-am-donnerstag-kommt-erlangen_a963961",
+      "reported": "2026-12-08",
+      "source": "https://www.rhein-neckar-loewen.de/unser-anspruch-ist-klar-loewen-wollen-naechsten-heimsieg-977329",
       "origin": "recherche"
     },
     {
@@ -370,8 +359,8 @@
       "team": "fe8d1885-3952-11ef-9130-af5c55c3771d",
       "name": "Maxsim Lochman",
       "status": "fällt aus",
-      "reason": "Laut Vereinsbericht weiterhin nicht dabei; Grund und Dauer nicht genannt",
-      "until": null,
+      "reason": "Sehnenriss an der Hand; laut Verein im Dezember wieder einsatzfähig, fehlte am 05.12. noch",
+      "until": "2026-12-31",
       "reported": "2026-12-05",
       "source": "https://www.hc-erlangen.de/news/trotz-starker-erster-halbzeit-hce-unterl",
       "origin": "recherche"
@@ -436,10 +425,10 @@
       "team": "ff49c9b8-3952-11ef-b8c6-af5c55c3771d",
       "name": "Dominik Claus",
       "status": "fraglich",
-      "reason": "Fehlte am 04.12. gegen Gummersbach; Grund und Dauer nicht genannt",
+      "reason": "Fehlte am 04.12. gegen Gummersbach, Mannschaft seit Wochen von Krankheitswelle betroffen",
       "until": null,
       "reported": "2026-12-04",
-      "source": "https://www.stuttgarter-zeitung.de/sport/handball-bundesliga-was-fuer-ein-drama-sg-bbm-bietigheim-verspielt-fuehrung-gegen-vfl-gummersbach-79814673.html",
+      "source": "https://sgbbm.de/bundesliga/news/grosser-kampf-bleibt-unbelohnt-sg-bbm-unterliegt-gummersbach-denkbar-knapp.html",
       "origin": "recherche"
     },
     {
@@ -473,6 +462,83 @@
       "until": null,
       "reported": "2026-10-29",
       "source": "https://www.vfl-gummersbach.de/fuenf-bis-sechs-wochen-pause-fuer-nikola-roganovic/",
+      "origin": "recherche"
+    },
+    {
+      "player": "c162916d-b939-11ef-80c0-f30ad948dfab",
+      "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
+      "name": "Sascha Brodbeck",
+      "status": "fällt aus",
+      "reason": "Krank, fehlt laut Vorbericht beim Spiel in Wuppertal (10.12.)",
+      "until": "2026-12-10",
+      "reported": "2026-12-09",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-reist-zum-bergischen-hc-1/",
+      "origin": "recherche"
+    },
+    {
+      "player": "fdcad02a-3954-11ef-9d41-0d6c0b831129",
+      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
+      "name": "Aaron Mensing",
+      "status": "fraglich",
+      "reason": "Sprunggelenksverletzung (05.12. in Flensburg), fehlte am 09.12. in der CL; Dauer nicht genannt",
+      "until": null,
+      "reported": "2026-12-09",
+      "source": "https://www.mt-melsungen.de/news/details/3128-mt-festspiele-gegen-aalborg",
+      "origin": "recherche"
+    },
+    {
+      "player": "e31f1a4c-3955-11ef-9f86-2510cc07ea6e",
+      "team": "fe94eb8c-3952-11ef-bf8a-af5c55c3771d",
+      "name": "Elias Fügel",
+      "status": "fällt aus",
+      "reason": "Bänderverletzung nach Foul gegen Wetzlar (14.11.); laut Verein vier bis sechs Wochen Pause",
+      "until": "2026-12-29",
+      "reported": "2026-11-17",
+      "source": "https://www.h-bw.de/sonstiges/saison-2026-27/verletzung-von-elias-fuegel/",
+      "origin": "recherche"
+    },
+    {
+      "player": "aede3c88-3953-11ef-8737-e3f2de03a1b7",
+      "team": "ff49c9b8-3952-11ef-b8c6-af5c55c3771d",
+      "name": "Fabian Wiederstein",
+      "status": "fraglich",
+      "reason": "Krank, fehlte am 28.11. und 04.12.; Rückkehr offen",
+      "until": null,
+      "reported": "2026-12-04",
+      "source": "https://sgbbm.de/bundesliga/news/grosser-kampf-bleibt-unbelohnt-sg-bbm-unterliegt-gummersbach-denkbar-knapp.html",
+      "origin": "recherche"
+    },
+    {
+      "player": "edc3eab5-3955-11ef-a578-a32b26a416b7",
+      "team": "ff49c9b8-3952-11ef-b8c6-af5c55c3771d",
+      "name": "Nico Bacani",
+      "status": "fraglich",
+      "reason": "Ende November als verletzt gemeldet; Art und Dauer nicht genannt",
+      "until": null,
+      "reported": "2026-11-28",
+      "source": "https://www.swp.de/lokales/bietigheim/handball-bundesliga-bietigheim-nach-pleite-bei-den-loewen-neues-schlusslicht-79794462.html",
+      "origin": "recherche"
+    },
+    {
+      "player": "0deb05cf-3954-11ef-a6df-a3c22717a414",
+      "team": "fea93a14-3952-11ef-a7e0-af5c55c3771d",
+      "name": "Lukas Stutzke",
+      "status": "fraglich",
+      "reason": "Kurzfristig erkrankt, fehlte am 06.12. gegen Wetzlar",
+      "until": null,
+      "reported": "2026-12-06",
+      "source": "https://www.die-recken.de/heimniederlage-trotz-halbzeitfuehrung/",
+      "origin": "recherche"
+    },
+    {
+      "player": "e67d367c-3954-11ef-ae9b-0119270b4993",
+      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
+      "name": "Dainis Krištopāns",
+      "status": "zurück",
+      "reason": "Nach Knie-OP Comeback nach rund drei Monaten am 09.12. in der Champions League gegen Aalborg",
+      "until": null,
+      "reported": "2026-12-09",
+      "source": "https://www.mt-melsungen.de/news/details/3128-mt-festspiele-gegen-aalborg",
       "origin": "recherche"
     }
   ]
