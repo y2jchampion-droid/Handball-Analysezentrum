@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T11:49:53Z",
+  "updatedAt": "2026-12-11T11:48:42Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -355,17 +355,6 @@
       "origin": "recherche"
     },
     {
-      "player": "f8b0333d-9631-11f0-81e0-690e308cf78d",
-      "team": "fe8d1885-3952-11ef-9130-af5c55c3771d",
-      "name": "Maxsim Lochman",
-      "status": "fällt aus",
-      "reason": "Sehnenriss an der Hand; laut Verein im Dezember wieder einsatzfähig, fehlte am 05.12. noch",
-      "until": "2026-12-31",
-      "reported": "2026-12-05",
-      "source": "https://www.hc-erlangen.de/news/trotz-starker-erster-halbzeit-hce-unterl",
-      "origin": "recherche"
-    },
-    {
       "player": "875a23a5-53d3-11ef-98da-6f3fc5764b90",
       "team": "fe8d1885-3952-11ef-9130-af5c55c3771d",
       "name": "Khalifa Ghedbane",
@@ -374,17 +363,6 @@
       "until": null,
       "reported": "2026-12-05",
       "source": "https://www.hc-erlangen.de/news/trotz-starker-erster-halbzeit-hce-unterl",
-      "origin": "recherche"
-    },
-    {
-      "player": "9f9676b1-3954-11ef-bb81-85d73a57ae73",
-      "team": "feb06aa9-3952-11ef-ada1-af5c55c3771d",
-      "name": "Janik Schrader",
-      "status": "fraglich",
-      "reason": "Angeschlagen, konnte in der Vorwoche kaum trainieren; Einsatz offen",
-      "until": null,
-      "reported": "2026-12-08",
-      "source": "https://bhc06.de/news/zwei-heimspiele-in-72-stunden/",
       "origin": "recherche"
     },
     {
@@ -462,17 +440,6 @@
       "until": null,
       "reported": "2026-10-29",
       "source": "https://www.vfl-gummersbach.de/fuenf-bis-sechs-wochen-pause-fuer-nikola-roganovic/",
-      "origin": "recherche"
-    },
-    {
-      "player": "c162916d-b939-11ef-80c0-f30ad948dfab",
-      "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
-      "name": "Sascha Brodbeck",
-      "status": "fällt aus",
-      "reason": "Krank, fehlt laut Vorbericht beim Spiel in Wuppertal (10.12.)",
-      "until": "2026-12-10",
-      "reported": "2026-12-09",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-reist-zum-bergischen-hc-1/",
       "origin": "recherche"
     },
     {
