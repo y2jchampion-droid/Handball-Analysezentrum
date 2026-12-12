@@ -455,12 +455,18 @@ def build(team, spiel, out):
     # ---------- 02 Phasenprofil
     to_marks = ''
     x0, x1 = 64 + 180 + 8, 64 + 952
-    for e in g.timeouts(q) + g.timeouts(o):
+    tiers = []   # rechte Kante je Etikettenzeile, damit sich Auszeit-Etiketten nicht überlappen
+    LW = 150
+    for e in sorted(g.timeouts(q) + g.timeouts(o), key=lambda e: e['_t']):
         mine = e['competitor'] == q
         x = x0 + (x1 - x0) * e['_t'] / 60
         col = '#f5f5f5' if mine else '#8a8a8a'
+        lx = min(max(x, x0 + LW / 2), x1 - LW / 2)
+        k = next((i for i, r in enumerate(tiers) if lx - LW / 2 >= r + 6), len(tiers))
+        if k == len(tiers): tiers.append(0)
+        tiers[k] = lx + LW / 2
         to_marks += (f'<div style="position:absolute;left:{x - 1:.0f}px;top:500px;height:460px;border-left:2px dashed {col};z-index:0"></div>'
-                     f'<div style="position:absolute;left:{x:.0f}px;top:{462 if mine else 430}px;transform:translateX(-50%);background:{col};color:#0a0a0a;font-size:15px;font-weight:800;padding:4px 8px;border-radius:7px;white-space:nowrap">Auszeit {g.abbr(e["competitor"])} {de(e["_t"], 0)}\'</div>')
+                     f'<div style="position:absolute;left:{lx:.0f}px;top:{462 - 34 * k}px;transform:translateX(-50%);width:{LW}px;text-align:center;box-sizing:border-box;background:{col};color:#0a0a0a;font-size:15px;font-weight:800;padding:4px 6px;border-radius:7px;white-space:nowrap">Auszeit {g.abbr(e["competitor"])} {de(e["_t"], 0)}\'</div>')
     grid = '<div class="h l">Spielminute</div>' + ''.join(f'<div class="h">{x}</div>' for x in PHASES)
     def row(name, sub, vals, bases, scale, fmt, basefmt, invert=False):
         h = f'<div class="n">{name}<small>{sub}</small></div>'
