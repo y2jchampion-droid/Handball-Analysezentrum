@@ -61,7 +61,7 @@ if not nxt:
     sys.exit('Kein kommendes Spiel mit Anwurfzeit gefunden')
 game = nxt[0]; H, W = game['homeId'], game['awayId']; OPP = W if FOC == H else H
 SH = {H: short(TM[H]), W: short(TM[W])}
-kick = datetime.fromisoformat(game['anwurf_utc'].replace('Z', '+00:00')).astimezone(ZoneInfo('Europe/Berlin'))
+kick = datetime.fromisoformat(game['anwurf_utc'].replace('Z', '')[:19]).replace(tzinfo=timezone.utc).astimezone(ZoneInfo('Europe/Berlin'))
 when = f'{WD[kick.weekday()]}, {kick:%d.%m.%Y} · {kick:%H:%M} Uhr'
 when_short = f'{WD[kick.weekday()]}, {kick:%d.%m.} · {kick:%H:%M} Uhr'
 ROUND = game.get('spieltag'); HALL = game.get('halle') or ''
@@ -488,7 +488,7 @@ types = [('Rückraum 9 m', gt.get('nine', 0), f'{round(s_.get("nineMetreShooting
          ('Siebenmeter', gt.get('seven', 0), f'{round(s_.get("sevenMetreShootingAccuracy") or 0)} %' if gt.get('seven') else '')]
 types = [x for x in types if x[1] > 0][:6]; tmax = max([v for _, v, _ in types] or [1])
 th = ''.join(f'<div class="tr"><span>{a}{(" <small>" + c_ + "</small>") if c_ else ""}</span><i><s style="display:block;height:100%;width:{100*v/tmax:.0f}%;background:{G}"></s></i><b>{v}</b></div>' for a, v, c_ in types)
-if close_sh:
+if close_g >= 5 and close_sh:
     th += f'<div class="hint">Durchbruch + Nahwurf: <b>{close_g} Tore aus {close_sh} Würfen ({round(100*close_g/close_sh)} %)</b>.{" Siebenmeter wirft er nicht." if not gt.get("seven") else ""}</div>'
 pg_, ps_ = tp.get('phaseGoals', [0] * 6), tp.get('phaseShots', [1] * 6); pmx = max(pg_) or 1
 phh = ''.join(f'<div class="ph"><b>{g}</b><i><s style="display:block;width:100%;height:{100*g/pmx:.0f}%;background:{G}"></s></i><span>{round(100*g/sh) if sh else 0} %</span><small>{p_}</small></div>' for g, sh, p_ in zip(pg_, ps_, PH))
