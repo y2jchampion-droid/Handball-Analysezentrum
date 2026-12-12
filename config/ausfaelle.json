@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T11:48:42Z",
+  "updatedAt": "2026-12-12T11:43:42Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -205,10 +205,10 @@
       "team": "fef51771-3952-11ef-97b4-af5c55c3771d",
       "name": "Jannis Schneibel",
       "status": "fällt aus",
-      "reason": "Laut Verein verletzt, fehlte am 06.12. in Hamburg; Art und Dauer nicht genannt",
+      "reason": "Laut Verein vor dem Hannover-Spiel (12.12.) weiter verletzt; Art und Dauer nicht genannt",
       "until": null,
-      "reported": "2026-12-07",
-      "source": "https://www.thsv-eisenach.de/aktuelles/detail/bann-gebrochen-thsv-siegt-erstmals-in-hamburg",
+      "reported": "2026-12-10",
+      "source": "https://www.thsv-eisenach.de/aktuelles/detail/wir-muessen-in-jedem-spiel-unser-oberstes-level-erreichen",
       "origin": "recherche"
     },
     {
@@ -216,10 +216,10 @@
       "team": "fef51771-3952-11ef-97b4-af5c55c3771d",
       "name": "Marec Stupka",
       "status": "fällt aus",
-      "reason": "Laut Verein auf der Verletztenliste; Art und Dauer nicht genannt",
+      "reason": "Laut Verein vor dem Hannover-Spiel (12.12.) weiter verletzt; Art und Dauer nicht genannt",
       "until": null,
-      "reported": "2026-12-04",
-      "source": "https://www.handball-world.news/artikel/hiobsbotschaft-fuer-eisenach-solak-ausfall-ein-ganz-herber-verlust-1277803",
+      "reported": "2026-12-10",
+      "source": "https://www.thsv-eisenach.de/aktuelles/detail/wir-muessen-in-jedem-spiel-unser-oberstes-level-erreichen",
       "origin": "recherche"
     },
     {
@@ -227,10 +227,10 @@
       "team": "fef51771-3952-11ef-97b4-af5c55c3771d",
       "name": "Bastian Freitag",
       "status": "fällt aus",
-      "reason": "Laut Verein auf der Verletztenliste; Art und Dauer nicht genannt",
+      "reason": "Laut Verein vor dem Hannover-Spiel (12.12.) weiter verletzt; Art und Dauer nicht genannt",
       "until": null,
-      "reported": "2026-12-04",
-      "source": "https://www.handball-world.news/artikel/hiobsbotschaft-fuer-eisenach-solak-ausfall-ein-ganz-herber-verlust-1277803",
+      "reported": "2026-12-10",
+      "source": "https://www.thsv-eisenach.de/aktuelles/detail/wir-muessen-in-jedem-spiel-unser-oberstes-level-erreichen",
       "origin": "recherche"
     },
     {
@@ -414,10 +414,10 @@
       "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
       "name": "Nikolaj Enderleit",
       "status": "fällt aus",
-      "reason": "Verletzt (Diagnose nicht genannt); Melsungen hat Ersatz bis Jahresende ausgeliehen",
+      "reason": "Verletzt (Diagnose nicht genannt); laut Vorbericht weiter nicht verfügbar, Ersatz bis Jahresende ausgeliehen",
       "until": "2026-12-31",
-      "reported": "2026-12-06",
-      "source": "https://www.welt.de/regionales/hessen/article6b159a5a054a9871c77f4856/personalnot-melsungen-leiht-spanier-fuer-wenige-wochen-aus.html",
+      "reported": "2026-12-11",
+      "source": "https://www.tbv-lemgo-lippe.de/verfolgerduell-mit-champions-league-teilnehmer-tbv-am-sonntag-gegen-melsungen-gefordert/",
       "origin": "recherche"
     },
     {
@@ -506,6 +506,17 @@
       "until": null,
       "reported": "2026-12-09",
       "source": "https://www.mt-melsungen.de/news/details/3128-mt-festspiele-gegen-aalborg",
+      "origin": "recherche"
+    },
+    {
+      "player": "81def6bf-e7ad-11ef-9453-8d178f082ab8",
+      "team": "fe73c376-3952-11ef-8a18-af5c55c3771d",
+      "name": "Marti Soler",
+      "status": "fraglich",
+      "reason": "Nach Weisheitszahn-Operation; Einsatz gegen Flensburg (13.12.) laut Verein fraglich",
+      "until": null,
+      "reported": "2026-12-11",
+      "source": "https://www.hsg-wetzlar.de/news/detail/abwehr-der-hsg-wetzlar-vor-grosser-bewaehrungsprobe",
       "origin": "recherche"
     }
   ]
