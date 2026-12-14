@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T11:42:12Z",
+  "updatedAt": "2026-12-14T11:50:57Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -40,10 +40,10 @@
       "team": "febf038e-3952-11ef-b7c2-af5c55c3771d",
       "name": "Julian Köster",
       "status": "fällt aus",
-      "reason": "Muskelfaserverletzung in der rechten Wade; laut THW Comeback im Dezember möglich, aber eng, kein Risiko",
+      "reason": "Muskelfaserriss in der rechten Wade (seit Ende Nov.); laut DHB am 14.12. weiter in der Reha, Rückkehr im Dezember offen",
       "until": "2026-12-31",
-      "reported": "2026-12-01",
-      "source": "https://www.handball-world.news/artikel/szilagyi-gibt-koester-update-so-steht-es-um-die-wm-1277287",
+      "reported": "2026-12-14",
+      "source": "https://www.opel-hbl.de/de/hbl-gmbh/content/mit-19-bundesliga-stars-zur-heim-wm-dhb-gibt-vorbereitungs-kader-bekannt",
       "origin": "recherche"
     },
     {
@@ -62,10 +62,10 @@
       "team": "fe7bdd16-3952-11ef-b585-af5c55c3771d",
       "name": "Nils Lichtlein",
       "status": "fällt aus",
-      "reason": "Verletzung der linken Wurfschulter (Ende Oktober, ohne OP, Reha); laut Trainer Anfang Dezember noch nicht einsatzbereit, WM wird knapp",
+      "reason": "Verletzung der linken Wurfschulter (seit Ende Oktober, Reha); trotz WM-Nominierung am 14.12. weiter in der Reha, Rückkehr vor Jahresende offen",
       "until": "2026-12-31",
-      "reported": "2026-11-24",
-      "source": "https://www.mainpost.de/sport/handball-fuechse-star-lichtlein-droht-wm-aus-das-wird-knapp-115757612",
+      "reported": "2026-12-14",
+      "source": "https://www.dyn.sport/deinsender/handball-wm-2027-gislason-kader-nominierung/",
       "origin": "recherche"
     },
     {
@@ -300,28 +300,6 @@
       "origin": "recherche"
     },
     {
-      "player": "0f14168c-3956-11ef-8ddc-63392ed267d4",
-      "team": "febb3114-3952-11ef-b6f7-af5c55c3771d",
-      "name": "Kai Häfner",
-      "status": "fällt aus",
-      "reason": "Verletzung am rechten Sprunggelenk (06.12. bei den Rhein-Neckar Löwen); fehlt laut Vorbericht im Spiel in Gummersbach (13.12.), weitere Dauer offen",
-      "until": null,
-      "reported": "2026-12-10",
-      "source": "https://www.zvw.de/tvb-stuttgart/hohe-h%C3%BCrde-f%C3%BCr-tvb-im-letzten-ausw%C3%A4rtsspiel-gegen-gummersbach-und-ohne-h%C3%A4fner_arid-1152482",
-      "origin": "recherche"
-    },
-    {
-      "player": "c24d4155-3954-11ef-bc36-791010fc8985",
-      "team": "febb3114-3952-11ef-b6f7-af5c55c3771d",
-      "name": "Torben Matzken",
-      "status": "fraglich",
-      "reason": "Sehnenverletzung am Knie (06.12.); Einsatz in Gummersbach (13.12.) laut Vorbericht sehr fraglich",
-      "until": null,
-      "reported": "2026-12-10",
-      "source": "https://www.zvw.de/tvb-stuttgart/hohe-h%C3%BCrde-f%C3%BCr-tvb-im-letzten-ausw%C3%A4rtsspiel-gegen-gummersbach-und-ohne-h%C3%A4fner_arid-1152482",
-      "origin": "recherche"
-    },
-    {
       "player": "a26a44b6-3954-11ef-8627-85d73a57ae73",
       "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
       "name": "Dani Baijens",
@@ -358,11 +336,11 @@
       "player": "f4d50281-3954-11ef-a9dc-4143a9146400",
       "team": "feb06aa9-3952-11ef-ada1-af5c55c3771d",
       "name": "Gabriel Da Rocha Viana",
-      "status": "fällt aus",
-      "reason": "Länger anhaltende Schulterprobleme, zuletzt nicht im Kader; Rückkehr offen",
+      "status": "fraglich",
+      "reason": "Schulterprobleme, nach Spritze wieder im Kader gegen Magdeburg (13.12.), sollte aber nur im Notfall spielen",
       "until": null,
-      "reported": "2026-12-08",
-      "source": "https://bhc06.de/news/zwei-heimspiele-in-72-stunden/",
+      "reported": "2026-12-12",
+      "source": "https://www.wuppertaler-rundschau.de/sport/sporttexte/handball-bundesligist-bergischer-hc-gegen-magdeburg_aid-159921685",
       "origin": "recherche"
     },
     {
@@ -432,25 +410,36 @@
       "origin": "recherche"
     },
     {
-      "player": "e67d367c-3954-11ef-ae9b-0119270b4993",
-      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
-      "name": "Dainis Krištopāns",
-      "status": "zurück",
-      "reason": "Nach Knie-OP Comeback nach rund drei Monaten am 09.12. in der Champions League gegen Aalborg",
+      "player": "44ecfd7b-3953-11ef-a16c-855e48b08f9c",
+      "team": "fe99a935-3952-11ef-9dd4-af5c55c3771d",
+      "name": "Christian O'Sullivan",
+      "status": "fraglich",
+      "reason": "Fehlte am 13.12. in Melsungen krankheitsbedingt; Dauer nicht genannt",
       "until": null,
-      "reported": "2026-12-09",
-      "source": "https://www.mt-melsungen.de/news/details/3128-mt-festspiele-gegen-aalborg",
+      "reported": "2026-12-13",
+      "source": "https://www.tbv-lemgo-lippe.de/leidenschaftlicher-kampf-reicht-nicht-zum-punkterfolg/",
       "origin": "recherche"
     },
     {
-      "player": "81def6bf-e7ad-11ef-9453-8d178f082ab8",
-      "team": "fe73c376-3952-11ef-8a18-af5c55c3771d",
-      "name": "Marti Soler",
+      "player": "9f9676b1-3954-11ef-bb81-85d73a57ae73",
+      "team": "feb06aa9-3952-11ef-ada1-af5c55c3771d",
+      "name": "Janik Schrader",
       "status": "fraglich",
-      "reason": "Nach Weisheitszahn-Operation; Einsatz gegen Flensburg (13.12.) laut Verein fraglich",
+      "reason": "Überlastung an Fuß und Knie, zuletzt nur eingeschränktes Training, fehlte gegen Magdeburg; Trainer hofft auf Einsatz noch in diesem Jahr",
       "until": null,
-      "reported": "2026-12-11",
-      "source": "https://www.hsg-wetzlar.de/news/detail/abwehr-der-hsg-wetzlar-vor-grosser-bewaehrungsprobe",
+      "reported": "2026-12-12",
+      "source": "https://www.wuppertaler-rundschau.de/sport/sporttexte/handball-bundesligist-bergischer-hc-gegen-magdeburg_aid-159921685",
+      "origin": "recherche"
+    },
+    {
+      "player": "0462f936-3956-11ef-a538-2b303b141e24",
+      "team": "fe94eb8c-3952-11ef-bf8a-af5c55c3771d",
+      "name": "Mischa Locher",
+      "status": "zurück",
+      "reason": "Nach Schulterverletzung Comeback am 13.12. in der zweiten Mannschaft (3. Liga); wieder eine Option",
+      "until": null,
+      "reported": "2026-12-13",
+      "source": "https://www.schwaebische.de/sport/regionalsport/mit-kleiner-kapelle-und-grossem-herzen-hbw-ii-stuerzt-den-ligaprimus-5082969",
       "origin": "recherche"
     }
   ]
