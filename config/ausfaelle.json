@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T11:50:57Z",
+  "updatedAt": "2026-12-16T11:49:03Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -330,17 +330,6 @@
       "until": null,
       "reported": "2026-12-05",
       "source": "https://www.hc-erlangen.de/news/trotz-starker-erster-halbzeit-hce-unterl",
-      "origin": "recherche"
-    },
-    {
-      "player": "f4d50281-3954-11ef-a9dc-4143a9146400",
-      "team": "feb06aa9-3952-11ef-ada1-af5c55c3771d",
-      "name": "Gabriel Da Rocha Viana",
-      "status": "fraglich",
-      "reason": "Schulterprobleme, nach Spritze wieder im Kader gegen Magdeburg (13.12.), sollte aber nur im Notfall spielen",
-      "until": null,
-      "reported": "2026-12-12",
-      "source": "https://www.wuppertaler-rundschau.de/sport/sporttexte/handball-bundesligist-bergischer-hc-gegen-magdeburg_aid-159921685",
       "origin": "recherche"
     },
     {
