@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T11:49:03Z",
+  "updatedAt": "2026-12-17T12:15:00Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -7,10 +7,10 @@
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Elias Newel",
       "status": "fällt aus",
-      "reason": "Verletzung am linken Schultereckgelenk (ohne OP); laut Verein in diesem Jahr kein Einsatz mehr",
+      "reason": "Verletzung am linken Schultereckgelenk (ohne OP); laut Verein (30.11.) 2026 kein Einsatz mehr, am 16.12. weiterhin nicht einsatzfähig",
       "until": "2026-12-31",
-      "reported": "2026-11-30",
-      "source": "https://www.lkz.de/%c3%bcberregionales/stuttgart-s%C3%BCdwest_artikel,-lange-verletzungspause-fuer-goeppinger-handballer-newel-_arid,892181.html",
+      "reported": "2026-12-16",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-im-pokal-bei-der-sg-flensburg-h/",
       "origin": "recherche"
     },
     {
@@ -18,10 +18,10 @@
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Ole Pregler",
       "status": "fällt aus",
-      "reason": "Nach Schulteroperation weiterhin nicht dabei (Vorbericht 09.12.); Rückkehr offen",
+      "reason": "Nach Schulteroperation weiter nicht einsatzfähig (Vorbericht 16.12.); verpasst laut Gegner-Vorbericht die komplette Hinrunde, Rückkehr offen",
       "until": null,
-      "reported": "2026-12-09",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-reist-zum-bergischen-hc-1/",
+      "reported": "2026-12-16",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-im-pokal-bei-der-sg-flensburg-h/",
       "origin": "recherche"
     },
     {
@@ -29,10 +29,10 @@
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Ymir Örn Gislason",
       "status": "fällt aus",
-      "reason": "Platte und Schrauben aus der operierten Hand entfernt; fehlt vorerst weiter, Rückkehr offen",
+      "reason": "Nach Handoperation (Platte und Schrauben entfernt) laut Verein am 16.12. weiterhin nicht einsatzfähig; Rückkehr offen",
       "until": null,
-      "reported": "2026-12-04",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-empfaengt-den-sc-magdeburg-5/",
+      "reported": "2026-12-16",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-im-pokal-bei-der-sg-flensburg-h/",
       "origin": "recherche"
     },
     {
@@ -366,17 +366,6 @@
       "origin": "recherche"
     },
     {
-      "player": "fdcad02a-3954-11ef-9d41-0d6c0b831129",
-      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
-      "name": "Aaron Mensing",
-      "status": "fraglich",
-      "reason": "Sprunggelenksverletzung (05.12. in Flensburg), fehlte am 09.12. in der CL; Dauer nicht genannt",
-      "until": null,
-      "reported": "2026-12-09",
-      "source": "https://www.mt-melsungen.de/news/details/3128-mt-festspiele-gegen-aalborg",
-      "origin": "recherche"
-    },
-    {
       "player": "e31f1a4c-3955-11ef-9f86-2510cc07ea6e",
       "team": "fe94eb8c-3952-11ef-bf8a-af5c55c3771d",
       "name": "Elias Fügel",
@@ -429,6 +418,50 @@
       "until": null,
       "reported": "2026-12-13",
       "source": "https://www.schwaebische.de/sport/regionalsport/mit-kleiner-kapelle-und-grossem-herzen-hbw-ii-stuerzt-den-ligaprimus-5082969",
+      "origin": "recherche"
+    },
+    {
+      "player": "01be7e8c-3956-11ef-989c-2b303b141e24",
+      "team": "fe88f93b-3952-11ef-aa5d-af5c55c3771d",
+      "name": "Blaž Blagotinšek",
+      "status": "fraglich",
+      "reason": "Fehlte am 13.12. in Wetzlar; Grund und Dauer vom Verein nicht genannt",
+      "until": null,
+      "reported": "2026-12-13",
+      "source": "https://www.sg-flensburg-handewitt.de/news/artikel/immer-in-fuehrung-1",
+      "origin": "recherche"
+    },
+    {
+      "player": "e7bc2ca4-3954-11ef-907b-0119270b4993",
+      "team": "fe88f93b-3952-11ef-aa5d-af5c55c3771d",
+      "name": "Arnar Freyr Arnarsson",
+      "status": "fraglich",
+      "reason": "Laut Verein zuletzt angeschlagen, kam am 13.12. in Wetzlar nicht zum Einsatz; Dauer nicht genannt",
+      "until": null,
+      "reported": "2026-12-13",
+      "source": "https://www.sg-flensburg-handewitt.de/news/artikel/immer-in-fuehrung-1",
+      "origin": "recherche"
+    },
+    {
+      "player": "e8214860-3954-11ef-8e0c-0119270b4993",
+      "team": "fe8d1885-3952-11ef-9130-af5c55c3771d",
+      "name": "Marek Nissen",
+      "status": "fraglich",
+      "reason": "Musste im Pokalspiel gegen Berlin (16.12.) angeschlagen vom Feld; Art und Dauer nicht genannt",
+      "until": null,
+      "reported": "2026-12-16",
+      "source": "https://www.hc-erlangen.de/news/drama-im-pokal-80-minuten-leidenschaft-a",
+      "origin": "recherche"
+    },
+    {
+      "player": "7f46eabc-3953-11ef-b836-adfc6251f87d",
+      "team": "fe8d1885-3952-11ef-9130-af5c55c3771d",
+      "name": "Eloy Morante Maldonado",
+      "status": "fraglich",
+      "reason": "Im Pokalspiel gegen Berlin (16.12.) angeschlagen ausgewechselt; Art und Dauer nicht genannt",
+      "until": null,
+      "reported": "2026-12-16",
+      "source": "https://www.hc-erlangen.de/news/drama-im-pokal-80-minuten-leidenschaft-a",
       "origin": "recherche"
     }
   ]
