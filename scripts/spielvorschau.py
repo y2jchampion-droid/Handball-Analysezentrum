@@ -147,14 +147,15 @@ poster_css = f'''body{{background:#0a0a0a}}.glow{{position:absolute;inset:0;back
 .pvs{{width:120px;height:120px;border-radius:50%;background:{G};color:#0a0a0a;font-size:48px;font-weight:900;display:flex;align-items:center;justify-content:center;letter-spacing:-2px}}
 .pk{{position:absolute;top:170px;left:0;right:0;text-align:center;font-size:30px;font-weight:800;letter-spacing:8px;color:{G};text-transform:uppercase}}
 .pi{{position:absolute;top:1118px;left:0;right:0;text-align:center;font-size:36px;font-weight:700;color:#e8e8e8;letter-spacing:1px}}.pi span{{color:{G}}}'''
-fs = lambda name: max(96, min(182, int(1700 / max(1, len(name)))))
+fs = lambda name: max(96, min(182, int(1500 / max(1, len(name)))))
 pages['01_titel'] = f'''<html><head><style>{CSS}{poster_css}</style></head><body><div class="glow"></div><div class="stripe"></div>
 <div class="top"><div class="brand">{icon}<span><em>7</em>Scouting</span></div><div class="tag">Opel HBL · 2026/27</div></div>
 <div class="pk">{KIND} · {ROUND}. Spieltag</div><div class="pb" style="top:250px;font-size:{fs(SH[H])}px">{SH[H]}</div>
 <div class="pcs"><div class="pc0"><img src="{crest(H)}"></div><div class="pvs">VS</div><div class="pc0"><img src="{crest(W)}"></div></div>
 <div class="pb" style="top:920px;font-size:{fs(SH[W])}px;color:{G}">{SH[W]}</div>
 <div class="pi">{WD[kick.weekday()]}, {kick:%d.%m.} <span>·</span> {kick:%H:%M} Uhr{(' <span>·</span> ' + HALL) if HALL else ''}</div>
-<div class="foot"><span>Daten: Sportradar, HBL · Stand {A_.stand}</span><span>Inoffizielle Fan-Analyse</span></div></body></html>'''
+<div class="foot"><span>Daten: Sportradar, HBL · Stand {A_.stand}</span><span>Inoffizielle Fan-Analyse</span></div>
+<script>document.querySelectorAll('.pb').forEach(e=>{{let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>60){{f-=4;e.style.fontSize=f+'px'}}}})</script></body></html>'''
 
 
 # ------------------------------------------------------------------ 02 Inhalt
@@ -450,7 +451,8 @@ for key, i in (('11_start7_' + CODE[H].lower(), H), ('12_start7_' + CODE[W].lowe
     info['starting7'][SH[i]] = {code_de[k]: PN.get(v) for k, v in L.items()} | {'Rotation': [PN.get(p_) for p_ in bench], 'zuletzt ohne Einsatz': [PN.get(p_) for p_ in reg], 'Ausfälle': miss}
 
 # ------------------------------------------------------------------ 13 Player to Watch (bester Feldspieler des Gegners nach HPI)
-cand = [x for x in m['hpi'] if x['team']['dc_id'] == OPP and x['index']['events'] > 0 and x['index']['matchdays'] >= 5 and x['position'] != 'Goalkeeper']
+cand = [x for x in m['hpi'] if x['team']['dc_id'] == OPP and x['index']['events'] > 0 and x['index']['matchdays'] >= 5 and x['position'] != 'Goalkeeper'
+        and x['dc_id'] not in {e.get('player') for e in ab['entries'] if e['status'] == 'fällt aus'}]
 if A_.ptw:
     cand = [x for x in m['hpi'] if A_.ptw.lower() in (x['firstname'] + ' ' + x['lastname']).lower()] or cand
 h = max(cand, key=lambda x: x['index']['avg']); pid = h['dc_id']; sr = srid[pid]
