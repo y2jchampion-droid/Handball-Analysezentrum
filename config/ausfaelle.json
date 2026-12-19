@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T11:46:42Z",
+  "updatedAt": "2026-12-19T11:45:09Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -7,10 +7,10 @@
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Elias Newel",
       "status": "fällt aus",
-      "reason": "Verletzung am linken Schultereckgelenk (ohne OP); laut Verein (30.11.) 2026 kein Einsatz mehr, am 16.12. weiterhin nicht einsatzfähig",
+      "reason": "Verletzung am linken Schultereckgelenk (ohne OP); laut Verein (30.11.) 2026 kein Einsatz mehr; laut Derby-Vorbericht (18.12.) Reha läuft, Einsatz gegen Balingen zu früh",
       "until": "2026-12-31",
-      "reported": "2026-12-16",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-im-pokal-bei-der-sg-flensburg-h/",
+      "reported": "2026-12-18",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-empfaengt-den-hbw-balingen-weilstetten/",
       "origin": "recherche"
     },
     {
@@ -18,10 +18,10 @@
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Ole Pregler",
       "status": "fällt aus",
-      "reason": "Nach Schulteroperation weiter nicht einsatzfähig (Vorbericht 16.12.); verpasst laut Gegner-Vorbericht die komplette Hinrunde, Rückkehr offen",
+      "reason": "Nach Schulteroperation weiter nicht einsatzfähig; laut Derby-Vorbericht (18.12.) Reha läuft, Einsatz gegen Balingen zu früh; Rückkehr offen",
       "until": null,
-      "reported": "2026-12-16",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-im-pokal-bei-der-sg-flensburg-h/",
+      "reported": "2026-12-18",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-empfaengt-den-hbw-balingen-weilstetten/",
       "origin": "recherche"
     },
     {
@@ -29,10 +29,10 @@
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Ymir Örn Gislason",
       "status": "fällt aus",
-      "reason": "Nach Handoperation (Platte und Schrauben entfernt) laut Verein am 16.12. weiterhin nicht einsatzfähig; Rückkehr offen",
+      "reason": "Nach Handoperation (Platte und Schrauben entfernt) weiter nicht einsatzfähig; laut Derby-Vorbericht (18.12.) Reha läuft, Einsatz gegen Balingen zu früh; Rückkehr offen",
       "until": null,
-      "reported": "2026-12-16",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-im-pokal-bei-der-sg-flensburg-h/",
+      "reported": "2026-12-18",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-empfaengt-den-hbw-balingen-weilstetten/",
       "origin": "recherche"
     },
     {
