@@ -1,6 +1,6 @@
 export const navigationGroups = [
   ['Spiele', 'calendar', ['matches', 'history', 'reports', 'predictions']],
-  ['Teams', 'teams', ['teams', 'standings', 'teamradar', 'network']],
+  ['Teams', 'teams', ['teams', 'standings', 'teamradar', 'network', 'xg']],
   ['Spieler', 'person', ['players', 'keepers', 'compare']],
   ['Mehr', 'grid', ['lineups', 'hpi', 'benchmarks', 'quality']]
 ];

@@ -36,6 +36,7 @@ Der Sportradar-Schlüssel liegt nur als GitHub-Secret `SPORTRADAR_KEY` vor. Aktu
 | `match-reports/*.json`, `index.json` | Sportradar-Timeline je beendetem Spiel |
 | `assist-network.json` | Vorlagennetz (aus Spielberichten) |
 | `situations.json` | Wurfszenen und Ereignisfolgen (aus Spielberichten) |
+| `xg.json` | Expected Goals für Teams, Feldspieler und Torhüter; Quoten je Abschlussart aus der laufenden und den drei vorherigen Spielzeiten (`scripts/xg.py`) |
 | `timeline-stats.json` | Team- und Spielerkennzahlen aus der Timeline plus offizielle HBL-Quoten |
 | `half-scores.json` | Halbzeitstände |
 | `player-bios.json` | Größe und Gewicht |

@@ -24,6 +24,7 @@ import absences  # noqa: E402
 import total_calibration  # noqa: E402
 import margin_model  # noqa: E402
 import crests  # noqa: E402
+import xg  # noqa: E402
 import subprocess  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -358,6 +359,10 @@ def main():
     net = derive.assist_network(reports, main, LCFG['sportradar']['season_id'])
     dump('assist-network.json', net)
     dump('situations.json', derive.situations(reports))
+    try:
+        dump('xg.json', xg.build(main, DATA, CFG['season']))
+    except Exception as exc:  # xG darf den Datenabruf nicht blockieren
+        WARN.append(f'xG nicht berechnet: {exc}')
     tl_stats = timeline_stats.build_from(reports, main, net)
     try:
         tl_stats['teamScores'] = team_score.build(reports, main, tl_stats)
