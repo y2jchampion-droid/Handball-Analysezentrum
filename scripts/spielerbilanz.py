@@ -159,7 +159,7 @@ if KEEPER:
     chips = [(de(n_(ROW.get('goalKeeperShotsSaved')), 0), 'Paraden'), (de(n_(ROW.get('goalKeeperSaveAccuracy'))) + ' %', 'Quote'),
              (sg(prev), 'xG verhindert'), (de(HPI.get(pid, {}).get('avg')), 'Ø HPI')]
 else:
-    chips = [(de(n_(ROW.get('goalsScored')), 0), 'Tore'), (de(n_(ROW.get('shootingAccuracy'))) + ' %', 'Wurfquote'),
+    chips = [(de(n_(ROW.get('goalsScored')), 0), 'Tore'), (de(n_(ROW.get('shootingAccuracy'))) + ' %' if n_(ROW.get('shots')) else '–', 'Wurfquote'),
              (sg(n_(ROW.get('goalsScored')) - xg_of(ROW)), 'Tore − xG'), (de(HPI.get(pid, {}).get('avg')), 'Ø HPI')]
 tcss = f'''body{{background:#0a0a0a}}.ph{{position:absolute;left:0;top:0;width:1080px;height:860px;object-fit:cover;object-position:{A_.fokus}% {A_.fokusy}%}}
 .bib{{position:absolute;right:52px;top:500px;font-size:200px;font-weight:900;letter-spacing:-8px;line-height:1;color:rgba(10,10,10,.35);-webkit-text-stroke:4px {G};text-shadow:0 6px 30px rgba(0,0,0,.55)}}.bib small{{font-size:110px;letter-spacing:0;margin-right:6px}}
