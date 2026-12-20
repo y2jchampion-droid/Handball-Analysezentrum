@@ -431,12 +431,14 @@ def build(team, spiel, out):
     for row in rd.get('keeper', []):
         st_ = row.get('stats', row); fc = XG.faced(st_); tot = sum(f for f, _ in fc.values())
         if tot >= 1 and row.get('team') in hb.values():
-            xg_keep[row['player']] = (sum(f * XR[k]['goalOnTarget'] for k, (f, _) in fc.items()) - (st_.get('goalKeeperGoalsAgainst') or 0), row['team'])
+            xa_ = sum(f * XR[k]['goalOnTarget'] for k, (f, _) in fc.items())
+            xg_keep[row['player']] = (xa_ - (st_.get('goalKeeperGoalsAgainst') or 0), row['team'], xa_)
     for row in rd.get('field', []):
         st_ = row.get('stats', row)
         if (st_.get('shots') or 0) and row.get('team') in hb.values():
             xg_play[row['player']] = sum(a * XR[k]['conv'] for k, (a, gg) in XG.attempts(st_).items())
-    prev_team = {x: sum(v for v, tm_ in xg_keep.values() if tm_ == hb[x]) for x in ('home', 'away') if any(tm_ == hb[x] for _, tm_ in xg_keep.values())}
+    prev_team = {x: sum(v[0] for v in xg_keep.values() if v[1] == hb[x]) for x in ('home', 'away') if any(v[1] == hb[x] for v in xg_keep.values())}
+    xgot_team = {x: sum(v[2] for v in xg_keep.values() if v[1] == hb['away' if x == 'home' else 'home']) for x in ('home', 'away')}
     p = g.phase_profile(q)
     po = g.phase_profile(o)
     diff = [a - b for a, b in zip(p['gf'], p['ga'])]
@@ -467,13 +469,14 @@ def build(team, spiel, out):
             + kpi('Techn. Fehler (Ball + Regel)', len(g.faults(q)), len(g.faults(o)))
             + kpi('Ballgewinne', sq.get('steals', 0), so.get('steals', 0))
             + kpi('Zeitstrafen', sq.get('suspensions', 0), so.get('suspensions', 0))
-            + (kpi('xG (erwartete Tore)', xg_team[q], xg_team[o], lambda v: de(v)) if q in xg_team and o in xg_team else '')
+            + (kpi('xG (alle Würfe)', xg_team[q], xg_team[o], lambda v: de(v)) if q in xg_team and o in xg_team else '')
+            + (kpi('xGOT (Würfe aufs Tor)', xgot_team[q], xgot_team[o], lambda v: de(v)) if prev_team else '')
             + (kpi('xG verhindert (Torhüter)', prev_team.get(q), prev_team.get(o), lambda v: '–' if v is None else ('+' if v > 0.05 else '−' if v < -0.05 else '±') + de(abs(v))) if prev_team else ''))
     season_ts = ts.get(q, {}).get('season')
     body = f'''<div style="position:absolute;top:400px;left:64px;right:64px;display:flex;align-items:baseline;gap:28px">
 <div style="font-size:150px;font-weight:900;letter-spacing:-6px;line-height:1">{res}</div><div style="font-size:28px;color:#bdbdbd">Halbzeit {ht}</div></div>
 <div style="position:absolute;top:{590 if 'xG (' not in rows else 560}px;left:64px;right:64px"><table class="t"{' style="border-spacing:0 4px"' if 'xG (' in rows else ''}><tr><th></th><th>{A}</th><th>{B}</th></tr>{rows}</table></div>
-<div class="note" style="top:{1040 if 'xG (' not in rows else 1110}px;font-size:{24 if 'xG (' not in rows else 21}px;line-height:1.45;color:#e5e5e5">{"<br>".join("• " + f for f in facts)}</div>'''
+<div class="note" style="top:{1040 if 'xG (' not in rows else 1122}px;font-size:{24 if 'xG (' not in rows else 20}px;line-height:1.45;color:#e5e5e5">{"<br>".join("• " + f for f in facts)}</div>'''
     sub = when + (f' · Team Score Saison {de(season_ts)}' if season_ts else '')
     deck.add('01_ueberblick', 'Spielanalyse · 1/7', title, sub, body)
 
@@ -662,7 +665,7 @@ def build(team, spiel, out):
         if k:
             keepers[short(k)][1] += 1
     knames = {}
-    for pid_, (v_, tm_) in xg_keep.items():
+    for pid_, (v_, tm_, _x) in xg_keep.items():
         if tm_ == hb[q]:
             nm_ = next((pp['name'] for pp in main.get('players', []) if pp['id'] == pid_), '')
             knames[nm_.split()[-1] if nm_ else pid_] = v_
@@ -761,7 +764,7 @@ def build(team, spiel, out):
     if q in ts:
         lines.append(f'• Team Score {A}: {de(ts[q]["score"])} (Saisonschnitt {de(ts[q]["season"])})')
     if q in xg_team and o in xg_team:
-        lines.append(f'• xG: {A} {de(xg_team[q])} – {de(xg_team[o])} {B}' + (f' · Torhüter {A}: {("+" if prev_team[q] > 0.05 else "−" if prev_team[q] < -0.05 else "±") + de(abs(prev_team[q]))} verhinderte Tore' if q in prev_team else ''))
+        lines.append(f'• xG: {A} {de(xg_team[q])} – {de(xg_team[o])} {B} · xGOT: {de(xgot_team[q])} – {de(xgot_team[o])}' + (f' · Torhüter {A}: {("+" if prev_team[q] > 0.05 else "−" if prev_team[q] < -0.05 else "±") + de(abs(prev_team[q]))} verhinderte Tore' if q in prev_team else ''))
     lines += ['', 'Phasenprofil, Serien, Auszeiten, Über-/Unterzahl, Wurfbild und Spielerwerte in den Bildern 👉', '',
               'Daten: Sportradar, HBL · Inoffizielle Fan-Analyse', '',
               '#handball #hbl #handballbundesliga #spielanalyse #7scouting']

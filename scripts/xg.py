@@ -9,8 +9,11 @@ und „Durchbruch/sonstige“ = Feldwürfe ohne eigene Kategorie (überwiegend D
 - Team xG: Würfe je Abschlussart × Ligaquote. Team xGA: xG der jeweiligen Gegner (aus den Spieltagsdaten).
 - Spieler xG: wie Team. Würfe einer Art ohne Treffer kennt die HBL-Statistik nicht einzeln
   (Quote 0 % ohne Wurfzahl); sie fallen in „Durchbruch/sonstige“.
-- Torhüter: Würfe aufs Tor je Art × (1 − Ligaparadenquote der Art) = erwartete Gegentore;
-  verhinderte Tore = erwartete − tatsächliche Gegentore.
+- xGOT (on target): nur Würfe aufs Tor (Tor oder Parade) × Torquote der Würfe aufs Tor je Art.
+  Teams: aus den Torhüterzeilen der Gegner je Spieltag. Spieler: aus den Sportradar-Ereignissen
+  (Wurfart dort; Würfe ohne Art je nach Position als Außen-, Kreis- oder Rückraumwurf).
+- Torhüter: xGOT gegen = Würfe aufs Tor je Art × Torquote der Würfe aufs Tor;
+  verhinderte Tore = xGOT gegen − tatsächliche Gegentore.
 
     python3 scripts/xg.py            # schreibt site/data/xg.json aus den vorhandenen Daten
 """
@@ -106,7 +109,7 @@ def build(main, data, current='2026/27'):
         teams[row['team']] = {'id': row['team'], 'name': TM.get(row['team']), 'games': int(_n(s.get('games'))),
                               'goals': int(_n(s.get('goalsScored'))), 'shots': round(sum(a for a, g in at.values())),
                               'xg': xg_of(s), 'xgNp': xg_of(s) - at['sevenMetre'][0] * rates['sevenMetre']['conv'],
-                              'ga': 0, 'xga': 0.0, 'gaGames': 0}
+                              'ga': 0, 'xga': 0.0, 'gaGames': 0, 'xgot': 0.0, 'xgota': 0.0, 'sot': 0.0, 'sota': 0.0, 'otGames': 0}
     opp = {}
     for x in main.get('matches', []):
         if x.get('heimtore') is not None:
@@ -115,7 +118,16 @@ def build(main, data, current='2026/27'):
         f = data / f'round-{n}.json'
         if not f.exists():
             continue
-        rows = {r['team']: flat(r) for r in json.loads(f.read_text()).get('team', [])}
+        rd = json.loads(f.read_text())
+        rows = {r['team']: flat(r) for r in rd.get('team', [])}
+        kx = defaultdict(lambda: [0.0, 0.0])
+        for r in rd.get('keeper', []):
+            fc = faced(flat(r)); kx[r['team']][0] += sum(fv * rates[k]['goalOnTarget'] for k, (fv, _) in fc.items()); kx[r['team']][1] += sum(fv for fv, _ in fc.values())
+        for tid, (xv, sv) in kx.items():
+            o = opp.get((n, tid))
+            if o in teams and tid in teams and sv:
+                teams[tid]['xgota'] += xv; teams[tid]['sota'] += sv; teams[o]['xgot'] += xv; teams[o]['sot'] += sv
+                teams[tid]['otGames'] += 1
         for tid, s in rows.items():
             o = opp.get((n, tid))
             if o in teams and _n(s.get('games')):
@@ -125,7 +137,40 @@ def build(main, data, current='2026/27'):
         g = max(1, t['games'])
         team_out.append({**t, 'xg': round(t['xg'], 1), 'xgNp': round(t['xgNp'], 1), 'xga': round(t['xga'], 1),
                          'diff': round(t['goals'] - t['xg'], 1), 'xgPerGame': round(t['xg'] / g, 2),
-                         'xgaPerGame': round(t['xga'] / max(1, t['gaGames']), 2)})
+                         'xgaPerGame': round(t['xga'] / max(1, t['gaGames']), 2),
+                         'xgot': round(t['xgot'], 1), 'xgota': round(t['xgota'], 1),
+                         'xgotPerGame': round(t['xgot'] / max(1, t['otGames']), 2), 'xgotaPerGame': round(t['xgota'] / max(1, t['otGames']), 2),
+                         'sotPerGame': round(t['sot'] / max(1, t['otGames']), 1)})
+
+    # Spieler-xGOT aus den Sportradar-Ereignissen
+    pos = {r['player']: r.get('position') for r in main.get('roster', [])}
+    tlf = data / 'timeline-stats.json'
+    sr2 = {v: k for k, v in (json.loads(tlf.read_text()).get('playerMap', {}) if tlf.exists() else {}).items()}
+    ot = defaultdict(lambda: [0.0, 0, 0])  # xGOT, Würfe aufs Tor, Tore
+    def cat(e, pid):
+        stt = e.get('shot_type')
+        if e.get('method') == 'penalty' or e['type'] == 'seven_m_missed': return 'sevenMetre'
+        if stt == 'fast_break': return 'fastBreak'
+        if stt == 'pivot': return 'pivot'
+        if stt == 'breakthrough': return 'rest'
+        pp = pos.get(pid)
+        return 'wing' if pp in ('LW', 'RW') else 'pivot' if pp == 'P' else 'nineMetre'
+    for fr in (data / 'match-reports').glob('*.json'):
+        if fr.name == 'index.json':
+            continue
+        for e in json.loads(fr.read_text()).get('timeline', []):
+            ps = e.get('players', [])
+            if e['type'] == 'score_change':
+                if not any(x.get('type') == 'goalkeeper' for x in ps): continue  # leeres Tor
+                sid = (e.get('scorer') or {}).get('id'); goal = 1
+            elif e['type'] in ('shot_saved', 'seven_m_missed'):
+                if not any(x.get('type') == 'saved' for x in ps): continue
+                sid = (e.get('player') or {}).get('id') or next((x.get('id') for x in ps if x.get('type') == 'shot'), None); goal = 0
+            else:
+                continue
+            pid = sr2.get(sid)
+            if not pid: continue
+            k = cat(e, pid); ot[pid][0] += rates[k]['goalOnTarget']; ot[pid][1] += 1; ot[pid][2] += goal
 
     # Feldspieler
     players = []
@@ -138,6 +183,8 @@ def build(main, data, current='2026/27'):
                         'games': int(_n(s.get('games'))), 'shots': round(shots), 'goals': int(_n(s.get('goalsScored'))),
                         'xg': round(xg, 1), 'xgNp': round(xg - x7, 1), 'goalsNp': int(_n(s.get('goalsScored')) - at['sevenMetre'][1]),
                         'diff': round(_n(s.get('goalsScored')) - xg, 1),
+                        'xgot': round(ot[row['player']][0], 1) if row['player'] in ot else None, 'sot': ot[row['player']][1] if row['player'] in ot else None,
+                        'gOt': ot[row['player']][2] if row['player'] in ot else None,
                         'mix': {k: [round(a), round(g)] for k, (a, g) in at.items() if a >= 0.5}})
 
     # Torhüter
@@ -149,11 +196,11 @@ def build(main, data, current='2026/27'):
         xga = sum(f * rates[k]['goalOnTarget'] for k, (f, sv) in fc.items())
         ga = _n(s.get('goalKeeperGoalsAgainst')); sv = _n(s.get('goalKeeperShotsSaved'))
         keepers.append({'id': row['player'], 'name': PN.get(row['player']), 'team': row['team'], 'games': int(_n(s.get('games'))),
-                        'faced': round(tot), 'saves': int(sv), 'ga': int(ga), 'xga': round(xga, 1), 'prevented': round(xga - ga, 1),
+                        'faced': round(tot), 'saves': int(sv), 'ga': int(ga), 'xga': round(xga, 1), 'xgotAgainst': round(xga, 1), 'prevented': round(xga - ga, 1),
                         'svPct': round(100 * sv / tot, 1) if tot else None, 'xSvPct': round(100 * (1 - xga / tot), 1) if tot else None,
                         'mix': {k: [round(f), round(v)] for k, (f, v) in fc.items() if f >= 0.5}})
 
-    return {'version': 1, 'seasons': used,
+    return {'version': 2, 'seasons': used,
             'method': 'Trefferquote je Abschlussart, gepoolt über die laufende und die drei vorherigen Spielzeiten (HBL-Statistik).',
             'rates': rates, 'teams': sorted(team_out, key=lambda t: -t['xg']),
             'players': sorted(players, key=lambda p: -p['xg']), 'keepers': sorted(keepers, key=lambda k: -k['prevented'])}
