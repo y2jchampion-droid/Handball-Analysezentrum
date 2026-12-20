@@ -36,6 +36,11 @@ os.chdir(SITE)
 D = Path('data')
 m = json.load(open(D / 'main.json')); t = json.load(open(D / 'timeline-stats.json')); A = json.load(open(D / 'assist-network.json'))
 ab = json.load(open(D / 'ausfaelle.json'))
+sys.path.insert(0, str(ROOT / 'scripts'))
+import xg as XG  # noqa: E402
+XGR = XG.league_rates(m, D, '2026/27')[0]
+XGD = XG.build(m, D)
+XGT = {x['id']: x for x in XGD['teams']}; XGK = {x['id']: x for x in XGD['keepers']}; XGP = {x['id']: x for x in XGD['players']}
 TM = {x['id']: x['name'] for x in m['teams']}; CODE = {x['id']: x.get('code') or x['name'][:3].upper() for x in m['teams']}
 icon = Path('icon.svg').read_text()
 crest = lambda i: 'data:image/png;base64,' + base64.b64encode(open(f'assets/crests/{i}.png', 'rb').read()).decode()
@@ -212,11 +217,12 @@ info['form'] = {'heimbilanz': hr, 'auswaertsbilanz': ar, 'direkt': h2h_text}
 MET = [('Team Score', None, True, 1), ('Tore pro Spiel', 'goals', True, 1), ('Gegentore pro Spiel', 'conceded', False, 1),
        ('Wurfquote', 'shootPct', True, 1), ('Paradenquote', 'savePct', True, 1), ('Technische Fehler / Spiel', 'errors', False, 1),
        ('Ballgewinne / Spiel', 'steals', True, 1), ('Gegenstoßtore / Spiel', 'fastGoals', True, 1), ('7-Meter-Quote', 'sevenPct', True, 0),
-       ('Zeitstrafen / Spiel', 'suspensions', False, 1)]
+       ('Zeitstrafen / Spiel', 'suspensions', False, 1), ('xG / Spiel', 'xg', True, 1), ('xGA / Spiel', 'xga', False, 1)]
 pct = {'shootPct', 'savePct', 'sevenPct'}
-val = lambda i, k: ts[tm[i]]['score'] if k is None else tl[i]['metrics'][k]
+XGV = {'xg': lambda i: XGT[i]['xgPerGame'], 'xga': lambda i: XGT[i]['xgaPerGame']}
+val = lambda i, k: ts[tm[i]]['score'] if k is None else XGV[k](i) if k in XGV else tl[i]['metrics'][k]
 def rank(i, k, hi):
-    allv = [v['score'] for v in ts.values()] if k is None else [x['metrics'][k] for x in t['teams'].values()]
+    allv = [v['score'] for v in ts.values()] if k is None else [XGV[k](j) for j in XGT] if k in XGV else [x['metrics'][k] for x in t['teams'].values()]
     v = val(i, k); return 1 + sum((w > v) if hi else (w < v) for w in allv)
 rows = ''; info['kennzahlen'] = {}
 for lab, k, hi, dd in MET:
@@ -227,8 +233,8 @@ for lab, k, hi, dd in MET:
         info['kennzahlen'].setdefault(lab, {})[SH[i]] = [round(v, 1), r]
     rows += f'<tr><td class="lab">{lab}</td>{cells}</tr>'
 body = f'''<table class="kt" style="top:380px"><tr><th></th><th colspan="2"><img src="{crest(H)}">{SH[H]}</th><th colspan="2"><img src="{crest(W)}">{SH[W]}</th></tr>{rows}</table>
-<div class="note" style="top:1150px">Zahl rechts = Rang in der Liga (1–18). Grün: oberes Drittel, hell: Mittelfeld, rot: unteres Drittel.</div>'''
-pages['04_kennzahlen'] = page(f'{KIND} · Kennzahlen', 'Das Duell in Zahlen', 'Saisonwerte 2026/27 und Ligarang', body)
+<div class="note" style="top:1192px;font-size:18px">Zahl rechts = Rang in der Liga (1–18). Grün: oberes Drittel, hell: Mittelfeld, rot: unteres Drittel. xG = erwartete Tore aus den Würfen je Abschlussart (Ligaquoten 2023/24–2026/27), xGA = erwartete Gegentore.</div>'''
+pages['04_kennzahlen'] = page(f'{KIND} · Kennzahlen', 'Das Duell in Zahlen', 'Saisonwerte 2026/27 und Ligarang', body, '.kt{font-size:24px;border-spacing:0 6px}.kt td{padding:9px 18px}')
 
 # ------------------------------------------------------------------ 05/06 Zonen
 cov = A['game_coverage']
@@ -295,12 +301,12 @@ for i in (H, W):
     for x in sorted([x for x in m['keeper'] if x['team'] == i and (x['stats'].get('goalKeeperShotsSaved') or 0) >= 20], key=lambda x: -x['stats']['goalKeeperShotsSaved'])[:2]:
         s_ = x['stats']; faced = s_['goalKeeperShotsSaved'] + s_['goalKeeperGoalsAgainst']
         r = 1 + sum(p_['goalKeeperSaveAccuracy'] > s_['goalKeeperSaveAccuracy'] for p_ in pool); bg, fg = rank_col(r, len(pool))
-        info['torhueter'].append({'name': PN.get(x['player']), 'team': SH[i], 'quote': round(s_['goalKeeperSaveAccuracy'], 1), 'rang': f'{r}/{len(pool)}'})
+        info['torhueter'].append({'name': PN.get(x['player']), 'team': SH[i], 'quote': round(s_['goalKeeperSaveAccuracy'], 1), 'rang': f'{r}/{len(pool)}', 'xgVerhindert': XGK.get(x['player'], {}).get('prevented')})
         kp += f'''<div class="pl"><div><b><img class="mini" src="{crest(i)}" style="width:30px;height:30px">{PN.get(x['player'])}</b><small>{round(mins(s_.get('timeOnPlayingField')))} Minuten · {faced} Würfe aufs Tor</small></div>
-<div class="nums"><span><b>{s_['goalKeeperShotsSaved']}</b><small>Paraden</small></span><span><b>{de(s_['goalKeeperSaveAccuracy'])} %</b><small>Quote</small></span><span><b class="pill" style="background:{bg};color:{fg}">{r}.</b><small>von {len(pool)}</small></span></div></div>'''
+<div class="nums"><span><b>{s_['goalKeeperShotsSaved']}</b><small>Paraden</small></span><span><b>{de(s_['goalKeeperSaveAccuracy'])} %</b><small>Quote</small></span><span><b style="color:{G if XGK.get(x['player'], {}).get('prevented', 0) > 0 else '#ef4444'}">{sg(XGK.get(x['player'], {}).get('prevented', 0))}</b><small>xG verh.</small></span><span><b class="pill" style="background:{bg};color:{fg}">{r}.</b><small>von {len(pool)}</small></span></div></div>'''
 body = f'''<table class="kt" style="top:370px"><tr><th></th><th colspan="2"><img src="{crest(H)}">{SH[H]}</th><th colspan="2"><img src="{crest(W)}">{SH[W]}</th></tr>{rows}</table>
 <div style="position:absolute;top:842px;left:64px;right:64px">{kp}</div>
-<div class="note" style="top:1218px;font-size:19px">Team: Platz unter 18. Einzeln: Rang der Paradenquote unter allen Torhütern mit mind. 100 Würfen aufs Tor.</div>'''
+<div class="note" style="top:1218px;font-size:19px">Team: Platz unter 18. Einzeln: Rang der Paradenquote unter allen Torhütern mit mind. 100 Würfen aufs Tor. xG verh. = erwartete − tatsächliche Gegentore.</div>'''
 pages['07_torhueter'] = page(f'{KIND} · Torhüter', 'Wer hält was?', 'Paradenquoten nach Wurfart', body)
 
 # ------------------------------------------------------------------ 08/09 Vorlagen (Karte aus der Seite, Modus Position → Zone, alle Vorlagen)
@@ -384,8 +390,8 @@ def early_and_keeper(i):
         early.update(seen)
         sub = [e for e in r['timeline'] if e['type'] == 'substitution' and e.get('competitor') == side_][:1]
         for e in sub:
-            for pl in e['players']:
-                if pl['type'] == 'substituted_out': gk[sr2dc.get(pl['id'])] += 1
+            for pl in e.get('players', []):
+                if pl.get('type') == 'substituted_out': gk[sr2dc.get(pl['id'])] += 1
     return early, gk
 OVR = {}
 for part in [x for x in A_.start.split(';') if ':' in x]:
@@ -465,7 +471,7 @@ mins_p = mins(s_['timeOnPlayingField'])
 POSL = {'Pivot': 'Kreis', 'Left Wing': 'Linksaußen', 'Right Wing': 'Rechtsaußen', 'Right Back': 'Rückraum rechts', 'Left Back': 'Rückraum links', 'Centre Back': 'Rückraum Mitte'}
 kpi = [('Tore', str(s_['goalsScored']), f'Platz {rg} der Liga'), ('Vorlagen', str(s_['assists']), f'{de(s_["assists"]/s_["games"])} pro Spiel'),
        ('Wurfquote', f'{round(s_["shootingAccuracy"] or 0)} %', f'{s_["shots"]} Würfe'), ('Einsatzzeit', f'{round(mins_p/s_["games"])}′', 'Minuten pro Spiel'),
-       ('Tore / 60 Min.', de(s_['goalsScored'] * 60 / max(1, mins_p)), 'hochgerechnet')]
+       ('Tore − xG', sg(XGP.get(pid, {}).get('diff') or 0), f"xG {de(XGP.get(pid, {}).get('xg') or 0)}")]
 kh = ''.join(f'<div class="k"><small>{a}</small><b>{b_}</b><span>{c_}</span></div>' for a, b_, c_ in kpi)
 zc = Counter(g['zone'] for g in Gl); mx = max(zc.values()) if zc else 1
 LBL = {'wing_left': 'Außen links', 'six_meter_left': '6 m links', 'six_meter_centre': '6 m Mitte', 'six_meter_right': '6 m rechts', 'wing_right': 'Außen rechts', 'nine_meter_left': '9 m links', 'nine_meter_centre': '9 m Mitte', 'nine_meter_right': '9 m rechts'}
@@ -524,7 +530,7 @@ body = f'''<div class="kpis">{kh}</div>
 <div class="watch"><b>Darauf muss {SH[FOC]} achten</b>{watch}</div>'''
 pname = f'{h["firstname"]} {h["lastname"]}'
 pages['13_player_to_watch'] = page(f'{KIND} · Player to Watch', pname, f'<img class="mini" src="{crest(OPP)}">{TM[OPP]} · {POSL.get(h["position"], h["position"])} · Ø HPI {de(h["index"]["avg"])} (Platz {rh} von {len(hp_pool)})', body, PTW_CSS)
-info['playerToWatch'] = {'name': pname, 'team': SH[OPP], 'tore': s_['goalsScored'], 'vorlagen': s_['assists'], 'wurfquote': round(s_['shootingAccuracy'] or 0),
+info['playerToWatch'] = {'xg': XGP.get(pid, {}).get('xg'), 'toreMinusXg': XGP.get(pid, {}).get('diff'), 'name': pname, 'team': SH[OPP], 'tore': s_['goalsScored'], 'vorlagen': s_['assists'], 'wurfquote': round(s_['shootingAccuracy'] or 0),
                          'nahwurf': f'{close_g}/{close_sh}', 'staerksteZone': LBL.get(topz), 'staerkstePhase': PH[bph], 'hinweis': watch}
 
 # ------------------------------------------------------------------ Rendern

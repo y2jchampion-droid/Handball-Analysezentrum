@@ -24,6 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
 DATA = SITE / 'data'
+sys.path.insert(0, str(ROOT / 'scripts'))
+import xg as XG  # noqa: E402
 G = '#22c55e'
 PHASES = ['0–10', '10–20', '20–30', '30–40', '40–50', '50–60']
 SHOT = ('score_change', 'shot_saved', 'shot_off_target', 'shot_blocked', 'seven_m_missed')
@@ -414,6 +416,27 @@ def build(team, spiel, out):
 
     # Team Score
     ts = ((tl.get('teamScores') or {}).get('games') or {}).get(g.id) or {}
+    # xG aus der HBL-Spieltagsstatistik (Quoten je Abschlussart, 2023/24–2026/27)
+    XR = XG.league_rates(main, DATA, '2026/27')[0]
+    inv = {v: k for k, v in (tl.get('teamMap') or {}).items()}
+    hb = {x: inv.get(g.comp[x]['id']) for x in ('home', 'away')}
+    rdp = DATA / f'round-{g.round}.json'
+    rd = json.loads(rdp.read_text(encoding='utf-8')) if rdp.exists() else {}
+    xg_team, xg_keep, xg_play = {}, {}, {}
+    for row in rd.get('team', []):
+        st_ = row.get('stats', row)
+        for x in ('home', 'away'):
+            if row.get('team') == hb[x] and (st_.get('games') or 0):
+                xg_team[x] = sum(a * XR[k]['conv'] for k, (a, gg) in XG.attempts(st_).items())
+    for row in rd.get('keeper', []):
+        st_ = row.get('stats', row); fc = XG.faced(st_); tot = sum(f for f, _ in fc.values())
+        if tot >= 1 and row.get('team') in hb.values():
+            xg_keep[row['player']] = (sum(f * XR[k]['goalOnTarget'] for k, (f, _) in fc.items()) - (st_.get('goalKeeperGoalsAgainst') or 0), row['team'])
+    for row in rd.get('field', []):
+        st_ = row.get('stats', row)
+        if (st_.get('shots') or 0) and row.get('team') in hb.values():
+            xg_play[row['player']] = sum(a * XR[k]['conv'] for k, (a, gg) in XG.attempts(st_).items())
+    prev_team = {x: sum(v for v, tm_ in xg_keep.values() if tm_ == hb[x]) for x in ('home', 'away') if any(tm_ == hb[x] for _, tm_ in xg_keep.values())}
     p = g.phase_profile(q)
     po = g.phase_profile(o)
     diff = [a - b for a, b in zip(p['gf'], p['ga'])]
@@ -443,12 +466,14 @@ def build(team, spiel, out):
             + kpi('Paradenquote', svp(sq, so), svp(so, sq), lambda v: de(v) + ' %')
             + kpi('Techn. Fehler (Ball + Regel)', len(g.faults(q)), len(g.faults(o)))
             + kpi('Ballgewinne', sq.get('steals', 0), so.get('steals', 0))
-            + kpi('Zeitstrafen', sq.get('suspensions', 0), so.get('suspensions', 0)))
+            + kpi('Zeitstrafen', sq.get('suspensions', 0), so.get('suspensions', 0))
+            + (kpi('xG (erwartete Tore)', xg_team[q], xg_team[o], lambda v: de(v)) if q in xg_team and o in xg_team else '')
+            + (kpi('xG verhindert (Torhüter)', prev_team.get(q), prev_team.get(o), lambda v: '–' if v is None else ('+' if v > 0.05 else '−' if v < -0.05 else '±') + de(abs(v))) if prev_team else ''))
     season_ts = ts.get(q, {}).get('season')
     body = f'''<div style="position:absolute;top:400px;left:64px;right:64px;display:flex;align-items:baseline;gap:28px">
 <div style="font-size:150px;font-weight:900;letter-spacing:-6px;line-height:1">{res}</div><div style="font-size:28px;color:#bdbdbd">Halbzeit {ht}</div></div>
-<div style="position:absolute;top:590px;left:64px;right:64px"><table class="t"><tr><th></th><th>{A}</th><th>{B}</th></tr>{rows}</table></div>
-<div class="note" style="top:1040px;font-size:24px;color:#e5e5e5">{"<br>".join("• " + f for f in facts)}</div>'''
+<div style="position:absolute;top:{590 if 'xG (' not in rows else 560}px;left:64px;right:64px"><table class="t"{' style="border-spacing:0 4px"' if 'xG (' in rows else ''}><tr><th></th><th>{A}</th><th>{B}</th></tr>{rows}</table></div>
+<div class="note" style="top:{1040 if 'xG (' not in rows else 1110}px;font-size:{24 if 'xG (' not in rows else 21}px;line-height:1.45;color:#e5e5e5">{"<br>".join("• " + f for f in facts)}</div>'''
     sub = when + (f' · Team Score Saison {de(season_ts)}' if season_ts else '')
     deck.add('01_ueberblick', 'Spielanalyse · 1/7', title, sub, body)
 
@@ -636,7 +661,13 @@ def build(team, spiel, out):
         k = next((pl['name'] for pl in e.get('players', []) if pl.get('type') == 'goalkeeper'), None)
         if k:
             keepers[short(k)][1] += 1
-    ktxt = ' · '.join(f'{k} {v[0]} Paraden / {v[0] + v[1]} Würfe ({de(pct(v[0], v[0] + v[1]), 0)} %)' for k, v in sorted(keepers.items(), key=lambda x: -(x[1][0] + x[1][1])) if v[0] + v[1])
+    knames = {}
+    for pid_, (v_, tm_) in xg_keep.items():
+        if tm_ == hb[q]:
+            nm_ = next((pp['name'] for pp in main.get('players', []) if pp['id'] == pid_), '')
+            knames[nm_.split()[-1] if nm_ else pid_] = v_
+    kx = lambda k: next((f', xG verhindert {("+" if v > 0.05 else "−" if v < -0.05 else "±") + de(abs(v))}' for n_, v in knames.items() if n_ and n_.lower() in k.lower()), '')
+    ktxt = ' · '.join(f'{k} {v[0]} Paraden / {v[0] + v[1]} Würfe ({de(pct(v[0], v[0] + v[1]), 0)} %{kx(k)})' for k, v in sorted(keepers.items(), key=lambda x: -(x[1][0] + x[1][1])) if v[0] + v[1])
     body = (f'<div style="position:absolute;top:385px;left:64px;right:64px"><table class="t" style="font-size:20px;border-spacing:0 5px"><tr><th>Treffer / Würfe</th><th>{A}</th><th>{B}</th></tr>{krows}</table></div>'
             f'<div style="position:absolute;top:{court_top}px;left:64px;right:64px">{court_html}</div>')
     notes = f'<div class="note" style="top:{court_top + 515}px;font-size:19px">Torhüter {A}: {ktxt or "keine Daten"}</div>'
@@ -671,7 +702,8 @@ def build(team, spiel, out):
         ss = season_by.get(hbl, [])
         players.append({'id': hbl, 'name': pl['name'], 'goals': s_.get('goals_scored', 0), 'shots': s_.get('shots', 0), 'assists': s_.get('assists', 0),
                         'faults': rf, 'fault_phase': pf, 'susp': s_.get('suspensions', 0), 'saves': s_.get('saves', 0), 'hpi': hpi, 'pos': pos,
-                        'season': st.mean(ss) if ss else None, 'season_n': len(ss), 'league': st.mean(pos_vals[pos]) if pos_vals.get(pos) else None})
+                        'season': st.mean(ss) if ss else None, 'season_n': len(ss), 'league': st.mean(pos_vals[pos]) if pos_vals.get(pos) else None,
+                        'xg': xg_play.get(hbl), 'prev': (xg_keep.get(hbl) or (None,))[0]})
     players.sort(key=lambda x: -(x['hpi'] if x['hpi'] is not None else -1))
     def hcell(v, ref, scale):
         if v is None:
@@ -680,20 +712,28 @@ def build(team, spiel, out):
             return f'<td>{de(v)}</td>'
         bg, col = cell_color((v - ref) / scale)
         return f'<td style="background:{bg};color:{col};font-weight:800">{de(v)}</td>'
+    def xgcell(x):
+        if x['prev'] is not None and x['saves'] + (x['shots'] or 0) >= 0 and x['xg'] is None:
+            v = x['prev']; c = '#22c55e' if v > 0.05 else '#ef4444' if v < -0.05 else '#bdbdbd'
+            return f'<span style="color:{c};font-weight:800">{("+" if v > 0.05 else "−" if v < -0.05 else "±") + de(abs(v))}</span> <small style="color:#9a9a9a">verh.</small>'
+        if x['xg'] is None:
+            return '<span style="color:#6b6b6b">–</span>'
+        d = x['goals'] - x['xg']; c = '#22c55e' if d > 0.5 else '#ef4444' if d < -0.5 else '#e5e5e5'
+        return f'<span style="color:{c};font-weight:800">{de(x["xg"])}</span>'
     prow = ''
     for x in players:
         worst_ph = (PHASES[x['fault_phase'].most_common(1)[0][0]] if x['fault_phase'] else '')
         prow += (f'<tr><td style="white-space:nowrap">{initial(x["name"])} <small style="color:#8a8a8a;font-weight:500">{POS_DE.get(x["pos"], "")}</small></td>'
                  f'<td>{x["goals"]}/{x["shots"]}' + (f' <small style="color:#9a9a9a">· {x["saves"]} P.</small>' if x['saves'] else '') +
-                 f'</td><td>{x["assists"]}</td><td>{x["faults"]}{f" <small style=color:#9a9a9a>({worst_ph})</small>" if worst_ph and x["faults"] > 1 else ""}</td><td>{x["susp"]}</td>'
+                 f'</td><td>{xgcell(x)}</td><td>{x["assists"]}</td><td>{x["faults"]}{f" <small style=color:#9a9a9a>({worst_ph})</small>" if worst_ph and x["faults"] > 1 else ""}</td><td>{x["susp"]}</td>'
                  + hcell(x['hpi'], x['season'], 12) + hcell(x['season'], x['league'], 10)
                  + (f'<td style="color:#bdbdbd">{de(x["league"])}</td>' if x['league'] is not None else '<td style="color:#6b6b6b">–</td>') + '</tr>')
-    body = (f'<div style="position:absolute;top:375px;left:64px;right:64px"><table class="t" style="font-size:19px;border-spacing:0 5px"><tr><th>Spieler</th><th>Tore/Würfe</th><th>Ass.</th>'
+    body = (f'<div style="position:absolute;top:375px;left:64px;right:64px"><table class="t" style="font-size:19px;border-spacing:0 5px"><tr><th>Spieler</th><th>Tore/Würfe</th><th>xG</th><th>Ass.</th>'
             f'<th>TF</th><th>2′</th><th>HPI</th><th>Saison Ø</th><th>Liga Ø</th></tr>{prow}</table></div>')
     notes = ('<div class="note" style="top:1170px;font-size:17px;line-height:1.45"><span class="lg" style="background:#067832"></span>besser &nbsp;'
              '<span class="lg" style="background:#ecece8"></span>gleich &nbsp;<span class="lg" style="background:#aa1226"></span>schlechter. '
              'HPI (Spieltag) im Vergleich zum eigenen Saisonschnitt, Saisonschnitt im Vergleich zum Ligaschnitt der Position (jeweils bisherige Spieltage). '
-             'Liga Ø = Schnitt der Position. HPI nur bei erfassten Aktionen. TF = technische Fehler (Ball + Regel; Klammer: Phase mit den meisten), 2′ = Zeitstrafen.</div>')
+             'Liga Ø = Schnitt der Position. HPI nur bei erfassten Aktionen. xG: grün = mehr Tore als erwartet, rot = weniger; bei Torhütern verhinderte Tore (erwartete − tatsächliche Gegentore). TF = technische Fehler (Ball + Regel; Klammer: Phase mit den meisten), 2′ = Zeitstrafen.</div>')
     deck.add('07_spieler', 'Spielanalyse · 7/7 · Spieler', title, f'Team Score {de(ts[q]["score"]) if q in ts else "–"} · Einzelwerte', body, notes)
 
     # ---------- 08–10 Radare
@@ -720,6 +760,8 @@ def build(team, spiel, out):
     lines.append(f'• {facts[-1]}')
     if q in ts:
         lines.append(f'• Team Score {A}: {de(ts[q]["score"])} (Saisonschnitt {de(ts[q]["season"])})')
+    if q in xg_team and o in xg_team:
+        lines.append(f'• xG: {A} {de(xg_team[q])} – {de(xg_team[o])} {B}' + (f' · Torhüter {A}: {("+" if prev_team[q] > 0.05 else "−" if prev_team[q] < -0.05 else "±") + de(abs(prev_team[q]))} verhinderte Tore' if q in prev_team else ''))
     lines += ['', 'Phasenprofil, Serien, Auszeiten, Über-/Unterzahl, Wurfbild und Spielerwerte in den Bildern 👉', '',
               'Daten: Sportradar, HBL · Inoffizielle Fan-Analyse', '',
               '#handball #hbl #handballbundesliga #spielanalyse #7scouting']
