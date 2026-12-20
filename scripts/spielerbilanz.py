@@ -4,7 +4,7 @@
 
 Bilder: 01 Titel mit Foto · 02 Saison in Zahlen (Rang auf der Position) · 03 Spiel für Spiel · 04 xG im Saisonverlauf
         05 Abschlussarten bzw. Paraden nach Wurfart · 06 Spielphasen · 07 Vergleich zur Vorsaison · 08 Positionsradar
-        09 Rückrunden-Check (Gegner und Hinspiel) · 10 Stärken, Schwächen, Ausblick
+        09 Rückrunden-Check (Gegner und Hinspiel) · optional 10 Stärken, Schwächen, Ausblick (--fazit)
 xG: Trefferquoten je Abschlussart aus der laufenden und den drei vorherigen Spielzeiten (scripts/xg.py).
 """
 import argparse, base64, json, mimetypes, os, re, subprocess, sys, time
@@ -28,6 +28,7 @@ ap.add_argument('--fokus', type=float, default=50, help='horizontale Bildmitte d
 ap.add_argument('--titel', default='Hinrunde 2026/27')
 ap.add_argument('--stand', default=datetime.now(ZoneInfo('Europe/Berlin')).strftime('%d.%m.%Y'))
 ap.add_argument('--port', type=int, default=8766)
+ap.add_argument('--fazit', action='store_true', help='Seite Stärken, Schwächen, Ausblick mit ausgeben')
 A_ = ap.parse_args()
 OUT = Path(A_.out).resolve(); OUT.mkdir(parents=True, exist_ok=True)
 FOTO = Path(A_.foto).resolve()
@@ -474,7 +475,8 @@ def card(title, color, items):
 swcss = ('.sw{background:#161616;border:1px solid #262626;border-left:8px solid;border-radius:20px;padding:16px 28px;margin-bottom:14px}.sw h3{margin:0 0 6px;font-size:22px;letter-spacing:3px;text-transform:uppercase}'
          '.sw ul{margin:0;padding:0;list-style:none}.sw li{padding:7px 0;border-top:1px solid #232323}.sw li:first-child{border-top:0}.sw li b{display:block;font-size:25px;font-weight:800}.sw li span{font-size:19px;color:#a8a8a8}')
 body = f'<div style="position:absolute;top:375px;left:64px;right:64px">{card("Stärken", G, [(a, b) for _, a, b in strong])}{card("Schwächen", RED, [(a, b) for _, a, b in weak])}{card("Ausblick", "#e8e8e8", out)}</div>'
-pages['10_fazit'] = page(f'{A_.titel} · {NAME}', 'Stärken &amp; Schwächen', 'Und der Ausblick auf die Rückrunde', body, swcss)
+if A_.fazit:
+    pages['10_fazit'] = page(f'{A_.titel} · {NAME}', 'Stärken &amp; Schwächen', 'Und der Ausblick auf die Rückrunde', body, swcss)
 info['fazit'] = {'staerken': [(a, b) for _, a, b in strong], 'schwaechen': [(a, b) for _, a, b in weak], 'ausblick': out}
 
 # ------------------------------------------------------------------ Rendern (+ 06 Radar von der Seite, mit xG-Quoten)
