@@ -29,6 +29,7 @@ ap.add_argument('--fokusy', type=float, default=25, help='vertikale Bildposition
 ap.add_argument('--titel', default='Hinrunde 2026/27')
 ap.add_argument('--stand', default=datetime.now(ZoneInfo('Europe/Berlin')).strftime('%d.%m.%Y'))
 ap.add_argument('--port', type=int, default=8766)
+ap.add_argument('--kurz', action='store_true', help='Kurzbilanz für Spieler mit wenig Einsatzzeit: absolute Zahlen ohne Ränge, nur Titel, Zahlen, Spiele, Rückrunde')
 ap.add_argument('--fazit', action='store_true', help='Seite Stärken, Schwächen, Ausblick mit ausgeben')
 A_ = ap.parse_args()
 OUT = Path(A_.out).resolve(); OUT.mkdir(parents=True, exist_ok=True)
@@ -184,7 +185,29 @@ kt = '.kt{font-size:25px;border-spacing:0 7px}.kt td{padding:9px 18px}.kt td.rk{
 body = f'''<div class="note" style="top:345px;font-size:22px;color:#cfcfcf">{GAMES} Spiele · {round(MIN)} Minuten ({de(MIN / max(1, GAMES), 0)} pro Spiel) · Rang unter allen {PLUR[POS]} {"ab 100 Würfen aufs Tor" if KEEPER else "ab 300 Minuten"}</div>
 <table class="kt" style="top:390px"><tr><th></th><th>{parts[-1]}</th><th>Ø {POSS[POS]}</th><th>Rang</th></tr>{table_rows}</table>
 <div class="note" style="top:1200px;font-size:18px">{"xG verhindert = erwartete − tatsächliche Gegentore; erwartet aus den Würfen aufs Tor je Abschlussart und der Ligaquote (2023/24–2026/27)." if KEEPER else "xG = erwartete Tore aus den eigenen Würfen je Abschlussart (Ligaquoten 2023/24–2026/27). Tore − xG > 0: bessere Verwertung als der Ligaschnitt."} Grün: oberes Drittel, rot: unteres Drittel.</div>'''
-pages['02_zahlen'] = page(f'{A_.titel} · {NAME}', 'Die Saison in Zahlen', f'{POSN[POS]} · {TM[TEAM]}', body, kt)
+if A_.kurz:
+    hv = HPI.get(pid) or {}
+    tf = n_(ROW.get('technicalFaults'))
+    fm = lambda v: de(v, 1) if v < 10 else de(v, 0)
+    KR = [('Spiele', str(GAMES)), ('Einsatzzeit', f'{fm(MIN)} Min. (Ø {fm(MIN / max(1, GAMES))} pro Spiel)')]
+    if KEEPER:
+        tot, xga, prev = kstats(ROW)
+        KR += [('Paraden', de(n_(ROW.get('goalKeeperShotsSaved')), 0)), ('Gegentore', de(n_(ROW.get('goalKeeperGoalsAgainst')), 0)),
+               ('Paradenquote', de(n_(ROW.get('goalKeeperSaveAccuracy'))) + ' %' if tot else '–'), ('xG verhindert', sg(prev) if tot else '–')]
+    else:
+        sh_ = n_(ROW.get('shots'))
+        KR += [('Tore / Würfe', f"{de(n_(ROW.get('goalsScored')), 0)} / {de(sh_, 0)}"), ('Wurfquote', de(n_(ROW.get('shootingAccuracy'))) + ' %' if sh_ else '–'),
+               ('xG', de(xg_of(ROW)) if sh_ else '–'), ('Tore − xG', sg(n_(ROW.get('goalsScored')) - xg_of(ROW)) if sh_ else '–'),
+               ('Assists', de(n_(ROW.get('assists')), 0)), ('Ballgewinne', de(n_(ROW.get('steals')), 0)), ('Techn. Fehler', de(tf, 0))]
+    KR += [('Zeitstrafen', de(n_(ROW.get('twoMinuteSuspensions')), 0)),
+           ('Ø HPI', f"{de(hv['avg'])} ({hv.get('matchdays', '?')} Spieltage mit Wertung)" if hv.get('events') else '–')]
+    rows_k = ''.join(f'<tr><td class="lab">{a}</td><td style="text-align:right"><b>{b}</b></td></tr>' for a, b in KR)
+    body = f'''<div class="note" style="top:345px;font-size:22px;color:#cfcfcf">{GAMES} Spiele · {fm(MIN)} Minuten Einsatzzeit in der Hinrunde</div>
+<table class="kt" style="top:390px"><tr><th></th><th style="text-align:right">{parts[-1]}</th></tr>{rows_k}</table>
+<div class="note" style="top:1170px;font-size:18px">Kurzbilanz: Bei weniger als 300 Minuten Einsatzzeit sind Werte pro 60 Minuten und Ränge gegen die Position nicht aussagekräftig. Deshalb nur absolute Zahlen der Hinrunde.</div>'''
+    pages['02_zahlen'] = page(f'{A_.titel} · {NAME}', 'Die Saison in Zahlen', f'{POSN[POS]} · {TM[TEAM]}', body, kt)
+else:
+    pages['02_zahlen'] = page(f'{A_.titel} · {NAME}', 'Die Saison in Zahlen', f'{POSN[POS]} · {TM[TEAM]}', body, kt)
 
 # ------------------------------------------------------------------ 03 Spiel für Spiel
 trend = dict((int(r), v) for r, v in m['hpiTrends'].get(pid, []))
@@ -393,7 +416,7 @@ for x in rest_:
     if h1 and h1['val'] is not None:
         ex = '' if h1['extra'] is None else f' <span style="color:{G if h1["extra"] > 0.05 else RED if h1["extra"] < -0.05 else "#9a9a9a"}">{sg(h1["extra"])}</span>'
         hp_ = h1['hpi']; hb, hf = cell_color(((hp_ or 70) - 70) / 15)
-        perf = f'{h1["val"]} {"Par." if KEEPER else "Tore"} <small style="color:#9a9a9a">{h1["sub"]}</small>{ex}'
+        perf = f'{h1["val"]} {"Par." if KEEPER else ("Tor" if str(h1["val"]) == "1" else "Tore")} <small style="color:#9a9a9a">{h1["sub"]}</small>{ex}'
         hcell = f'<span style="background:{hb};color:{hf};border-radius:7px;padding:1px 8px;font-weight:800">{de(hp_, 0) if hp_ else "–"}</span>'
     else:
         perf, hcell = '<span style="color:#6b6b6b">ohne Einsatz</span>', ''
@@ -489,8 +512,12 @@ time.sleep(1.5)
 try:
     with sync_playwright() as pw:
         b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1350})
+        if A_.kurz:
+            pages = {k: v for k, v in pages.items() if k in ('01_titel', '02_zahlen', '03_spiele', '09_rueckrunde')}
         for k, html in pages.items():
             pg.set_content(html); pg.wait_for_timeout(300); f = OUT / f'{PRE}_{k}.png'; pg.screenshot(path=str(f)); files.append(str(f))
+        if A_.kurz:
+            raise StopIteration
         main_patched = dict(m); main_patched['xgRates'] = {k: {'conv': r['conv'], 'goalOnTarget': r['goalOnTarget']} for k, r in rates.items()}
         body_main = json.dumps(main_patched, ensure_ascii=False)
         sp = b.new_page(viewport={'width': 1300, 'height': 1500}, device_scale_factor=2)
@@ -503,6 +530,8 @@ try:
         pg.set_content(page(f'{A_.titel} · {NAME}', 'Positionsradar', f'Saison 2026/27 im Vergleich mit allen {PLUR[POS]}', body)); pg.wait_for_timeout(300)
         f = OUT / f'{PRE}_08_radar.png'; pg.screenshot(path=str(f)); files.append(str(f))
         b.close()
+except StopIteration:
+    pass
 finally:
     srv.terminate()
 info['dateien'] = files
