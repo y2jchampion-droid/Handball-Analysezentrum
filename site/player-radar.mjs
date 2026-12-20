@@ -31,7 +31,7 @@ export function radarMetrics(position, hasTimeline = false, hasBreakthroughs = f
   ...(hasBreakthroughs ? ['breakthroughShots', 'breakthroughPct'] : []),
   ...(shotMetrics ? ['fastBreakGoalsScored'] : []),
   ...(shotMetrics ? seven : []), ...(hasTimeline ? ['penaltiesWon'] : []),
-  'assists', ...(shotMetrics ? ['steals', 'blocks'] : []),
+  'totalAssists', 'assists', ...(shotMetrics ? ['steals', 'blocks'] : []),
   'technicalFaults', ...(hasTimeline ? ['directTurnoverGoals'] : []), ...discipline
  ];
 }
@@ -48,9 +48,9 @@ export function createRadarModel(D,opts={}){
   breakthroughShots:{kind:'plain',unit:'pro erfasstem Spiel',direction:1},
   breakthroughPct:{kind:'rate',unit:'%',direction:1}
  };
- const metrics=position=>{const list=radarMetrics(position,Boolean(D.timeline?.players),Boolean(D.timeline?.breakthroughs),Boolean(D.xgRates));return round?list.filter(k=>k!=='crunchAvg').map(k=>k==='totalGoals'?'roundGoals':k):list};
+ const metrics=position=>{const list=radarMetrics(position,Boolean(D.timeline?.players),Boolean(D.timeline?.breakthroughs),Boolean(D.xgRates));return round?list.filter(k=>k!=='crunchAvg').map(k=>k==='totalGoals'?'roundGoals':k==='totalAssists'?'roundAssists':k):list};
  const per=gameBasis?'pro Spiel':'/60 Min.',xgMetrics={xgPer60:{kind:'plain',unit:'xG '+per,direction:1},xgDiff:{kind:'plain',unit:'Tore − xG '+per,direction:1},xgPrevented:{kind:'plain',unit:'verhinderte Tore '+per,direction:1}};
- const special={...timelineMetrics,...breakthroughMetrics,...xgMetrics,totalGoals:{kind:'plain',unit:'Tore gesamt',direction:1},roundGoals:{kind:'plain',unit:'Tore im Spiel',direction:1},hpiAvg:{kind:'plain',unit:'HPI',direction:1},crunchAvg:{kind:'plain',unit:'Punkte',direction:1}};
+ const special={...timelineMetrics,...breakthroughMetrics,...xgMetrics,totalGoals:{kind:'plain',unit:'Tore gesamt',direction:1},roundGoals:{kind:'plain',unit:'Tore im Spiel',direction:1},totalAssists:{kind:'plain',unit:'Assists gesamt',direction:1},roundAssists:{kind:'plain',unit:'Assists im Spiel',direction:1},hpiAvg:{kind:'plain',unit:'HPI',direction:1},crunchAvg:{kind:'plain',unit:'Punkte',direction:1}};
  const hpi=new Map(D.hpi.map(p=>[p.team.dc_id+'|'+p.dc_id,p.index?.avg])),crunch=new Map(D.crunch.map(p=>[p.team.dc_id+'|'+p.dc_id,p.crunchtime?.avg]));
  function rows(metric,scope){
   return B.sourceRows(scope).map(row=>{
@@ -69,7 +69,7 @@ export function createRadarModel(D,opts={}){
     else value=record?.games?record[metric]/record.games:null;
    }else{
     const key=row.team+'|'+row.player;
-    value=metric==='totalGoals'||metric==='roundGoals'?row.stats.goalsScored:metric==='hpiAvg'?hpi.get(key):crunch.get(key);
+    value=metric==='totalGoals'||metric==='roundGoals'?row.stats.goalsScored:metric==='totalAssists'||metric==='roundAssists'?row.stats.assists:metric==='hpiAvg'?hpi.get(key):crunch.get(key);
    }
    return {...row,stats:{...row.stats,[metric]:value}};
   });
@@ -81,13 +81,15 @@ export function createRadarModel(D,opts={}){
  return {assess,metrics,reference,round,player:info=>metrics(info.position).map(k=>assess(info,k))};
 }
 const BREAKTHROUGH_GUIDES={
+ roundAssists:'Anzahl der Assists (Torvorlagen) in diesem Spiel, nicht auf die Einsatzzeit umgerechnet. Die Achse „Assists /60“ zeigt dieselben Vorlagen hochgerechnet auf 60 Minuten Einsatzzeit.',
+ totalAssists:'Anzahl der Assists (Torvorlagen) in der gesamten Saison bzw. im gewählten Spiel, nicht auf die Einsatzzeit umgerechnet. Die Achse „Assists /60“ zeigt dieselben Vorlagen hochgerechnet auf 60 Minuten Einsatzzeit.',
  xgPer60:'Expected Goals: erwartete Tore aus den eigenen Würfen. Jeder Wurf zählt mit der Trefferquote seiner Abschlussart (Außen, Rückraum, Kreis, Gegenstoß, Durchbruch/sonstige, Fernwurf, 7 m), geglättet über die laufende und die drei vorherigen Spielzeiten. Der Wert zeigt, wie viele und wie gute Chancen ein Spieler bekommt.',
  xgDiff:'Tore minus Expected Goals: wie viele Tore ein Spieler mehr (oder weniger) erzielt, als ein Ligaspieler mit denselben Abschlussarten erwarten ließe. Positiv = überdurchschnittliche Chancenverwertung.',
  xgPrevented:'Verhinderte Tore: erwartete Gegentore minus tatsächliche Gegentore. Erwartet = Würfe aufs Tor je Abschlussart × Ligaquote dieser Abschlussart (inkl. 7 m), geglättet über die laufende und die drei vorherigen Spielzeiten. Positiv = der Torhüter hält mehr, als bei diesen Würfen zu erwarten war.',
  breakthroughShots:'Anzahl der als Durchbruch markierten Würfe je erfasstem Spiel für diesen Verein. Der Vergleich zeigt das Wurfvolumen.',
  breakthroughPct:'Tore geteilt durch die als Durchbruch markierten Würfe. Ohne erfassten Durchbruchwurf bleibt die Quote leer.'
 };
-const NAMES={xgPer60:['xG'],xgDiff:['Tore − xG'],xgPrevented:['xG verhindert'],breakthroughShots:['Durchbruchwürfe','pro Spiel'],breakthroughPct:['Durchbruch-','wurfquote'],penaltiesWon:['7 m herausgeholt','pro Spiel ↑'],directTurnoverGoals:['Ballverlust → Gegentor','pro Spiel ↓'],totalGoals:['Tore gesamt','Saison'],roundGoals:['Tore','im Spiel'],hpiAvg:['Ø HPI'],crunchAvg:['Ø Crunchtime'],goalsScored:['Tore /60'],shootingAccuracy:['Wurfquote'],assists:['Assists'],technicalFaults:['Technische','Fehler ↓'],twoMinuteSuspensions:['Zeitstrafen ↓'],yellowCards:['Gelbe Karten ↓'],redCards:['Rote Karten ↓'],sevenMetreGoalsScored:['7m-Tore'],sevenMetreShootingAccuracy:['7m-Wurfquote'],wingGoalsScored:['Außentore'],wingShootingAccuracy:['Außen-','wurfquote'],fieldGoalsScored:['Feldwurftore'],fieldShootingAccuracy:['Feldwurfquote'],fastBreakGoalsScored:['Tempogegenstoß-','tore'],steals:['Steals'],blocks:['Blocks'],nineMetreGoalsScored:['9m-Tore'],nineMetreShootingAccuracy:['9m-Wurfquote'],backCourtGoalsScored:['Rückraumtore'],backCourtShootingAccuracy:['Rückraum-','wurfquote'],pivotGoalsScored:['Kreistore'],pivotShootingAccuracy:['Kreiswurfquote'],goalKeeperShotsSaved:['Paraden'],goalKeeperSaveAccuracy:['Paradenquote'],goalKeeperSevenMetreShotsSaved:['7m-Paraden'],goalKeeperSevenMetreSaveAccuracy:['7m-Paraden-','quote'],goalKeeperNineMetreShotsSaved:['9m-Paraden'],goalKeeperNineMetreSaveAccuracy:['9m-Paraden-','quote'],goalKeeperWingShotsSaved:['Außenparaden'],goalKeeperWingSaveAccuracy:['Außenparaden-','quote'],goalKeeperPivotShotsSaved:['Kreisparaden'],goalKeeperPivotSaveAccuracy:['Kreisparaden-','quote'],goalKeeperFieldShotsSaved:['Feldwurfparaden'],goalKeeperFieldSaveAccuracy:['Feldwurfparaden-','quote']};
+const NAMES={xgPer60:['xG'],xgDiff:['Tore − xG'],xgPrevented:['xG verhindert'],breakthroughShots:['Durchbruchwürfe','pro Spiel'],breakthroughPct:['Durchbruch-','wurfquote'],penaltiesWon:['7 m herausgeholt','pro Spiel ↑'],directTurnoverGoals:['Ballverlust → Gegentor','pro Spiel ↓'],totalGoals:['Tore gesamt','Saison'],roundGoals:['Tore','im Spiel'],hpiAvg:['Ø HPI'],crunchAvg:['Ø Crunchtime'],goalsScored:['Tore /60'],shootingAccuracy:['Wurfquote'],assists:['Assists /60'],totalAssists:['Assists gesamt','Saison'],roundAssists:['Assists','im Spiel'],technicalFaults:['Technische','Fehler ↓'],twoMinuteSuspensions:['Zeitstrafen ↓'],yellowCards:['Gelbe Karten ↓'],redCards:['Rote Karten ↓'],sevenMetreGoalsScored:['7m-Tore'],sevenMetreShootingAccuracy:['7m-Wurfquote'],wingGoalsScored:['Außentore'],wingShootingAccuracy:['Außen-','wurfquote'],fieldGoalsScored:['Feldwurftore'],fieldShootingAccuracy:['Feldwurfquote'],fastBreakGoalsScored:['Tempogegenstoß-','tore'],steals:['Steals'],blocks:['Blocks'],nineMetreGoalsScored:['9m-Tore'],nineMetreShootingAccuracy:['9m-Wurfquote'],backCourtGoalsScored:['Rückraumtore'],backCourtShootingAccuracy:['Rückraum-','wurfquote'],pivotGoalsScored:['Kreistore'],pivotShootingAccuracy:['Kreiswurfquote'],goalKeeperShotsSaved:['Paraden'],goalKeeperSaveAccuracy:['Paradenquote'],goalKeeperSevenMetreShotsSaved:['7m-Paraden'],goalKeeperSevenMetreSaveAccuracy:['7m-Paraden-','quote'],goalKeeperNineMetreShotsSaved:['9m-Paraden'],goalKeeperNineMetreSaveAccuracy:['9m-Paraden-','quote'],goalKeeperWingShotsSaved:['Außenparaden'],goalKeeperWingSaveAccuracy:['Außenparaden-','quote'],goalKeeperPivotShotsSaved:['Kreisparaden'],goalKeeperPivotSaveAccuracy:['Kreisparaden-','quote'],goalKeeperFieldShotsSaved:['Feldwurfparaden'],goalKeeperFieldSaveAccuracy:['Feldwurfparaden-','quote']};
 const RADIAL_LABELS={
  xgPer60:['Expected','Goals (xG)'],
  xgDiff:['Tore','− xG'],
@@ -96,6 +98,9 @@ const RADIAL_LABELS={
  penaltiesWon:['7 m','herausgeholt','pro Spiel ↑'],
  directTurnoverGoals:['Ballverlust','→ Gegentor','pro Spiel ↓'],
  totalGoals:['Tore gesamt','Saison'],
+ assists:['Assists','/60 Min.'],
+ totalAssists:['Assists','gesamt'],
+ roundAssists:['Assists','im Spiel'],
  crunchAvg:['Ø Crunch-','time'],
  twoMinuteSuspensions:['Zeitstrafen','↓'],
  yellowCards:['Gelbe','Karten ↓'],
@@ -141,7 +146,7 @@ export function radarSVG(data){const {name,teamName,positionLabel,minutes,assess
  });
  if(logo)svg+=`<image href="${E(logo)}" x="515" y="575" width="170" height="170" preserveAspectRatio="xMidYMid meet"/>`;
  svg+=`<text x="600" y="780" text-anchor="middle" font-size="16">Vergleich je genauer Position</text><text x="600" y="804" text-anchor="middle" font-size="15">${E(positionLabel)}</text><text x="54" y="1190" font-size="18">Balken = günstiger Perzentilrang · Mengen /60 Min. · Quoten % · Tore gesamt = Saison</text><text x="54" y="1218" font-size="17">↓ Weniger ist besser · Schwarz: Positionsmittel · Farbig gepunktet: ± 0,5 Standardabweichungen</text><text x="54" y="1246" font-size="17">Ø HPI und Ø Crunchtime auf Originalskala · Mindestens 120 Minuten · Keine Mindestversuche.</text><text x="54" y="1274" font-size="17">Grau = Minuten fehlen, Position unbekannt oder Wert fehlt. Quelle: Opel HBL · Stand ${new Date(updatedAt||'2026-11-14').toLocaleDateString('de-DE')}</text>`;
- TIERS.forEach((t,i)=>{const x=54+i*225;svg+=`<circle cx="${x+5}" cy="1301" r="5" fill="${t.color}"/><text x="${x+17}" y="1307" font-size="15" fill="${t.color}">${E(t.label)}</text>`});const output=svg+'</g></svg>';return gameBasis?output.replaceAll('Tore /60','Tore /Spiel').replaceAll('Mengen /60 Min.','Mengen /Spiel').replaceAll('Vergleichsgruppe ≥ 120 Minuten','Mindestens 3 Einsätze').replaceAll('Mindestens 120 Minuten','Mindestens 3 Einsätze').replaceAll(fmt(minutes)+' Minuten',fmt(games)+' Einsätze · Spielzeitbasis unvollständig').replaceAll('Quelle: Opel HBL','Quelle: '+E(leagueName)):output;
+ TIERS.forEach((t,i)=>{const x=54+i*225;svg+=`<circle cx="${x+5}" cy="1301" r="5" fill="${t.color}"/><text x="${x+17}" y="1307" font-size="15" fill="${t.color}">${E(t.label)}</text>`});const output=svg+'</g></svg>';return gameBasis?output.replaceAll('Tore /60','Tore /Spiel').replaceAll('Assists /60','Assists /Spiel').replaceAll('/60 Min.','/Spiel').replaceAll('Mengen /60 Min.','Mengen /Spiel').replaceAll('Vergleichsgruppe ≥ 120 Minuten','Mindestens 3 Einsätze').replaceAll('Mindestens 120 Minuten','Mindestens 3 Einsätze').replaceAll(fmt(minutes)+' Minuten',fmt(games)+' Einsätze · Spielzeitbasis unvollständig').replaceAll('Quelle: Opel HBL','Quelle: '+E(leagueName)):output;
 }
 export function createPlayerRadar(ctx){const model=createRadarModel(ctx.D),registry=new Map,bases=new Map,roundModels=new Map,roundFiles=new Map;let uid=0;
  const loadRoundFile=n=>{if(!roundFiles.has(n))roundFiles.set(n,fetch(apiUrl('/api/data?file=round-'+n+'.json')).then(r=>{if(!r.ok)throw Error('Spieltag nicht verfügbar');return r.json()}).catch(e=>{roundFiles.delete(n);throw e}));return roundFiles.get(n)};
