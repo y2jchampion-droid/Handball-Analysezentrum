@@ -21,6 +21,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--team', default='Hannover')
 ap.add_argument('--out', required=True)
 ap.add_argument('--spiele', type=int, default=17, help='Spiele der Hinrunde')
+ap.add_argument('--foto', help='Mannschaftsfoto für die Titelseite')
+ap.add_argument('--fokusy', type=float, default=8, help='vertikale Bildposition in Prozent')
 ap.add_argument('--stand', default=datetime.now(ZoneInfo('Europe/Berlin')).strftime('%d.%m.%Y'))
 A_ = ap.parse_args()
 OUT = Path(A_.out).resolve(); OUT.mkdir(parents=True, exist_ok=True)
@@ -92,6 +94,26 @@ pages['01_titel'] = f'''<html><head><style>{CSS}{poster}</style></head><body><di
 <div class="stats"><div><b>{pos}.</b><small>Platz</small></div><div><b>{pts}:{2*sp-pts}</b><small>Punkte</small></div><div><b>{W}-{D}-{L}</b><small>S-U-N</small></div><div><b>{sg(gf-ga)}</b><small>Tore</small></div></div>
 <div class="foot"><span>Daten: Sportradar, HBL · Stand {A_.stand}</span><span>Inoffizielle Fan-Analyse</span></div>
 <script>document.querySelectorAll('.pb').forEach(e=>{{let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>60){{f-=4;e.style.fontSize=f+'px'}}}})</script></body></html>'''
+
+if A_.foto:
+    import mimetypes
+    fp = Path(A_.foto).resolve(); mime = mimetypes.guess_type(str(fp))[0] or 'image/png'
+    photo = f'data:{mime};base64,' + base64.b64encode(fp.read_bytes()).decode()
+    tcss = (f'body{{background:#0a0a0a}}.ph{{position:absolute;left:0;top:0;width:1080px;height:880px;object-fit:cover;object-position:50% {A_.fokusy}%}}'
+            '.fade{position:absolute;left:0;right:0;top:470px;height:420px;background:linear-gradient(180deg,rgba(10,10,10,0),rgba(10,10,10,.85) 65%,#0a0a0a)}'
+            '.topfade{position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(180deg,rgba(10,10,10,.8),rgba(10,10,10,0))}'
+            f'.tk{{position:absolute;left:64px;top:745px;font-size:28px;font-weight:800;letter-spacing:6px;color:{G};text-transform:uppercase}}'
+            '.nm{position:absolute;left:58px;right:40px;top:790px;font-size:120px;font-weight:900;letter-spacing:-5px;line-height:.92;text-transform:uppercase;white-space:nowrap}'
+            f'.nm span{{color:{G}}}.ps{{position:absolute;left:64px;top:1015px;font-size:30px;color:#cfcfcf;display:flex;align-items:center;gap:14px}}.ps img{{width:44px;height:44px;background:#fff;border-radius:10px;padding:3px}}'
+            '.stats{position:absolute;top:1085px;left:64px;right:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}'
+            '.stats div{background:#161616;border:1px solid #262626;border-radius:20px;padding:14px 8px;text-align:center}.stats b{display:block;font-size:44px;font-weight:900;letter-spacing:-1px}.stats small{font-size:17px;color:#9a9a9a;letter-spacing:2px;text-transform:uppercase}')
+    pages['01_titel'] = f'''<html><head><style>{CSS}{tcss}</style></head><body><img class="ph" src="{photo}"><div class="topfade"></div><div class="fade"></div>
+<div class="top"><div class="brand">{icon}<span><em>7</em>Scouting</span></div><div class="tag">Opel HBL · 2026/27</div></div>
+<div class="tk">Saison 2026/27 · Halbzeitbilanz</div><div class="nm">Hinrunde<br><span>{SH(FOC)}</span></div>
+<div class="ps"><img src="{crest(FOC)}">{TM[FOC]} · {N} Spiele · Heim {rec(home)} · Auswärts {rec(away)}</div>
+<div class="stats"><div><b>{pos}.</b><small>Platz</small></div><div><b>{pts}:{2*sp-pts}</b><small>Punkte</small></div><div><b>{W}-{D}-{L}</b><small>S-U-N</small></div><div><b>{sg(gf-ga)}</b><small>Tore</small></div></div>
+<div class="foot"><span>Daten: Sportradar, HBL · Stand {A_.stand}</span><span>Inoffizielle Fan-Analyse</span></div>
+<script>const e=document.querySelector('.nm');let f=120;while(e.scrollWidth>e.clientWidth&&f>60){{f-=4;e.style.fontSize=f+'px'}}</script></body></html>'''
 
 # ------------------------------------------------------------------ 02 Bilanz + Tabellenverlauf
 w, h, x0, y0 = 952, 330, 40, 20
