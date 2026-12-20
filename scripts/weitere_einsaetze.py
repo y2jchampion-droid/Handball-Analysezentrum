@@ -11,6 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,11 +75,12 @@ for arg in A_.spieler:
         act = f"{sm('goalsScored')} Tore / {sm('shots')} Würfe" + (f" · {sm('assists')} Assists" if sm('assists') else '')
     b = datetime.fromisoformat(p['dob']) if p.get('dob') else None
     age = (datetime.now().year - b.year - ((datetime.now().month, datetime.now().day) < (b.month, b.day))) if b else None
-    fp = Path(foto).resolve(); ph = f'data:{mimetypes.guess_type(str(fp))[0] or "image/png"};base64,' + base64.b64encode(fp.read_bytes()).decode()
+    fp = Path(foto).resolve()
+    im = Image.open(fp); cut = im.mode in ('RGBA', 'LA') and im.getpixel((2, 2))[-1] == 0
+    ph = f'data:{mimetypes.guess_type(str(fp))[0] or "image/png"};base64,' + base64.b64encode(fp.read_bytes()).decode()
     chips = ''.join(f'''<span class="op{' on' if a['min'] > 0 else ''}"><img src="{crest(a['opp'])}"><small>{a['nr']}.</small></span>''' for a in apps)
     mtxt = ((de(tot, 1) if tot < 10 else de(tot, 0)) + ' Min.') if tot > 0 else '–'
-    cards += f'''<div class="pc"><div class="pf"><img src="{ph}" style="object-position:50% {FY.get(name, '15')}%"><div class="pfade"></div>
-<div class="bib"><small>#</small>{ro.get('bib', '')}</div><div class="pn">{name.split(' ', 1)[0]}<br><span>{name.split(' ', 1)[-1]}</span></div></div>
+    cards += f'''<div class="pc"><div class="pf{' cut' if cut else ''}"><div class="bib"><small>#</small>{ro.get('bib', '')}</div><img src="{ph}" style="object-position:50% {FY.get(name, '15')}%"><div class="pfade"></div><div class="pn">{name.split(' ', 1)[0]}<br><span>{name.split(' ', 1)[-1]}</span></div></div>
 <div class="pi">{POSN.get(pos, pos)}{f' · {age} Jahre' if age else ''}</div>
 <div class="nums"><div><b>{len(apps)}</b><small>im Kader</small></div><div><b>{len(played)}</b><small>mit Spielzeit</small></div><div><b>{mtxt}</b><small>Einsatzzeit</small></div></div>
 <div class="act">{act}</div><div class="ops">{chips}</div></div>'''
@@ -87,15 +89,15 @@ for arg in A_.spieler:
 
 css = f'''.grid{{position:absolute;left:52px;right:52px;top:352px;display:grid;grid-template-columns:1fr 1fr;gap:22px}}
 .pc{{background:#141414;border:1px solid #262626;border-radius:24px;overflow:hidden;height:418px;position:relative}}
-.pf{{position:relative;height:212px;overflow:hidden}}.pf>img{{width:100%;height:100%;object-fit:cover}}
-.pfade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,0) 35%,rgba(20,20,20,.95))}}
-.bib{{position:absolute;right:18px;top:12px;font-size:78px;font-weight:900;letter-spacing:-3px;color:rgba(10,10,10,.35);-webkit-text-stroke:2.5px {G};text-shadow:0 4px 18px rgba(0,0,0,.6)}}.bib small{{font-size:42px;letter-spacing:0}}
-.pn{{position:absolute;left:22px;bottom:10px;font-size:40px;font-weight:900;line-height:.95;text-transform:uppercase;letter-spacing:-1px}}.pn span{{color:{G}}}
+.pf{{position:relative;height:216px;overflow:hidden}}.pf>img{{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}}.pf.cut{{background:radial-gradient(ellipse 70% 90% at 50% 30%,rgba(34,197,94,.55),rgba(21,80,45,.55) 45%,#141414 85%);background-position:40% 0}}.pf.cut>img{{position:absolute;right:-34px;top:4px;height:235%;width:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}}.pf.cut .bib{{z-index:0;right:auto;left:22px;top:10px;font-size:96px;color:rgba(255,255,255,.07);-webkit-text-stroke:2.5px rgba(34,197,94,.9);text-shadow:none}}
+.pfade{{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(20,20,20,0) 35%,rgba(20,20,20,.95))}}
+.bib{{position:absolute;z-index:3;right:18px;top:12px;font-size:78px;font-weight:900;letter-spacing:-3px;color:rgba(10,10,10,.35);-webkit-text-stroke:2.5px {G};text-shadow:0 4px 18px rgba(0,0,0,.6)}}.bib small{{font-size:42px;letter-spacing:0}}
+.pn{{position:absolute;z-index:4;left:22px;bottom:10px;font-size:40px;font-weight:900;line-height:.95;text-transform:uppercase;letter-spacing:-1px}}.pn span{{color:{G}}}
 .pi{{padding:8px 22px 0;font-size:19px;color:#bdbdbd}}
 .nums{{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:10px 18px 0}}.nums div{{background:#1d1d1d;border-radius:12px;text-align:center;padding:7px 4px}}
 .nums b{{display:block;font-size:27px;font-weight:900}}.nums small{{font-size:13px;color:#9a9a9a;letter-spacing:1px;text-transform:uppercase}}
 .act{{padding:9px 22px 0;font-size:18px;color:#d6d6d6}}
-.ops{{position:absolute;left:18px;right:18px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px}}
+.ops{{position:absolute;left:18px;right:18px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px}}
 .op{{display:flex;flex-direction:column;align-items:center;opacity:.45}}.op img{{width:30px;height:30px;background:#fff;border-radius:7px;padding:2px;object-fit:contain;border:2px solid transparent}}
 .op small{{font-size:11px;color:#9a9a9a}}.op.on{{opacity:1}}.op.on img{{border-color:{G}}}'''
 html = f'''<html><head><style>{CSS}{css}</style></head><body><div class="top"><div class="brand">{icon}<span><em>7</em>Scouting</span></div><div class="tag">Opel HBL · 2026/27</div></div>
