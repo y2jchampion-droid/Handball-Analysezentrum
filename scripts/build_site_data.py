@@ -352,6 +352,11 @@ def main():
         'sources': SOURCES,
         'hpiTrends': hpi_trends(rounds),
     }
+    try:  # Trefferquoten je Abschlussart für xG im Spielerradar (Seite rechnet je Zeile selbst)
+        main['xgRates'] = {k: {'conv': round(r['conv'], 5), 'goalOnTarget': round(r['goalOnTarget'], 5)}
+                           for k, r in xg.league_rates(main, DATA, CFG['season'])[0].items()}
+    except Exception as exc:
+        WARN.append(f'xG-Quoten nicht berechnet: {exc}')
     dump('main.json', main)
 
     # Ableitungen aus den Spielberichten
