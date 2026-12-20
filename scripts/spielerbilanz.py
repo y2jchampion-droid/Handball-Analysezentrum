@@ -30,6 +30,7 @@ ap.add_argument('--titel', default='Hinrunde 2026/27')
 ap.add_argument('--stand', default=datetime.now(ZoneInfo('Europe/Berlin')).strftime('%d.%m.%Y'))
 ap.add_argument('--port', type=int, default=8766)
 ap.add_argument('--kurz', action='store_true', help='Kurzbilanz für Spieler mit wenig Einsatzzeit: absolute Zahlen ohne Ränge, nur Titel, Zahlen, Spiele, Rückrunde')
+ap.add_argument('--seiten', help='nur diese Seiten erzeugen, z. B. 03_spiele,01_titel')
 ap.add_argument('--fazit', action='store_true', help='Seite Stärken, Schwächen, Ausblick mit ausgeben')
 A_ = ap.parse_args()
 OUT = Path(A_.out).resolve(); OUT.mkdir(parents=True, exist_ok=True)
@@ -240,16 +241,16 @@ for g in games:
     ex = '' if g['extra'] is None else f'<div style="font-size:15px;font-weight:800;color:{G if g["extra"] > 0.05 else RED if g["extra"] < -0.05 else "#9a9a9a"}">{sg(g["extra"])}</div>'
     hp = g['hpi']; hb, hf = cell_color(((hp or 70) - 70) / 15)
     cols += f'''<div class="gc"><div class="bar"><b>{'' if g['val'] is None else g['val']}</b><i style="height:{h:.0f}px;{'background:#333' if g['val'] is None else ''}"></i></div>
-<small>{g['sub'] or 'ohne Einsatz'}</small>{ex}<span class="hp" style="background:{hb if hp else '#1d1d1d'};color:{hf if hp else '#666'}">{de(hp, 0) if hp else '–'}</span>
+<small>{g['sub'] or '–'}</small>{ex}<span class="hp" style="background:{hb if hp else '#1d1d1d'};color:{hf if hp else '#666'}">{de(hp, 0) if hp else '–'}</span>
 <img src="{crest(g['opp'])}"><em>{'H' if g['home'] else 'A'}</em></div>'''
-gcss = f'''.games{{position:absolute;left:52px;right:52px;top:400px;display:flex;gap:6px;align-items:flex-end}}.gc{{flex:1;text-align:center;font-size:14px;color:#9a9a9a}}
+gcss = f'''.games{{position:absolute;left:52px;right:52px;top:400px;display:flex;gap:6px;align-items:flex-end}}.gc{{flex:1 1 0;min-width:0;text-align:center;font-size:14px;color:#9a9a9a}}
 .gc .bar{{height:470px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}}.gc .bar b{{font-size:26px;color:#fff;margin-bottom:6px}}.gc i{{display:block;width:80%;background:{G};border-radius:8px 8px 0 0}}
 .gc small{{display:block;font-size:14px;margin-top:8px;white-space:nowrap}}.gc .hp{{display:block;margin:10px auto 6px;border-radius:8px;font-size:17px;font-weight:800;padding:4px 0;width:90%}}
 .gc img{{width:40px;height:40px;background:#fff;border-radius:9px;padding:3px;margin-top:6px}}.gc em{{display:block;font-style:normal;font-size:13px;margin-top:4px}}'''
 lab_val, lab_sub, lab_ex = ('Paraden', 'Paradenquote', 'xG verhindert') if KEEPER else ('Tore', 'Tore/Würfe', 'Tore − xG')
 best = max([g for g in games if g['hpi']], key=lambda g: g['hpi'], default=None)
 body = f'''<div class="games">{cols}</div>
-<div class="note" style="top:1080px;font-size:20px;line-height:1.7">Balken: {lab_val} · darunter {lab_sub}, {lab_ex} und HPI des Spieltags (Farbe: grün über, rot unter 70) · Wappen: Gegner, H/A = Heim/Auswärts.<br>
+<div class="note" style="top:1080px;font-size:20px;line-height:1.7">Balken: {lab_val} · darunter {lab_sub}, {lab_ex} und HPI des Spieltags (Farbe: grün über, rot unter 70) · – = ohne Einsatz · Wappen: Gegner, H/A = Heim/Auswärts.<br>
 {f'Bester Spieltag nach HPI: <b style="color:#fff">{de(best["hpi"])}</b> am {best["nr"]}. Spieltag gegen {short(TM[best["opp"]])}.' if best else ''}</div>'''
 pages['03_spiele'] = page(f'{A_.titel} · {NAME}', 'Spiel für Spiel', f'{lab_val}, {lab_ex} und HPI je Spieltag', body, gcss)
 info['spiele_detail'] = [(g['nr'], short(TM[g['opp']]), g['val'], g['sub'], None if g['extra'] is None else round(g['extra'], 1), g['hpi']) for g in games]
@@ -514,9 +515,11 @@ try:
         b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1350})
         if A_.kurz:
             pages = {k: v for k, v in pages.items() if k in ('01_titel', '02_zahlen', '03_spiele', '09_rueckrunde')}
+        if A_.seiten:
+            pages = {k: v for k, v in pages.items() if k in A_.seiten.split(',')}
         for k, html in pages.items():
             pg.set_content(html); pg.wait_for_timeout(300); f = OUT / f'{PRE}_{k}.png'; pg.screenshot(path=str(f)); files.append(str(f))
-        if A_.kurz:
+        if A_.kurz or (A_.seiten and '08_radar' not in A_.seiten.split(',')):
             raise StopIteration
         main_patched = dict(m); main_patched['xgRates'] = {k: {'conv': r['conv'], 'goalOnTarget': r['goalOnTarget']} for k, r in rates.items()}
         body_main = json.dumps(main_patched, ensure_ascii=False)
