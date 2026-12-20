@@ -408,6 +408,27 @@ def build(team, spiel, out):
     ps = g.status.get('period_scores') or []
     ht = f'{ps[0]["home_score"]}:{ps[0]["away_score"]}' if ps else '–'
     deck = Deck(g, datetime.now().strftime('%d.%m.%Y'))
+    # ---------- 00 Titelbild (plakativ, Heim oben weiß, Gast unten grün, Ergebnis zwischen den Wappen)
+    KW = ['Hannover', 'Wetzlar', 'Kiel', 'Füchse', 'Löwen', 'Flensburg', 'Magdeburg', 'Melsungen', 'Gummersbach', 'Lemgo', 'Erlangen', 'Stuttgart',
+          'Göppingen', 'Eisenach', 'Hamburg', 'Bietigheim', 'Balingen', 'Minden', 'Leipzig', 'Potsdam']
+    tshort = lambda n: next((k for k in KW if k.lower() in n.lower().replace('fuchse', 'füchse').replace('goppingen', 'göppingen')), 'BHC' if 'Bergischer' in n else n.split()[-1])
+    venue = (rep['sport_event'].get('venue') or {}).get('name', '')
+    tcss = (f'body{{background:#0a0a0a}}.glow{{position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 46%,rgba(34,197,94,.30),rgba(34,197,94,0) 70%)}}'
+            f'.stripe{{position:absolute;left:-200px;right:-200px;top:540px;height:300px;background:linear-gradient(90deg,rgba(34,197,94,0),rgba(34,197,94,.10) 30%,rgba(34,197,94,.10) 70%,rgba(34,197,94,0));transform:rotate(-8deg)}}'
+            f'.big{{position:absolute;left:30px;right:30px;text-align:center;font-weight:900;letter-spacing:-6px;line-height:.86;text-transform:uppercase;white-space:nowrap}}'
+            f'.cr{{position:absolute;top:470px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:46px}}'
+            f'.c{{width:300px;height:300px;background:#fff;border-radius:60px;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}}.c img{{width:236px;height:236px;object-fit:contain}}'
+            f'.sc{{height:120px;padding:0 34px;border-radius:60px;background:{G};color:#0a0a0a;font-size:70px;font-weight:900;display:flex;align-items:center;justify-content:center;letter-spacing:-2px}}'
+            f'.k2{{position:absolute;top:170px;left:0;right:0;text-align:center;font-size:30px;font-weight:800;letter-spacing:8px;color:{G};text-transform:uppercase}}'
+            f'.info{{position:absolute;top:1118px;left:0;right:0;text-align:center;font-size:36px;font-weight:700;color:#e8e8e8;letter-spacing:1px}}.info span{{color:{G}}}')
+    deck.pages['00_titel'] = f'''<html><head><meta charset="utf-8"><style>{CSS}{tcss}</style></head><body><div class="glow"></div><div class="stripe"></div>
+<div class="top"><div class="brand">{ICON}<span><em>7</em>Scouting</span></div><div class="tag">Opel HBL · 2026/27</div></div>
+<div class="k2">Spielanalyse · {g.round}. Spieltag</div><div class="big" style="top:250px;font-size:176px">{tshort(g.name("home"))}</div>
+<div class="cr"><div class="c"><img src="{deck.crest("home")}"></div><div class="sc">{res}</div><div class="c"><img src="{deck.crest("away")}"></div></div>
+<div class="big" style="top:920px;font-size:176px;color:{G}">{tshort(g.name("away"))}</div>
+<div class="info">{WEEKDAY[start.weekday()]}, {start:%d.%m.} <span>·</span> Halbzeit {ht}{(" <span>·</span> " + venue) if venue else ""}</div>
+<div class="foot"><span>Daten: Sportradar, HBL, HPI · Stand {deck.stand}</span><span>Inoffizielle Fan-Analyse</span></div>
+<script>document.querySelectorAll('.big').forEach(e=>{{let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>60){{f-=4;e.style.fontSize=f+'px'}}}});const i=document.querySelector('.info');let f2=36;while(i.scrollWidth>i.clientWidth&&f2>22){{f2-=2;i.style.fontSize=f2+'px'}}</script></body></html>'''
     gaps = g.gaps()
     gap_note = ''
     if any(gaps.values()):
