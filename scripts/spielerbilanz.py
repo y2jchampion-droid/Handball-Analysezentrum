@@ -25,6 +25,7 @@ ap.add_argument('--spieler', required=True)
 ap.add_argument('--foto', required=True)
 ap.add_argument('--out', required=True)
 ap.add_argument('--fokus', type=float, default=50, help='horizontale Bildmitte des Fotos in Prozent')
+ap.add_argument('--fokusy', type=float, default=25, help='vertikale Bildposition in Prozent')
 ap.add_argument('--titel', default='Hinrunde 2026/27')
 ap.add_argument('--stand', default=datetime.now(ZoneInfo('Europe/Berlin')).strftime('%d.%m.%Y'))
 ap.add_argument('--port', type=int, default=8766)
@@ -160,7 +161,8 @@ if KEEPER:
 else:
     chips = [(de(n_(ROW.get('goalsScored')), 0), 'Tore'), (de(n_(ROW.get('shootingAccuracy'))) + ' %', 'Wurfquote'),
              (sg(n_(ROW.get('goalsScored')) - xg_of(ROW)), 'Tore − xG'), (de(HPI.get(pid, {}).get('avg')), 'Ø HPI')]
-tcss = f'''body{{background:#0a0a0a}}.ph{{position:absolute;left:0;top:0;width:1080px;height:860px;object-fit:cover;object-position:{A_.fokus}% 25%}}
+tcss = f'''body{{background:#0a0a0a}}.ph{{position:absolute;left:0;top:0;width:1080px;height:860px;object-fit:cover;object-position:{A_.fokus}% {A_.fokusy}%}}
+.bib{{position:absolute;right:52px;top:500px;font-size:200px;font-weight:900;letter-spacing:-8px;line-height:1;color:rgba(10,10,10,.35);-webkit-text-stroke:4px {G};text-shadow:0 6px 30px rgba(0,0,0,.55)}}.bib small{{font-size:110px;letter-spacing:0;margin-right:6px}}
 .fade{{position:absolute;left:0;right:0;top:420px;height:460px;background:linear-gradient(180deg,rgba(10,10,10,0),rgba(10,10,10,.85) 65%,#0a0a0a)}}
 .topfade{{position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(180deg,rgba(10,10,10,.75),rgba(10,10,10,0))}}
 .tk{{position:absolute;left:64px;top:735px;font-size:28px;font-weight:800;letter-spacing:6px;color:{G};text-transform:uppercase}}
@@ -169,10 +171,10 @@ tcss = f'''body{{background:#0a0a0a}}.ph{{position:absolute;left:0;top:0;width:1
 .chips{{position:absolute;left:64px;right:64px;top:1085px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}}
 .chips div{{background:#161616;border:1px solid #262626;border-radius:20px;padding:14px 8px;text-align:center}}.chips b{{display:block;font-size:42px;font-weight:900;letter-spacing:-1px}}.chips small{{font-size:17px;color:#9a9a9a;letter-spacing:2px;text-transform:uppercase}}'''
 parts = NAME.split(' ', 1)
-pages['01_titel'] = f'''<html><head><style>{CSS}{tcss}</style></head><body><img class="ph" src="{photo}"><div class="topfade"></div><div class="fade"></div>
+pages['01_titel'] = f'''<html><head><style>{CSS}{tcss}</style></head><body><img class="ph" src="{photo}"><div class="topfade"></div><div class="fade"></div>{'<div class="bib"><small>#</small>' + BIB + '</div>' if BIB else ''}
 <div class="top"><div class="brand">{icon}<span><em>7</em>Scouting</span></div><div class="tag">Opel HBL · 2026/27</div></div>
 <div class="tk">{A_.titel} · Spielerbilanz</div><div class="nm">{parts[0]}<br><span>{parts[1] if len(parts) > 1 else ''}</span></div>
-<div class="ps"><img src="{crest(TEAM)}">{POSN[POS]} · {short(TM[TEAM])}{' · #' + BIB if BIB else ''}{' · ' + str(age) + ' Jahre' if age else ''}</div>
+<div class="ps"><img src="{crest(TEAM)}">{POSN[POS]} · {short(TM[TEAM])}{' · ' + str(age) + ' Jahre' if age else ''}</div>
 <div class="chips">{''.join(f'<div><b>{a}</b><small>{b}</small></div>' for a, b in chips)}</div>
 <div class="foot"><span>Daten: Sportradar, HBL · Stand {A_.stand}</span><span>Inoffizielle Fan-Analyse</span></div>
 <script>const e=document.querySelector('.nm');let f=120;while(e.scrollWidth>e.clientWidth&&f>60){{f-=4;e.style.fontSize=f+'px'}}</script></body></html>'''
