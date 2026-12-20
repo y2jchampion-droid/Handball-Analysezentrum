@@ -2,8 +2,9 @@
 
     python3 scripts/spielerbilanz.py --spieler "August Pedersen" --foto bild.jpg --out <Ordner> [--fokus 45]
 
-Bilder: 01 Titel mit Foto · 02 Saison in Zahlen (Rang auf der Position) · 03 Spiel für Spiel
-        04 Abschlussarten (Feldspieler) bzw. Paraden nach Wurfart (Torhüter) · 05 Spielphasen · 06 Positionsradar
+Bilder: 01 Titel mit Foto · 02 Saison in Zahlen (Rang auf der Position) · 03 Spiel für Spiel · 04 xG im Saisonverlauf
+        05 Abschlussarten bzw. Paraden nach Wurfart · 06 Spielphasen · 07 Vergleich zur Vorsaison · 08 Positionsradar
+        09 Rückrunden-Check (Gegner und Hinspiel) · 10 Stärken, Schwächen, Ausblick
 xG: Trefferquoten je Abschlussart aus der laufenden und den drei vorherigen Spielzeiten (scripts/xg.py).
 """
 import argparse, base64, json, mimetypes, os, re, subprocess, sys, time
@@ -205,7 +206,7 @@ for nr in m.get('rounds', []):
         val = int(n_(s.get('goalsScored'))) if played else None
         sh = n_(s.get('shots')); sub = f'{int(n_(s.get("goalsScored")))}/{int(sh)}' if played else ''
         extra = (n_(s.get('goalsScored')) - xg_of(s)) if played and sh else None
-    games.append(dict(nr=nr, opp=opp, home=home, val=val, sub=sub, extra=extra, hpi=trend.get(nr), mins=mins(s) if played else 0))
+    games.append(dict(nr=nr, opp=opp, home=home, val=val, sub=sub, extra=extra, hpi=trend.get(nr), mins=mins(s) if played else 0, stats=s))
 mx = max([g['val'] or 0 for g in games] + [1])
 cols = ''
 for g in games:
@@ -256,7 +257,7 @@ ccss = f'''.cr{{display:grid;grid-template-columns:300px 1fr 190px;gap:24px;alig
 .cl b{{display:block;font-size:28px}}.cl small,.cv small{{font-size:18px;color:#9a9a9a}}.ct{{position:relative;height:26px;background:#262626;border-radius:13px}}.ct i{{position:absolute;left:0;top:0;bottom:0;background:{G};border-radius:13px}}
 .ct u{{position:absolute;top:-8px;bottom:-8px;width:4px;background:#fff;border-radius:2px}}.cv{{text-align:right}}.cv b{{display:block;font-size:32px;font-weight:900}}'''
 body = f'<div style="position:absolute;top:370px;left:64px;right:64px">{bars}</div><div class="note" style="top:1185px;font-size:19px">{note4}</div>'
-pages['04_wurfarten'] = page(f'{A_.titel} · {NAME}', 'Paraden nach Wurfart' if KEEPER else 'Abschlussarten', sub4, body, ccss)
+pages['05_wurfarten'] = page(f'{A_.titel} · {NAME}', 'Paraden nach Wurfart' if KEEPER else 'Abschlussarten', sub4, body, ccss)
 
 # ------------------------------------------------------------------ 05 Spielphasen
 srid = t['playerMap'].get(pid)
@@ -288,8 +289,117 @@ bj = max(range(6), key=lambda j: val_ph[j] if val_ph[j] is not None else -1); wj
 body = f'''<table class="pt" style="top:420px"><tr>{''.join(f'<th>{p}<br><small>Min.</small></th>' for p in PH)}</tr><tr>{cells}</tr></table>
 <div class="note" style="top:720px;font-size:30px;color:#d6d6d6;line-height:1.6">Stärkste Phase: <b style="color:{G}">Minute {PH[bj]}</b> ({de(val_ph[bj], 0)} %).<br>Schwächste Phase: <b style="color:{RED}">Minute {PH[wj]}</b> ({de(val_ph[wj], 0)} %).</div>
 <div class="note" style="top:1150px;font-size:20px">{big} je 10-Minuten-Abschnitt aus den Sportradar-Ereignisdaten, darunter {'Paraden/Würfe aufs Tor' if KEEPER else 'Tore/Würfe'}. Farbe relativ zum eigenen Schnitt; kleine Stichproben schwanken stark.</div>'''
-pages['05_phasen'] = page(f'{A_.titel} · {NAME}', 'Spielphasen', f'{big} je 10 Minuten', body, '.pt td{padding:30px 4px}.pt td b{font-size:42px}.pt td small{font-size:20px}')
+pages['06_phasen'] = page(f'{A_.titel} · {NAME}', 'Spielphasen', f'{big} je 10 Minuten', body, '.pt td{padding:30px 4px}.pt td b{font-size:42px}.pt td small{font-size:20px}')
 info['phasen'] = dict(zip(PH, cnt))
+
+# ------------------------------------------------------------------ 08 xG im Saisonverlauf (kumuliert)
+cg, cx_, labels = [0.0], [0.0], ['']
+for g in games:
+    s_ = g.get('stats') or {}
+    if g['val'] is None:
+        a_, x_ = 0.0, 0.0
+    elif KEEPER:
+        tot_, xga_, _ = kstats(s_); a_, x_ = n_(s_.get('goalKeeperGoalsAgainst')) if tot_ else 0.0, xga_
+    else:
+        a_, x_ = n_(s_.get('goalsScored')), xg_of(s_)
+    cg.append(cg[-1] + a_); cx_.append(cx_[-1] + x_); labels.append(str(g['nr']))
+season_x = kstats(ROW)[1] if KEEPER else xg_of(ROW)
+if cx_[-1] > 0:
+    cx_ = [v * season_x / cx_[-1] for v in cx_]
+W_, H_, L_, T_ = 952, 560, 70, 30
+mxv = max(cg + cx_ + [1])
+X_ = lambda i: L_ + i * (W_ - L_ - 30) / max(1, len(cg) - 1); Y_ = lambda v: T_ + (H_ - T_ - 50) * (1 - v / mxv)
+grid = ''.join(f'<line x1="{L_}" x2="{W_ - 20}" y1="{Y_(v):.0f}" y2="{Y_(v):.0f}" stroke="#262626"/><text x="{L_ - 12}" y="{Y_(v) + 6:.0f}" fill="#7a7a7a" font-size="17" text-anchor="end">{int(v)}</text>' for v in [mxv * k / 4 for k in range(5)])
+xl = ''.join(f'<text x="{X_(i):.0f}" y="{H_ - 18}" fill="#7a7a7a" font-size="15" text-anchor="middle">{l}</text>' for i, l in enumerate(labels) if l)
+pa = ' '.join(f'{X_(i):.0f},{Y_(v):.0f}' for i, v in enumerate(cg)); px = ' '.join(f'{X_(i):.0f},{Y_(v):.0f}' for i, v in enumerate(cx_))
+gap = ''.join(f'<line x1="{X_(i):.0f}" x2="{X_(i):.0f}" y1="{Y_(a):.0f}" y2="{Y_(b):.0f}" stroke="{(G if (a > b) != KEEPER else RED)}" stroke-width="3" opacity=".35"/>' for i, (a, b) in enumerate(zip(cg, cx_)) if i)
+la, lx = ('Gegentore', 'xGOT gegen') if KEEPER else ('Tore', 'xG')
+svg = f'<svg width="{W_}" height="{H_}">{grid}{gap}<polyline points="{px}" fill="none" stroke="#9a9a9a" stroke-width="4" stroke-dasharray="10 7"/><polyline points="{pa}" fill="none" stroke="{G}" stroke-width="5"/>{xl}</svg>'
+diffs = [(a - b) for a, b in zip(cg, cx_)]
+dfin = diffs[-1] if KEEPER is False else -(diffs[-1])
+steps = [(labels[i], (cg[i] - cg[i - 1]) - (cx_[i] - cx_[i - 1])) for i in range(1, len(cg))]
+best_ = (min if KEEPER else max)(steps, key=lambda z: z[1]); worst_ = (max if KEEPER else min)(steps, key=lambda z: z[1])
+ng = lambda nr: next(g for g in games if str(g['nr']) == nr)
+txt = (f'Nach {GAMES} Spielen: <b style="color:#fff">{int(cg[-1])}</b> {la} bei <b style="color:#fff">{de(cx_[-1])}</b> {lx} '
+       f'(<b style="color:{G if dfin > 0 else RED}">{sg(dfin)}</b> {"verhinderte Tore" if KEEPER else "Tore über Erwartung"}).<br>'
+       f'Bestes Spiel: {best_[0]}. Spieltag gegen {short(TM[ng(best_[0])["opp"]])} ({sg(-best_[1] if KEEPER else best_[1])}) · '
+       f'schwächstes: {worst_[0]}. Spieltag gegen {short(TM[ng(worst_[0])["opp"]])} ({sg(-worst_[1] if KEEPER else worst_[1])}).')
+leg = (f'<span style="display:inline-block;width:34px;height:5px;background:{G};vertical-align:middle;margin-right:8px"></span>{la} '
+       f'<span style="display:inline-block;width:34px;height:0;border-top:4px dashed #9a9a9a;vertical-align:middle;margin:0 8px 0 24px"></span>{lx} (erwartet)')
+body = f'''<div class="note" style="top:345px;font-size:21px;color:#cfcfcf">{leg}</div><div style="position:absolute;top:390px;left:64px">{svg}</div>
+<div class="note" style="top:975px;font-size:23px;color:#d6d6d6;line-height:1.6">{txt}</div>
+<div class="note" style="top:1185px;font-size:18px">Aufsummiert je Spieltag (x-Achse). {"xGOT gegen = erwartete Gegentore aus den Würfen aufs Tor." if KEEPER else "xG = erwartete Tore aus allen eigenen Würfen."} Ligaquoten je Abschlussart 2023/24–2026/27. Grün schattiert: {"weniger Gegentore als erwartet" if KEEPER else "mehr Tore als erwartet"}.</div>'''
+pages['04_xgverlauf'] = page(f'{A_.titel} · {NAME}', 'xG im Saisonverlauf', f'{la} gegen {lx}, aufsummiert', body)
+info['xg_verlauf'] = {'ist': cg[-1], 'erwartet': round(cx_[-1], 1), 'differenz': round(dfin, 1)}
+
+# ------------------------------------------------------------------ 09 Vergleich zur Vorsaison
+prevf = DATA / 'history' / '2025-26.json'
+if prevf.exists():
+    PH_ = json.loads(prevf.read_text())
+    prow_ = next((r for r in PH_['keeper' if KEEPER else 'field'] if r.get('spieler_id') == pid), None)
+    phpi = next((r for r in PH_.get('hpi', []) if r.get('spieler_id') == pid), None)
+    ppos = {r['player']: r['position'] for r in PH_.get('roster', [])}
+    if prow_:
+        def ppeer_vals(f):
+            rr = PH_['keeper'] if KEEPER else PH_['field']
+            pool = [r for r in rr if ppos.get(r.get('spieler_id')) == POS and (sum(fv for fv, _ in XG.faced(r).values()) >= 100 if KEEPER else n_(r.get('games')) >= 10)]
+            return [v for v in (f(r) for r in pool) if v is not None]
+        CMP = ([('Spiele', lambda s: n_(s.get('games')), 0, None), ('Paradenquote', lambda s: n_(s.get('goalKeeperSaveAccuracy')), 1, 1),
+                ('Paraden pro Spiel', lambda s: n_(s.get('goalKeeperShotsSaved')) / max(1, n_(s.get('games'))), 1, 1),
+                ('xG verhindert pro Spiel', lambda s: kstats(s)[2] / max(1, n_(s.get('games'))), 2, 1), ('Würfe aufs Tor pro Spiel', lambda s: kstats(s)[0] / max(1, n_(s.get('games'))), 1, None)]
+               if KEEPER else
+               [('Spiele', lambda s: n_(s.get('games')), 0, None), ('Tore pro Spiel', lambda s: n_(s.get('goalsScored')) / max(1, n_(s.get('games'))), 1, 1),
+                ('Wurfquote', lambda s: n_(s.get('shootingAccuracy')), 1, 1), ('xG pro Spiel', lambda s: xg_of(s) / max(1, n_(s.get('games'))), 1, 1),
+                ('Tore − xG pro Spiel', lambda s: (n_(s.get('goalsScored')) - xg_of(s)) / max(1, n_(s.get('games'))), 2, 1),
+                ('Assists pro Spiel', lambda s: n_(s.get('assists')) / max(1, n_(s.get('games'))), 2, 1), ('7-m-Tore pro Spiel', lambda s: n_(s.get('sevenMetreGoalsScored')) / max(1, n_(s.get('games'))), 1, None)])
+        rows_ = ''; info['vorjahr'] = {}
+        for lab, f, dd, direction in CMP:
+            a, b = f(ROW), f(prow_)
+            if a is None or b is None:
+                continue
+            d = a - b
+            col = '#bdbdbd' if direction is None or abs(d) < 1e-9 else (G if d * direction > 0 else RED)
+            rk = ''
+            if direction:
+                cv, pv = [metric for metric in [f(r['stats']) for r in peers] if metric is not None], ppeer_vals(f)
+                r_now = 1 + sum((v > a + 1e-9) if direction > 0 else (v < a - 1e-9) for v in cv); r_prev = 1 + sum((v > b + 1e-9) if direction > 0 else (v < b - 1e-9) for v in pv)
+                rk = f'<td style="color:#9a9a9a">{r_prev}. → <b style="color:#fff">{r_now}.</b></td>'
+            else:
+                rk = '<td></td>'
+            unit = ' %' if 'quote' in lab.lower() else ''
+            rows_ += f'<tr><td class="lab">{lab}</td><td style="color:#9a9a9a">{de(b, dd)}{unit}</td><td><b>{de(a, dd)}{unit}</b></td><td style="color:{col};font-weight:800">{sg(d, dd) if direction else ""}</td>{rk}</tr>'
+            info['vorjahr'][lab] = [round(b, 2), round(a, 2)]
+        hv_now, hv_prev = HPI.get(pid, {}).get('avg'), (phpi or {}).get('avg')
+        if hv_now and hv_prev:
+            d = hv_now - hv_prev
+            rows_ += f'<tr><td class="lab">Ø HPI</td><td style="color:#9a9a9a">{de(hv_prev)}</td><td><b>{de(hv_now)}</b></td><td style="color:{G if d > 0 else RED};font-weight:800">{sg(d)}</td><td></td></tr>'
+            info['vorjahr']['Ø HPI'] = [round(hv_prev, 1), round(hv_now, 1)]
+        pteam = prow_.get('team') or ''
+        body = f'''<table class="kt" style="top:390px"><tr><th></th><th>2025/26</th><th>Hinrunde 26/27</th><th>Δ</th><th>Rang Pos.</th></tr>{rows_}</table>
+<div class="note" style="top:1150px;font-size:19px">2025/26: ganze Saison{(" bei " + pteam) if pteam and pteam != TM[TEAM] else ""}. Rang Pos. = Rang unter allen {PLUR[POS]} (Vorsaison → jetzt), {"ab 100 Würfen aufs Tor" if KEEPER else "ab 10 Spielen bzw. 300 Minuten"}. Werte pro Spiel, weil die Einsatzzeiten 2025/26 unvollständig erfasst sind. xG beider Spielzeiten mit denselben Ligaquoten.</div>'''
+        pages['07_vorjahr'] = page(f'{A_.titel} · {NAME}', 'Gegen die Vorsaison', 'Saison 2025/26 im Vergleich zur Hinrunde 2026/27', body, '.kt{font-size:25px;border-spacing:0 8px}.kt td{padding:11px 16px}')
+
+# ------------------------------------------------------------------ 10 Rückrunden-Check
+done_ = max(g['nr'] for g in games)
+rest_ = sorted([x for x in m['matches'] if TEAM in (x['homeId'], x['awayId']) and x['spieltag'] > done_ and x.get('anwurf_utc')], key=lambda x: x['spieltag'])
+byopp = {g['opp']: g for g in games}
+rr_ = ''
+for x in rest_:
+    o = x['awayId'] if x['homeId'] == TEAM else x['homeId']; h1 = byopp.get(o)
+    kt_ = datetime.fromisoformat(x['anwurf_utc'].replace('Z', '')[:19]).replace(tzinfo=ZoneInfo('UTC')).astimezone(ZoneInfo('Europe/Berlin'))
+    if h1 and h1['val'] is not None:
+        ex = '' if h1['extra'] is None else f' <span style="color:{G if h1["extra"] > 0.05 else RED if h1["extra"] < -0.05 else "#9a9a9a"}">{sg(h1["extra"])}</span>'
+        hp_ = h1['hpi']; hb, hf = cell_color(((hp_ or 70) - 70) / 15)
+        perf = f'{h1["val"]} {"Par." if KEEPER else "Tore"} <small style="color:#9a9a9a">{h1["sub"]}</small>{ex}'
+        hcell = f'<span style="background:{hb};color:{hf};border-radius:7px;padding:1px 8px;font-weight:800">{de(hp_, 0) if hp_ else "–"}</span>'
+    else:
+        perf, hcell = '<span style="color:#6b6b6b">ohne Einsatz</span>', ''
+    rr_ += f'''<div class="rr"><span class="n">{x["spieltag"]}.</span><span class="d">{kt_:%d.%m.}</span><span class="o"><img src="{crest(o)}">{"vs." if x["homeId"] == TEAM else "in"} {short(TM[o])}</span><span class="p">{perf}</span><span class="h">{hcell}</span></div>'''
+rcss = '''.rr{display:grid;grid-template-columns:54px 86px 1fr 250px 70px;align-items:center;background:#161616;border-radius:11px;padding:3px 14px;margin-bottom:5px;font-size:19px}
+.rr .n{color:#7a7a7a}.rr .d{color:#bdbdbd}.rr .o{display:flex;align-items:center;gap:10px;color:#e5e5e5}.rr img{width:28px;height:28px;background:#fff;border-radius:6px;padding:2px}.rr .p{text-align:right}.rr .h{text-align:right}'''
+body = f'''<div class="note" style="top:338px;font-size:18px;color:#bdbdbd">Spieltag · Datum · Gegner der Rückrunde · Hinspiel: {"Paraden (Quote) und xG verhindert" if KEEPER else "Tore (Tore/Würfe) und Tore − xG"} · HPI im Hinspiel</div>
+<div style="position:absolute;top:372px;left:64px;right:64px">{rr_}</div>'''
+pages['09_rueckrunde'] = page(f'{A_.titel} · {NAME}', 'Rückrunden-Check', 'Die Gegner der Rückrunde und das jeweilige Hinspiel', body, rcss)
 
 # ------------------------------------------------------------------ 07 Stärken, Schwächen, Ausblick (rein aus den Daten abgeleitet)
 FMT = {lab: (dd, unit) for lab, f, direction, dd, unit in MET}
@@ -364,7 +474,7 @@ def card(title, color, items):
 swcss = ('.sw{background:#161616;border:1px solid #262626;border-left:8px solid;border-radius:20px;padding:16px 28px;margin-bottom:14px}.sw h3{margin:0 0 6px;font-size:22px;letter-spacing:3px;text-transform:uppercase}'
          '.sw ul{margin:0;padding:0;list-style:none}.sw li{padding:7px 0;border-top:1px solid #232323}.sw li:first-child{border-top:0}.sw li b{display:block;font-size:25px;font-weight:800}.sw li span{font-size:19px;color:#a8a8a8}')
 body = f'<div style="position:absolute;top:375px;left:64px;right:64px">{card("Stärken", G, [(a, b) for _, a, b in strong])}{card("Schwächen", RED, [(a, b) for _, a, b in weak])}{card("Ausblick", "#e8e8e8", out)}</div>'
-pages['07_fazit'] = page(f'{A_.titel} · {NAME}', 'Stärken &amp; Schwächen', 'Und der Ausblick auf die Rückrunde', body, swcss)
+pages['10_fazit'] = page(f'{A_.titel} · {NAME}', 'Stärken &amp; Schwächen', 'Und der Ausblick auf die Rückrunde', body, swcss)
 info['fazit'] = {'staerken': [(a, b) for _, a, b in strong], 'schwaechen': [(a, b) for _, a, b in weak], 'ausblick': out}
 
 # ------------------------------------------------------------------ Rendern (+ 06 Radar von der Seite, mit xG-Quoten)
@@ -387,7 +497,7 @@ try:
         body = f'''<div class="card" style="top:370px;height:820px;padding:0;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="data:image/png;base64,{rad}" style="height:100%;object-fit:contain"></div>
 <div class="note" style="top:1205px;font-size:19px">Weiter außen = besserer Rang unter allen {PLUR[POS]}. Mengen pro 60 Minuten, Quoten in %. Neu: {"xG verhindert" if KEEPER else "xG und Tore − xG"}.</div>'''
         pg.set_content(page(f'{A_.titel} · {NAME}', 'Positionsradar', f'Saison 2026/27 im Vergleich mit allen {PLUR[POS]}', body)); pg.wait_for_timeout(300)
-        f = OUT / f'{PRE}_06_radar.png'; pg.screenshot(path=str(f)); files.append(str(f))
+        f = OUT / f'{PRE}_08_radar.png'; pg.screenshot(path=str(f)); files.append(str(f))
         b.close()
 finally:
     srv.terminate()
