@@ -44,6 +44,7 @@ TM = {x['id']: x['name'] for x in m['teams']}
 NAME = re.sub(r'\s+', ' ', PL[pid]['name']).strip()
 KEEPER = POS == 'G'
 POSN = {'G': 'Torwart', 'LW': 'Linksaußen', 'RW': 'Rechtsaußen', 'LB': 'Rückraum links', 'CB': 'Rückraum Mitte', 'RB': 'Rückraum rechts', 'P': 'Kreisläufer'}
+PLUR = {'G': 'Torhütern', 'LW': 'Linksaußen', 'RW': 'Rechtsaußen', 'LB': 'Spielern im linken Rückraum', 'CB': 'Spielmachern', 'RB': 'Spielern im rechten Rückraum', 'P': 'Kreisläufern'}
 POSS = {'G': 'Torhüter', 'LW': 'Linksaußen', 'RW': 'Rechtsaußen', 'LB': 'Rückraum links', 'CB': 'Rückraum Mitte', 'RB': 'Rückraum rechts', 'P': 'Kreisläufer'}
 src = (ROOT / 'scripts/spielvorschau.py').read_text()
 exec(src[src.index('SHORT = ['):src.index('focus = [')])
@@ -176,7 +177,7 @@ pages['01_titel'] = f'''<html><head><style>{CSS}{tcss}</style></head><body><img 
 
 # ------------------------------------------------------------------ 02 Saison in Zahlen
 kt = '.kt{font-size:25px;border-spacing:0 7px}.kt td{padding:9px 18px}.kt td.rk{width:96px;padding:5px 8px}'
-body = f'''<div class="note" style="top:345px;font-size:22px;color:#cfcfcf">{GAMES} Spiele · {round(MIN)} Minuten ({de(MIN / max(1, GAMES), 0)} pro Spiel) · Rang unter allen {POSS[POS]}n {"ab 100 Würfen aufs Tor" if KEEPER else "ab 300 Minuten"}</div>
+body = f'''<div class="note" style="top:345px;font-size:22px;color:#cfcfcf">{GAMES} Spiele · {round(MIN)} Minuten ({de(MIN / max(1, GAMES), 0)} pro Spiel) · Rang unter allen {PLUR[POS]} {"ab 100 Würfen aufs Tor" if KEEPER else "ab 300 Minuten"}</div>
 <table class="kt" style="top:390px"><tr><th></th><th>{parts[-1]}</th><th>Ø {POSS[POS]}</th><th>Rang</th></tr>{table_rows}</table>
 <div class="note" style="top:1200px;font-size:18px">{"xG verhindert = erwartete − tatsächliche Gegentore; erwartet aus den Würfen aufs Tor je Abschlussart und der Ligaquote (2023/24–2026/27)." if KEEPER else "xG = erwartete Tore aus den eigenen Würfen je Abschlussart (Ligaquoten 2023/24–2026/27). Tore − xG > 0: bessere Verwertung als der Ligaschnitt."} Grün: oberes Drittel, rot: unteres Drittel.</div>'''
 pages['02_zahlen'] = page(f'{A_.titel} · {NAME}', 'Die Saison in Zahlen', f'{POSN[POS]} · {TM[TEAM]}', body, kt)
@@ -290,6 +291,82 @@ body = f'''<table class="pt" style="top:420px"><tr>{''.join(f'<th>{p}<br><small>
 pages['05_phasen'] = page(f'{A_.titel} · {NAME}', 'Spielphasen', f'{big} je 10 Minuten', body, '.pt td{padding:30px 4px}.pt td b{font-size:42px}.pt td small{font-size:20px}')
 info['phasen'] = dict(zip(PH, cnt))
 
+# ------------------------------------------------------------------ 07 Stärken, Schwächen, Ausblick (rein aus den Daten abgeleitet)
+FMT = {lab: (dd, unit) for lab, f, direction, dd, unit in MET}
+def kz(lab):
+    v, rk, nn = info['kennzahlen'][lab]; dd, unit = FMT[lab]
+    return (sg(v, dd) if lab.startswith(('Tore − xG', 'xG verhindert')) else de(v, dd) + unit), rk, nn
+strong, weak = [], []
+for lab, (v, rk, nn) in info['kennzahlen'].items():
+    if rk is None or lab in ('Einsatzzeit pro Spiel',) or (lab in ('Paraden', 'Tore') and rk > round(2 * nn / 3)):
+        continue
+    txt, _, _ = kz(lab)
+    if rk <= max(1, round(nn / 3)):
+        strong.append((rk / nn, f'{lab}: {txt}', f'Platz {rk} von {nn} {PLUR[POS]}'))
+    elif rk > round(2 * nn / 3):
+        weak.append((-(rk / nn), f'{lab}: {txt}', f'Platz {rk} von {nn} {PLUR[POS]}'))
+types = []
+if KEEPER:
+    for k, (f_, sv) in XG.faced(ROW).items():
+        if f_ >= 10:
+            types.append((sv - f_ * (1 - rates[k]['goalOnTarget']), k, f_, sv))
+    for d, k, f_, sv in types:
+        line = (f'{LAB[k]}: {de(100 * sv / f_)} % Paraden', f'{sg(d)} Paraden gegenüber dem Ligaschnitt ({int(round(sv))} von {int(round(f_))})')
+        if d >= 2: strong.append((-abs(d) / 10, *line))
+        elif d <= -2: weak.append((-abs(d) / 10, *line))
+else:
+    for k, (a, g) in XG.attempts(ROW).items():
+        if a >= 10:
+            types.append((g - a * rates[k]['conv'], k, a, g))
+    for d, k, a, g in types:
+        line = (f'{LAB[k]}: {int(round(g))}/{int(round(a))} ({de(100 * g / a)} %)', f'{sg(d)} Tore gegenüber dem Ligaschnitt dieser Abschlussart')
+        if d >= 2: strong.append((-abs(d) / 10, *line))
+        elif d <= -2: weak.append((-abs(d) / 10, *line))
+dedup = lambda L: [x for x in L if not (x[1].startswith('xG verhindert /60') and any(y[1].startswith('xG verhindert:') for y in L))]
+strong = dedup(sorted(strong))[:4]; weak = dedup(sorted(weak))[:3]
+if len(strong) < 2:  # keine klaren Stärken: die relativ besten Werte zeigen
+    have = {a for _, a, _ in strong}
+    order = [lab for lab, *_ in MET]
+    ranked = sorted([(rk / nn, order.index(lab), lab) for lab, (v, rk, nn) in info['kennzahlen'].items() if rk and lab not in ('Einsatzzeit pro Spiel', 'Paraden', 'Tore')])
+    seven = any(a.startswith('7 m') for a in have)
+    for q, _, lab in ranked:
+        if seven and lab.startswith('7-m'):
+            continue
+        txt, rk, nn = kz(lab); strong.append((q, f'{lab}: {txt}', f'Bester Rang: Platz {rk} von {nn} {PLUR[POS]}')); break
+    if len(strong) < 2:
+        for d, k, x_, y_ in sorted(types, reverse=True)[:1]:
+            a = f'{LAB[k]}: {de(100 * y_ / x_)} %' + (' Paraden' if KEEPER else '')
+            if d > -1 and not any(z.startswith(LAB[k]) for _, z, _ in strong): strong.append((0, a, f'Beste Abschlussart im Vergleich zur Liga ({sg(d)} {"Paraden" if KEEPER else "Tore"})'))
+out = []
+hp = [g['hpi'] for g in games if g['hpi']]
+if len(hp) >= 8:
+    last, rest = sum(hp[-5:]) / 5, sum(hp[:-5]) / len(hp[:-5])
+    out.append(('Form', f'Ø HPI der letzten fünf Spiele {de(last)} gegenüber {de(rest)} davor ({sg(last - rest)}).'))
+neg = sorted(t_ for t_ in types if t_[0] < -1)
+if neg:
+    d, k, x_, y_ = neg[0]
+    out.append(('Größter Hebel', f'{LAB[k]}: Auf Ligaschnitt wären das {de(-d)} {"Paraden" if KEEPER else "Tore"} mehr in der Hinrunde gewesen.'))
+elif types:
+    d, k, x_, y_ = max(types)
+    out.append(('Größte Waffe', f'{LAB[k]}: {sg(d)} {"Paraden" if KEEPER else "Tore"} über Ligaschnitt. Darauf baut die Rückrunde.'))
+if KEEPER:
+    pm = MIN / max(1, GAMES)
+    out.append(('Rolle', f'{de(pm, 0)} Minuten pro Spiel, {"Stammkraft im Tor" if pm >= 30 else "Ergänzung im Torhütergespann"}.'))
+done = max(g['nr'] for g in games)
+nxt = sorted([x for x in m['matches'] if TEAM in (x['homeId'], x['awayId']) and x.get('anwurf_utc') and x.get('heimtore') is None and x['spieltag'] > done], key=lambda x: x['anwurf_utc'])[:1]
+if nxt:
+    x = nxt[0]; o = x['awayId'] if x['homeId'] == TEAM else x['homeId']
+    kt_ = datetime.fromisoformat(x['anwurf_utc'].replace('Z', '')[:19]).replace(tzinfo=ZoneInfo('UTC')).astimezone(ZoneInfo('Europe/Berlin'))
+    out.append(('Nächstes Spiel', f'{["Mo","Di","Mi","Do","Fr","Sa","So"][kt_.weekday()]}, {kt_:%d.%m.} {"gegen" if x["homeId"] == TEAM else "in"} {short(TM[o])} ({x["spieltag"]}. Spieltag).'))
+def card(title, color, items):
+    li = ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in items) or '<li><span>Keine deutliche Ausprägung.</span></li>'
+    return f'<div class="sw" style="border-left-color:{color}"><h3 style="color:{color}">{title}</h3><ul>{li}</ul></div>'
+swcss = ('.sw{background:#161616;border:1px solid #262626;border-left:8px solid;border-radius:20px;padding:16px 28px;margin-bottom:14px}.sw h3{margin:0 0 6px;font-size:22px;letter-spacing:3px;text-transform:uppercase}'
+         '.sw ul{margin:0;padding:0;list-style:none}.sw li{padding:7px 0;border-top:1px solid #232323}.sw li:first-child{border-top:0}.sw li b{display:block;font-size:25px;font-weight:800}.sw li span{font-size:19px;color:#a8a8a8}')
+body = f'<div style="position:absolute;top:375px;left:64px;right:64px">{card("Stärken", G, [(a, b) for _, a, b in strong])}{card("Schwächen", RED, [(a, b) for _, a, b in weak])}{card("Ausblick", "#e8e8e8", out)}</div>'
+pages['07_fazit'] = page(f'{A_.titel} · {NAME}', 'Stärken &amp; Schwächen', 'Und der Ausblick auf die Rückrunde', body, swcss)
+info['fazit'] = {'staerken': [(a, b) for _, a, b in strong], 'schwaechen': [(a, b) for _, a, b in weak], 'ausblick': out}
+
 # ------------------------------------------------------------------ Rendern (+ 06 Radar von der Seite, mit xG-Quoten)
 PRE = f'7scouting_bilanz_{re.sub(r"[^a-z]+", "_", NAME.lower()).strip("_")}'
 files = []
@@ -308,8 +385,8 @@ try:
         sp.locator('.radar-graphic').first.screenshot(path=str(OUT / '_radar.png'))
         rad = base64.b64encode((OUT / '_radar.png').read_bytes()).decode()
         body = f'''<div class="card" style="top:370px;height:820px;padding:0;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="data:image/png;base64,{rad}" style="height:100%;object-fit:contain"></div>
-<div class="note" style="top:1205px;font-size:19px">Weiter außen = besserer Rang unter allen {POSS[POS]}n. Mengen pro 60 Minuten, Quoten in %. Neu: {"xG verhindert" if KEEPER else "xG und Tore − xG"}.</div>'''
-        pg.set_content(page(f'{A_.titel} · {NAME}', 'Positionsradar', f'Saison 2026/27 im Vergleich mit allen {POSS[POS]}n', body)); pg.wait_for_timeout(300)
+<div class="note" style="top:1205px;font-size:19px">Weiter außen = besserer Rang unter allen {PLUR[POS]}. Mengen pro 60 Minuten, Quoten in %. Neu: {"xG verhindert" if KEEPER else "xG und Tore − xG"}.</div>'''
+        pg.set_content(page(f'{A_.titel} · {NAME}', 'Positionsradar', f'Saison 2026/27 im Vergleich mit allen {PLUR[POS]}', body)); pg.wait_for_timeout(300)
         f = OUT / f'{PRE}_06_radar.png'; pg.screenshot(path=str(f)); files.append(str(f))
         b.close()
 finally:
