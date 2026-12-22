@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:51:08Z",
+  "updatedAt": "2026-12-22T13:30:00Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -7,10 +7,10 @@
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Elias Newel",
       "status": "fällt aus",
-      "reason": "Verletzung am linken Schultereckgelenk (ohne OP); laut Verein (30.11.) 2026 kein Einsatz mehr; laut Derby-Vorbericht (18.12.) Reha läuft, Einsatz gegen Balingen zu früh",
+      "reason": "Verletzung am linken Schultereckgelenk (ohne OP); laut Verein (30.11.) 2026 kein Einsatz mehr; laut Vorbericht (21.12.) Einsatz in Kiel (22.12.) noch zu früh",
       "until": "2026-12-31",
-      "reported": "2026-12-18",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-empfaengt-den-hbw-balingen-weilstetten/",
+      "reported": "2026-12-21",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-reist-zum-thw-kiel/",
       "origin": "recherche"
     },
     {
@@ -18,10 +18,10 @@
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Ole Pregler",
       "status": "fällt aus",
-      "reason": "Nach Schulteroperation weiter nicht einsatzfähig; laut Derby-Vorbericht (18.12.) Reha läuft, Einsatz gegen Balingen zu früh; Rückkehr offen",
+      "reason": "Nach Schulteroperation weiter nicht einsatzfähig; laut Vorbericht (21.12.) Einsatz in Kiel (22.12.) noch zu früh; Rückkehr offen",
       "until": null,
-      "reported": "2026-12-18",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-empfaengt-den-hbw-balingen-weilstetten/",
+      "reported": "2026-12-21",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-reist-zum-thw-kiel/",
       "origin": "recherche"
     },
     {
@@ -29,10 +29,10 @@
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
       "name": "Ymir Örn Gislason",
       "status": "fällt aus",
-      "reason": "Nach Handoperation (Platte und Schrauben entfernt) weiter nicht einsatzfähig; laut Derby-Vorbericht (18.12.) Reha läuft, Einsatz gegen Balingen zu früh; Rückkehr offen",
+      "reason": "Nach Handoperation (Platte und Schrauben entfernt) weiter nicht einsatzfähig; laut Vorbericht (21.12.) Einsatz in Kiel (22.12.) noch zu früh; Rückkehr offen",
       "until": null,
-      "reported": "2026-12-18",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-empfaengt-den-hbw-balingen-weilstetten/",
+      "reported": "2026-12-21",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-reist-zum-thw-kiel/",
       "origin": "recherche"
     },
     {
@@ -161,10 +161,10 @@
       "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
       "name": "Timo Kastening",
       "status": "fällt aus",
-      "reason": "Nach Fersen-OP (Fersensporn, Verletzung im Mai); Comeback im Kalenderjahr verpasst, peilt vorsichtig Februar an; fehlt laut Verein auch in Kiel (19.12.)",
+      "reason": "Nach Fersen-OP (Fersensporn, Verletzung im Mai); Comeback im Kalenderjahr verpasst, peilt vorsichtig Februar an; fehlt laut Verein auch gegen die Löwen (23.12.)",
       "until": "2027-02-28",
-      "reported": "2026-12-18",
-      "source": "https://www.mt-melsungen.de/news/details/schwer-laedierte-mt-in-kiel-zu-gast",
+      "reported": "2026-12-21",
+      "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
       "origin": "recherche"
     },
     {
@@ -256,17 +256,6 @@
       "origin": "recherche"
     },
     {
-      "player": "a26a44b6-3954-11ef-8627-85d73a57ae73",
-      "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
-      "name": "Dani Baijens",
-      "status": "fraglich",
-      "reason": "Muskelprobleme am Oberschenkel; gegen Berlin (19.12.) weiterhin keine Option, Einsatz in Melsungen (23.12.) offen",
-      "until": null,
-      "reported": "2026-12-19",
-      "source": "https://www.rnz.de/sport/sportregional_artikel,-Rhein-Neckar-Loewen-gegen-Fuechse-Berlin-Das-sind-die-Reaktionen-auf-die-Fuechse-Pleite-Update-_arid,2515705.html",
-      "origin": "recherche"
-    },
-    {
       "player": "8857c9cf-739b-11f0-80a4-4b2d3b5cb7b0",
       "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
       "name": "Edwin Aspenbäck",
@@ -293,10 +282,10 @@
       "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
       "name": "Nikolaj Enderleit",
       "status": "fällt aus",
-      "reason": "Verletzt (Diagnose nicht genannt); verpasst laut Verein auch das Spiel in Kiel (19.12.)",
+      "reason": "Verletzt (Diagnose nicht genannt); fehlt laut Verein auch gegen die Löwen (23.12.)",
       "until": "2026-12-31",
-      "reported": "2026-12-18",
-      "source": "https://www.mt-melsungen.de/news/details/schwer-laedierte-mt-in-kiel-zu-gast",
+      "reported": "2026-12-21",
+      "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
       "origin": "recherche"
     },
     {
@@ -370,21 +359,21 @@
       "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
       "name": "Aaron Mensing",
       "status": "fraglich",
-      "reason": "Sprunggelenksverletzung (05.12.), fehlte in Kiel (19.12.); Einsatz gegen die Löwen (23.12.) offen",
+      "reason": "Sprunggelenksverletzung (05.12.); laut Verein womöglich gegen die Löwen (23.12.) wieder einsatzfähig",
       "until": null,
-      "reported": "2026-12-19",
-      "source": "https://www.handball-world.news/artikel/ausfallzeit-ungewiss-melsungen-muss-auf-golla-verzichten-1282633",
+      "reported": "2026-12-21",
+      "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
       "origin": "recherche"
     },
     {
       "player": "511cf534-3953-11ef-8ceb-a9530db97767",
       "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
       "name": "Dimitri Ignatow",
-      "status": "fraglich",
-      "reason": "Fehlte auch in Kiel (19.12.); Grund und Dauer nicht genannt, Einsatz gegen die Löwen (23.12.) offen",
-      "until": null,
-      "reported": "2026-12-19",
-      "source": "https://www.handball-world.news/artikel/ausfallzeit-ungewiss-melsungen-muss-auf-golla-verzichten-1282633",
+      "status": "fällt aus",
+      "reason": "Laut Verein verletzt (Diagnose nicht genannt), fehlt auch gegen die Löwen (23.12.)",
+      "until": "2026-12-31",
+      "reported": "2026-12-21",
+      "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
       "origin": "recherche"
     },
     {
@@ -392,21 +381,10 @@
       "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
       "name": "Johannes Golla",
       "status": "fällt aus",
-      "reason": "Bauchmuskelverletzung aus dem Pokalspiel (16.12.); laut Trainer auch gegen die Löwen (23.12.) nicht dabei, genaue Dauer offen, WM-Teilnahme erhofft",
+      "reason": "Bauchmuskelverletzung aus dem Pokalspiel (16.12.); laut Verein auch gegen die Löwen (23.12.) nicht dabei, genaue Dauer offen",
       "until": "2026-12-31",
-      "reported": "2026-12-19",
-      "source": "https://www.handball-world.news/artikel/ausfallzeit-ungewiss-melsungen-muss-auf-golla-verzichten-1282633",
-      "origin": "recherche"
-    },
-    {
-      "player": "fbe2c66b-76be-11f0-9c8c-9be7a7acc73d",
-      "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
-      "name": "Haukur Thrastarson",
-      "status": "fraglich",
-      "reason": "Rückenprobleme nach Zusammenprall gegen Berlin (19.12.), konnte nicht weiterspielen; erste Diagnose, Dauer offen",
-      "until": null,
-      "reported": "2026-12-19",
-      "source": "https://www.rnz.de/sport/sportregional_artikel,-Rhein-Neckar-Loewen-gegen-Fuechse-Berlin-Das-sind-die-Reaktionen-auf-die-Fuechse-Pleite-Update-_arid,2515705.html",
+      "reported": "2026-12-21",
+      "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
       "origin": "recherche"
     },
     {
@@ -416,8 +394,8 @@
       "status": "fraglich",
       "reason": "Ellenbogenverletzung aus dem Pokalspiel in Flensburg, fehlte gegen Balingen (19.12.); Dauer nicht genannt",
       "until": null,
-      "reported": "2026-12-19",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-balingen/",
+      "reported": "2026-12-21",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-reist-zum-thw-kiel/",
       "origin": "recherche"
     },
     {
@@ -427,8 +405,8 @@
       "status": "fraglich",
       "reason": "Fußverletzung aus dem Pokalspiel in Flensburg, fehlte gegen Balingen (19.12.); Dauer nicht genannt",
       "until": null,
-      "reported": "2026-12-19",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-balingen/",
+      "reported": "2026-12-21",
+      "source": "https://www.frischauf-gp.de/news/frisch-auf-reist-zum-thw-kiel/",
       "origin": "recherche"
     },
     {
@@ -506,6 +484,17 @@
       "until": null,
       "reported": "2026-12-20",
       "source": "https://www.abendblatt.de/sport/handball-club-hamburg/article413993214/handball-club-hamburg-am-ende-blieben-nur-40-minuten-hoffnung.html",
+      "origin": "recherche"
+    },
+    {
+      "player": "98313075-a8dc-11f0-a1c9-ab94ef6b5770",
+      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
+      "name": "Reynir Thor Stefansson",
+      "status": "fällt aus",
+      "reason": "Augenverletzung; laut Verein gegen die Löwen (23.12.) kein Einsatz möglich",
+      "until": "2026-12-31",
+      "reported": "2026-12-21",
+      "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
       "origin": "recherche"
     }
   ]
