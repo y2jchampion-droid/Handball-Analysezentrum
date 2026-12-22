@@ -1,0 +1,28 @@
+name: Live-Spielstand (intern)
+on:
+  workflow_dispatch:
+    inputs:
+      team: { description: "Team (Namensteil)", default: "Hannover" }
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - uses: actions/checkout@v4
+        with:
+          repository: y2jchampion-droid/7scouting-intern
+          token: ${{ secrets.INTERN_TOKEN }}
+          path: _intern
+      - name: Spielverlauf abrufen
+        run: python scripts/live_match.py --team "${{ inputs.team }}" --out _intern
+        env:
+          SPORTRADAR_KEY: ${{ secrets.SPORTRADAR_KEY }}
+      - name: Ins private Repo schreiben
+        run: |
+          cd _intern && git config user.name "hbl-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A && (git diff --staged --quiet || (git commit -q -m "Live-Spielstand $(date -u +%FT%H%MZ)" && git pull --rebase -q && git push -q))
