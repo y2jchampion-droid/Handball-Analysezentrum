@@ -12,7 +12,7 @@ export function renderMobileNavigation(root, sections, current, icon = () => '')
       const entries = ids.map(id => sections.find(section => section[0] === id)).filter(Boolean);
       if (!entries.length) return '';
       return `<div class="bottom-group"><button type="button" class="bottom-tab" data-bottom-group aria-expanded="false" aria-controls="bottom-items-${index}" ${ids.includes(current) ? 'data-current-group' : ''}>${icon(symbol)}<span>${title}</span></button>
-        <div class="bottom-items" id="bottom-items-${index}" hidden><strong>${title}</strong>${entries.map(([id,label,entryIcon]) => `<a href="#${id}" ${id===current?'aria-current="page"':''}>${icon(entryIcon || symbol)}<span>${label}</span></a>`).join('')}${title==='Mehr'?`<a href="./?league=ec#cl/overview">${icon('chart')}<span>Europapokal (CL & EL)</span></a>`:''}</div></div>`;
+        <div class="bottom-items" id="bottom-items-${index}" hidden><strong>${title}</strong>${entries.map(([id,label,entryIcon]) => `<a href="#${id}" ${id===current?'aria-current="page"':''}>${icon(entryIcon || symbol)}<span>${label}</span></a>`).join('')}${title==='Mehr'?`<a href="./?league=ec#cl/overview">${icon('chart')}<span>Europapokal (CL & EL)</span></a><a href="./?league=scout">${icon('person')}<span>Spielersuche (alle Ligen)</span></a>`:''}</div></div>`;
     }).join('');
   const groups = [...root.querySelectorAll('[data-bottom-group]')];
   const close = () => {

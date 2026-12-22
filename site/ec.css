@@ -47,3 +47,14 @@
 .ec-thumb{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 15%;vertical-align:middle;margin-right:7px;background:#eee}
 .ec-bigcrest{width:56px;height:56px;object-fit:contain;vertical-align:middle;margin-right:12px}
 @media(max-width:860px){.ec-phead{flex-direction:column;align-items:flex-start}.ec-photo{width:120px;height:144px}}
+.ss-form{padding:20px 24px}.ss-top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:14px}.ss-top label{display:flex;flex-direction:column;font-size:10px;color:#8a8a8a;gap:4px}
+.ss-top select,.ss-top input:not([type=checkbox]){font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line,#ddd);border-radius:6px;background:inherit;color:inherit;min-width:150px}
+.ss-comps{display:flex;flex-wrap:wrap;gap:12px}.ss-cb{display:flex!important;flex-direction:row!important;align-items:center;gap:7px;font-size:13px!important;color:inherit!important;cursor:pointer}
+.ss-cb input{width:18px;height:18px;min-width:18px;flex:none;accent-color:#22c55e;margin:0}
+.ss-crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;border-top:1px solid var(--line,#eee);padding-top:12px}
+.ss-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line,#f0f0f0);font-size:13px}.ss-row span{font-size:12px;color:#8a8a8a;white-space:nowrap}
+.ss-row select,.ss-row input{font:inherit;font-size:12px;padding:4px 6px;border:1px solid var(--line,#ddd);border-radius:5px;background:inherit;color:inherit}.ss-row input[type=number]{width:64px}
+.ss-note{font-size:11px;color:#8a8a8a;line-height:1.5;margin:12px 0}.ss-chip{display:inline-block;min-width:52px;text-align:center;border-radius:4px;padding:2px 6px;color:#fff;background:var(--c);font-weight:600}
+.ss-na{color:#aaa}.ss-team{font-size:11px;color:#8a8a8a;margin-top:2px;display:flex;align-items:center}.ss-team .ec-crest{width:14px;height:14px;margin-right:4px}
+.ss-table th[data-sort]{cursor:pointer}.ss-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:#8a8a8a;margin:-4px 0 16px}.ss-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+@media(max-width:860px){.ss-crit{grid-template-columns:1fr}.ss-row{flex-direction:column;align-items:flex-start}}

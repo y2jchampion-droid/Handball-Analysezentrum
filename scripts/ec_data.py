@@ -221,6 +221,8 @@ def build(key, raw):
                     tstat[tid]['types'][cat][0] += 1; tstat[tid]['types'][cat][1] += goal
                 if who:
                     P = players[who]; P['xg'] += xv; P['xgShots'] += 1; P['empty'] += empty
+                    if not empty:
+                        P.setdefault('types', {}).setdefault(cat, [0, 0]); P['types'][cat][0] += 1; P['types'][cat][1] += goal
                 if gk and on and not empty:
                     k = K.setdefault(gk['id'], {'paraden': 0, 'gegentore': 0, 'verhindert': 0.0, 'xgot': 0.0})
                     k['paraden'] += 1 - goal; k['gegentore'] += goal; k['xgot'] += xo; k['verhindert'] += xo - goal
@@ -278,7 +280,7 @@ def build(key, raw):
                       'keeper': bool(P.get('keeper')), 'jersey': info.get('jersey_number'), 'dob': info.get('date_of_birth'), 'nat': info.get('nationality'),
                       'games': P['games'], 'stats': st, 's7': round(sum(v for _, v in P['s7']) / len(P['s7']), 2) if P['s7'] else None, 's7n': len(P['s7']),
                       's7games': P['s7'], 'xg': round(P['xg'], 2), 'empty': P['empty'],
-                      'k': {k: round(v, 2) for k, v in P['k'].items()} if P['k'] else None, 'kMin': round(P.get('kSec', 0) / 60, 1) if P.get('kSec') else None, 'hbl': hbl})
+                      'k': {k: round(v, 2) for k, v in P['k'].items()} if P['k'] else None, 'kMin': round(P.get('kSec', 0) / 60, 1) if P.get('kSec') else None, 'types': P.get('types'), 'hbl': hbl})
     MEDIA = jload(EC / 'ehf-media.json', {'teams': {}, 'players': {}})
     for d in plist:
         mm = MEDIA['players'].get(d['id'])
