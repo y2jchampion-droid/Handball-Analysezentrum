@@ -26,6 +26,7 @@ SITE = ROOT / 'site'
 DATA = SITE / 'data'
 sys.path.insert(0, str(ROOT / 'scripts'))
 import xg as XG  # noqa: E402
+import xg_events as XGE  # noqa: E402
 G = '#22c55e'
 PHASES = ['0–10', '10–20', '20–30', '30–40', '40–50', '50–60']
 SHOT = ('score_change', 'shot_saved', 'shot_off_target', 'shot_blocked', 'seven_m_missed')
@@ -437,29 +438,15 @@ def build(team, spiel, out):
 
     # Team Score
     ts = ((tl.get('teamScores') or {}).get('games') or {}).get(g.id) or {}
-    # xG aus der HBL-Spieltagsstatistik (Quoten je Abschlussart, 2023/24–2026/27)
-    XR = XG.league_rates(main, DATA, '2026/27')[0]
+    # xG aus den Sportradar-Ereignissen dieses Spiels (Quoten je Wurfart aus allen Spielberichten der Saison, scripts/xg_events.py)
     inv = {v: k for k, v in (tl.get('teamMap') or {}).items()}
     hb = {x: inv.get(g.comp[x]['id']) for x in ('home', 'away')}
-    rdp = DATA / f'round-{g.round}.json'
-    rd = json.loads(rdp.read_text(encoding='utf-8')) if rdp.exists() else {}
-    xg_team, xg_keep, xg_play = {}, {}, {}
-    for row in rd.get('team', []):
-        st_ = row.get('stats', row)
-        for x in ('home', 'away'):
-            if row.get('team') == hb[x] and (st_.get('games') or 0):
-                xg_team[x] = sum(a * XR[k]['conv'] for k, (a, gg) in XG.attempts(st_).items())
-    for row in rd.get('keeper', []):
-        st_ = row.get('stats', row); fc = XG.faced(st_); tot = sum(f for f, _ in fc.values())
-        if tot >= 1 and row.get('team') in hb.values():
-            xa_ = sum(f * XR[k]['goalOnTarget'] for k, (f, _) in fc.items())
-            xg_keep[row['player']] = (xa_ - (st_.get('goalKeeperGoalsAgainst') or 0), row['team'], xa_)
-    for row in rd.get('field', []):
-        st_ = row.get('stats', row)
-        if (st_.get('shots') or 0) and row.get('team') in hb.values():
-            xg_play[row['player']] = sum(a * XR[k]['conv'] for k, (a, gg) in XG.attempts(st_).items())
+    XE = XGE.game(rep, main=main)
+    xg_team = {x: XE['teams'][x]['xg'] for x in ('home', 'away') if XE['teams'][x]['wuerfe']}
+    xgot_team = {x: XE['teams'][x]['xgot'] for x in ('home', 'away')}
+    xg_keep = {XE['sr2hbl'].get(sid, sid): (k['verhindert'], hb[k['team']], k['xgot']) for sid, k in XE['keepers'].items()}
+    xg_play = {XE['sr2hbl'].get(sid, sid): p_['xg'] for sid, p_ in XE['players'].items()}
     prev_team = {x: sum(v[0] for v in xg_keep.values() if v[1] == hb[x]) for x in ('home', 'away') if any(v[1] == hb[x] for v in xg_keep.values())}
-    xgot_team = {x: sum(v[2] for v in xg_keep.values() if v[1] == hb['away' if x == 'home' else 'home']) for x in ('home', 'away')}
     p = g.phase_profile(q)
     po = g.phase_profile(o)
     diff = [a - b for a, b in zip(p['gf'], p['ga'])]
@@ -759,7 +746,7 @@ def build(team, spiel, out):
     notes = ('<div style="font-size:15px;line-height:1.4;color:#8f8f8f;margin-top:10px"><span class="lg" style="background:#067832"></span>besser &nbsp;'
              '<span class="lg" style="background:#ecece8"></span>gleich &nbsp;<span class="lg" style="background:#aa1226"></span>schlechter. '
              'HPI (Spieltag) im Vergleich zum eigenen Saisonschnitt, Saisonschnitt im Vergleich zum Ligaschnitt der Position (jeweils bisherige Spieltage). '
-             'Liga Ø = Schnitt der Position. HPI nur bei erfassten Aktionen. xG: grün = mehr Tore als erwartet, rot = weniger; bei Torhütern verhinderte Tore (erwartete − tatsächliche Gegentore). TF = technische Fehler (Ball + Regel; Klammer: Phase mit den meisten), 2′ = Zeitstrafen.</div>')
+             'Liga Ø = Schnitt der Position. HPI nur bei erfassten Aktionen. xG aus den Wurfdaten des Spiels (Ligaquote 2026/27 je Wurfart, Wurf aufs leere Tor 0,95): grün = mehr Tore als erwartet, rot = weniger; bei Torhütern verhinderte Tore (erwartete − tatsächliche Gegentore). TF = technische Fehler (Ball + Regel; Klammer: Phase mit den meisten), 2′ = Zeitstrafen.</div>')
     body = body.replace('__NOTES__', notes); notes = ''
     deck.add('07_spieler', 'Spielanalyse · 7/7 · Spieler', title, f'Team Score {de(ts[q]["score"]) if q in ts else "–"} · Einzelwerte', body, notes)
 
