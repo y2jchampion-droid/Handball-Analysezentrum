@@ -579,7 +579,7 @@ def cbox(cls, label):
     d, xd, kp = (cval(FOC, cls, k) for k in ('diff', 'xd', 'kp')); r1, nn, lg = crank(cls, 'diff'); r3 = crank(cls, 'kp')[0]
     col = G if d > 0.3 else RED if d < -0.3 else '#e5e5e5'
     return (f'<div class="cb"><div class="l">{label}<small>{n} Spiele</small></div><div class="v" style="color:{col}">{sg(d)}</div>'
-            f'<div class="d">Tordifferenz pro Spiel in den letzten 15 Minuten{" · Platz " + str(r1) + "/" + str(nn) if r1 else ""}<br>'
+            f'<div class="d">Tordifferenz pro Spiel{" · Platz " + str(r1) + "/" + str(nn) if r1 else ""}<br>'
             f'Chancen (xG-Diff.) {sg(xd)} · Torhüter {sg(kp, 2)} verhindert pro Spiel{" (Platz " + str(r3) + ")" if r3 else ""}</div></div>')
 
 
