@@ -161,8 +161,11 @@ def build(main, data, current='2026/27'):
         for e in json.loads(fr.read_text()).get('timeline', []):
             ps = e.get('players', [])
             if e['type'] == 'score_change':
-                if not any(x.get('type') == 'goalkeeper' for x in ps): continue  # leeres Tor
                 sid = (e.get('scorer') or {}).get('id'); goal = 1
+                if not any(x.get('type') == 'goalkeeper' for x in ps):  # leeres Tor: zählt als sicheres Tor (xGOT 1,0)
+                    pid = sr2.get(sid)
+                    if pid: ot[pid][0] += 1.0; ot[pid][1] += 1; ot[pid][2] += 1
+                    continue
             elif e['type'] in ('shot_saved', 'seven_m_missed'):
                 if not any(x.get('type') == 'saved' for x in ps): continue
                 sid = (e.get('player') or {}).get('id') or next((x.get('id') for x in ps if x.get('type') == 'shot'), None); goal = 0
