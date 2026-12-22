@@ -54,6 +54,8 @@ def jdump(p, obj):
 
 # ------------------------------------------------------------------ Positionen
 def pos_code(t):
+    if (t or '').upper() in ('G', 'LW', 'RW', 'LB', 'RB', 'CB', 'P'):
+        return t.upper()
     t = (t or '').lower().replace('_', ' ')
     if 'goal' in t or 'keeper' in t: return 'G'
     if 'wing' in t: return 'LW' if 'left' in t else 'RW' if 'right' in t else 'W'

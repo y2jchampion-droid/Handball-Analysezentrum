@@ -31,6 +31,12 @@ jobs:
         run: python scripts/build_site_data.py
         env:
           SPORTRADAR_KEY: ${{ secrets.SPORTRADAR_KEY }}
+      - name: Europapokal (CL, EL)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python scripts/ec_data.py
+        env:
+          SPORTRADAR_KEY: ${{ secrets.SPORTRADAR_KEY }}
       - name: Änderungen committen
         if: github.event_name != 'push'
         run: |
