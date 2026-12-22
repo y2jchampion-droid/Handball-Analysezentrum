@@ -421,7 +421,10 @@ def lineup(i):
     for k, name in OVR.get(i, {}).items():
         k = rev.get(k.upper(), k.upper()); hit = [p_ for p_ in mn if name.strip().lower() in PN.get(p_, '').lower()]
         if hit: L[k] = hit[0]
-    bench = sorted([p_ for p_ in sc if p_ not in L.values()], key=lambda p_: -mn[p_])[:4]
+    smin = {p_: mins(s_.get('timeOnPlayingField')) for p_, s_ in {**F, **K}.items()}
+    roster_i = {r['player'] for r in m['roster'] if r['team'] == i}
+    cand = {p_ for p_ in roster_i | set(mn) if p_ not in L.values() and p_ not in out and pos.get(p_) and (mn.get(p_, 0) > 0 or smin.get(p_, 0) >= 10)}
+    bench = sorted(cand, key=lambda p_: (-mn.get(p_, 0), -smin.get(p_, 0)))
     lastg = {x['player'] for x in rounds[last[-1]]['field'] if x['team'] == i and mins(x['stats'].get('timeOnPlayingField')) > 0}
     reg = [p_ for p_, s_ in {**F, **K}.items() if any(r['player'] == p_ and r['team'] == i for r in m['roster']) and s_.get('games')
            and mins(s_.get('timeOnPlayingField')) / s_['games'] >= 22 and p_ not in lastg and p_ not in out]
@@ -434,7 +437,7 @@ def pcard(pid, code, mn):
         s_ = F.get(pid, {}); nums = [(str(s_.get('goalsScored', 0)), 'Tore'), (f"{round(s_.get('shootingAccuracy') or 0)} %", 'Wurfq.'), (str(s_.get('assists', 0)), 'Vorl.'), (hpi, 'Ø HPI')]
     nh = ''.join(f'<span><b>{a}</b><small>{b_}</small></span>' for a, b_ in nums)
     return f'''<div class="pc"><div class="pt2"><em>{code_de[code]}</em><b>{PN.get(pid)}</b></div><div class="pn">{nh}</div><div class="pm">{round(mn[pid])} Min. pro Spiel (letzte 3)</div></div>'''
-S7 = f'''.court{{position:absolute;left:64px;right:64px;top:368px;height:620px;border-radius:24px;background:#101010;border:1px solid #232323;overflow:hidden}}
+S7 = f'''.court{{position:absolute;left:64px;right:64px;top:368px;height:566px;border-radius:24px;background:#101010;border:1px solid #232323;overflow:hidden}}
 .court::before{{content:"";position:absolute;left:50%;top:-330px;width:640px;height:560px;margin-left:-320px;border:2px solid #2c2c2c;border-radius:50%}}
 .court::after{{content:"";position:absolute;left:50%;top:-430px;width:860px;height:760px;margin-left:-430px;border:2px dashed #262626;border-radius:50%}}
 .row{{position:absolute;left:84px;right:84px;display:flex;justify-content:space-between;gap:14px}}.r1{{top:384px;justify-content:center}}.r2{{top:578px}}.r3{{top:782px}}
@@ -442,17 +445,23 @@ S7 = f'''.court{{position:absolute;left:64px;right:64px;top:368px;height:620px;b
 .pt2{{display:flex;align-items:center;gap:10px}}.pt2 em{{font-style:normal;background:{G};color:#0a0a0a;font-weight:900;font-size:16px;border-radius:7px;padding:2px 7px}}.pt2 b{{font-size:22px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .pn{{display:flex;justify-content:space-between;margin-top:8px}}.pn span{{text-align:center;min-width:54px}}.pn b{{display:block;font-size:26px;font-weight:900}}.pn small{{font-size:14px;color:#8a8a8a}}
 .pm{{font-size:14px;color:#8a8a8a;margin-top:6px}}
-.bench{{position:absolute;left:64px;right:64px;top:1012px;background:#161616;border-radius:16px;padding:14px 20px;font-size:21px;line-height:1.45;color:#d6d6d6}}.bench b{{display:block;color:{G};font-size:17px;letter-spacing:2px;text-transform:uppercase}}'''
+.s7f{{position:absolute;left:64px;right:64px;top:946px;display:flex;flex-direction:column;gap:10px}}.s7n{{font-size:14px;color:#8a8a8a;line-height:1.35}}
+.bench{{background:#161616;border-radius:16px;padding:10px 18px;font-size:17px;line-height:1.4;color:#d6d6d6}}.bench b{{display:block;color:{G};font-size:14px;letter-spacing:2px;text-transform:uppercase}}
+.abs{{background:#1c1212;border:1px solid #3a1f1f;border-radius:16px;padding:9px 18px;font-size:17px;line-height:1.4;color:#d6d6d6}}.abs b{{display:block;color:#f87171;font-size:14px;letter-spacing:2px;text-transform:uppercase}}.abs .out{{color:#fca5a5}}.abs .q{{color:#fcd34d}}'''
 info['starting7'] = {}
 for key, i in (('11_start7_' + CODE[H].lower(), H), ('12_start7_' + CODE[W].lower(), W)):
     L, mn, bench, last, out, reg = lineup(i)
     grid = f'''<div class="row r1">{pcard(L['G'], 'G', mn)}</div><div class="row r2">{pcard(L['LW'], 'LW', mn)}{pcard(L['P'], 'P', mn)}{pcard(L['RW'], 'RW', mn)}</div>
 <div class="row r3">{pcard(L['LB'], 'LB', mn)}{pcard(L['CB'], 'CB', mn)}{pcard(L['RB'], 'RB', mn)}</div>'''
-    bl = ' · '.join(f'{PN.get(p_)} ({code_de.get(pos[p_], "")}, {round(mn[p_])}′)' for p_ in bench)
+    bl = ' · '.join(f'{PN.get(p_)} ({code_de.get(pos[p_], "")}' + (f', {round(mn[p_])}′)' if mn.get(p_, 0) >= 0.5 else ')') for p_ in bench)
     miss = [e['name'] for e in ab['entries'] if e['team'] == i and e['status'] == 'fällt aus']
+    frag = [e['name'] for e in ab['entries'] if e['team'] == i and e['status'] == 'fraglich']
+    abs_html = ('<div class="abs"><b>Ausfälle</b>' + (f'<span class="out">Fällt aus: {", ".join(miss)}</span>' if miss else '<span>Keine gemeldeten Ausfälle</span>')
+                + (f'<br><span class="q">Fraglich: {", ".join(frag)}</span>' if frag else '') + '</div>')
     body = f'''<div class="court"></div>{grid}
-<div class="bench"><b>Rotation</b> {bl}{('<br><span style="color:#f5a3a3">Zuletzt ohne Einsatz: ' + ', '.join(PN.get(p_) for p_ in reg) + '</span>') if reg else ''}</div>
-<div class="note" style="top:1192px;font-size:18px">Abgeleitet aus Einsatzzeiten (Spieltag {last[0]}–{last[-1]}), Aktionen in den ersten Minuten und Torhüterwechseln{'; fehlt: ' + ', '.join(miss) if miss else ', bekannte Ausfälle berücksichtigt'}. Statistiken: Saison 2026/27.</div>'''
+<div class="s7f"><div class="bench"><b>Rotation</b> {bl}{('<br><span style="color:#f5a3a3">Zuletzt ohne Einsatz: ' + ', '.join(PN.get(p_) for p_ in reg) + '</span>') if reg else ''}</div>
+{abs_html}
+<div class="s7n">Abgeleitet aus Einsatzzeiten (Spieltag {last[0]}–{last[-1]}), frühen Aktionen und Torhüterwechseln · Minuten = Ø der letzten 3 Spiele · Ausfälle laut Ausfallliste</div></div>'''
     pages[key] = page(f'{KIND} · Aufstellung', f'Starting 7: {SH[i]}', f'<img class="mini" src="{crest(i)}">{TM[i]} · voraussichtliche Startformation', body, S7)
     info['starting7'][SH[i]] = {code_de[k]: PN.get(v) for k, v in L.items()} | {'Rotation': [PN.get(p_) for p_ in bench], 'zuletzt ohne Einsatz': [PN.get(p_) for p_ in reg], 'Ausfälle': miss}
 
