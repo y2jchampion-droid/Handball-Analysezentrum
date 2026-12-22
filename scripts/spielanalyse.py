@@ -674,7 +674,7 @@ def build(team, spiel, out):
                   f'<rect x="{CW / 2 - 70}" y="0" width="140" height="8" fill="#fff"/>'
                   f'<path d="M{CW * .12} 0 Q{CW * .16} {CH * .42} {CW / 2} {CH * .42} T{CW * .88} 0" fill="none" stroke="#3a3a3a" stroke-width="2"/>'
                   f'<path d="M0 {CH * .1} Q{CW * .06} {CH * .8} {CW / 2} {CH * .8} T{CW} {CH * .1}" fill="none" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="8 6"/>{dots}</svg>'
-                  f'<div style="font-size:17px;color:#8a8a8a;margin-top:6px">{"Ohne Zone (Siebenmeter u. a.): " + unk_txt + " · " if unk_txt else ""}Zonen gibt es nur für Tore, nicht für Fehlwürfe. Die Wurfart vergibt Sportradar pro Aktion, unabhängig von der Position des Spielers.</div>')
+                  f'<div style="font-size:15px;color:#8a8a8a;margin-top:4px;line-height:1.35">{"Ohne Zone (Siebenmeter u. a.): " + unk_txt + " · " if unk_txt else ""}Zonen gibt es nur für Tore, nicht für Fehlwürfe. Die Wurfart vergibt Sportradar pro Aktion, unabhängig von der Position des Spielers.</div>')
     court_top = 395 + 34 + krows.count('<tr>') * 48 + 18
     keepers = defaultdict(lambda: [0, 0])
     for e in g.saves_against(q):
@@ -691,10 +691,11 @@ def build(team, spiel, out):
             nm_ = next((pp['name'] for pp in main.get('players', []) if pp['id'] == pid_), '')
             knames[nm_.split()[-1] if nm_ else pid_] = v_
     kx = lambda k: next((f', xG verhindert {("+" if v > 0.05 else "−" if v < -0.05 else "±") + de(abs(v))}' for n_, v in knames.items() if n_ and n_.lower() in k.lower()), '')
-    ktxt = ' · '.join(f'{k} {v[0]} Paraden / {v[0] + v[1]} Würfe ({de(pct(v[0], v[0] + v[1]), 0)} %{kx(k)})' for k, v in sorted(keepers.items(), key=lambda x: -(x[1][0] + x[1][1])) if v[0] + v[1])
+    ktxt = ' · '.join(f'{k} {v[0]} {"Parade" if v[0] == 1 else "Paraden"} / {v[0] + v[1]} Würfe ({de(pct(v[0], v[0] + v[1]), 0)} %{kx(k)})' for k, v in sorted(keepers.items(), key=lambda x: -(x[1][0] + x[1][1])) if v[0] + v[1])
     body = (f'<div style="position:absolute;top:385px;left:64px;right:64px"><table class="t" style="font-size:20px;border-spacing:0 5px"><tr><th>Treffer / Würfe</th><th>{A}</th><th>{B}</th></tr>{krows}</table></div>'
-            f'<div style="position:absolute;top:{court_top}px;left:64px;right:64px">{court_html}</div>')
-    notes = f'<div class="note" style="top:{court_top + 515}px;font-size:19px">Torhüter {A}: {ktxt or "keine Daten"}</div>'
+            f'<div style="position:absolute;top:{court_top}px;left:64px;right:64px">{court_html}'
+            f'<div style="font-size:16px;color:#bdbdbd;margin-top:4px;line-height:1.35">Torhüter {A}: {ktxt or "keine Daten"}</div></div>')
+    notes = ''
     deck.add('06_wurfbild', 'Spielanalyse · 6/7 · Wurfbild', title, 'Abschlüsse, Zonen und Torhüter', body, notes)
 
     # ---------- 07 Spieler
@@ -752,12 +753,14 @@ def build(team, spiel, out):
                  f'</td><td>{xgcell(x)}</td><td>{x["assists"]}</td><td>{x["faults"]}{f" <small style=color:#9a9a9a>({worst_ph})</small>" if worst_ph and x["faults"] > 1 else ""}</td><td>{x["susp"]}</td>'
                  + hcell(x['hpi'], x['season'], 12) + hcell(x['season'], x['league'], 10)
                  + (f'<td style="color:#bdbdbd">{de(x["league"])}</td>' if x['league'] is not None else '<td style="color:#6b6b6b">–</td>') + '</tr>')
-    body = (f'<div style="position:absolute;top:375px;left:64px;right:64px"><table class="t" style="font-size:19px;border-spacing:0 5px"><tr><th>Spieler</th><th>Tore/Würfe</th><th>xG</th><th>Ass.</th>'
-            f'<th>TF</th><th>2′</th><th>HPI</th><th>Saison Ø</th><th>Liga Ø</th></tr>{prow}</table></div>')
-    notes = ('<div class="note" style="top:1170px;font-size:17px;line-height:1.45"><span class="lg" style="background:#067832"></span>besser &nbsp;'
+    fs_, sp_ = (19, 5) if len(players) <= 13 else (17, 3) if len(players) <= 16 else (16, 2)
+    body = (f'<div style="position:absolute;top:375px;left:64px;right:64px"><table class="t" style="font-size:{fs_}px;border-spacing:0 {sp_}px"><tr><th>Spieler</th><th>Tore/Würfe</th><th>xG</th><th>Ass.</th>'
+            f'<th>TF</th><th>2′</th><th>HPI</th><th>Saison Ø</th><th>Liga Ø</th></tr>{prow}</table>__NOTES__</div>')
+    notes = ('<div style="font-size:15px;line-height:1.4;color:#8f8f8f;margin-top:10px"><span class="lg" style="background:#067832"></span>besser &nbsp;'
              '<span class="lg" style="background:#ecece8"></span>gleich &nbsp;<span class="lg" style="background:#aa1226"></span>schlechter. '
              'HPI (Spieltag) im Vergleich zum eigenen Saisonschnitt, Saisonschnitt im Vergleich zum Ligaschnitt der Position (jeweils bisherige Spieltage). '
              'Liga Ø = Schnitt der Position. HPI nur bei erfassten Aktionen. xG: grün = mehr Tore als erwartet, rot = weniger; bei Torhütern verhinderte Tore (erwartete − tatsächliche Gegentore). TF = technische Fehler (Ball + Regel; Klammer: Phase mit den meisten), 2′ = Zeitstrafen.</div>')
+    body = body.replace('__NOTES__', notes); notes = ''
     deck.add('07_spieler', 'Spielanalyse · 7/7 · Spieler', title, f'Team Score {de(ts[q]["score"]) if q in ts else "–"} · Einzelwerte', body, notes)
 
     # ---------- 08–10 Radare
