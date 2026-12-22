@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 import xg_events as X  # noqa: E402
 import s7_index as S7  # noqa: E402
+import gk_minutes as GK  # noqa: E402
 
 DATA = ROOT / 'site' / 'data'; EC = DATA / 'ec'; REP = EC / 'reports'
 EC.mkdir(exist_ok=True); REP.mkdir(exist_ok=True)
@@ -194,6 +195,9 @@ def build(key, raw):
         K = {}
         if rep:
             m['report'] = True
+            for kid, s_ in GK.keeper_seconds(rep).items():
+                if s_ > 0:
+                    players[kid]['kSec'] = players[kid].get('kSec', 0) + s_
             for side, oside in (('home', 'away'), ('away', 'home')):
                 tid = cs[side]['id']; T = tstat[tid]
                 for e in rep.get('timeline', []):
@@ -274,7 +278,7 @@ def build(key, raw):
                       'keeper': bool(P.get('keeper')), 'jersey': info.get('jersey_number'), 'dob': info.get('date_of_birth'), 'nat': info.get('nationality'),
                       'games': P['games'], 'stats': st, 's7': round(sum(v for _, v in P['s7']) / len(P['s7']), 2) if P['s7'] else None, 's7n': len(P['s7']),
                       's7games': P['s7'], 'xg': round(P['xg'], 2), 'empty': P['empty'],
-                      'k': {k: round(v, 2) for k, v in P['k'].items()} if P['k'] else None, 'hbl': hbl})
+                      'k': {k: round(v, 2) for k, v in P['k'].items()} if P['k'] else None, 'kMin': round(P.get('kSec', 0) / 60, 1) if P.get('kSec') else None, 'hbl': hbl})
     MEDIA = jload(EC / 'ehf-media.json', {'teams': {}, 'players': {}})
     for d in plist:
         mm = MEDIA['players'].get(d['id'])
