@@ -469,9 +469,323 @@ pages['13_personal'] = page('Saisonanalyse · Personal', 'Wer wann gespielt hat'
                             '.mt td.nm{text-align:left;font-size:17px;font-weight:700;padding-right:6px;background:none;color:#e5e5e5;white-space:nowrap}.mt td.h{background:#161616;color:#e5e5e5;font-size:16px;padding:5px 6px}')
 info['tissierOhne'] = tis_out
 
-# ------------------------------------------------------------------ 14 Fazit
+# ------------------------------------------------------------------ 14–16 Crunchtime
+# Letzte 15 Minuten (ab 45:00). Klasse nach Stand bei 45:00 aus Sicht des Teams: eng (|Diff| ≤ 3), Führung (≥ +4), Rückstand (≤ −4).
+CT = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))      # Team -> Klasse -> Werte
+CP = defaultdict(lambda: defaultdict(lambda: defaultdict(float)))      # SR-Spieler (nur FOC) -> Klasse -> Werte
+CG = []                                                                # Spiele von FOC
+SRN = {}
+pid_ = lambda e: (e.get('player') or {}).get('id') or next((p['id'] for p in e.get('players', []) or []), None)
+for f in (D / 'match-reports').glob('*.json'):
+    if f.name == 'index.json':
+        continue
+    r = json.loads(f.read_text(encoding='utf-8'))
+    if r['sport_event_status'].get('status') != 'closed':
+        continue
+    ids = {c['qualifier']: srT.get(c['id']) for c in r['sport_event']['competitors']}
+    evs = [e for e in r['timeline'] if e.get('match_clock')]
+    hs = as_ = 0
+    for e in evs:
+        if sec(e['match_clock']) >= 2700:
+            break
+        if e['type'] == 'score_change':
+            hs, as_ = e['home_score'], e['away_score']
+    stt = r['sport_event_status']
+    for side, oside in (('home', 'away'), ('away', 'home')):
+        t = ids[side]; d45 = (hs - as_) * (1 if side == 'home' else -1)
+        cls = 'eng' if abs(d45) <= 3 else ('fuehrung' if d45 > 0 else 'rueckstand')
+        T = CT[t][cls]; T['n'] += 1
+        for e in evs:
+            if sec(e['match_clock']) < 2700:
+                continue
+            c = e.get('competitor'); s_ = X.shot(e)
+            for p in (e.get('players') or []) + [e.get('scorer') or {}, e.get('player') or {}] + (e.get('assists') or []):
+                if p.get('id'): SRN[p['id']] = p.get('name')
+            if s_:
+                k = X.category(e, s_[0], sr2, POS); rr = R.get(k, R['_all'])
+                xv = X.EMPTY_XG if s_[4] else rr['conv']; xo = (1.0 if s_[4] else rr['goalOnTarget']) if s_[2] else 0.0
+                if c == side:
+                    T['g'] += s_[1]; T['xg'] += xv
+                    if t == FOC and s_[0]:
+                        d = CP[s_[0]][cls]; d['g'] += s_[1]; d['sh'] += 1; d['xg'] += xv
+                    if t == FOC and e['type'] == 'score_change':
+                        for a in e.get('assists') or []:
+                            CP[a['id']][cls]['ast'] += 1
+                else:
+                    T['ga'] += s_[1]; T['xga'] += xv
+                    if s_[3] and s_[2] and not s_[4]:
+                        T['kp'] += xo - s_[1]
+                        if t == FOC:
+                            d = CP[s_[3]['id']][cls]; d['kx'] += xo; d['kga'] += s_[1]; d['ksv'] += 1 - s_[1]
+            if c == side and t == FOC and e['type'] in ('technical_ball_fault', 'technical_rule_fault', 'steal', 'suspension'):
+                p = pid_(e)
+                if p:
+                    CP[p][cls]['tf' if e['type'].startswith('technical') else 'st' if e['type'] == 'steal' else 'su'] += 1
+        if t == FOC:
+            my = stt['home_score'] if side == 'home' else stt['away_score']; ot = stt['away_score'] if side == 'home' else stt['home_score']
+            CG.append(dict(date=r['sport_event']['start_time'][:10], opp=ids[oside], d45=d45, end=my - ot, cls=cls))
+CG.sort(key=lambda g: g['date'])
+for t in CT:
+    CT[t]['deutlich'] = defaultdict(float, {k: CT[t]['fuehrung'][k] + CT[t]['rueckstand'][k] for k in set(CT[t]['fuehrung']) | set(CT[t]['rueckstand'])})
+
+
+def cval(t, cls, k):
+    T = CT[t][cls]; n = T['n']
+    if not n:
+        return None
+    return {'diff': (T['g'] - T['ga']) / n, 'xd': (T['xg'] - T['xga']) / n, 'kp': T['kp'] / n}[k]
+
+
+def crank(cls, k):
+    vals = {t: cval(t, cls, k) for t in TEAMS if CT[t][cls]['n'] >= 2}
+    order = sorted(vals, key=lambda t: -vals[t])
+    return (order.index(FOC) + 1 if FOC in vals else None), len(order), mean(list(vals.values()))
+
+
+info['crunch'] = {cls: dict(n=int(CT[FOC][cls]['n']), **{k: (round(cval(FOC, cls, k), 2) if CT[FOC][cls]['n'] else None, crank(cls, k)[0]) for k in ('diff', 'xd', 'kp')})
+                  for cls in ('eng', 'deutlich', 'fuehrung', 'rueckstand')}
+
+# 14 HBL-Crunchtime-Wert
+HC = [c for c in m['crunch'] if (c.get('crunchtime') or {}).get('matchdays', 0) >= 4]
+HC.sort(key=lambda c: -c['crunchtime']['avg']); HCavg = mean([c['crunchtime']['avg'] for c in HC])
+mine = [(i + 1, c) for i, c in enumerate(HC) if c['team']['dc_id'] == FOC]
+few = [c for c in m['crunch'] if c['team']['dc_id'] == FOC and (c.get('crunchtime') or {}).get('matchdays', 0) < 4]
+mx = max(abs(c['crunchtime']['avg']) for _, c in mine) or 1
+rows = ''
+for rk_, c in mine:
+    v = c['crunchtime']['avg']; col = G if v >= HCavg else (RED if v < 0 else '#d6d6d6')
+    w = 46 * abs(v) / mx
+    bar = (f'<i style="left:50%;width:{w:.1f}%;background:{col}"></i>' if v >= 0 else f'<i style="left:{50 - w:.1f}%;width:{w:.1f}%;background:{col}"></i>')
+    rows += (f'<div class="cr"><span>{c["lastname"]}</span><div class="bar">{bar}<em style="left:{50 + 46 * HCavg / mx:.1f}%"></em></div>'
+             f'<b style="color:{col}">{de(v)}</b><small>{rk_}. / {len(HC)}</small><small>{c["crunchtime"]["matchdays"]} Sp.</small></div>')
+fewtxt = ', '.join(f'{c["lastname"]} {de(c["crunchtime"]["avg"])} ({c["crunchtime"]["matchdays"]} Sp.)' for c in few)
+body = (f'<div class="flow" style="position:absolute;top:340px;left:64px;right:64px">'
+        f'<div class="cr hd"><span>Spieler</span><span style="text-align:center">Ø Crunchtime-Wert pro Spieltag</span><b>Ø</b><small>Liga-Rang</small><small>Spiele</small></div>{rows}'
+        f'<div style="font-size:18px;color:#8f8f8f;margin-top:12px;line-height:1.4">HBL-Wert für Aktionen in der Schlussphase. Weißer Strich: Ligaschnitt {de(HCavg)} (alle {len(HC)} Spieler mit mindestens 4 Spieltagen). '
+        f'{"Weniger als 4 Spieltage: " + fewtxt + "." if few else ""}</div></div>')
+pages['14_crunch_hbl'] = page('Saisonanalyse · Crunchtime', 'Wer liefert am Ende?', 'Der Crunchtime-Wert der HBL für die Spieler von ' + NAME, body,
+                              '.cr{display:grid;grid-template-columns:200px 1fr 76px 110px 70px;gap:12px;align-items:center;background:#141414;border-radius:12px;padding:7px 16px;margin-bottom:6px;font-size:21px}'
+                              '.cr.hd{background:none;color:#8a8a8a;font-size:15px;letter-spacing:1px;text-transform:uppercase;padding:0 16px}.cr.hd b{font-size:15px;color:#8a8a8a}'
+                              '.cr .bar{position:relative;height:14px;background:#232323;border-radius:7px}.cr .bar i{position:absolute;top:0;height:14px;border-radius:7px}'
+                              '.cr .bar em{position:absolute;top:-5px;width:3px;height:24px;background:#fff}.cr b{font-size:23px;text-align:right}.cr small{color:#9a9a9a;font-size:17px;text-align:right}')
+info['crunchHBL'] = [(rk_, c['lastname'], c['crunchtime']['avg']) for rk_, c in mine]
+
+
+# 15 Team: letzte 15 Minuten nach Spielstand
+def cbox(cls, label):
+    n = int(CT[FOC][cls]['n'])
+    if not n:
+        return ''
+    d, xd, kp = (cval(FOC, cls, k) for k in ('diff', 'xd', 'kp')); r1, nn, lg = crank(cls, 'diff'); r3 = crank(cls, 'kp')[0]
+    col = G if d > 0.3 else RED if d < -0.3 else '#e5e5e5'
+    return (f'<div class="cb"><div class="l">{label}<small>{n} Spiele</small></div><div class="v" style="color:{col}">{sg(d)}</div>'
+            f'<div class="d">Tordifferenz pro Spiel in den letzten 15 Minuten{" · Platz " + str(r1) + "/" + str(nn) if r1 else ""}<br>'
+            f'Chancen (xG-Diff.) {sg(xd)} · Torhüter {sg(kp, 2)} verhindert pro Spiel{" (Platz " + str(r3) + ")" if r3 else ""}</div></div>')
+
+
+grows = ''
+for g in CG:
+    dd = g['end'] - g['d45']; col = G if dd > 0 else RED if dd < 0 else '#bdbdbd'
+    lab = {'eng': 'eng', 'fuehrung': 'Führung', 'rueckstand': 'Rückstand'}[g['cls']]
+    grows += f'<tr><td>{SH(g["opp"])}</td><td>{lab}</td><td>{sg(g["d45"], 0)}</td><td>{sg(g["end"], 0)}</td><td style="color:{col};font-weight:800">{sg(dd, 0)}</td></tr>'
+# zweispaltige Spieltabelle
+half_ = (len(CG) + 1) // 2; gl = grows.split('</tr>')[:-1]
+tb = lambda L: '<table class="gt"><tr><th>Gegner</th><th>Lage 45.</th><th>45.</th><th>Ende</th><th>Letzte 15</th></tr>' + '</tr>'.join(L) + '</tr></table>'
+body = (f'<div class="flow" style="position:absolute;top:330px;left:64px;right:64px">'
+        f'{cbox("eng", "Eng")}{cbox("fuehrung", "Führung ab 4")}{cbox("rueckstand", "Rückstand ab 4")}'
+        f'<div class="sx" style="margin-top:18px">Alle Spiele · Stand nach 45 Minuten und Ende</div>'
+        f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">{tb(gl[:half_])}{tb(gl[half_:])}</div>'
+        f'<div style="font-size:17px;color:#8f8f8f;margin-top:10px">Eng = höchstens 3 Tore Unterschied nach 45 Minuten. Plätze: Teams mit mindestens 2 solchen Spielen.</div></div>')
+pages['15_crunch_team'] = page('Saisonanalyse · Crunchtime', 'Die letzten 15 Minuten', 'Wie sich die Schlussphase nach dem Spielstand verändert', body,
+                               '.cb{display:grid;grid-template-columns:240px 140px 1fr;gap:16px;align-items:center;background:#141414;border:1px solid #262626;border-radius:18px;padding:14px 20px;margin-bottom:10px}'
+                               '.cb .l{font-size:26px;font-weight:900}.cb .l small{display:block;font-size:16px;color:#9a9a9a;font-weight:500}.cb .v{font-size:52px;font-weight:900;text-align:center}.cb .d{font-size:18px;color:#cfcfcf;line-height:1.4}'
+                               '.gt{width:100%;border-collapse:collapse;font-size:17px}.gt th{font-size:13px;color:#8a8a8a;text-transform:uppercase;letter-spacing:1px;text-align:left;padding:3px 4px}'
+                               '.gt td{padding:5px 4px;border-top:1px solid #202020;font-variant-numeric:tabular-nums}.gt td:nth-child(n+3){text-align:right}.gt th:nth-child(n+3){text-align:right}')
+
+# 16 Spieler: letzte 15 Minuten, eng vs deutlich
+for sid in list(CP):
+    CP[sid]['deutlich'] = defaultdict(float, {k: CP[sid]['fuehrung'][k] + CP[sid]['rueckstand'][k] for k in set(CP[sid]['fuehrung']) | set(CP[sid]['rueckstand'])})
+fld = [s for s in CP if sum(CP[s][c]['sh'] for c in ('eng', 'deutlich')) >= 3]
+fld.sort(key=lambda s: -(CP[s]['eng']['sh'] + CP[s]['deutlich']['sh']))
+kps = [s for s in CP if sum(CP[s][c]['kga'] + CP[s][c]['ksv'] for c in ('eng', 'deutlich')) >= 10]
+nmr = lambda s: (SRN.get(s) or '?').split(', ')[0]
+
+
+def pcell(d):
+    if not d['sh'] and not d['ast']:
+        return '<td>–</td><td></td><td></td><td></td>'
+    dx = d['g'] - d['xg']; col = G if dx > 0.5 else RED if dx < -0.5 else '#e5e5e5'
+    return (f'<td><b>{int(d["g"])}</b>/{int(d["sh"])}</td><td style="color:{col}">{sg(dx)}</td><td>{int(d["ast"])}</td><td>{int(d["tf"])}</td>')
+
+
+prow = ''.join(f'<tr><td class="nm">{nmr(s)}</td>{pcell(CP[s]["eng"])}<td class="gap"></td>{pcell(CP[s]["deutlich"])}</tr>' for s in fld[:11])
+krow = ''
+for s in kps:
+    cells = ''
+    for c in ('eng', 'deutlich'):
+        d = CP[s][c]; tot = d['ksv'] + d['kga']; pv = d['kx'] - d['kga']; col = G if pv > 0.5 else RED if pv < -0.5 else '#e5e5e5'
+        cells += f'<td>{int(d["ksv"])}/{int(tot)}</td><td>{round(100 * d["ksv"] / tot) if tot else 0} %</td><td style="color:{col}">{sg(pv)}</td><td></td>' + ('<td class="gap"></td>' if c == 'eng' else '')
+    krow += f'<tr><td class="nm">{nmr(s)}</td>{cells}</tr>'
+ne, nd = int(CT[FOC]['eng']['n']), int(CT[FOC]['deutlich']['n'])
+body = (f'<div class="flow" style="position:absolute;top:330px;left:50px;right:50px"><table class="pt">'
+        f'<tr class="grp"><th></th><th colspan="4">Eng · {ne} Spiele</th><th class="gap"></th><th colspan="4">Deutlich · {nd} Spiele</th></tr>'
+        f'<tr><th></th><th>Tore/Würfe</th><th>Tore−xG</th><th>Ass.</th><th>Fehler</th><th class="gap"></th><th>Tore/Würfe</th><th>Tore−xG</th><th>Ass.</th><th>Fehler</th></tr>{prow}'
+        f'<tr class="grp"><th></th><th colspan="4" style="padding-top:16px">Torhüter</th><th class="gap"></th><th colspan="4" style="padding-top:16px">Torhüter</th></tr>'
+        f'<tr><th></th><th>Paraden</th><th>Quote</th><th>verhindert</th><th></th><th class="gap"></th><th>Paraden</th><th>Quote</th><th>verhindert</th><th></th></tr>{krow}</table>'
+        f'<div style="font-size:17px;color:#8f8f8f;margin-top:10px">Ab Minute 45. Tore−xG: mehr oder weniger Tore als aus den Würfen zu erwarten. Fehler: technische Fehler. Verhindert: erwartete Gegentore minus Gegentore.</div></div>')
+pages['16_crunch_spieler'] = page('Saisonanalyse · Crunchtime', 'Die Spieler in der Schlussphase', 'Letzte 15 Minuten: enge gegen deutliche Spiele', body,
+                                  '.pt{width:100%;border-collapse:collapse;font-size:19px;font-variant-numeric:tabular-nums}.pt th{font-size:13px;color:#8a8a8a;text-transform:uppercase;letter-spacing:1px;padding:3px 6px;text-align:center}'
+                                  '.pt tr.grp th{font-size:17px;color:' + G + ';letter-spacing:2px;text-align:center;border-bottom:2px solid #22c55e55}'
+                                  '.pt td{padding:6px 6px;border-top:1px solid #202020;text-align:center}.pt td b{display:inline;font-size:21px}.pt td{white-space:nowrap}.pt td.nm{text-align:left;font-weight:700;white-space:nowrap}.pt .gap{width:18px;border:none}')
+info['crunchSpieler'] = {nmr(s): {c: dict(CP[s][c]) for c in ('eng', 'deutlich')} for s in fld + kps}
+
+# ------------------------------------------------------------------ 17 Neuzugänge gegen Vorgänger
+H0 = json.load(open(D / 'history/2025-26.json'))
+H0hp = {x['spieler_id']: x.get('avg') for x in H0.get('hpi', [])}
+HPn = {x['dc_id']: (x.get('index') or {}).get('avg') for x in m['hpi']}
+TM0 = {x['team_id']: x['team'] for x in H0.get('team', [])}
+
+
+def prof(key, season):
+    if season == 'now':
+        r_ = next((r for r in m['field'] if key in PN.get(r['player'], '') and r['team'] == FOC), None)
+        if not r_:
+            return None
+        s = r_['stats']; return dict(s=s, hpi=HPn.get(r_['player']), team=NAME, season='2026/27')
+    r_ = next((r for r in H0['field'] if key in re.sub(r'\s+', ' ', r['spieler'])), None)
+    if not r_:
+        return None
+    return dict(s=r_, hpi=H0hp.get(r_['spieler_id']), team=short(TM0.get(r_['team_id'], '')), season='2025/26')
+
+
+def pg_(p, k):
+    return (p['s'].get(k) or 0) / max(1, p['s'].get('games') or 1)
+
+
+METR = [('Spiele', lambda p: p['s'].get('games') or 0, 0, None), ('Tore/Sp.', lambda p: pg_(p, 'goalsScored'), 2, True),
+        ('Quote', lambda p: p['s'].get('shootingAccuracy') or 0, 0, True), ('Ass./Sp.', lambda p: pg_(p, 'assists'), 2, True),
+        ('Fehler/Sp.', lambda p: pg_(p, 'technicalFaults'), 2, False), ('Ø HPI', lambda p: p['hpi'] or 0, 1, True)]
+
+
+def duel(title, a, bs, note, extra=()):
+    ps = [a] + bs; ms = list(METR) + list(extra)
+    hd = ''.join(f'<th>{lab}</th>' for lab, _, _, _ in ms)
+    rr_ = ''
+    for i, x in enumerate(ps):
+        cells = ''
+        for lab, fn, dg, hi in ms:
+            vals = [fn(y) for y in ps]; v = vals[i]
+            best = hi is not None and v == (max(vals) if hi else min(vals)) and len(set(vals)) > 1
+            txt = (de(v, dg) if dg else str(round(v))) + (' %' if lab == 'Quote' else '')
+            cells += f'<td style="{("color:" + G + ";") if best else ""}{"font-weight:900" if best else ""}">{txt}</td>'
+        rr_ += f'<tr class="{"me" if i == 0 else ""}"><td class="lb"><b>{x["nm"]}</b><small>{x["season"]} · {x["team"]}</small></td>{cells}</tr>'
+    return f'<div class="du"><div class="dt">{title}</div><table><tr><th></th>{hd}</tr>{rr_}</table><div class="dn">{note}</div></div>'
+
+
+POS0 = {r['player']: r['position'] for r in H0.get('roster', []) if r.get('team') == FOC}
+POS1 = {r['player']: r['position'] for r in m['roster'] if r['team'] == FOC}
+def posg(pos_):
+    g1 = sum((r['stats'].get('goalsScored') or 0) for r in m['field'] if r['team'] == FOC and POS1.get(r['player']) == pos_) / NG
+    g0 = sum((r.get('goalsScored') or 0) for r in H0['field'] if r.get('team_id') == FOC and POS0.get(r['spieler_id']) == pos_) / 34
+    return g0, g1
+
+
+gud, ste = prof('Gudjonsson', 'now'), prof('Steinhauser', 'old')
+zec, sol = prof('Zechel', 'now'), prof('Solstad', 'old')
+hey, orl, mic = prof('Heymann', 'now'), prof('Orlov', 'old'), prof('Michalczik', 'old')
+for p_, n_ in ((gud, 'Gudjonsson'), (ste, 'Steinhauser'), (zec, 'Zechel'), (sol, 'Solstad'), (hey, 'Heymann'), (orl, 'Orlov'), (mic, 'Michalczik')):
+    if p_: p_['nm'] = n_
+blk = ('Blocks/Sp.', lambda p: pg_(p, 'blocks'), 2, True)
+sev = ('7m/Sp.', lambda p: pg_(p, 'sevenMetreGoalsScored'), 2, True)
+fbk = ('Gegenst./Sp.', lambda p: pg_(p, 'fastBreakGoalsScored'), 2, True)
+body = '<div class="flow" style="position:absolute;top:320px;left:50px;right:50px;display:flex;flex-direction:column;gap:16px">'
+if gud and ste:
+    body += duel('Rechtsaußen', gud, [ste], f'Gudjonsson trifft besser, wirft aber nur halb so oft und teilt sich die Position mit Weber. Alle Rechtsaußen zusammen: {de(posg("RW")[0])} → {de(posg("RW")[1])} Tore pro Spiel. Vor allem Steinhausers 7m-Tore fehlen.', (sev, fbk))
+if zec and sol:
+    body += duel('Kreis hinter Fischer', zec, [sol], f'Gleiche Wurfquote, etwas weniger Tore, höherer HPI. Alle Kreisläufer zusammen: {de(posg("P")[0])} → {de(posg("P")[1])} Tore pro Spiel; auch Fischer trifft seltener.')
+if hey and orl and mic:
+    body += duel('Linker Rückraum', hey, [orl, mic], 'Heymann bringt klar mehr als Orlov und blockt viel. Michalczik war in der Vorsaison dagegen ein Spielmacher mit über 4 Assists pro Spiel. Diese Vorlagen fehlen auf links.', (blk,))
+body += '</div>'
+pages['17_neuzugaenge'] = page('Saisonanalyse · Kader', 'Neu gegen Vorgänger', 'Die Neuzugänge im Vergleich mit ihren Vorgängern aus 2025/26', body,
+                               '.du{background:#141414;border:1px solid #262626;border-radius:18px;padding:14px 18px}.du .dt{font-size:20px;font-weight:900;color:' + G + ';letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}'
+                               '.du table{width:100%;border-collapse:collapse;font-size:21px;font-variant-numeric:tabular-nums}.du th{font-size:13px;color:#8a8a8a;text-transform:uppercase;letter-spacing:1px;text-align:right;padding:2px 6px;font-weight:600}'
+                               '.du td{text-align:right;padding:6px 6px;border-top:1px solid #232323}.du td.lb{text-align:left}.du td.lb b{font-size:21px}.du td.lb small{display:block;font-size:13px;color:#8a8a8a}.du .dn{font-size:17px;color:#cfcfcf;margin-top:8px;line-height:1.38}')
+info['neuVsVorgaenger'] = {x['nm']: {lab: round(fn(x), 2) for lab, fn, _, _ in METR} for x in (gud, ste, zec, sol, hey, orl, mic) if x}
+
+# ------------------------------------------------------------------ 18 Was fehlt
+r_kp = rank(lambda t: mean([sum(k['prev'] for k in g['keepers'].values()) for g in LG[t]]))
+r_h2 = rank(lambda t: mean([g['h2'] for g in LG[t]]))
+r_st = rank(lambda t: mean([g['steals'] for g in LG[t]]))
+def tconv(t, k):
+    a = sum(g['types'].get(k, [0, 0])[0] for g in LG[t]); return sum(g['types'].get(k, [0, 0])[1] for g in LG[t]) / max(1, a)
+r_bt = rank(lambda t: tconv(t, 'breakthrough')); r_wg = rank(lambda t: tconv(t, 'wing'))
+fu = info['crunch']['fuehrung']
+fuG = [g for g in CG if g['cls'] == 'fuehrung']; fuP = sum(2 if g['end'] > 0 else 1 if g['end'] == 0 else 0 for g in fuG)
+items = [
+    ('Torhüter auf Ligaschnitt', f'{sg(r_kp[1] * NG, 0)} Tore', f'{sg(r_kp[1], 2)} verhinderte Tore pro Spiel, Platz {r_kp[0]} von {len(TEAMS)}. Über die Saison fehlen so rund {round(-r_kp[1] * NG)} Tore auf einen Torhüter mit ±0.'),
+    ('Führungen nach Hause bringen', f'{sg(fu["diff"][0] or 0)}', f'Tordifferenz pro Spiel in den letzten 15 Minuten nach einer Führung ab 4 Toren ({fu["n"]} Spiele, Platz {fu["diff"][1]} von {crank("fuehrung", "diff")[1]}). Aus diesen Spielen kamen nur {fuP} von {2 * len(fuG)} Punkten.'),
+    ('Tempo zurück', f'{de(mean([g["steals"] for g in S0]))} → {de(mean([g["steals"] for g in S1]))}', f'Ballgewinne pro Spiel, Start gegen danach. Über die Saison noch Platz {r_st[0]}, aber der Trend zeigt klar nach unten. Ohne Ballgewinne keine einfachen Gegenstoßtore.'),
+    ('Durchbrüche und Außen verwerten', f'{round(100 * r_bt[1])}/{round(100 * r_wg[1])} %', f'Quote bei Durchbruch (Platz {r_bt[0]}) und Außenwurf (Platz {r_wg[0]}). Die Chancen sind da, sie werden zu selten genutzt.'),
+    ('Zweite Halbzeit', f'{sg(r_h2[1])}', f'Tordifferenz pro Spiel nach der Pause, Platz {r_h2[0]}. Seit Spieltag {A_.start + 1}: {sg(h2(S1))}.'),
+    ('Ein zweiter Spielmacher', f'{de(pg_(prof("Michalczik", "now"), "assists"), 1) if prof("Michalczik", "now") else "–"}', 'Assists pro Spiel von Michalczik, in der Vorsaison über 4. Neben Tissier fehlt ein zweiter Spieler, der den Angriff lenkt.'),
+]
+body = ('<div class="flow" style="position:absolute;top:330px;left:64px;right:64px;display:flex;flex-direction:column;gap:11px">' +
+        ''.join(f'<div class="wf"><div class="n">{i + 1}</div><div><div class="t">{t_}</div><div class="x">{x_}</div></div><div class="v">{v_}</div></div>' for i, (t_, v_, x_) in enumerate(items)) + '</div>')
+pages['18_was_fehlt'] = page('Saisonanalyse · Ausblick', 'Was fehlt?', f'Sechs Stellschrauben, damit {NAME} wieder in die Spur kommt', body,
+                             '.wf{display:grid;grid-template-columns:54px 1fr 210px;gap:16px;align-items:center;background:#141414;border:1px solid #262626;border-radius:18px;padding:12px 20px}'
+                             '.wf .n{width:46px;height:46px;border-radius:50%;background:' + G + ';color:#0a0a0a;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center}'
+                             '.wf .t{font-size:24px;font-weight:900}.wf .x{font-size:17px;color:#cfcfcf;line-height:1.35;margin-top:3px}.wf .v{white-space:nowrap;font-size:32px;font-weight:900;text-align:right;color:' + RED + '}')
+
+
+# ------------------------------------------------------------------ 19 Kader 2027/28
+def lp(key):
+    p = next((p for p in m['players'] if key in re.sub(r'\s+', ' ', p['name'])), None)
+    if not p:
+        return None
+    s = next((r['stats'] for r in m['field'] if r['player'] == p['id']), {}); mn = mins(s.get('timeOnPlayingField'))
+    age = (datetime(2026, 12, 22) - datetime.fromisoformat(p['dob'])).days // 365 if p.get('dob') else None
+    team = next((short(TM[r['team']]) for r in m['roster'] if r['player'] == p['id']), '')
+    return dict(age=age, team=team, g=s.get('goalsScored') or 0, sh=s.get('shots') or 0, ast=s.get('assists') or 0, mn=mn, hpi=HPn.get(p['id']))
+
+
+def ptxt(key, nm_):
+    p = lp(key)
+    if not p:
+        return nm_
+    q = round(100 * p['g'] / p['sh']) if p['sh'] else 0
+    return f'<b>{nm_}</b> <small>{p["age"]} J. · {p["team"]} · {p["g"]}/{p["sh"]} Tore ({q} %) · HPI {de(p["hpi"] or 0)}</small>'
+
+
+kprev = defaultdict(float)
+for g in Gm:
+    for nm_, k in g['keepers'].items():
+        kprev[nm_] += k['prev']
+kp_b = next((v for k, v in kprev.items() if 'Birlehm' in k), 0)
+bRk = next((krank.index(k) + 1 for k in krank if 'Birlehm' in k[0] and k[1] == FOC), '–')
+rowsK = [
+    ('TW', 'Gade', 'Bergmann (Schaffhausen)', f'Birlehm bleibt bislang. Er liegt bei {sg(kp_b)} verhinderten Toren, Ligaschnitt wäre 0. Ein Gespann mit Bergmann trägt nur, wenn einer der beiden deutlich über Schnitt hält.', ''),
+    ('RR', 'Uscins (PSG)', 'Aspenbäck (Löwen)', ptxt('Aspenb', 'Aspenbäck') + '<br>' + ptxt('Uscins', 'Uscins zum Vergleich'), 'Aspenbäck trifft sehr effizient, spielt in Mannheim aber wenig. Dahinter fällt Poulsen ab: ' + ptxt('Poulsen', 'Poulsen').split('<small>')[1].replace('</small>', '') + '.'),
+    ('KM', 'Fischer (Kiel)', 'Seesing? (Gerücht)', ptxt('Seesing', 'Seesing') + '<br>' + ptxt('Justus Fischer', 'Fischer zum Vergleich'), 'Seesing wäre vom Profil der passende Ersatz: jung, sehr hohe Quote, deutlich über xG.'),
+]
+body = '<div class="flow" style="position:absolute;top:320px;left:56px;right:56px;display:flex;flex-direction:column;gap:11px">'
+for pos_, out_, in_, t1, t2 in rowsK:
+    body += (f'<div class="kp"><div class="pos">{pos_}</div><div class="io"><div><span class="o">Weg</span>{out_}</div><div><span class="i">Neu</span>{in_}</div></div>'
+             f'<div class="tx">{t1}{"<div style=margin-top:4px;color:#bdbdbd>" + t2 + "</div>" if t2 else ""}</div></div>')
+body += ('<div class="sx" style="margin-top:12px">Wo die Daten noch ein Upgrade nahelegen</div>'
+         f'<div class="up"><b>Zweiter Torhüter</b> Birlehm ist mit Platz {bRk} von {len(elig)} bei den verhinderten Toren der größte Hebel. Wenn Bergmann die Nummer 1 wird, braucht es dahinter einen stabileren Partner.</div>'
+         '<div class="up"><b>Rechter Rückraum</b> Mit Uscins geht der Hauptschütze. Poulsen trifft unter 50 % und hat den schwächsten Crunchtime-Wert im Kader. Ein zweiter Rechtshänder neben Aspenbäck wäre sinnvoll.</div>'
+         '<div class="up"><b>Spielmacher neben Tissier</b> Michalczik kommt nur noch auf rund die Hälfte seiner Vorlagen aus 2025/26. Ein zweiter Lenker würde Tissier entlasten, wenn er ausfällt.</div>'
+         '<div style="font-size:16px;color:#8f8f8f;margin-top:8px">Nur Leistungsdaten der laufenden Saison. Vertragslaufzeiten und Gehälter sind nicht berücksichtigt; das ist keine Aussage darüber, wer gehen muss.</div></div>')
+pages['19_kader'] = page('Saisonanalyse · Ausblick', 'Kader 2027/28', 'Feststehende Wechsel und wo die Daten nachlegen würden', body,
+                         '.kp{display:grid;grid-template-columns:76px 280px 1fr;gap:14px;align-items:center;background:#141414;border:1px solid #262626;border-radius:18px;padding:12px 16px}'
+                         '.kp .pos{font-size:30px;font-weight:900;color:' + G + ';text-align:center}.kp .io div{font-size:19px;font-weight:700;margin:3px 0}.kp .io span{display:inline-block;width:52px;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase}'
+                         '.kp .o{color:' + RED + '}.kp .i{color:' + G + '}.kp .tx{font-size:16px;line-height:1.4;color:#e5e5e5}.kp .tx b{font-size:17px}.kp .tx small{font-size:15px;color:#bdbdbd}'
+                         '.up{background:#141414;border-left:5px solid ' + G + ';border-radius:12px;padding:10px 16px;margin-bottom:8px;font-size:17px;line-height:1.4;color:#d6d6d6}.up b{color:#fff;margin-right:6px}')
+
+
+# ------------------------------------------------------------------ 20 Fazit
 pg_s0 = sum(g['pts'] for g in S0); pg_s1 = sum(g['pts'] for g in S1)
-body = (f'<div class="flow" style="position:absolute;top:340px;left:64px;right:64px;display:flex;flex-direction:column;gap:18px">'
+body = (f'<div class="flow" style="position:absolute;top:335px;left:64px;right:64px;display:flex;flex-direction:column;gap:12px">'
         f'<div class="fz"><div class="q">Warum ist {NAME} so schwach?</div><div class="a">Bei den Chancen ist {NAME} kein Abstiegskandidat, sondern Platz {info["xgDiffRang"]} der Liga. '
         f'Die Punkte gehen an zwei Stellen verloren: im Tor ({sg(sum(sum(k["prev"] for k in g["keepers"].values()) for g in Gm))} verhinderte Tore) und bei der Verwertung von Durchbrüchen und Außenwürfen. '
         f'Aus den Chancen wären rund {de(xp[FOC], 0)} Punkte zu erwarten gewesen, es sind {pts[FOC]}.</div></div>'
@@ -479,9 +793,10 @@ body = (f'<div class="flow" style="position:absolute;top:340px;left:64px;right:6
         f'das Programm wurde schwerer, Ballgewinne und Gegenstöße halbierten sich, und die Torhüter halten seit Spieltag {A_.start + 1} {sg(kp_team(S1), 2)} Tore pro Spiel unter Erwartung, '
         f'vor allem nach der Pause. Ohne die leichten Tempo-Tore kann {NAME} diesen Rückstand nicht mehr ausgleichen. So wurden enge Spiele und Führungen reihenweise zu Remis und Niederlagen.</div></div>'
         f'<div class="fz"><div class="q">Was Mut macht</div><div class="a">Die Chancen-Bilanz ist auch seit Spieltag {A_.start + 1} gegnerbereinigt noch leicht positiv ({sg(mean([g["xg"] - g["xga"] + g["oppX"] for g in S1]))}). '
-        f'Nach erwarteten Punkten stünde {NAME} auf Platz {info["xPlatz"]}. Mit Torhüterleistungen auf Ligaschnitt und dem Tempo des Saisonstarts ist der Kader deutlich besser als der Tabellenplatz.</div></div></div>')
-pages['14_fazit'] = page('Saisonanalyse · Fazit', 'Die Antworten', f'{NAME} nach {NG} Spielen', body,
-                         '.fz{background:#141414;border:1px solid #262626;border-radius:22px;padding:22px 26px}.fz .q{font-size:28px;font-weight:900;color:' + G + ';margin-bottom:10px}.fz .a{font-size:23px;line-height:1.45;color:#e5e5e5}')
+        f'Nach erwarteten Punkten stünde {NAME} auf Platz {info["xPlatz"]}. Mit Torhüterleistungen auf Ligaschnitt und dem Tempo des Saisonstarts ist der Kader deutlich besser als der Tabellenplatz.</div></div>'
+        f'<div class="fz"><div class="q">Was im Sommer zählt</div><div class="a">Mit Uscins und Fischer gehen zwei Leistungsträger. Aspenbäck und, falls er kommt, Seesing passen vom Profil. Der größte Hebel bleibt aber das Tor: Bergmann muss die Lücke schließen, die die Torhüter in dieser Saison gerissen haben.</div></div></div>')
+pages['20_fazit'] = page('Saisonanalyse · Fazit', 'Die Antworten', f'{NAME} nach {NG} Spielen', body,
+                         '.fz{background:#141414;border:1px solid #262626;border-radius:22px;padding:16px 24px}.fz .q{font-size:25px;font-weight:900;color:' + G + ';margin-bottom:6px}.fz .a{font-size:20px;line-height:1.45;color:#e5e5e5}')
 
 with sync_playwright() as pw:
     b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1350}); files = []
