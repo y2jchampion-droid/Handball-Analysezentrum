@@ -167,6 +167,7 @@ def build(key, raw):
             for r in g.get('standings', []):
                 c = r['competitor']; teams.setdefault(c['id'], {'id': c['id'], 'name': c['name'], 'abbr': c.get('abbreviation'), 'country': c.get('country_code'), 'hbl': SR2HBL_TEAM.get(c['id'])})
     matches, players = [], defaultdict(lambda: {'games': 0, 'act': 0, 'stats': defaultdict(float), 's7': [], 'xg': 0.0, 'xgShots': 0, 'empty': 0, 'k': defaultdict(float), 'team': None, 'name': ''})
+    mstats = {}
     tstat = defaultdict(lambda: {'games': 0, 'stats': defaultdict(float), 'ph': [[0, 0] for _ in range(6)], 'zFor': defaultdict(int), 'zAg': defaultdict(int),
                                  'xg': 0.0, 'xga': 0.0, 'xgot': 0.0, 'xgota': 0.0, 'kPrev': 0.0, 'h1': [0, 0], 'h2': [0, 0], 'pp': [0, 0], 'sh': [0, 0], 'types': defaultdict(lambda: [0, 0])})
     for sm in raw.get('summaries', []):
@@ -235,7 +236,9 @@ def build(key, raw):
             for side, mine, oth in (('home', 'home_score', 'away_score'), ('away', 'away_score', 'home_score')):
                 T = tstat[cs[side]['id']]; T['h1'][0] += h1[mine]; T['h1'][1] += h1[oth]
                 T['h2'][0] += st[mine] - h1[mine]; T['h2'][1] += st[oth] - h1[oth]
+        MS = mstats[num] = {'teams': {}, 'players': []}
         for c in (sm.get('statistics') or {}).get('totals', {}).get('competitors', []):
+            MS['teams'][c['id']] = {k_: v for k_, v in (c.get('statistics') or {}).items() if isinstance(v, (int, float))}
             T = tstat[c['id']]; T['games'] += 1
             for k_, v in (c.get('statistics') or {}).items():
                 if isinstance(v, (int, float)): T['stats'][k_] += v
@@ -256,6 +259,8 @@ def build(key, raw):
                     continue
                 v, _ = S7.value(MODEL, grp, s, kk)
                 P['s7'].append([num, round(v, 1)]); P['keeper'] = P.get('keeper') or keeper
+                MS['players'].append([p['id'], c['id'], s.get('goals_scored', 0), s.get('shots', 0), s.get('assists', 0), s.get('technical_fouls', 0), s.get('steals', 0),
+                                      s.get('blocks', 0), s.get('suspensions', 0), kk['paraden'] if kk else s.get('saves', 0), kk['gegentore'] if kk else None, round(v, 1)])
     # Ausgabe Spieler
     plist = []
     for pid, P in players.items():
@@ -281,7 +286,7 @@ def build(key, raw):
         tlist.append(d)
     matches.sort(key=lambda m: m['date'] or '')
     out = {'key': key, 'name': cname, 'season': raw['season'].get('name'), 'seasonId': raw['season'].get('id'), 'fetched': raw.get('fetched'),
-           'groups': list(groups.values()), 'tables': tables, 'teams': tlist, 'matches': matches, 'players': plist,
+           'groups': list(groups.values()), 'tables': tables, 'matchStats': mstats, 'teams': tlist, 'matches': matches, 'players': plist,
            'model': {g: {k: MODEL[g][k] for k in ('r2', 'rmse', 'n')} for g in S7.GROUPS} | {'_info': MODEL['_info']},
            'xgRates': {k: round(v['conv'], 4) for k, v in R_HBL.items()},
            'coverage': {'positions': sum(1 for p in plist if p['pos']), 'players': len(plist), 'reports': sum(m['report'] for m in matches),
