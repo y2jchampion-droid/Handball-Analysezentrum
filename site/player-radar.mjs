@@ -17,7 +17,7 @@ export function radarMetrics(position, hasTimeline = false, hasBreakthroughs = f
    'goalKeeperPivotShotsSaved', 'goalKeeperPivotSaveAccuracy',
    'goalKeeperNineMetreShotsSaved', 'goalKeeperNineMetreSaveAccuracy',
    'goalKeeperSevenMetreShotsSaved', 'goalKeeperSevenMetreSaveAccuracy'];
-  return [...performance, ...(hasXg ? ['xgPrevented'] : []), ...saves, ...scoring, 'assists', 'technicalFaults', ...discipline];
+  return [...performance, ...(hasXg ? ['xgPreventedTotal', 'xgPrevented'] : []), 'totalSaves', ...saves, ...scoring, 'assists', 'technicalFaults', ...discipline];
  }
  const positionShots = {
   LW: ['wingGoalsScored', 'wingShootingAccuracy'],
@@ -48,9 +48,9 @@ export function createRadarModel(D,opts={}){
   breakthroughShots:{kind:'plain',unit:'pro erfasstem Spiel',direction:1},
   breakthroughPct:{kind:'rate',unit:'%',direction:1}
  };
- const metrics=position=>{const list=radarMetrics(position,Boolean(D.timeline?.players),Boolean(D.timeline?.breakthroughs),Boolean(D.xgRates));return round?list.filter(k=>k!=='crunchAvg').map(k=>k==='totalGoals'?'roundGoals':k==='totalAssists'?'roundAssists':k):list};
- const per=gameBasis?'pro Spiel':'/60 Min.',xgMetrics={xgPer60:{kind:'plain',unit:'xG '+per,direction:1},xgDiff:{kind:'plain',unit:'Tore − xG '+per,direction:1},xgPrevented:{kind:'plain',unit:'verhinderte Tore '+per,direction:1}};
- const special={...timelineMetrics,...breakthroughMetrics,...xgMetrics,totalGoals:{kind:'plain',unit:'Tore gesamt',direction:1},roundGoals:{kind:'plain',unit:'Tore im Spiel',direction:1},totalAssists:{kind:'plain',unit:'Assists gesamt',direction:1},roundAssists:{kind:'plain',unit:'Assists im Spiel',direction:1},hpiAvg:{kind:'plain',unit:'HPI',direction:1},crunchAvg:{kind:'plain',unit:'Punkte',direction:1}};
+ const metrics=position=>{const list=radarMetrics(position,Boolean(D.timeline?.players),Boolean(D.timeline?.breakthroughs),Boolean(D.xgRates));return round?list.filter(k=>!['crunchAvg','totalSaves','xgPreventedTotal'].includes(k)).map(k=>k==='totalGoals'?'roundGoals':k==='totalAssists'?'roundAssists':k):list};
+ const per=gameBasis?'pro Spiel':'/60 Min.',xgMetrics={xgPer60:{kind:'plain',unit:'xG '+per,direction:1},xgDiff:{kind:'plain',unit:'Tore − xG '+per,direction:1},xgPrevented:{kind:'plain',unit:'verhinderte Tore '+per,direction:1},xgPreventedTotal:{kind:'plain',unit:'verhinderte Tore gesamt',direction:1}};
+ const special={...timelineMetrics,...breakthroughMetrics,...xgMetrics,totalGoals:{kind:'plain',unit:'Tore gesamt',direction:1},roundGoals:{kind:'plain',unit:'Tore im Spiel',direction:1},totalAssists:{kind:'plain',unit:'Assists gesamt',direction:1},totalSaves:{kind:'plain',unit:'Paraden gesamt',direction:1},roundAssists:{kind:'plain',unit:'Assists im Spiel',direction:1},hpiAvg:{kind:'plain',unit:'HPI',direction:1},crunchAvg:{kind:'plain',unit:'Punkte',direction:1}};
  const hpi=new Map(D.hpi.map(p=>[p.team.dc_id+'|'+p.dc_id,p.index?.avg])),crunch=new Map(D.crunch.map(p=>[p.team.dc_id+'|'+p.dc_id,p.crunchtime?.avg]));
  function rows(metric,scope){
   return B.sourceRows(scope).map(row=>{
@@ -58,8 +58,8 @@ export function createRadarModel(D,opts={}){
    let value;
    if(xgMetrics[metric]){
     const st=row.stats||{},base=gameBasis?(st.games||0):(seconds(st.timeOnPlayingField)||0)/3600;
-    const raw=metric==='xgPrevented'?preventedOf(st,D.xgRates):xgOf(st,D.xgRates);
-    value=raw==null||!base?null:(metric==='xgDiff'?(Number(st.goalsScored)||0)-raw:raw)/base;
+    const raw=metric==='xgPrevented'||metric==='xgPreventedTotal'?preventedOf(st,D.xgRates):xgOf(st,D.xgRates);
+    value=metric==='xgPreventedTotal'?(raw==null?null:raw):raw==null||!base?null:(metric==='xgDiff'?(Number(st.goalsScored)||0)-raw:raw)/base;
    }else if(breakthroughMetrics[metric]){
     const counts=breakthroughCounts(D.timeline,row.team,row.player,round||undefined);
     value=metric==='breakthroughPct'?breakthroughPercentage(counts):counts?.games?counts.attempts/counts.games:null;
@@ -69,14 +69,14 @@ export function createRadarModel(D,opts={}){
     else value=record?.games?record[metric]/record.games:null;
    }else{
     const key=row.team+'|'+row.player;
-    value=metric==='totalGoals'||metric==='roundGoals'?row.stats.goalsScored:metric==='totalAssists'||metric==='roundAssists'?row.stats.assists:metric==='hpiAvg'?hpi.get(key):crunch.get(key);
+    value=metric==='totalSaves'?row.stats.goalKeeperShotsSaved:metric==='totalGoals'||metric==='roundGoals'?row.stats.goalsScored:metric==='totalAssists'||metric==='roundAssists'?row.stats.assists:metric==='hpiAvg'?hpi.get(key):crunch.get(key);
    }
    return {...row,stats:{...row.stats,[metric]:value}};
   });
  }
  function comparable(row,metric,scope){if(!special[metric])return B.comparable(row,metric,{scope,basis:gameBasis?'game':'minute'});const value=row.stats[metric];return {raw:value,value:Number.isFinite(value)?value:null,unit:special[metric].unit,reason:Number.isFinite(value)?null:'Kein gültiger Wert vorhanden.'}}
  function reference(metric,scope,pos){const key=[metric,scope,pos].join('|');if(cache.has(key))return cache.get(key);const values=rows(metric,scope).filter(r=>B.position(r)===pos&&eligible(r)).map(r=>comparable(r,metric,scope).value).filter(v=>Number.isFinite(v));const mean=values.length?values.reduce((s,v)=>s+v,0)/values.length:null,sd=values.length>1?Math.sqrt(values.reduce((s,v)=>s+(v-mean)**2,0)/(values.length-1)):0;const ref={n:values.length,values,mean,sd};cache.set(key,ref);return ref}
- function assess(info,metric){const scope=metric.startsWith('goalKeeper')||metric==='xgPrevented'?'keeper':'field',row=rows(metric,scope).find(r=>r.player===info.player&&r.team===info.team)||{...info,stats:{}},position=B.position({...row,position:info.position}),c=comparable(row,metric,scope),def=special[metric]||B.definition(metric,scope),ref=reference(metric,scope,position),minutes=(seconds(row.stats?.timeOnPlayingField)||0)/60;
+ function assess(info,metric){const scope=metric.startsWith('goalKeeper')||['xgPrevented','xgPreventedTotal','totalSaves'].includes(metric)?'keeper':'field',row=rows(metric,scope).find(r=>r.player===info.player&&r.team===info.team)||{...info,stats:{}},position=B.position({...row,position:info.position}),c=comparable(row,metric,scope),def=special[metric]||B.definition(metric,scope),ref=reference(metric,scope,position),minutes=(seconds(row.stats?.timeOnPlayingField)||0)/60;
  let reason=c.reason||(!eligible(row)&&!(info.showShortAppearance&&minutes>0)?(gameBasis?'Weniger als drei Einsätze.':`Nur ${Math.round(minutes)} Minuten; mindestens ${minFor(row)} erforderlich.`):!position?'Position unbekannt.':!ref.n?'Keine gültigen Positionsvergleichswerte.':null);const percentile=reason?null:midrank(c.value,ref.values,def.direction||1);return {...c,metric,scope,position,minutes,definition:def,reference:ref,percentile,tier:reason?null:tierFor(percentile),reason};}
  return {assess,metrics,reference,round,player:info=>metrics(info.position).map(k=>assess(info,k))};
 }
@@ -89,11 +89,14 @@ const BREAKTHROUGH_GUIDES={
  breakthroughShots:'Anzahl der als Durchbruch markierten Würfe je erfasstem Spiel für diesen Verein. Der Vergleich zeigt das Wurfvolumen.',
  breakthroughPct:'Tore geteilt durch die als Durchbruch markierten Würfe. Ohne erfassten Durchbruchwurf bleibt die Quote leer.'
 };
-const NAMES={xgPer60:['xG'],xgDiff:['Tore − xG'],xgPrevented:['xG verhindert'],breakthroughShots:['Durchbruchwürfe','pro Spiel'],breakthroughPct:['Durchbruch-','wurfquote'],penaltiesWon:['7 m herausgeholt','pro Spiel ↑'],directTurnoverGoals:['Ballverlust → Gegentor','pro Spiel ↓'],totalGoals:['Tore gesamt','Saison'],roundGoals:['Tore','im Spiel'],hpiAvg:['Ø HPI'],crunchAvg:['Ø Crunchtime'],goalsScored:['Tore /60'],shootingAccuracy:['Wurfquote'],assists:['Assists /60'],totalAssists:['Assists gesamt','Saison'],roundAssists:['Assists','im Spiel'],technicalFaults:['Technische','Fehler ↓'],twoMinuteSuspensions:['Zeitstrafen ↓'],yellowCards:['Gelbe Karten ↓'],redCards:['Rote Karten ↓'],sevenMetreGoalsScored:['7m-Tore'],sevenMetreShootingAccuracy:['7m-Wurfquote'],wingGoalsScored:['Außentore'],wingShootingAccuracy:['Außen-','wurfquote'],fieldGoalsScored:['Feldwurftore'],fieldShootingAccuracy:['Feldwurfquote'],fastBreakGoalsScored:['Tempogegenstoß-','tore'],steals:['Steals'],blocks:['Blocks'],nineMetreGoalsScored:['9m-Tore'],nineMetreShootingAccuracy:['9m-Wurfquote'],backCourtGoalsScored:['Rückraumtore'],backCourtShootingAccuracy:['Rückraum-','wurfquote'],pivotGoalsScored:['Kreistore'],pivotShootingAccuracy:['Kreiswurfquote'],goalKeeperShotsSaved:['Paraden'],goalKeeperSaveAccuracy:['Paradenquote'],goalKeeperSevenMetreShotsSaved:['7m-Paraden'],goalKeeperSevenMetreSaveAccuracy:['7m-Paraden-','quote'],goalKeeperNineMetreShotsSaved:['9m-Paraden'],goalKeeperNineMetreSaveAccuracy:['9m-Paraden-','quote'],goalKeeperWingShotsSaved:['Außenparaden'],goalKeeperWingSaveAccuracy:['Außenparaden-','quote'],goalKeeperPivotShotsSaved:['Kreisparaden'],goalKeeperPivotSaveAccuracy:['Kreisparaden-','quote'],goalKeeperFieldShotsSaved:['Feldwurfparaden'],goalKeeperFieldSaveAccuracy:['Feldwurfparaden-','quote']};
+const NAMES={xgPer60:['xG'],xgDiff:['Tore − xG'],xgPrevented:['Tore verhindert /60'],xgPreventedTotal:['Tore verhindert gesamt'],totalSaves:['Paraden gesamt'],breakthroughShots:['Durchbruchwürfe','pro Spiel'],breakthroughPct:['Durchbruch-','wurfquote'],penaltiesWon:['7 m herausgeholt','pro Spiel ↑'],directTurnoverGoals:['Ballverlust → Gegentor','pro Spiel ↓'],totalGoals:['Tore gesamt','Saison'],roundGoals:['Tore','im Spiel'],hpiAvg:['Ø HPI'],crunchAvg:['Ø Crunchtime'],goalsScored:['Tore /60'],shootingAccuracy:['Wurfquote'],assists:['Assists /60'],totalAssists:['Assists gesamt','Saison'],roundAssists:['Assists','im Spiel'],technicalFaults:['Technische','Fehler ↓'],twoMinuteSuspensions:['Zeitstrafen ↓'],yellowCards:['Gelbe Karten ↓'],redCards:['Rote Karten ↓'],sevenMetreGoalsScored:['7m-Tore'],sevenMetreShootingAccuracy:['7m-Wurfquote'],wingGoalsScored:['Außentore'],wingShootingAccuracy:['Außen-','wurfquote'],fieldGoalsScored:['Feldwurftore'],fieldShootingAccuracy:['Feldwurfquote'],fastBreakGoalsScored:['Tempogegenstoß-','tore'],steals:['Steals'],blocks:['Blocks'],nineMetreGoalsScored:['9m-Tore'],nineMetreShootingAccuracy:['9m-Wurfquote'],backCourtGoalsScored:['Rückraumtore'],backCourtShootingAccuracy:['Rückraum-','wurfquote'],pivotGoalsScored:['Kreistore'],pivotShootingAccuracy:['Kreiswurfquote'],goalKeeperShotsSaved:['Paraden'],goalKeeperSaveAccuracy:['Paradenquote'],goalKeeperSevenMetreShotsSaved:['7m-Paraden'],goalKeeperSevenMetreSaveAccuracy:['7m-Paraden-','quote'],goalKeeperNineMetreShotsSaved:['9m-Paraden'],goalKeeperNineMetreSaveAccuracy:['9m-Paraden-','quote'],goalKeeperWingShotsSaved:['Außenparaden'],goalKeeperWingSaveAccuracy:['Außenparaden-','quote'],goalKeeperPivotShotsSaved:['Kreisparaden'],goalKeeperPivotSaveAccuracy:['Kreisparaden-','quote'],goalKeeperFieldShotsSaved:['Feldwurfparaden'],goalKeeperFieldSaveAccuracy:['Feldwurfparaden-','quote']};
 const RADIAL_LABELS={
  xgPer60:['Expected','Goals (xG)'],
  xgDiff:['Tore','− xG'],
- xgPrevented:['xG','verhindert'],
+ xgPrevented:['Tore verhindert','/60 Min.'],
+ xgPreventedTotal:['Tore verhindert','gesamt'],
+ totalSaves:['Paraden','gesamt'],
+ goalKeeperShotsSaved:['Paraden','/60 Min.'],
  breakthroughShots:['Durchbruch-','würfe / Spiel'],
  penaltiesWon:['7 m','herausgeholt','pro Spiel ↑'],
  directTurnoverGoals:['Ballverlust','→ Gegentor','pro Spiel ↓'],

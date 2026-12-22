@@ -122,7 +122,7 @@ const RF=[['7S-Index',p=>p.s7,'index',1],['Tore gesamt',p=>p.goals,'count',1],['
  ['xG gesamt',p=>p.shots?p.xg:null,'count',1],['xG / Spiel',p=>p.shots?p.xg/p.games:null,'count',1],['Tore − xG gesamt',p=>p.diff,'count',1],['Tore − xG / Spiel',p=>p.diff==null?null:p.diff/p.games,'count',1],
  ['Assists gesamt',p=>p.ast,'count',1],['Assists / Spiel',p=>p.ast/p.games,'count',1],['Ballgewinne / Spiel',p=>p.st/p.games,'count',1],['Blocks / Spiel',p=>p.bl/p.games,'count',1],
  ['Techn. Fehler gesamt ↓',p=>p.tf,'count',-1],['Techn. Fehler / Spiel ↓',p=>p.tf/p.games,'count',-1],['Zeitstrafen / Spiel ↓',p=>p.su/p.games,'count',-1]];
-const RK=[['7S-Index',p=>p.s7,'index',1],['Paraden / Spiel',p=>p.sv/p.games,'count',1],['Paradenquote',p=>p.svq,'rate',1],['Tore verhindert / Spiel',p=>p.prev==null?null:p.prev/p.games,'count',1],
+const RK=[['7S-Index',p=>p.s7,'index',1],['Paraden gesamt',p=>p.sv,'count',1],['Paraden / Spiel',p=>p.sv/p.games,'count',1],['Paradenquote',p=>p.svq,'rate',1],['Tore verhindert gesamt',p=>p.prev,'count',1],['Tore verhindert / Spiel',p=>p.prev==null?null:p.prev/p.games,'count',1],
  ['Gegentore / Spiel ↓',p=>p.ga==null?null:p.ga/p.games,'count',-1],['Assists / Spiel',p=>p.ast/p.games,'count',1],['Techn. Fehler / Spiel ↓',p=>p.tf/p.games,'count',-1]];
 function radarFor(p){const all=D.players.map(pRow).filter(q=>q.games>=3&&q.keeper===p.keeper);
  let peers=p.keeper?all:all.filter(q=>q.pos===p.pos),cmp=p.keeper?'Torhüter':POS[p.pos]||'Feldspieler';
