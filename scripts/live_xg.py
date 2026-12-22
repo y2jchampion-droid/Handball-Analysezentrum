@@ -1,10 +1,11 @@
 """xG/xGOT eines Spiels aus einem Sportradar-Spielverlauf (z. B. live/match.json aus dem privaten Repo).
 Regel für das leere Tor: Tore ins leere Tor zählen bei Toren, Würfen und Würfen aufs Tor mit und gehen mit
-xG = xGOT = 1,0 ein (sicheres Tor); für die Torhüterwerte zählen sie nicht.
+xG = 0,95 (Treffsicherheit aufs leere Tor) und xGOT = 1,0 ein; für die Torhüterwerte zählen sie nicht.
     python3 scripts/live_xg.py <match.json>"""
 import json, sys
 from collections import defaultdict
 from pathlib import Path
+EMPTY_XG = 0.95  # Wurf aufs leere Tor (Annahme, je nach Entfernung nicht immer sicher)
 D = Path(__file__).resolve().parent.parent / 'site/data'
 m = json.load(open(D / 'main.json')); R = m['xgRates']
 sr2 = {v: k for k, v in json.load(open(D / 'timeline-stats.json'))['playerMap'].items()}
@@ -31,7 +32,7 @@ for e in tl:
     else:
         continue
     empty = t == 'score_change' and gk is None
-    xg = 1.0 if empty else R[cat(e, sr2.get(who.get('id')))]['conv']
+    xg = EMPTY_XG if empty else R[cat(e, sr2.get(who.get('id')))]['conv']
     xgot = (1.0 if empty else R[cat(e, sr2.get(who.get('id')))]['goalOnTarget']) if on else 0.0
     tt = T[c]; tt['tore'] += goal; tt['wuerfe'] += 1; tt['aufsTor'] += on; tt['xg'] += xg; tt['xgot'] += xgot; tt['leeresTor'] += empty
     pp = P[who.get('name', '?')]; pp['team'] = c; pp['tore'] += goal; pp['wuerfe'] += 1; pp['xg'] += xg; pp['leeresTor'] += empty

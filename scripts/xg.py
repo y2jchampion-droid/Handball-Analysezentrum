@@ -162,7 +162,7 @@ def build(main, data, current='2026/27'):
             ps = e.get('players', [])
             if e['type'] == 'score_change':
                 sid = (e.get('scorer') or {}).get('id'); goal = 1
-                if not any(x.get('type') == 'goalkeeper' for x in ps):  # leeres Tor: zählt als sicheres Tor (xGOT 1,0)
+                if not any(x.get('type') == 'goalkeeper' for x in ps):  # leeres Tor: aufs Tor = sicheres Tor (xGOT 1,0); xG-Annahme 0,95 siehe live_xg.py
                     pid = sr2.get(sid)
                     if pid: ot[pid][0] += 1.0; ot[pid][1] += 1; ot[pid][2] += 1
                     continue
