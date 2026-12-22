@@ -23,7 +23,7 @@ const METRICS=[
  ['quote','Wurfquote','field',1,v=>nf(v)+' %'],
  ['posQuote','Wurfquote positionsspezifische Zone (Außen, Kreis, Rückraum)','field',1,v=>nf(v)+' %'],
  ['assists','Assists (pro 60 Min. bzw. Spiel)','field',1,v=>nf(v,2)],
- ['crunch','Crunch Time (nur HBL)','field',1,v=>nf(v)],
+ ['crunch','Crunch Time (nur HBL und 2. HBL)','field',1,v=>nf(v)],
  ['xgDiff','Abschlussqualität: Tore − xG','field',1,v=>(v>0?'+':'')+nf(v)],
  ['m7q','7m-Quote','field',1,v=>nf(v)+' %'],
  ['fb','Gegenstoßtore (pro 60 Min. bzw. Spiel)','field',1,v=>nf(v,2)],
@@ -38,7 +38,7 @@ const METRICS=[
 let ALL=null;const st={pos:'',comps:{hbl:true,cl:true,el:true,hbl2:true},talent:false,talentMax:23,tall:false,tallMin:190,contract:false,minGames:3,q:'',crit:{},sort:'perf'};
 async function j(u){try{const r=await fetch(u,{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}
 
-function hblRows(m,xg,bios,contracts){
+function hblRows(m,xg,bios,contracts,comp='hbl'){
  const TM=Object.fromEntries(m.teams.map(t=>[t.id,t])),PL=Object.fromEntries(m.players.map(p=>[p.id,{...bios?.[p.id],...p}]));
  const pos=Object.fromEntries(m.roster.map(r=>[r.team+'|'+r.player,r.position]));
  const hpi=new Map(m.hpi.map(h=>[h.team.dc_id+'|'+h.dc_id,h])),cr=new Map(m.crunch.map(c=>[c.team.dc_id+'|'+c.dc_id,c.crunchtime]));
@@ -49,8 +49,8 @@ function hblRows(m,xg,bios,contracts){
   const mn=mins(s.timeOnPlayingField),per=v=>mn>0&&v!=null?60*v/mn:null,h=hpi.get(key),c=cr.get(key),x=XP[key],k=XK[key];
   const pq=ps==='LW'||ps==='RW'?s.wingShootingAccuracy:ps==='P'?s.pivotShootingAccuracy:['LB','CB','RB'].includes(ps)?s.nineMetreShootingAccuracy:null;
   const last=String(p.name).trim().split(/\s+/).at(-1);
-  out.push({comp:'hbl',id:r.player,name:String(p.name).replace(/\s+/g,' '),team:t.name,logo:`assets/crests/${t.id}.png`,photo:p.image?p.image+(p.image.includes('?')?'':'?size=200&format=webp'):null,pos:ps,keeper,age:age(p.dob),height:p.heightCm||null,nat:land(p.nationality),
-   games:s.games||0,minutes:mn,eligible:mn>=120,basis:'60 Min.',contract:ctr.has(r.team+'|'+norm(last)),link:`./#player/${r.player}`,
+  out.push({comp,id:r.player,name:String(p.name).replace(/\s+/g,' '),team:t.name,logo:`assets/crests/${t.id}.png`,photo:p.image?p.image+(p.image.includes('?')?'':'?size=200&format=webp'):null,pos:ps,keeper,age:age(p.dob),height:p.heightCm||null,nat:land(p.nationality),
+   games:s.games||0,minutes:mn,eligible:mn>=120,basis:'60 Min.',contract:ctr.has(r.team+'|'+norm(last)),link:`./${comp==='hbl2'?'?league=hbl2':''}#player/${r.player}`,
    v:{perf:h?.index?.avg??null,goals:per(s.goalsScored),goalsTot:s.goalsScored??null,quote:(s.shots||0)>=5?s.shootingAccuracy:null,posQuote:pq??null,assists:per(s.assists),crunch:c&&c.matchdays>=3?c.avg:null,
     xgDiff:x?per(x.diff):null,m7q:(s.sevenMetreGoalsScored||0)>=2?s.sevenMetreShootingAccuracy??null:null,fb:per(s.fastBreakGoalsScored),steals:per(s.steals),blocks:per(s.blocks),tf:per(s.technicalFaults),susp:per(s.twoMinuteSuspensions),
     svq:keeper?s.goalKeeperSaveAccuracy:null,prev:keeper&&k?per(k.prevented):null,saves:keeper?per(s.goalKeeperShotsSaved):null}})}
@@ -91,10 +91,10 @@ function render(){const res=filtered(),act=Object.entries(st.crit).filter(([,c])
   <div class="ss-crit">
    <div class="ss-row"><label class="ss-cb"><input type="checkbox" data-s="talent" ${st.talent?'checked':''}> Talent</label><span>höchstens <input type="number" data-s="talentMax" value="${st.talentMax}" min="16" max="40"> Jahre</span></div>
    <div class="ss-row"><label class="ss-cb"><input type="checkbox" data-s="tall" ${st.tall?'checked':''}> Groß</label><span>mindestens <input type="number" data-s="tallMin" value="${st.tallMin}" min="160" max="220"> cm</span></div>
-   <div class="ss-row"><label class="ss-cb"><input type="checkbox" data-s="contract" ${st.contract?'checked':''}> Vertrag läuft 2027 aus</label><span class="ss-note">nur HBL, Liste von handball-world</span></div>
+   <div class="ss-row"><label class="ss-cb"><input type="checkbox" data-s="contract" ${st.contract?'checked':''}> Vertrag läuft 2027 aus</label><span class="ss-note">nur 1. HBL, Liste von handball-world</span></div>
    ${showM.map(([k,l])=>{const c=st.crit[k]||{on:false,from:2,to:4};return `<div class="ss-row"><label class="ss-cb"><input type="checkbox" data-crit="${k}" ${c.on?'checked':''}> ${l}</label><span>von ${`<select data-from="${k}">${tierOpts.map(([i,t])=>`<option value="${i}" ${c.from==i?'selected':''}>${t}</option>`).join('')}</select>`} bis ${`<select data-to="${k}">${tierOpts.map(([i,t])=>`<option value="${i}" ${c.to==i?'selected':''}>${t}</option>`).join('')}</select>`}</span></div>`}).join('')}
   </div>
-  <p class="ss-note">Stufen: Perzentilrang gegen dieselbe Position im selben Wettbewerb (Elite ab 90, überdurchschnittlich ab 65, Durchschnitt ab 35, unterdurchschnittlich ab 10). HBL pro 60 Minuten, Europapokal pro Spiel (Torhüter pro 60 Minuten). Bewertet ab 120 Minuten bzw. 3 Einsätzen. Ist ein Kriterium angekreuzt und hat ein Spieler dafür keinen Wert (z. B. Crunch Time im Europapokal), fällt er heraus.</p>
+  <p class="ss-note">Stufen: Perzentilrang gegen dieselbe Position im selben Wettbewerb (Elite ab 90, überdurchschnittlich ab 65, Durchschnitt ab 35, unterdurchschnittlich ab 10). HBL und 2. HBL pro 60 Minuten, Europapokal pro Spiel (Torhüter pro 60 Minuten). Bewertet ab 120 Minuten bzw. 3 Einsätzen. Ist ein Kriterium angekreuzt und hat ein Spieler dafür keinen Wert (z. B. Crunch Time im Europapokal), fällt er heraus.</p>
   <button type="button" class="btn light small" data-reset>Alles zurücksetzen</button></section>
  <section class="card"><div class="card-head"><div><h2>${res.length} Spieler gefunden</h2><p>Sortiert nach ${esc(METRICS.find(m=>m[0]===st.sort)?.[1]||'')} · Klick auf eine Spalte sortiert</p></div></div><div class="table-scroll"><table class="ec-table ss-table"><thead><tr><th>Spieler</th><th>Wettbewerb</th><th>Pos.</th><th class="num">Alter</th><th class="num">Größe</th><th class="num">Sp</th>${cols.map(k=>`<th class="num ${st.sort===k?'sorted':''}" data-sort="${k}">${esc(METRICS.find(m=>m[0]===k)[1].replace(/ \(.*\)$/,''))}</th>`).join('')}</tr></thead><tbody>
  ${sorted.slice(0,300).map(r=>`<tr><td><a class="ec-link" href="${esc(r.link)}">${r.photo?`<img class="ec-thumb" src="${esc(r.photo)}" alt="" loading="lazy">`:''}${esc(r.name)}</a><div class="ss-team">${r.logo?`<img class="ec-crest" src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}${esc(r.team)}${r.contract?' <span class="ec-hbl">2027</span>':''}</div></td><td>${COMPS[r.comp]}</td><td>${esc(POS[r.pos]||'–')}</td><td class="num">${r.age??'–'}</td><td class="num">${r.height?r.height+' cm':'–'}</td><td class="num">${r.games}</td>${cols.map(k=>`<td class="num">${chip(r,k)}</td>`).join('')}</tr>`).join('')}
@@ -110,9 +110,9 @@ function bind(){const m=$('#main');
  m.querySelector('[data-reset]').onclick=()=>{Object.assign(st,{pos:'',talent:false,tall:false,contract:false,minGames:3,q:'',crit:{},sort:'perf'});render()}}
 export async function startScout(){const css=document.createElement('link');css.rel='stylesheet';css.href='ec.css';document.head.append(css);
  $('#league-switch').value='scout';$('#league-label').textContent='SPIELERSUCHE';$('#league-crumb').textContent='SPIELERSUCHE';$('#crumb').textContent='Alle Wettbewerbe';$('#refresh-data')?.setAttribute('hidden','');
- $('#nav').innerHTML='<a href="#" class="active">Spielersuche</a><a href="./">Opel HBL</a><a href="./?league=ec#cl/overview">Champions League</a><a href="./?league=ec#el/overview">European League</a>';
+ $('#nav').innerHTML='<a href="#" class="active">Spielersuche</a><a href="./">Opel HBL</a><a href="./?league=hbl2">2. HBL</a><a href="./?league=ec#cl/overview">Champions League</a><a href="./?league=ec#el/overview">European League</a>';
  const q=$('#quick-nav');if(q)q.innerHTML='<a class="bottom-tab" href="./"><span>HBL</span></a><a class="bottom-tab" href="./?league=ec#cl/overview"><span>CL</span></a><a class="bottom-tab" href="./?league=ec#el/overview"><span>EL</span></a><a class="bottom-tab" href="#" aria-current="page"><span>Suche</span></a>';
  $('#main').innerHTML='<div class="loading"><span class="spinner"></span>Spieler werden geladen …</div>';
- const [m,xg,bios,ctr,cl,el,h2]=await Promise.all(['data/main.json','data/xg.json','data/player-bios.json','data/contracts-2027.json','data/ec/cl.json','data/ec/el.json','data/hbl2/scout.json'].map(j));
- ALL=rank([...(m?hblRows(m,xg,bios,ctr):[]),...(cl?ecRows(cl,'cl'):[]),...(el?ecRows(el,'el'):[]),...(h2?.players||[])]);
+ const [m,xg,bios,ctr,cl,el,m2,xg2,bios2]=await Promise.all(['data/main.json','data/xg.json','data/player-bios.json','data/contracts-2027.json','data/ec/cl.json','data/ec/el.json','data/hbl2/main.json','data/hbl2/xg.json','data/hbl2/player-bios.json'].map(j));
+ ALL=rank([...(m?hblRows(m,xg,bios,ctr):[]),...(cl?ecRows(cl,'cl'):[]),...(el?ecRows(el,'el'):[]),...(m2?hblRows(m2,xg2,bios2,null,'hbl2'):[])]);
  document.title='Spielersuche · 7Scouting';render()}

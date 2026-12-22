@@ -18,6 +18,24 @@
         "season_id": "sr:season:143352",
         "access_level": "trial"
       }
+    },
+    "hbl2": {
+      "name": "2. Handball-Bundesliga",
+      "source": {
+        "type": "sportradar_season",
+        "season_id": "sr:season:143418",
+        "access_level": "trial"
+      },
+      "hpi": {
+        "tournament_id": 40,
+        "season_year": "26/27"
+      },
+      "spieler": true,
+      "hbl_season_id": "c4a17ef0-79f2-11f1-a11a-bd92ba3d42e7",
+      "sportradar": {
+        "season_id": "sr:season:143418",
+        "access_level": "trial"
+      }
     }
   },
   "points_win": 2,

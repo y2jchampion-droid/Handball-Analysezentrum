@@ -28,10 +28,12 @@ import xg  # noqa: E402
 import subprocess  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / 'site' / 'data'
+LEAGUE = os.environ.get('LEAGUE', 'hbl')
+DATA = ROOT / 'site' / 'data' / ('' if LEAGUE == 'hbl' else LEAGUE)
 ASSETS = ROOT / 'site' / 'assets'
 CFG = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
-LCFG = CFG['leagues']['hbl']
+LCFG = CFG['leagues'][LEAGUE]
+LNAME = 'Opel HBL' if LEAGUE == 'hbl' else '2. HBL'
 HBL = 'https://www.opel-hbl.de/api/synergy'
 HPI = 'https://hpi.handball-bundesliga.de/api'
 SEASON = LCFG['hbl_season_id']
@@ -335,8 +337,8 @@ def main():
     rounds, reused = build_rounds(rounds_resp, matches, hpi_season, set(team_names))
     finished = sum(1 for m in matches if m['status'] == 'CONFIRMED')
     main = {
-        'meta': {'saison_id': SEASON, 'name': f'Opel HBL {CFG["season"]}', 'hpi_saison_id': hpi_season['id'],
-                 'abruf_utc': ISO_NOW, 'version': str(uuid.uuid4()), 'league': 'hbl', 'leagueName': 'Opel HBL',
+        'meta': {'saison_id': SEASON, 'name': f'{LNAME} {CFG["season"]}', 'hpi_saison_id': hpi_season['id'],
+                 'abruf_utc': ISO_NOW, 'version': str(uuid.uuid4()), 'league': LEAGUE, 'leagueName': LNAME,
                  'hasMinutes': True, 'hasTracking': False, 'reusedRounds': reused},
         'teams': teams, 'players': players, 'roster': roster,
         'metrics': old_main.get('metrics', []),
@@ -375,6 +377,8 @@ def main():
         WARN.append(f'Team Score nicht berechnet: {exc}')
     dump('timeline-stats.json', tl_stats)
 
+    if LEAGUE != 'hbl':  # 2. HBL: keine Prognosen, Ausfälle und Wetten
+        finish(teams, players, matches, finished, reports, new_reports, rounds, reused); return
     # Prognosemodell bei jedem Lauf neu trainieren (Originalcode, deterministisch);
     # bei einem Fehler mit festen Parametern fortschreiben
     env = {**os.environ, 'DATA_DIR': str(DATA), 'OPENBLAS_NUM_THREADS': '1'}
@@ -421,6 +425,10 @@ def main():
         dump(f'history/{season_file.name}', archive_season.archive(main))
         WARN.append(f'Saisonarchiv {season_file.name} angelegt – Saisonliste in season-history.mjs ergänzen.')
 
+    finish(teams, players, matches, finished, reports, new_reports, rounds, reused)
+
+
+def finish(teams, players, matches, finished, reports, new_reports, rounds, reused):
     try:
         nc = crests.update(teams, ASSETS / 'crests', S)
         if nc:
