@@ -275,6 +275,16 @@ def build(key, raw):
                       'games': P['games'], 'stats': st, 's7': round(sum(v for _, v in P['s7']) / len(P['s7']), 2) if P['s7'] else None, 's7n': len(P['s7']),
                       's7games': P['s7'], 'xg': round(P['xg'], 2), 'empty': P['empty'],
                       'k': {k: round(v, 2) for k, v in P['k'].items()} if P['k'] else None, 'hbl': hbl})
+    MEDIA = jload(EC / 'ehf-media.json', {'teams': {}, 'players': {}})
+    for d in plist:
+        mm = MEDIA['players'].get(d['id'])
+        if mm:
+            d['photo'] = mm.get('photo'); d['jersey'] = d.get('jersey') or mm.get('shirt'); d['dob'] = d.get('dob') or (mm.get('dob') or '')[:10] or None
+            d['height'] = PINFO.get(d['id'], {}).get('height') or mm.get('height'); d['weight'] = PINFO.get(d['id'], {}).get('weight') or mm.get('weight')
+            d['nation'] = mm.get('nation'); d['pos'] = d['pos'] or mm.get('pos')
+        else:
+            d['height'] = PINFO.get(d['id'], {}).get('height'); d['weight'] = PINFO.get(d['id'], {}).get('weight')
+        d['cc'] = PINFO.get(d['id'], {}).get('country_code')
     tlist = []
     for tid, t in teams.items():
         T = tstat.get(tid)
@@ -285,6 +295,9 @@ def build(key, raw):
                       'h1': T['h1'], 'h2': T['h2'], 'powerplay': T['pp'], 'shorthanded': T['sh'], 'types': {k: v for k, v in T['types'].items()}})
         if d.get('hbl'):
             d['hblName'] = HBL_TEAMS.get(d['hbl'])
+        mt = MEDIA['teams'].get(tid)
+        if mt:
+            d['logo'] = mt.get('logo'); d['ehfName'] = mt.get('ehfName'); d['country'] = d.get('country') or mt.get('country')
         tlist.append(d)
     matches.sort(key=lambda m: m['date'] or '')
     out = {'key': key, 'name': cname, 'season': raw['season'].get('name'), 'seasonId': raw['season'].get('id'), 'fetched': raw.get('fetched'),

@@ -34,7 +34,9 @@ jobs:
       - name: Europapokal (CL, EL)
         if: github.event_name != 'push'
         continue-on-error: true
-        run: python scripts/ec_data.py
+        run: |
+          python scripts/ec_data.py
+          python scripts/ehf_media.py && python scripts/ec_data.py --offline || echo "EHF-Medien nicht aktualisiert"
         env:
           SPORTRADAR_KEY: ${{ secrets.SPORTRADAR_KEY }}
       - name: Änderungen committen
