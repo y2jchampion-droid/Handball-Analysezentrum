@@ -467,7 +467,9 @@ def build(team, spiel, out):
     facts.append(f'Über-/Unterzahl gesamt: {"+" if bal > 0 else ""}{bal} Tor{"" if abs(bal) == 1 else "e"}')
     sq, so = g.stats[q]['statistics'], g.stats[o]['statistics']
 
+    flip = q == 'away'  # Überblick immer Heim links, Gast rechts
     def kpi(label, a, b, fmt=str):
+        if flip: a, b = b, a
         return f'<tr><td>{label}</td><td>{fmt(a)}</td><td>{fmt(b)}</td></tr>'
     shp = lambda s: pct(s['goals_scored'], s['shots'])
     svp = lambda s, other: pct(s['saves'], s['saves'] + other['goals_scored'])
@@ -483,7 +485,7 @@ def build(team, spiel, out):
     season_ts = ts.get(q, {}).get('season')
     body = f'''<div style="position:absolute;top:400px;left:64px;right:64px;display:flex;align-items:baseline;gap:28px">
 <div style="font-size:150px;font-weight:900;letter-spacing:-6px;line-height:1">{res}</div><div style="font-size:28px;color:#bdbdbd">Halbzeit {ht}</div></div>
-<div style="position:absolute;top:{590 if 'xG (' not in rows else 560}px;left:64px;right:64px"><table class="t"{' style="border-spacing:0 4px"' if 'xG (' in rows else ''}><tr><th></th><th>{A}</th><th>{B}</th></tr>{rows}</table></div>
+<div style="position:absolute;top:{590 if 'xG (' not in rows else 560}px;left:64px;right:64px"><table class="t"{' style="border-spacing:0 4px"' if 'xG (' in rows else ''}><tr><th></th><th>{B if flip else A}</th><th>{A if flip else B}</th></tr>{rows}</table></div>
 <div class="note" style="top:{1040 if 'xG (' not in rows else 1122}px;font-size:{24 if 'xG (' not in rows else 20}px;line-height:1.45;color:#e5e5e5">{"<br>".join("• " + f for f in facts)}</div>'''
     sub = when + (f' · Team Score Saison {de(season_ts)}' if season_ts else '')
     deck.add('01_ueberblick', 'Spielanalyse · 1/7', title, sub, body)
