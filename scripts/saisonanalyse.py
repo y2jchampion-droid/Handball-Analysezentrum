@@ -773,7 +773,7 @@ for pos_, out_, in_, t1, t2 in rowsK:
              f'<div class="tx">{t1}{"<div style=margin-top:4px;color:#bdbdbd>" + t2 + "</div>" if t2 else ""}</div></div>')
 body += ('<div class="sx" style="margin-top:12px">Wo die Daten noch ein Upgrade nahelegen</div>'
          f'<div class="up"><b>Zweiter Torhüter</b> Birlehm ist mit Platz {bRk} von {len(elig)} bei den verhinderten Toren der größte Hebel. Wenn Bergmann die Nummer 1 wird, braucht es dahinter einen stabileren Partner.</div>'
-         '<div class="up"><b>Rechter Rückraum</b> Mit Uscins geht der Hauptschütze. Poulsen trifft unter 50 % und hat den schwächsten Crunchtime-Wert im Kader. Ein zweiter Rechtshänder neben Aspenbäck wäre sinnvoll.</div>'
+         '<div class="up"><b>Rechter Rückraum</b> Mit Uscins geht der Hauptschütze. Poulsen trifft unter 50 % und hat den schwächsten Crunchtime-Wert im Kader. Hinter Aspenbäck braucht es einen zweiten starken Mann auf Rückraum rechts.</div>'
          '<div class="up"><b>Spielmacher neben Tissier</b> Michalczik kommt nur noch auf rund die Hälfte seiner Vorlagen aus 2025/26. Ein zweiter Lenker würde Tissier entlasten, wenn er ausfällt.</div>'
          '<div style="font-size:16px;color:#8f8f8f;margin-top:8px">Nur Leistungsdaten der laufenden Saison. Vertragslaufzeiten und Gehälter sind nicht berücksichtigt; das ist keine Aussage darüber, wer gehen muss.</div></div>')
 pages['19_kader'] = page('Saisonanalyse · Ausblick', 'Kader 2027/28', 'Feststehende Wechsel und wo die Daten nachlegen würden', body,
