@@ -1,6 +1,8 @@
 // Europapokal (EHF Champions League & European League) · 7Scouting
 // Daten: site/data/ec/{cl,el}.json (scripts/ec_data.py, Sportradar). Spielverläufe: data/ec/reports/<id>.json
 
+import {radarSVG} from './player-radar.mjs';
+import {midrank,tierFor} from './benchmarks.mjs';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf=(v,d=1)=>v==null||!Number.isFinite(+v)?'–':new Intl.NumberFormat('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
@@ -105,7 +107,24 @@ function playerPage(){const p0=PL[detail];if(!p0)return head('Spieler nicht gefu
  const age=p.dob?Math.floor((Date.now()-new Date(p.dob))/3.15576e10):null;
  return `<a class="back-link" href="#${comp}/${p.keeper?'keepers':'players'}">← ${p.keeper?'Torhüter':'Feldspieler'}</a>`+head(esc(p.name),`${tlink(p.team)} · ${esc(p.posName)}${age?` · ${age} Jahre`:''}${p.nat?` · ${esc(p.nat)}`:''}${p.hbl?` · <a href="./#player/${esc(p.hbl)}">HBL-Profil</a>`:''}`)+
  `<div class="kpis">${kpi('7S-Index',p.s7==null?'–':nf(p.s7),`${p.s7n} Spiele mit Aktion`)}${p.keeper?kpi('Paraden',n0(p.sv),`Quote ${quoteCell(p.svq)}`)+kpi('Tore verhindert',sg(p.prev),'gegen xG aufs Tor')+kpi('Spiele',n0(p.games),''):kpi('Tore',n0(p.goals),`${n0(p.shots)} Würfe · ${quoteCell(p.quote)}`)+kpi('Assists',n0(p.ast),`${nf(p.apg)} pro Spiel`)+kpi('Tore−xG',sg(p.diff),`xG ${nf(p.xg)}`)}</div>`+
- card('Spiel für Spiel',`<div class="table-scroll"><table class="ec-table"><thead><tr><th>Spiel</th><th class="num">7S</th>${p.keeper?'<th class="num">Paraden</th><th class="num">Gegentore</th>':'<th class="num">Tore/Würfe</th><th class="num">Assists</th><th class="num">Techn. F.</th><th class="num">Ballgew.</th>'}</tr></thead><tbody>${games.map(g=>{const opp=g.m.home===p.team?g.m.away:g.m.home,l=g.line||[];return `<tr><td><a class="ec-link" href="#${comp}/match/${g.m.id}">${g.m.home===p.team?'vs':'@'} ${esc(tname(opp))} · ${g.m.home===p.team?g.m.hs+':'+g.m.as:g.m.as+':'+g.m.hs}</a></td><td class="num">${s7cell(g.v)}</td>${p.keeper?`<td class="num">${l[9]??'–'}</td><td class="num">${l[10]??'–'}</td>`:`<td class="num">${l[2]??'–'}/${l[3]??'–'}</td><td class="num">${l[4]??'–'}</td><td class="num">${l[5]??'–'}</td><td class="num">${l[6]??'–'}</td>`}</tr>`}).join('')}</tbody></table></div>`,'7S-Index je Spiel: 50 bis 100, wie beim HBL-HPI')}
+ card('Spielerradar',`<div class="ec-radar">${radarFor(p)}</div>`,'Perzentilrang gegen '+(p.keeper?'alle Torhüter':'dieselbe Position')+' im Wettbewerb, mindestens 3 Einsätze')+card('Spiel für Spiel',`<div class="table-scroll"><table class="ec-table"><thead><tr><th>Spiel</th><th class="num">7S</th>${p.keeper?'<th class="num">Paraden</th><th class="num">Gegentore</th>':'<th class="num">Tore/Würfe</th><th class="num">Assists</th><th class="num">Techn. F.</th><th class="num">Ballgew.</th>'}</tr></thead><tbody>${games.map(g=>{const opp=g.m.home===p.team?g.m.away:g.m.home,l=g.line||[];return `<tr><td><a class="ec-link" href="#${comp}/match/${g.m.id}">${g.m.home===p.team?'vs':'@'} ${esc(tname(opp))} · ${g.m.home===p.team?g.m.hs+':'+g.m.as:g.m.as+':'+g.m.hs}</a></td><td class="num">${s7cell(g.v)}</td>${p.keeper?`<td class="num">${l[9]??'–'}</td><td class="num">${l[10]??'–'}</td>`:`<td class="num">${l[2]??'–'}/${l[3]??'–'}</td><td class="num">${l[4]??'–'}</td><td class="num">${l[5]??'–'}</td><td class="num">${l[6]??'–'}</td>`}</tr>`}).join('')}</tbody></table></div>`,'7S-Index je Spiel: 50 bis 100, wie beim HBL-HPI')}
+
+
+// ------------------------------------------------------------------ Spielerradar (Perzentile gegen gleiche Position im Wettbewerb)
+const RF=[['7S-Index',p=>p.s7,'index',1],['Tore / Spiel',p=>p.goals/p.games,'count',1],['Wurfquote',p=>p.shots>=5?p.quote:null,'rate',1],['Feldtore / Spiel',p=>p.fg/p.games,'count',1],['7m-Tore / Spiel',p=>p.m7/p.games,'count',1],
+ ['Tore − xG / Spiel',p=>p.diff==null?null:p.diff/p.games,'count',1],['Assists / Spiel',p=>p.ast/p.games,'count',1],['Ballgewinne / Spiel',p=>p.st/p.games,'count',1],['Blocks / Spiel',p=>p.bl/p.games,'count',1],
+ ['Techn. Fehler / Spiel ↓',p=>p.tf/p.games,'count',-1],['Zeitstrafen / Spiel ↓',p=>p.su/p.games,'count',-1]];
+const RK=[['7S-Index',p=>p.s7,'index',1],['Paraden / Spiel',p=>p.sv/p.games,'count',1],['Paradenquote',p=>p.svq,'rate',1],['Tore verhindert / Spiel',p=>p.prev==null?null:p.prev/p.games,'count',1],
+ ['Gegentore / Spiel ↓',p=>p.ga==null?null:p.ga/p.games,'count',-1],['Assists / Spiel',p=>p.ast/p.games,'count',1],['Techn. Fehler / Spiel ↓',p=>p.tf/p.games,'count',-1]];
+function radarFor(p){const all=D.players.map(pRow).filter(q=>q.games>=3&&q.keeper===p.keeper);
+ let peers=p.keeper?all:all.filter(q=>q.pos===p.pos),cmp=p.keeper?'Torhüter':POS[p.pos]||'Feldspieler';
+ if(!p.keeper&&(!p.pos||peers.length<8)){peers=all;cmp='alle Feldspieler'}
+ const defs=p.keeper?RK:RF;
+ const assessments=defs.map(([metric,fn,kind,dir])=>{const values=peers.map(fn).filter(v=>v!=null&&Number.isFinite(v)),v=fn(p),ok=p.games>=3&&v!=null&&Number.isFinite(v)&&values.length>=5;
+  const mean=values.length?values.reduce((a,b)=>a+b,0)/values.length:null,sd=values.length?Math.sqrt(values.reduce((a,b)=>a+(b-mean)**2,0)/values.length):0;
+  const pc=ok?midrank(v,values,dir):null;return {metric,value:v==null?null:Math.round(v*100)/100,unit:kind==='rate'?'%':'',percentile:pc,tier:ok?tierFor(pc):null,reason:p.games<3?'Weniger als 3 Einsätze':'Wert fehlt',reference:{mean,sd,n:values.length,values},definition:{direction:dir,kind}}});
+ const svg=radarSVG({name:p.name,teamName:tname(p.team),positionLabel:cmp,minutes:null,games:p.games,assessments,logo:T[p.team]?.hbl?'assets/crests/'+T[p.team].hbl+'.png':null,updatedAt:D.fetched,gameBasis:true,leagueName:'Sportradar · '+COMP[comp],season:COMP[comp]+' '+(D.season||'').replace(/^.*?(\d\d\/\d\d)$/,'$1')});
+ return svg.replace('Ø HPI und Ø Crunchtime auf Originalskala','7S-Index auf Originalskala (50–100)').replace('Vergleich je genauer Position','Vergleich: '+esc(COMP[comp])).replace(/Spielzeitbasis unvollständig/g,'keine Einsatzminuten').replace(' · Tore gesamt = Saison','').replace('Keine Mindestversuche.','Wurfquote ab 5 Würfen.')}
 
 async function matchPage(){const m=D.matches.find(x=>x.id===detail);if(!m)return head('Spiel nicht gefunden','');const ms=D.matchStats?.[m.id];const done=m.status==='closed';
  let rep=null;if(m.report){try{rep=await (await fetch('data/ec/reports/'+m.id+'.json')).json()}catch(e){}}

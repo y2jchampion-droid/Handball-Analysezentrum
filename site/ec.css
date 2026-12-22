@@ -40,3 +40,4 @@
 .ec-tie a span:last-child{text-align:right}.ec-tie a+a{border-top:1px solid var(--line,#eee)}.ec-agg{display:block;padding:4px 10px;color:#8a8a8a;font-size:10px;border-top:1px solid var(--line,#eee)}
 .ec-text{padding:0 24px 12px;line-height:1.6}.ec-text p{margin:0 0 10px}.ec-text ul{margin:0;padding-left:18px}
 @media(max-width:860px){.ec-grid2,.ec-grid3{grid-template-columns:1fr}.ec-score{font-size:14px;gap:10px}.ec-score b{font-size:28px}.ec-zones{grid-template-columns:1fr}}
+.ec-radar{padding:0 16px 16px}.ec-radar svg{width:100%;height:auto;display:block;max-width:760px;margin:0 auto;border-radius:10px}
