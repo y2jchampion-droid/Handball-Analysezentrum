@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       arg: { description: "Spiel-ID", required: false, default: "4b542951-395b-11ef-8175-b34af1083d1d" }
+      y0: { description: "erstes Jahr", required: false, default: "1995" }
+      y1: { description: "letztes Jahr", required: false, default: "2007" }
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -12,3 +14,4 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install requests
       - run: python scripts/hist_seasons.py ${{ github.event.inputs.arg }}
+        env: { Y0: "${{ github.event.inputs.y0 }}", Y1: "${{ github.event.inputs.y1 }}" }
