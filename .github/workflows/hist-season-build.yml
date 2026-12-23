@@ -1,0 +1,24 @@
+name: Ältere Saison archivieren
+on:
+  workflow_dispatch:
+    inputs:
+      season_id: { description: "HBL-Saison-ID", required: true }
+      name: { description: "Saison, z.B. 2017-18", required: true }
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests numpy
+      - run: python scripts/hist_build_season.py ${{ github.event.inputs.season_id }} ${{ github.event.inputs.name }}
+      - run: python scripts/hist_embed.py load ${{ github.event.inputs.name }}
+        env: { BUDGET_MIN: "300" }
+      - if: always()
+        run: |
+          git config user.name "hbl-bot"; git config user.email "bot@users.noreply.github.com"
+          git add site/data/history data/hist-embed && (git diff --staged --quiet || (git commit -q -m "Archiv ${{ github.event.inputs.name }}" && git pull --rebase -q && git push -q))
