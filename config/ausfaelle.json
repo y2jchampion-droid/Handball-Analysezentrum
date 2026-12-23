@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T13:30:00Z",
+  "updatedAt": "2026-12-23T11:44:41Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -348,10 +348,10 @@
       "team": "fe88f93b-3952-11ef-aa5d-af5c55c3771d",
       "name": "Blaž Blagotinšek",
       "status": "fällt aus",
-      "reason": "Fersensporn, braucht weitere Behandlung und Reha; laut Verein erst im neuen Jahr wieder verfügbar",
+      "reason": "Fersensporn, braucht weitere Behandlung und Reha; laut Verein erst im neuen Jahr wieder verfügbar, fehlt auch gegen den BHC (23.12.)",
       "until": "2026-12-31",
-      "reported": "2026-12-18",
-      "source": "https://hbold.dk/flensburg-profil-ude-resten-af-aaret/",
+      "reported": "2026-12-22",
+      "source": "https://www.sg-flensburg-handewitt.de/news/artikel/zwei-punkte-auf-dem-wunschzettel",
       "origin": "recherche"
     },
     {
@@ -495,6 +495,28 @@
       "until": "2026-12-31",
       "reported": "2026-12-21",
       "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
+      "origin": "recherche"
+    },
+    {
+      "player": "fbe2c66b-76be-11f0-9c8c-9be7a7acc73d",
+      "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
+      "name": "Haukur Thrastarson",
+      "status": "fällt aus",
+      "reason": "Rückenprobleme (im Spiel gegen Berlin am 19.12. ausgeschieden); laut Trainer voraussichtlich kein Einsatz in Melsungen (23.12.)",
+      "until": "2026-12-31",
+      "reported": "2026-12-21",
+      "source": "https://www.rhein-neckar-loewen.de/alle-kraefte-buendeln-und-mobilisieren-977740",
+      "origin": "recherche"
+    },
+    {
+      "player": "a26a44b6-3954-11ef-8627-85d73a57ae73",
+      "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
+      "name": "Dani Baijens",
+      "status": "fraglich",
+      "reason": "Fehlte gegen Berlin (19.12.); laut Trainer Hoffnung auf Einsatz in Melsungen (23.12.), Spielzeit offen",
+      "until": null,
+      "reported": "2026-12-21",
+      "source": "https://www.rhein-neckar-loewen.de/alle-kraefte-buendeln-und-mobilisieren-977740",
       "origin": "recherche"
     }
   ]
