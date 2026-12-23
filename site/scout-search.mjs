@@ -19,6 +19,8 @@ const norm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toL
 // Kennzahlen: key, Label, Feld/TW, Richtung, Format
 const METRICS=[
  ['perf','Leistungswert (Ø HPI / 7S-Index)','both',1,v=>nf(v)],
+ ['perfAdj','Leistung bereinigt (HBL-Niveau)','both',1,v=>nf(v)],
+ ['potential','Potenzial (hochgerechnet auf 25 Jahre)','both',1,v=>nf(v)],
  ['goals','Tore (pro 60 Min. bzw. Spiel)','field',1,v=>nf(v,2)],
  ['goalsTot','Tore gesamt','field',1,v=>nf(v,0)],
  ['quote','Wurfquote','field',1,v=>nf(v)+' %'],
@@ -68,9 +70,12 @@ function ecRows(d,key){
     xgDiff:shots?per(goals-(p.xg||0)):null,m7q:q(m7s),fb:per(ty.fastBreak?.[1]||0),steals:per(s.steals||0),blocks:per(s.blocks||0),tf:keeper?p60(s.technical_fouls||0):per(s.technical_fouls||0),susp:per(s.suspensions||0),
     svq:keeper&&(k.paraden+k.gegentore)>0?100*k.paraden/(k.paraden+k.gegentore):null,prev:keeper?p60(k.verhindert):null,saves:keeper?p60(k.paraden):null}})}
  return out}
-function rank(rows){ // Perzentile je Wettbewerb + Position (Torhüter getrennt)
+const HBLSCALE=new Set(['perfAdj','potential']);let ADJ={offset:{hbl:0,cl:0,el:1,hbl2:3.9},growthPerYear:.8,peakAge:25};
+function adjust(rows){for(const r of rows){const p=r.v.perf;if(p==null){r.v.perfAdj=null;r.v.potential=null;continue}const a=p-(ADJ.offset[r.comp]||0);r.v.perfAdj=a;r.v.potential=r.age!=null?a+ADJ.growthPerYear*Math.max(0,ADJ.peakAge-r.age):null}return rows}
+function rank(rows){ // Perzentile je Wettbewerb + Position (Torhüter getrennt); bereinigte Werte gegen die HBL derselben Position
  const groups={};for(const r of rows)(groups[r.comp+'|'+(r.keeper?'G':r.pos||'?')]=groups[r.comp+'|'+(r.keeper?'G':r.pos||'?')]||[]).push(r);
- for(const g of Object.values(groups)){const el=g.filter(r=>r.eligible);for(const [k,,,dir] of METRICS){const vals=el.map(r=>r.v[k]).filter(v=>v!=null&&Number.isFinite(v));
+ const hblPool={};for(const r of rows)if(r.comp==='hbl'&&r.eligible&&r.v.perf!=null)(hblPool[r.keeper?'G':r.pos||'?']=hblPool[r.keeper?'G':r.pos||'?']||[]).push(r.v.perf);
+ for(const g of Object.values(groups)){const el=g.filter(r=>r.eligible);const pk=g[0]?(g[0].keeper?'G':g[0].pos||'?'):'?';for(const [k,,,dir] of METRICS){const vals=HBLSCALE.has(k)?(hblPool[pk]||[]):el.map(r=>r.v[k]).filter(v=>v!=null&&Number.isFinite(v));
   for(const r of g){const v=r.v[k];r.p=r.p||{};if(!r.eligible||v==null||!Number.isFinite(v)||vals.length<5){r.p[k]=null;continue}let lo=0,eq=0;for(const x of vals){if(Math.abs(x-v)<1e-9)eq++;else if((v-x)*dir>0)lo++}r.p[k]=100*(lo+.5*eq)/vals.length}}}
  return rows}
 
@@ -78,7 +83,7 @@ function filtered(){const act=Object.entries(st.crit).filter(([,c])=>c.on);retur
  .filter(r=>r.games>=st.minGames).filter(r=>!st.q||norm(r.name).includes(norm(st.q))).filter(r=>!st.talent||r.age!=null&&r.age<=st.talentMax).filter(r=>!st.tall||r.height!=null&&r.height>=st.tallMin).filter(r=>!st.contract||r.contract)
  .filter(r=>act.every(([k,c])=>{const t=tierOf(r.p?.[k]);return t!=null&&t>=c.from&&t<=c.to}))}
 const chip=(r,k)=>{const m=METRICS.find(x=>x[0]===k),v=r.v[k],t=tierOf(r.p?.[k]);if(v==null)return '<span class="ss-na">–</span>';return `<span class="ss-chip" style="--c:${t==null?'#9a9a9a':TIERS[t][1]}" title="${t==null?'nicht bewertbar':TIERS[t][0]+' · P'+Math.round(r.p[k])}">${m[4](v)}</span>`};
-function render(){const res=filtered(),act=Object.entries(st.crit).filter(([,c])=>c.on).map(([k])=>k);const cols=[...new Set(['perf',...act])];
+function render(){const res=filtered(),act=Object.entries(st.crit).filter(([,c])=>c.on).map(([k])=>k);const cols=[...new Set(['perf','perfAdj','potential',...act])];
  const keeperMode=st.pos==='G';const showM=METRICS.filter(m=>m[2]==='both'||(keeperMode?m[2]==='keeper':m[2]==='field'||!st.pos));
  const sel=(name,val,opts)=>`<select data-s="${name}">${opts.map(([v,l])=>`<option value="${v}" ${String(v)===String(val)?'selected':''}>${l}</option>`).join('')}</select>`;
  const tierOpts=TIERS.map((t,i)=>[i,t[0]]);
@@ -95,6 +100,7 @@ function render(){const res=filtered(),act=Object.entries(st.crit).filter(([,c])
    <div class="ss-row"><label class="ss-cb"><input type="checkbox" data-s="contract" ${st.contract?'checked':''}> Vertrag läuft 2027 aus</label><span class="ss-note">nur 1. HBL, Liste von handball-world</span></div>
    ${showM.map(([k,l])=>{const c=st.crit[k]||{on:false,from:2,to:4};return `<div class="ss-row"><label class="ss-cb"><input type="checkbox" data-crit="${k}" ${c.on?'checked':''}> ${l}</label><span>von ${`<select data-from="${k}">${tierOpts.map(([i,t])=>`<option value="${i}" ${c.from==i?'selected':''}>${t}</option>`).join('')}</select>`} bis ${`<select data-to="${k}">${tierOpts.map(([i,t])=>`<option value="${i}" ${c.to==i?'selected':''}>${t}</option>`).join('')}</select>`}</span></div>`}).join('')}
   </div>
+  <p class="ss-note"><b>Bereinigung:</b> Leistung bereinigt = Leistungswert minus Wettbewerbsabzug (HBL und CL 0, European League ${nf(ADJ.offset.el)}, 2. HBL ${nf(ADJ.offset.hbl2)}). Potenzial = bereinigter Wert plus ${nf(ADJ.growthPerYear)} pro Jahr bis ${ADJ.peakAge} Jahre. Beide Werte werden gegen die HBL auf derselben Position eingestuft. Grundlage: HBL-Spieler im Europapokal, Wechsler zwischen HBL und 2. HBL, Saisonverläufe seit 2018.</p>
   <p class="ss-note">Stufen: Perzentilrang gegen dieselbe Position im selben Wettbewerb (Elite ab 90, überdurchschnittlich ab 65, Durchschnitt ab 35, unterdurchschnittlich ab 10). HBL pro 60 Minuten, 2. HBL und Europapokal pro Spiel (dort keine Spielzeit) (Torhüter pro 60 Minuten). Bewertet ab 120 Minuten bzw. 3 Einsätzen. Ist ein Kriterium angekreuzt und hat ein Spieler dafür keinen Wert (z. B. Crunch Time im Europapokal), fällt er heraus.</p>
   <button type="button" class="btn light small" data-reset>Alles zurücksetzen</button></section>
  <section class="card"><div class="card-head"><div><h2>${res.length} Spieler gefunden</h2><p>Sortiert nach ${esc(METRICS.find(m=>m[0]===st.sort)?.[1]||'')} · Klick auf eine Spalte sortiert</p></div></div><div class="table-scroll"><table class="ec-table ss-table"><thead><tr><th>Spieler</th><th>Wettbewerb</th><th>Pos.</th><th class="num">Alter</th><th class="num">Größe</th><th class="num">Sp</th>${cols.map(k=>`<th class="num ${st.sort===k?'sorted':''}" data-sort="${k}">${esc(METRICS.find(m=>m[0]===k)[1].replace(/ \(.*\)$/,''))}</th>`).join('')}</tr></thead><tbody>
@@ -111,7 +117,7 @@ function bind(){const m=$('#main');
  m.querySelector('[data-reset]').onclick=()=>{Object.assign(st,{pos:'',talent:false,tall:false,contract:false,minGames:3,q:'',crit:{},sort:'perf'});render()}}
 
 let slMsg='';
-const SLM={field:['perf','goals','quote','posQuote','assists','crunch'],keeper:['perf','svq','prev','saves']};
+const SLM={field:['perf','perfAdj','potential','goals','quote','posQuote','assists','crunch','xgDiff'],keeper:['perf','perfAdj','potential','svq','prev','saves']};
 const POSORDER=['G','LW','LB','CB','RB','RW','P',''];
 function renderShortlist(){const items=slList();const byKey=new Map(ALL.map(r=>[r.comp+'|'+r.id,r]));
  const groups=POSORDER.map(ps=>[ps,items.filter(e=>(e.pos||'')===ps||(ps===''&&!POSORDER.includes(e.pos||'')))]).filter(([,l])=>l.length);
@@ -120,7 +126,7 @@ function renderShortlist(){const items=slList();const byKey=new Map(ALL.map(r=>[
   return `<article class="sl-card"><div class="sl-head">${r?.photo?`<img class="sl-photo" src="${esc(r.photo)}" alt="" loading="lazy" onerror="this.remove()">`:'<div class="sl-photo sl-nophoto"></div>'}<div class="sl-id"><a class="ec-link" href="${esc(link)}"><b>${esc(r?.name||e.name)}</b></a><div class="ss-team">${r?.logo?`<img class="ec-crest" src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}${esc(r?.team||e.team||'')}</div>
    <div class="sl-meta">${esc(COMPS[e.comp]||e.comp)} · ${esc(POS[e.pos]||'Position offen')}${r?.age!=null?' · '+r.age+' J.':''}${r?.height?' · '+r.height+' cm':''}${r?' · '+r.games+' Sp.':''}${r?.contract?' · <span class="ec-hbl">Vertrag bis 2027</span>':''}</div></div>
    <div class="sl-actions"><button type="button" class="sl-icon" data-slmove="-1" data-k="${esc(e.comp)}|${esc(e.id)}" title="Nach oben">↑</button><button type="button" class="sl-icon" data-slmove="1" data-k="${esc(e.comp)}|${esc(e.id)}" title="Nach unten">↓</button><button type="button" class="sl-icon sl-del" data-sldel="${esc(e.comp)}|${esc(e.id)}" title="Entfernen">✕</button></div></div>
-   ${r?`<div class="sl-vals">${ms.map(k=>{const m=METRICS.find(x=>x[0]===k);return `<div><span>${esc(m[1].replace(/ \(.*\)$/,'').replace('Wurfquote positionsspezifische Zone','Positionsquote').replace('Leistungswert','Ø HPI / 7S'))}</span>${chip(r,k)}</div>`}).join('')}<div class="sl-basis">Basis: ${r.basis==='Spiel'?'pro Spiel':'pro 60 Min.'}</div></div>`:'<p class="ss-note">Für diesen Spieler liegen aktuell keine Saisonwerte vor.</p>'}
+   ${r?`<div class="sl-vals">${ms.map(k=>{const m=METRICS.find(x=>x[0]===k);return `<div><span>${esc(m[1].replace(/ \(.*\)$/,'').replace('Wurfquote positionsspezifische Zone','Positionsquote').replace('Leistungswert','Ø HPI / 7S').replace('Leistung bereinigt','Bereinigt').replace('Potenzial','Potenzial').replace('Abschlussqualität: Tore − xG','Tore − xG'))}</span>${chip(r,k)}</div>`}).join('')}<div class="sl-basis">Basis: ${r.basis==='Spiel'?'pro Spiel':'pro 60 Min.'}</div></div>`:'<p class="ss-note">Für diesen Spieler liegen aktuell keine Saisonwerte vor.</p>'}
    <label class="sl-note"><span>Notiz</span><textarea rows="2" data-slnote="${esc(e.comp)}|${esc(e.id)}" placeholder="z. B. Vertrag prüfen, Video ansehen …">${esc(e.note||'')}</textarea></label>
    <div class="sl-added">Gemerkt am ${e.added?new Date(e.added+'T12:00:00').toLocaleDateString('de-DE'):'–'}</div></article>`};
  $('#main').innerHTML=`<div class="page-head"><div><div class="eyebrow">SPIELERSUCHE · ALLE WETTBEWERBE</div><h1>Shortlist</h1><p>Gemerkte Spieler aus Opel HBL, 2. HBL, Champions League und European League mit aktuellen Werten. Merken über den Stern auf jeder Spielerseite und in der Suche.</p></div></div>
@@ -142,6 +148,6 @@ function setNav(cur){$('#nav').innerHTML=`<a href="#suche" class="${cur==='suche
 export async function startScout(){const css=document.createElement('link');css.rel='stylesheet';css.href='ec.css';document.head.append(css);
  $('#league-switch').value='scout';$('#league-label').textContent='SPIELERSUCHE';$('#league-crumb').textContent='SPIELERSUCHE';$('#crumb').textContent='Alle Wettbewerbe';$('#refresh-data')?.setAttribute('hidden','');
  $('#main').innerHTML='<div class="loading"><span class="spinner"></span>Spieler werden geladen …</div>';
- const [m,xg,bios,ctr,cl,el,m2,xg2,bios2]=await Promise.all(['data/main.json','data/xg.json','data/player-bios.json','data/contracts-2027.json','data/ec/cl.json','data/ec/el.json','data/hbl2/main.json','data/hbl2/xg.json','data/hbl2/player-bios.json'].map(j));
- ALL=rank([...(m?hblRows(m,xg,bios,ctr):[]),...(cl?ecRows(cl,'cl'):[]),...(el?ecRows(el,'el'):[]),...(m2?hblRows(m2,xg2,bios2,null,'hbl2'):[])]);
+ const [m,xg,bios,ctr,cl,el,m2,xg2,bios2,adj]=await Promise.all(['data/main.json','data/xg.json','data/player-bios.json','data/contracts-2027.json','data/ec/cl.json','data/ec/el.json','data/hbl2/main.json','data/hbl2/xg.json','data/hbl2/player-bios.json','data/adjust.json'].map(j));if(adj)ADJ=adj;
+ ALL=rank(adjust([...(m?hblRows(m,xg,bios,ctr):[]),...(cl?ecRows(cl,'cl'):[]),...(el?ecRows(el,'el'):[]),...(m2?hblRows(m2,xg2,bios2,null,'hbl2'):[])]));
  window.addEventListener('hashchange',route);window.addEventListener('shortlist-change',()=>{if(location.hash.startsWith('#shortlist')){const a=document.activeElement;if(!(a&&a.dataset&&a.dataset.slnote))renderShortlist()}});route()}

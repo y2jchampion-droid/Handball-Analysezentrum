@@ -1,0 +1,12 @@
+{
+ "_info": "Leistungsbereinigung: Leistungswert (Ø HPI / 7S-Index) minus Wettbewerbsabzug ergibt den Wert auf HBL-Niveau. Potenzial = bereinigter Wert + Entwicklung pro Jahr bis zum Zielalter.",
+ "offset": {"hbl": 0, "cl": 0, "el": 1.0, "hbl2": 3.9},
+ "offsetBasis": {
+  "cl": "46 HBL-Spieler in der CL 2026/27: 7S-Index im Schnitt +0,1 gegenüber ihrem HBL-HPI, also gleiches Niveau.",
+  "el": "41 HBL-Spieler in der EL 2026/27: +0,4 (unsicher, ±0,7). Gesetzt 1,0, weil die EL etwas unter der HBL eingeschätzt wird.",
+  "hbl2": "34 Spieler, die 2025/26 in der HBL und 2026/27 in der 2. HBL spielen: HPI im Schnitt +3,9."
+ },
+ "growthPerYear": 0.8,
+ "peakAge": 25,
+ "growthBasis": "717 Saisonwechsel von HBL-Feldspielern 2018–2026, um die Rückkehr zum Mittelwert bereinigt: bis etwa 25 Jahre im Schnitt +0,8 HPI pro Jahr, danach flach."
+}
