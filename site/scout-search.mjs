@@ -79,6 +79,7 @@ function hblScale(rows){
  for(const r of rows){const d=ADJ.offset[r.comp]||0,f=1+(ADJ.countPerPoint||0)*d,q=(ADJ.quotePerPoint||0)*d,h={...r.vOwn};
   for(const k of PERGAME)if(r.g&&k in r.g)h[k]=r.g[k];
   for(const k of COUNTS)if(h[k]!=null)h[k]=h[k]/f;for(const k of QUOTES)if(h[k]!=null)h[k]=Math.max(0,h[k]-q);
+  if(r.comp==='cl'||r.comp==='el')h.steals=null; // Ballgewinne im Europapokal kaum erfasst (EL: 69 % Nullwerte)
   r.vH=h;r.pH={}}
  const pool={};for(const r of rows)if(r.comp==='hbl'&&r.eligible)(pool[r.keeper?'G':r.pos||'?']=pool[r.keeper?'G':r.pos||'?']||[]).push(r);
  for(const r of rows){const pl=pool[r.keeper?'G':r.pos||'?']||[];for(const [k,,,dir] of METRICS){const v=r.vH[k];if(HBLSCALE.has(k)||k==='perf'){r.pH[k]=r.pOwn[k];continue}
