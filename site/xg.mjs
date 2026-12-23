@@ -64,7 +64,7 @@ class XgStats extends HTMLElement {
     this.textContent = 'xG-Daten werden geladen …';
     this.state = {view: this.getAttribute('view') || 'teams', team: '', min: '40', sort: null, dir: -1};
     try {
-      pending ??= fetch('data/xg.json').then(r => { if (!r.ok) throw Error(); return r.json(); }).catch(e => { pending = null; throw e; });
+      pending ??= fetch((new URLSearchParams(location.search).get('league')==='hbl2'?'data/hbl2/':'data/')+'xg.json').then(r => { if (!r.ok) throw Error(); return r.json(); }).catch(e => { pending = null; throw e; });
       this.data = await pending;
       if (this.isConnected) this.draw();
     } catch { this.textContent = 'xG-Daten konnten nicht geladen werden.'; }

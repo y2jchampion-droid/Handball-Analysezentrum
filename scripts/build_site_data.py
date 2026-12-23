@@ -339,9 +339,9 @@ def main():
     main = {
         'meta': {'saison_id': SEASON, 'name': f'{LNAME} {CFG["season"]}', 'hpi_saison_id': hpi_season['id'],
                  'abruf_utc': ISO_NOW, 'version': str(uuid.uuid4()), 'league': LEAGUE, 'leagueName': LNAME,
-                 'hasMinutes': True, 'hasTracking': False, 'reusedRounds': reused},
+                 'hasMinutes': LEAGUE == 'hbl' or any((r.get('stats') or {}).get('timeOnPlayingField') for r in stat_rows(po_field)), 'hasTracking': False, 'reusedRounds': reused},
         'teams': teams, 'players': players, 'roster': roster,
-        'metrics': old_main.get('metrics', []),
+        'metrics': old_main.get('metrics') or json.loads((ROOT / 'site' / 'data' / 'main.json').read_text(encoding='utf-8')).get('metrics', []),
         'matches': matches,
         'field': stat_rows(po_field), 'keeper': stat_rows(po_keeper), 'team': stat_rows(team_ov, with_player=False),
         'hpi': hpi_index, 'crunch': crunch, 'tracking': [],
