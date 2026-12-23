@@ -1,0 +1,14 @@
+name: Historische Saisons erkunden
+on:
+  workflow_dispatch:
+    inputs:
+      arg: { description: "Spiel-ID", required: false, default: "4b542951-395b-11ef-8175-b34af1083d1d" }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python scripts/hist_seasons.py ${{ github.event.inputs.arg }}
