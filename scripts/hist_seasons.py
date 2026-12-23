@@ -1,21 +1,37 @@
-"""Erkundet, wie weit HBL-/Sportradar-Daten vor 2018/19 zurückreichen. Log: nur Strukturen und Zählwerte."""
-import json, sys
+"""Prüft, ab welcher Saison es Spielberichte mit Statistik und Spielverlauf gibt. Log: nur Zählwerte."""
+import json, sys, time
 import requests
 S = requests.Session(); S.headers['User-Agent'] = 'Mozilla/5.0 (hbl-analysezentrum; Archiv)'
 HBL = 'https://www.opel-hbl.de/api/synergy'
-EMB = 'https://embed-api.eui.connect.sportradar.com/v1/embed/248'
+EMB = 'https://embed-api.eui.connect.sportradar.com/v1/embed/248/fixture_detail'
 COMP = '4c445e5c-3956-11ef-9d0e-b74f5c057367'
-def get(url, params=None):
-    try:
-        r = S.get(url, params=params, timeout=40); return r.status_code, (r.json() if r.ok and r.content else None)
-    except Exception as e: return type(e).__name__, None
-st, c = get(f'{HBL}/competitions')
-comps = (c or {}).get('competitions') or []
-print('competitions', st, len(comps))
-for x in comps:
-    print(' ', x.get('competitionId'), x.get('nameLocal') or x.get('name'), x.get('externalId'), [k for k in x if 'season' in k.lower()])
-for params in [{'competitionId': COMP}, {'competitionId': COMP, 'limit': 100}]:
-    st, j = get(f'{HBL}/seasons', params); print('seasons', params, st, json.dumps(j)[:1500] if j else '')
-# 2018/19 Saison-ID über synergy prüfen
-st, j = get(f'{HBL}/season/fixtures', {'seasonId': 'c5b05bfc-3956-11ef-b762-b908c60af10a'})
-print('fixtures 2018/19', st, len((j or {}).get('data') or []) if isinstance(j, dict) else j)
+def get(url, params=None, tries=4, to=120):
+    for a in range(tries):
+        try:
+            r = S.get(url, params=params, timeout=to)
+            if r.ok: return r.json() if r.content else None
+            if r.status_code == 404: return None
+        except Exception: pass
+        time.sleep(3 + 5 * a)
+    return None
+seasons = get(f'{HBL}/seasons', {'competitionId': COMP}) or []
+seasons = sorted([s for s in seasons if 2008 <= (s.get('year') or 0) <= 2019], key=lambda s: s['year'])
+out = {}
+for s in seasons:
+    j = get(f'{HBL}/season/fixtures', {'seasonId': s['seasonId']})
+    fx = (j or {}).get('data') or []
+    ids = [f.get('fixtureId') or (f.get('id') or '').split(':')[-1] for f in fx]
+    ids = [i for i in ids if i]
+    sample = ids[:: max(1, len(ids) // 6)][:6]
+    stats = ev = hpi = 0
+    for fid in sample:
+        d = get(EMB, {'fixtureId': fid}, tries=2, to=40) or {}
+        st = ((d.get('data') or {}).get('statistics') or {}).get('data') or {}
+        rows = [r for side in ('home', 'away') for g in ((st.get('base') or {}).get(side) or {}).get('persons') or [] for r in g.get('rows') or []]
+        stats += bool(rows); hpi += any((r.get('statistics') or {}).get('handballPerformanceIndex') for r in rows)
+        p = get(EMB, {'fixtureId': fid, 'sub': 'pbp'}, tries=2, to=40) or {}
+        n = sum(len(x.get('events') or []) for x in ((p.get('data') or {}).get('periodData') or []))
+        ev += n > 50
+    print(f"{s['nameLocal']}: Spiele {len(ids)}, Stichprobe {len(sample)}: mit Spielerstatistik {stats}, mit Spielverlauf {ev}, mit HPI {hpi}")
+    out[s['year']] = dict(id=s['seasonId'], name=s['nameLocal'], games=len(ids))
+print(json.dumps(out))
