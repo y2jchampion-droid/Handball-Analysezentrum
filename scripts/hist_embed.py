@@ -54,7 +54,7 @@ def compact(det, pbp):
             sc = e.get('scores') or {}
             out['ev'].append({k: v for k, v in {'t': secs(e.get('clock'), per.get('elapsedMinutesBeforePeriod')), 'per': per.get('periodId'),
                               'team': e.get('entityId'), 'pid': e.get('personId'), 'n': e.get('name'), 'd': e.get('desc'),
-                              'type': e.get('eventType') or e.get('type'), 'sub': e.get('subType') or e.get('subtype'),
+                              'type': e.get('eventType'), 'sub': e.get('eventSubType'), 'ok': e.get('success'),
                               'h': sc.get(out['home']), 'a': sc.get(out['away'])}.items() if v is not None})
     return out
 
