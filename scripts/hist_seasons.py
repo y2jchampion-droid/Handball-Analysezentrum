@@ -15,7 +15,7 @@ def get(url, params=None, tries=4, to=120):
         time.sleep(3 + 5 * a)
     return None
 seasons = get(f'{HBL}/seasons', {'competitionId': COMP}) or []
-seasons = sorted([s for s in seasons if 2008 <= (s.get('year') or 0) <= 2019], key=lambda s: s['year'])
+seasons = sorted([s for s in seasons if int(__import__('os').environ.get('Y0','1995')) <= (s.get('year') or 0) <= int(__import__('os').environ.get('Y1','2007'))], key=lambda s: s['year'])
 out = {}
 for s in seasons:
     j = get(f'{HBL}/season/fixtures', {'seasonId': s['seasonId']})
@@ -32,6 +32,8 @@ for s in seasons:
         p = get(EMB, {'fixtureId': fid, 'sub': 'pbp'}, tries=2, to=40) or {}
         n = sum(len(x.get('events') or []) for x in ((p.get('data') or {}).get('periodData') or []))
         ev += n > 50
+        if fid == sample[0]:
+            print('  Statistik-Felder:', sorted({k for r in rows for k, v in (r.get('statistics') or {}).items() if v not in (None, 0, '0/0')}))
     print(f"{s['nameLocal']}: Spiele {len(ids)}, Stichprobe {len(sample)}: mit Spielerstatistik {stats}, mit Spielverlauf {ev}, mit HPI {hpi}")
     out[s['year']] = dict(id=s['seasonId'], name=s['nameLocal'], games=len(ids))
 print(json.dumps(out))
