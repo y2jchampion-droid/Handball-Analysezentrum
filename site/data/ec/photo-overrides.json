@@ -1,0 +1,6 @@
+{
+ "_info": "Manuell gesetzte Spielerfotos (Sportradar-ID -> Pfad). Haben Vorrang vor den EHF-Fotos.",
+ "players": {
+  "sr:player:2407515": "assets/ec/manual/sr-player-2407515.jpg"
+ }
+}

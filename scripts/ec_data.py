@@ -282,6 +282,7 @@ def build(key, raw):
                       's7games': P['s7'], 'xg': round(P['xg'], 2), 'empty': P['empty'],
                       'k': {k: round(v, 2) for k, v in P['k'].items()} if P['k'] else None, 'kMin': round(P.get('kSec', 0) / 60, 1) if P.get('kSec') else None, 'types': P.get('types'), 'hbl': hbl})
     MEDIA = jload(EC / 'ehf-media.json', {'teams': {}, 'players': {}})
+    OVR = jload(EC / 'photo-overrides.json', {'players': {}}).get('players', {})  # manuell gesetzte Fotos
     for d in plist:
         mm = MEDIA['players'].get(d['id'])
         if mm:
@@ -291,6 +292,8 @@ def build(key, raw):
         else:
             d['height'] = PINFO.get(d['id'], {}).get('height'); d['weight'] = PINFO.get(d['id'], {}).get('weight')
         d['cc'] = PINFO.get(d['id'], {}).get('country_code')
+        if OVR.get(d['id']):
+            d['photo'] = OVR[d['id']]
     tlist = []
     for tid, t in teams.items():
         T = tstat.get(tid)
