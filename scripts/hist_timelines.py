@@ -71,7 +71,16 @@ def main():
     info = get(f"seasons/{SR['season_id']}/info.json")
     comp = info['season']['competition_id']
     seasons = get(f'competitions/{comp}/seasons.json')['seasons']
-    todo = [s for s in seasons if s.get('year') in WANT]
+    def norm(y):
+        y = str(y or '')
+        if '/' in y:
+            a, b = y.split('/')[:2]
+            return a[-2:] + '/' + b[-2:]
+        return y
+    print('Verfügbar:', ', '.join(sorted({norm(s.get('year')) for s in seasons})))
+    for s in seasons:
+        s['year'] = norm(s.get('year'))
+    todo = [s for s in seasons if s['year'] in WANT]
     print('Saisons gefunden:', len(todo), 'von', len(WANT))
     cur = {}
     try:
