@@ -102,12 +102,20 @@ export function playerStyle(D, row) {
       lines.push(few ? `Stark im Angriff, in der Abwehr kaum Aktionen: Torbeteiligung pro 60 Minuten besser als ${Math.round(off)} %, Ballgewinne und Wurfblocks nur besser als ${Math.round(def)} %. Mit ${Math.round(role.perSquad)} Minuten pro Kaderspiel ein Hinweis auf einen Angriff-Abwehr-Wechsel, fehlende Abwehraktionen sind dann keine Schwäche.`
         : `Stark im Angriff, in der Abwehr unauffällig: Torbeteiligung pro 60 Minuten besser als ${Math.round(off)} %, Ballgewinne und Wurfblocks nur besser als ${Math.round(def)} % der ${G}.`);
       if (few) tag('Angriff-Abwehr-Wechsel');
-    } else if (def >= 75 && off <= 30) {
+    } else if (def >= 75 && off <= 30 && (grp !== 'W' || v.def60 >= 1)) {
       spec = 'def';
       lines.push(few ? `Stark in der Abwehr, im Angriff kaum beteiligt: ${f1(v.def60)} Ballgewinne und Wurfblocks pro 60 Minuten (besser als ${Math.round(def)} %). Mit ${Math.round(role.perSquad)} Minuten pro Kaderspiel ein Hinweis auf einen Angriff-Abwehr-Wechsel, wenige Tore sind dann keine Schwäche.`
         : `Stark in der Abwehr, im Angriff wenig beteiligt: ${f1(v.def60)} Ballgewinne und Wurfblocks pro 60 Minuten (besser als ${Math.round(def)} %), Torbeteiligung nur besser als ${Math.round(off)} %.`);
       if (few) tag('Angriff-Abwehr-Wechsel');
     }
+  }
+
+  // Kaum Angriffsbeteiligung trotz viel Spielzeit: spricht für eine Rolle vor allem in der Abwehr, auch wenn
+  // Abwehraktionen fehlen (Wurfblocks erfasst die HBL nur lückenhaft)
+  let defRole = spec === 'def' && few;
+  if (!spec && off != null && ((grp !== 'W' && off <= 15 && R.M >= 300) || (grp === 'W' && off <= 10 && (v.shots60 ?? 9) <= 1.5 && R.M >= 150))) {
+    spec = 'def'; defRole = true; tag('Angriff-Abwehr-Wechsel');
+    lines.push(`Im Angriff kaum beteiligt: Torbeteiligung pro 60 Minuten nur besser als ${Math.round(off)} % der ${G}${role ? `, bei ${Math.round(role.perSquad)} Minuten pro Kaderspiel` : ''}. Das spricht für eine Rolle vor allem in der Abwehr (Angriff-Abwehr-Wechsel). Wenige Tore sind dann keine Schwäche. Wurfblocks und Ballgewinne erfasst die HBL nur lückenhaft.`);
   }
 
   // Abschlussprofil (Wurfarten aus den Spielverläufen): immer, sobald genug Feldtore erfasst sind
@@ -123,7 +131,7 @@ export function playerStyle(D, row) {
   if (grp === 'P' && hi('goals60', 75)) { tag('Anspiel an den Kreis'); lines.push(`Torgefährlich am Kreis: ${f1(v.goals60)} Tore pro 60 Minuten (${besser(p.goals60)} der Kreisläufer)${v.quote != null ? `, Wurfquote ${f1(v.quote)} %` : ''}.`); }
   if (grp !== 'P' && hi('goals60', 80) && v.quote != null) lines.push(`Torgefährlich: ${f1(v.goals60)} Tore pro 60 Minuten (${besser(p.goals60)}), Wurfquote ${f1(v.quote)} %.`);
 
-  const deep = (hi('bt60', 70) && v.bt60 >= .8) || (v.btShare != null && v.btShare >= .4 && R.bt?.goals >= 8);
+  const deep = (hi('bt60', 70) && v.bt60 >= .8) || (!noThreat && !defRole && v.btShare != null && v.btShare >= .4 && R.bt?.goals >= 8);
   const draws = hi('pen60', 75) && R.pen >= 5;
   if (deep) { tag('Durchbruch'); tag('Breite / Tiefe');
     const btTxt = R.bt ? ` (${R.bt.goals} von ${R.bt.attempts} Versuchen verwandelt)` : '';
@@ -162,7 +170,7 @@ export function playerStyle(D, row) {
     ['bt60', 'Tore nach Durchbruch pro 60 Min.', f1, 'off'], ['btQuote', 'Quote nach Durchbruch', x => f1(x) + ' %', 'off'], ['pen60', 'herausgeholte Siebenmeter pro 60 Min.', f2, 'off'],
     ['fb60', 'Gegenstoßtore pro 60 Min.', f1, 'off'], ['crunch', 'Crunch Time', f1, null], ['steals60', 'Ballgewinne pro 60 Min.', f2, 'def'], ['blocks60', 'Wurfblocks pro 60 Min.', f2, 'def'],
     ['tfRate', 'technische Fehler je Ballaktion', x => f1(100 * x) + ' %', 'off'], ['susp60', 'Zeitstrafen pro 60 Min.', f2, 'def']];
-  const skip = side => (spec === 'off' && few && side === 'def') || (spec === 'def' && few && side === 'off');
+  const skip = side => (spec === 'off' && few && side === 'def') || (defRole && side === 'off');
   const ranked = M_.filter(([k]) => p[k] != null);
   const MINV = { blocks60: .4, steals60: .6, fb60: .6, assists60: .6, bt60: .6, pen60: .4 };
   for (const [k, l, f] of ranked.filter(([k]) => p[k] >= 85 && (MINV[k] == null || v[k] >= MINV[k])).sort((a, b) => p[b[0]] - p[a[0]]).slice(0, 5)) plus.push(`${l}: ${f(v[k])} (${besser(p[k])})`);
