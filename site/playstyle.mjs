@@ -140,13 +140,14 @@ export function playerStyle(D, row) {
   if (grp === 'P' && hi('fastShare', 85) && v.fastShare >= .15) { tag('Gegenstoß'); lines.push(`Ungewöhnlich viele Gegenstoßtore für einen Kreisläufer (${pc(v.fastShare)} seiner Feldtore).`); }
   if (grp === 'W' && v.quote != null && (hi('quote', 80) || lo('quote', 20))) lines.push(`${hi('quote', 80) ? 'Sicherer' : 'Unsicherer'} Abschluss: ${f1(v.quote)} % Wurfquote (${besser(p.quote)} der Außenspieler).`);
 
-  // Vorlagen
-  if (grp === 'B' && hi('assists60', 75)) {
-    tag(row.position === 'CB' ? 'Spielmacher' : 'Assist');
-    lines.push(noThreat ? `Reiner Vorbereiter: ${f1(v.assists60)} Assists pro 60 Minuten (${besser(p.assists60)}), selbst aber kaum Abschlüsse.`
-      : `Viele Vorlagen: ${f1(v.assists60)} Assists pro 60 Minuten (${besser(p.assists60)}).`);
-  } else if (grp === 'B' && noThreat && hi('assists60', 50)) {
-    lines.push(`Seine Rolle ist eher das Vorbereiten: ${f1(v.assists60)} Assists pro 60 Minuten (${besser(p.assists60)}, ${f1(v.assists)} pro Spiel).`);
+  // Vorlagen: Assist bei vielen Vorlagen (pro 60 Minuten oder pro Spiel); Spielmacher, wenn er auf Rückraum Mitte spielt
+  // oder mehr vorbereitet als selbst trifft (gilt auch für Halbpositionen, z. B. Rückraum links mit Spielmacherrolle)
+  const assistRole = grp === 'B' && (hi('assists60', 70) || hi('assists', 80));
+  if (assistRole) {
+    tag('Assist');
+    if (row.position === 'CB' || v.assists60 > v.goals60) tag('Spielmacher');
+    lines.push(noThreat ? `Seine Rolle ist das Vorbereiten: ${f1(v.assists60)} Assists pro 60 Minuten (${besser(p.assists60)}) und ${f1(v.assists)} pro Spiel (${besser(p.assists)}), selbst aber kaum Abschlüsse.`
+      : `Viele Vorlagen: ${f1(v.assists60)} Assists pro 60 Minuten (${besser(p.assists60)}), ${f1(v.assists)} pro Spiel.`);
   } else if (grp !== 'B' && hi('assists60', 85) && v.assists >= .5) { tag('Assist'); lines.push(`Für einen ${grp === 'P' ? 'Kreisläufer' : 'Außenspieler'} ungewöhnlich viele Vorlagen: ${f1(v.assists60)} pro 60 Minuten (${besser(p.assists60)}).`); }
   if (grp === 'B' && hi('poss', 80)) lines.push(`Viel am Ball: im Schnitt ${f1(v.poss)} Minuten Ballbesitz pro Spiel (${besser(p.poss)}).`);
   if (v.sevenShare != null && v.sevenShare >= .25 && R.seven >= 10) { tag('Siebenmeter'); lines.push(`Siebenmeterschütze: ${R.seven} Tore per Siebenmeter, ${pc(v.sevenShare)} seiner Tore.`); }
