@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T11:44:41Z",
+  "updatedAt": "2026-12-24T11:40:49Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -40,10 +40,10 @@
       "team": "febf038e-3952-11ef-b7c2-af5c55c3771d",
       "name": "Julian Köster",
       "status": "fällt aus",
-      "reason": "Muskelfaserriss in der rechten Wade (seit Ende Nov.); fehlte auch gegen Melsungen (19.12.), Rückkehr im Dezember offen",
+      "reason": "Muskelfaserriss in der rechten Wade (seit Ende Nov.); fehlte laut Verein auch im letzten Spiel des Jahres gegen Göppingen (22.12.), trotz Reha für den WM-Kader nominiert",
       "until": "2026-12-31",
-      "reported": "2026-12-19",
-      "source": "https://www.mt-melsungen.de/news/details/tapfer-gekaempft-in-kiel",
+      "reported": "2026-12-22",
+      "source": "https://thw-handball.de/bundesliga/2026/12/thw-kiel-handball-bundesliga-saison-2026-2027-frisch-auf-goeppingen-4323-heimsieg/",
       "origin": "recherche"
     },
     {
