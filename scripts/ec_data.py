@@ -104,6 +104,8 @@ def fetch(key):
     if OFFLINE:
         return cache
     seasons = (get(f'/competitions/{cid}/seasons.json') or {}).get('seasons', [])
+    if not seasons:
+        print(f'{cname}: keine Saisons von Sportradar erhalten, nutze gespeicherte Daten'); return cache
     season = sorted(seasons, key=lambda s: s.get('start_date', ''))[-1]
     sid = season['id']
     info = get(f'/seasons/{sid}/info.json') or {}
@@ -146,13 +148,16 @@ def fetch(key):
 
 def fetch_prep(team_ids, old):
     """Länderspiele der WM-Teams vor dem Turnier (Int. Friendly Games, ab November), mit Spielverlauf, falls vorhanden."""
-    out, seen = [], set()
-    for s in (get(f'/competitions/{FRIENDLIES}/seasons.json') or {}).get('seasons', []):
+    out, seen = [], set(); n_all = 0
+    ss = (get(f'/competitions/{FRIENDLIES}/seasons.json') or {}).get('seasons', [])
+    print(f'Vorbereitung: {len(ss)} Saisons Int. Friendly Games, {len(team_ids)} WM-Teams')
+    for s in ss:
         if s.get('end_date', '') < '2026-11-01':
             continue
         start = 0
         while True:
             page = (get(f"/seasons/{s['id']}/summaries.json?start={start}&limit=100") or {}).get('summaries', [])
+            n_all += len(page)
             for sm in page:
                 ev = sm['sport_event']
                 if not ('2026-11-01' <= ev.get('start_time', '')[:10] <= '2027-01-12'):
@@ -169,6 +174,7 @@ def fetch_prep(team_ids, old):
             if len(page) < 100:
                 break
             start += 100
+    print(f'Vorbereitung: {n_all} Länderspiele gelesen, {len(out)} mit WM-Teams im Zeitraum')
     return out or old
 
 
