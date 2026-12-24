@@ -69,3 +69,4 @@ html[data-theme="dark"] .st-out{color:#f08a94}html[data-theme="dark"] .st-down,h
 .ta-more summary{cursor:pointer;font-weight:650;margin-top:10px}
 html[data-theme="dark"] .ta-net{--ta-court:#1b1f1b}
 @media(max-width:420px){.ta-table td{font-size:13px}.ta-rk{min-width:22px;margin-left:3px}}
+.si-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.si-table th{font-size:11px;color:var(--ui-muted);text-align:left;padding:6px 4px}.si-table td{padding:7px 4px;border-top:1px solid var(--line,#eee);white-space:nowrap}.si-table small{color:var(--ui-muted)}
