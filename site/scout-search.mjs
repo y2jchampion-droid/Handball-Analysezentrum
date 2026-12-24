@@ -38,7 +38,7 @@ const METRICS=[
  ['prev','Tore verhindert pro 60 Min.','keeper',1,v=>(v>0?'+':'')+nf(v,2)],
  ['saves','Paraden pro 60 Min.','keeper',1,v=>nf(v,1)]];
 
-let ALL=null;const st={hbl:true,pos:'',comps:{hbl:true,cl:true,el:true,hbl2:true},talent:false,talentMax:23,tall:false,tallMin:190,contract:false,minGames:3,q:'',crit:{},sort:'perfAdj'};
+let ALL=null;const st={hbl:true,pos:'',comps:{hbl:true,cl:true,el:true,hbl2:true},talent:false,talentMax:23,tall:false,tallMin:190,contract:false,minGames:3,q:'',crit:{},sort:'perfAdj',cols:[]};
 async function j(u){try{const r=await fetch(u,{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}
 
 function hblRows(m,xg,bios,contracts,comp='hbl'){
@@ -98,39 +98,70 @@ function filtered(){const act=Object.entries(st.crit).filter(([,c])=>c.on);retur
  .filter(r=>r.games>=st.minGames).filter(r=>!st.q||norm(r.name).includes(norm(st.q))).filter(r=>!st.talent||r.age!=null&&r.age<=st.talentMax).filter(r=>!st.tall||r.height!=null&&r.height>=st.tallMin).filter(r=>!st.contract||r.contract)
  .filter(r=>act.every(([k,c])=>{const t=tierOf(r.p?.[k]);return t!=null&&t>=c.from&&t<=c.to}))}
 const chip=(r,k)=>{const m=METRICS.find(x=>x[0]===k),v=r.v[k],t=tierOf(r.p?.[k]);if(v==null)return '<span class="ss-na">–</span>';return `<span class="ss-chip" style="--c:${t==null?'#9a9a9a':TIERS[t][1]}" title="${t==null?'nicht bewertbar':TIERS[t][0]+' · P'+Math.round(r.p[k])}">${m[4](v)}</span>`};
-function render(){const res=filtered(),act=Object.entries(st.crit).filter(([,c])=>c.on).map(([k])=>k);const cols=[...new Set(['perf','perfAdj','potential',...act])];
+const DEF={hbl:true,pos:'',comps:{hbl:true,cl:true,el:true,hbl2:true},talent:false,talentMax:23,tall:false,tallMin:190,contract:false,minGames:3,q:'',crit:{},sort:'perfAdj',cols:[]};
+const EXTRA=[['comp','Wettbewerb'],['height','Größe'],['games','Spiele'],['perf','Leistungswert'],['potential','Potenzial']];
+const SKEY='7s-search-v1';
+function saveSt(){try{localStorage.setItem(SKEY,JSON.stringify({...st,sheet:undefined}))}catch(e){}}
+function loadSt(){try{const o=JSON.parse(localStorage.getItem(SKEY)||'null');if(o)Object.assign(st,{...DEF,...o,comps:{...DEF.comps,...(o.comps||{})},crit:o.crit||{},cols:o.cols||[]})}catch(e){}}
+const mlabel=k=>(METRICS.find(m=>m[0]===k)?.[1]||k).replace(/ \(.*\)$/,'').replace('Wurfquote positionsspezifische Zone','Positionsquote').replace('Abschlussqualität: Tore − xG','Tore − xG');
+function chips(){const out=[],T=TIERS.map(t=>t[0]);
+ if(st.pos)out.push(['pos',`Position: ${st.pos==='FIELD'?'Feldspieler':POS[st.pos]}`]);
+ if(st.q)out.push(['q',`Name: ${st.q}`]);
+ for(const [k,l] of Object.entries(COMPS))if(!st.comps[k]&&ALL.some(r=>r.comp===k))out.push(['comp:'+k,`ohne ${l}`]);
+ if(!st.hbl)out.push(['hbl','Ohne HBL-Umrechnung']);
+ if(st.minGames!==DEF.minGames)out.push(['minGames',`mind. ${st.minGames} Einsätze`]);
+ if(st.talent)out.push(['talent',`bis ${st.talentMax} Jahre`]);
+ if(st.tall)out.push(['tall',`ab ${st.tallMin} cm`]);
+ if(st.contract)out.push(['contract','Vertrag bis 2027']);
+ for(const [k,c] of Object.entries(st.crit))if(c.on)out.push(['crit:'+k,`${mlabel(k)}: ${c.from===c.to?T[c.from]:T[c.from]+' bis '+T[c.to]}`]);
+ return out}
+function dropChip(id){if(id.startsWith('comp:'))st.comps[id.slice(5)]=true;else if(id.startsWith('crit:'))delete st.crit[id.slice(5)];else if(id==='hbl'){st.hbl=true;applyMode()}else st[id]=DEF[id]}
+function render(){const res=filtered(),act=Object.entries(st.crit).filter(([,c])=>c.on).map(([k])=>k);
  const keeperMode=st.pos==='G';const showM=METRICS.filter(m=>m[2]==='both'||(keeperMode?m[2]==='keeper':m[2]==='field'||!st.pos));
+ const metricCols=[...new Set(['perfAdj',...(METRICS.some(m=>m[0]===st.sort)&&st.sort!=='perfAdj'?[st.sort]:[]),...act,...st.cols.filter(k=>METRICS.some(m=>m[0]===k))])];
+ const extra=st.cols.filter(k=>['comp','height','games'].includes(k));
  const sel=(name,val,opts)=>`<select data-s="${name}">${opts.map(([v,l])=>`<option value="${v}" ${String(v)===String(val)?'selected':''}>${l}</option>`).join('')}</select>`;
- const tierOpts=TIERS.map((t,i)=>[i,t[0]]);
- const sorted=res.slice().sort((a,b)=>(b.v[st.sort]??-1e9)*(METRICS.find(m=>m[0]===st.sort)?.[3]||1)-(a.v[st.sort]??-1e9)*(METRICS.find(m=>m[0]===st.sort)?.[3]||1));
- $('#main').innerHTML=`<div class="page-head"><div><div class="eyebrow">SPIELERSUCHE · ALLE WETTBEWERBE</div><h1>Erweiterte Spielersuche</h1><p>Position wählen, Kriterien ankreuzen und die gewünschte Stufe festlegen. Nicht angekreuzte Kriterien gelten nicht.</p></div></div>
- <section class="card ss-form"><div class="ss-top">
-  <label>Position ${sel('pos',st.pos,[['','Alle'],['FIELD','Alle Feldspieler'],...Object.entries(POS)])}</label>
-  <label>Name <input type="search" data-s="q" value="${esc(st.q)}" placeholder="optional"></label>
-  <label>Mind. Einsätze ${sel('minGames',st.minGames,[1,2,3,4,6,8,10].map(n=>[n,n]))}</label>
-  <div class="ss-comps">${Object.entries(COMPS).filter(([k])=>ALL.some(r=>r.comp===k)).map(([k,l])=>`<label class="ss-cb"><input type="checkbox" data-comp="${k}" ${st.comps[k]?'checked':''}> ${l}</label>`).join('')}</div></div>
-  <div class="ss-crit">
-   <div class="ss-row ss-wide"><label class="ss-cb"><input type="checkbox" data-s="hbl" ${st.hbl?'checked':''}> <b>Alle Werte auf HBL-Niveau umrechnen</b></label><span class="ss-note">${st.hbl?`einheitlich pro Spiel, Rang gegen die HBL derselben Position · EL −${nf(ADJ.offset.el,0)}, 2. HBL −${nf(ADJ.offset.hbl2,0)}`:'Rang im eigenen Wettbewerb, HBL pro 60 Minuten'}</span></div>
+ const tierOpts=TIERS.map((t,i)=>[i,t[0]]);const dir=METRICS.find(m=>m[0]===st.sort)?.[3]||1;
+ const sorted=res.slice().sort((a,b)=>(b.v[st.sort]??-1e9)*dir-(a.v[st.sort]??-1e9)*dir);
+ const ch=chips();
+ $('#main').innerHTML=`<div class="page-head"><div><div class="eyebrow">SPIELERSUCHE · ALLE WETTBEWERBE</div><h1>Spielersuche</h1><p>Alle Filter liegen gesammelt hinter „Filter“. Aktive Filter stehen als Chips darunter und lassen sich einzeln entfernen.</p></div></div>
+ <section class="card ss-bar"><div class="ss-barrow"><input type="search" data-s="q" value="${esc(st.q)}" placeholder="Spieler suchen …" aria-label="Spieler suchen">
+  <button type="button" class="btn ss-fbtn" data-open>Filter${ch.length?` <span class="ss-badge">${ch.length}</span>`:''}</button></div>
+  <div class="ss-barrow"><label class="ss-sortl">Sortieren nach ${sel('sort',st.sort,METRICS.filter(m=>showM.includes(m)).map(m=>[m[0],mlabel(m[0])]))}</label></div>
+  ${ch.length?`<div class="ss-chips">${ch.map(([id,l])=>`<button type="button" class="ss-fchip" data-drop="${esc(id)}" aria-label="Filter entfernen: ${esc(l)}">${esc(l)}<span aria-hidden="true">×</span></button>`).join('')}<button type="button" class="ss-fchip ss-reset" data-reset>Alle zurücksetzen</button></div>`:''}</section>
+ <div class="ss-sheet${st.sheet?' open':''}" ${st.sheet?'':'hidden'}><div class="ss-scrim" data-close></div><section class="ss-panel" role="dialog" aria-label="Filter"><div class="ss-phead"><h2>Filter</h2><button type="button" class="btn small" data-close>Fertig · ${res.length} Treffer</button></div>
+  <div class="ss-top"><label>Position ${sel('pos',st.pos,[['','Alle'],['FIELD','Alle Feldspieler'],...Object.entries(POS)])}</label>
+  <label>Mind. Einsätze ${sel('minGames',st.minGames,[1,2,3,4,6,8,10].map(n=>[n,n]))}</label></div>
+  <h3>Wettbewerbe</h3><div class="ss-comps">${Object.entries(COMPS).filter(([k])=>ALL.some(r=>r.comp===k)).map(([k,l])=>`<label class="ss-cb"><input type="checkbox" data-comp="${k}" ${st.comps[k]?'checked':''}> ${l}</label>`).join('')}</div>
+  <h3>Profil</h3><div class="ss-crit">
+   <div class="ss-row ss-wide"><label class="ss-cb"><input type="checkbox" data-s="hbl" ${st.hbl?'checked':''}> <b>Alle Werte auf HBL-Niveau umrechnen</b></label><span class="ss-note">${st.hbl?`pro Spiel, Rang gegen die HBL derselben Position`:'Rang im eigenen Wettbewerb'}</span></div>
    <div class="ss-row"><label class="ss-cb"><input type="checkbox" data-s="talent" ${st.talent?'checked':''}> Talent</label><span>höchstens <input type="number" data-s="talentMax" value="${st.talentMax}" min="16" max="40"> Jahre</span></div>
    <div class="ss-row"><label class="ss-cb"><input type="checkbox" data-s="tall" ${st.tall?'checked':''}> Groß</label><span>mindestens <input type="number" data-s="tallMin" value="${st.tallMin}" min="160" max="220"> cm</span></div>
-   <div class="ss-row"><label class="ss-cb"><input type="checkbox" data-s="contract" ${st.contract?'checked':''}> Vertrag läuft 2027 aus</label><span class="ss-note">nur 1. HBL, Liste von handball-world</span></div>
-   ${showM.map(([k,l])=>{const c=st.crit[k]||{on:false,from:2,to:4};return `<div class="ss-row"><label class="ss-cb"><input type="checkbox" data-crit="${k}" ${c.on?'checked':''}> ${l}</label><span>von ${`<select data-from="${k}">${tierOpts.map(([i,t])=>`<option value="${i}" ${c.from==i?'selected':''}>${t}</option>`).join('')}</select>`} bis ${`<select data-to="${k}">${tierOpts.map(([i,t])=>`<option value="${i}" ${c.to==i?'selected':''}>${t}</option>`).join('')}</select>`}</span></div>`}).join('')}
-  </div>
-  <p class="ss-note"><b>Bereinigung:</b> Leistung bereinigt = Leistungswert minus Wettbewerbsabzug (HBL und CL 0, European League ${nf(ADJ.offset.el,0)}, 2. HBL ${nf(ADJ.offset.hbl2,0)}). Potenzial = bereinigter Wert plus ${nf(ADJ.growthPerYear)} pro Jahr bis ${ADJ.peakAge} Jahre. Beim Umrechnen auf HBL-Niveau werden Mengen (Tore, Assists, Ballgewinne …) durch ${nf(1+ADJ.countPerPoint*ADJ.offset.el,2)} (EL) bzw. ${nf(1+ADJ.countPerPoint*ADJ.offset.hbl2,2)} (2. HBL) geteilt und Quoten um ${nf(ADJ.quotePerPoint*ADJ.offset.el)} bzw. ${nf(ADJ.quotePerPoint*ADJ.offset.hbl2)} Prozentpunkte gesenkt (abgeleitet aus Wechslern HBL → 2. HBL). Technische Fehler und Zeitstrafen bleiben unverändert.</p>
-  <p class="ss-note">Stufen: Perzentilrang gegen dieselbe Position im selben Wettbewerb (Elite ab 90, überdurchschnittlich ab 65, Durchschnitt ab 35, unterdurchschnittlich ab 10). HBL pro 60 Minuten, 2. HBL und Europapokal pro Spiel (dort keine Spielzeit) (Torhüter pro 60 Minuten). Bewertet ab 120 Minuten bzw. 3 Einsätzen. Ist ein Kriterium angekreuzt und hat ein Spieler dafür keinen Wert (z. B. Crunch Time im Europapokal), fällt er heraus.</p>
-  <button type="button" class="btn light small" data-reset>Alles zurücksetzen</button></section>
- <section class="card"><div class="card-head"><div><h2>${res.length} Spieler gefunden</h2><p>Sortiert nach ${esc(METRICS.find(m=>m[0]===st.sort)?.[1]||'')} · Klick auf eine Spalte sortiert</p></div></div><div class="table-scroll"><table class="ec-table ss-table"><thead><tr><th>Spieler</th><th>Wettbewerb</th><th>Pos.</th><th class="num">Alter</th><th class="num">Größe</th><th class="num">Sp</th>${cols.map(k=>`<th class="num ${st.sort===k?'sorted':''}" data-sort="${k}">${esc(METRICS.find(m=>m[0]===k)[1].replace(/ \(.*\)$/,''))}</th>`).join('')}</tr></thead><tbody>
- ${sorted.slice(0,300).map(r=>`<tr><td><span class="ss-namecell">${starButton({comp:r.comp,id:r.id,name:r.name,team:r.team,pos:r.keeper?'G':r.pos||''},'sl-mini')}<a class="ec-link" href="${esc(r.link)}">${r.photo?`<img class="ec-thumb" src="${esc(r.photo)}" alt="" loading="lazy">`:''}${esc(r.name)}</a></span><div class="ss-team">${r.logo?`<img class="ec-crest" src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}${esc(r.team)}${r.contract?' <span class="ec-hbl">2027</span>':''}</div></td><td>${COMPS[r.comp]}</td><td>${esc(POS[r.pos]||'–')}</td><td class="num">${r.age??'–'}</td><td class="num">${r.height?r.height+' cm':'–'}</td><td class="num">${r.games}</td>${cols.map(k=>`<td class="num">${chip(r,k)}</td>`).join('')}</tr>`).join('')}
- </tbody></table>${res.length?'':'<div class="empty">Kein Spieler erfüllt alle Kriterien. Kriterien lockern oder Stufen erweitern.</div>'}${res.length>300?'<div class="empty">Die ersten 300 Treffer werden angezeigt.</div>':''}</div></section>
+   <div class="ss-row"><label class="ss-cb"><input type="checkbox" data-s="contract" ${st.contract?'checked':''}> Vertrag läuft 2027 aus</label><span class="ss-note">nur 1. HBL</span></div></div>
+  <h3>Kennzahlen <small>Stufe von … bis</small></h3><div class="ss-crit">
+   ${showM.map(([k])=>{const c=st.crit[k]||{on:false,from:2,to:4};return `<div class="ss-row"><label class="ss-cb"><input type="checkbox" data-crit="${k}" ${c.on?'checked':''}> ${esc(mlabel(k))}</label><span>${`<select data-from="${k}" aria-label="von">${tierOpts.map(([i,t])=>`<option value="${i}" ${c.from==i?'selected':''}>${t}</option>`).join('')}</select>`} – ${`<select data-to="${k}" aria-label="bis">${tierOpts.map(([i,t])=>`<option value="${i}" ${c.to==i?'selected':''}>${t}</option>`).join('')}</select>`}</span></div>`}).join('')}</div>
+  <h3>Weitere Spalten in der Liste</h3><div class="ss-comps">${[...EXTRA,...showM.filter(m=>!['perf','perfAdj','potential'].includes(m[0])).map(m=>[m[0],mlabel(m[0])])].map(([k,l])=>`<label class="ss-cb"><input type="checkbox" data-col="${k}" ${st.cols.includes(k)?'checked':''}> ${esc(l)}</label>`).join('')}</div>
+  <details class="ss-how"><summary>Wie wird gerechnet?</summary><p class="ss-note"><b>Bereinigung:</b> Leistung bereinigt = Leistungswert minus Wettbewerbsabzug (HBL und CL 0, European League ${nf(ADJ.offset.el,0)}, 2. HBL ${nf(ADJ.offset.hbl2,0)}). Potenzial = bereinigter Wert plus ${nf(ADJ.growthPerYear)} pro Jahr bis ${ADJ.peakAge} Jahre. Beim Umrechnen auf HBL-Niveau werden Mengen durch ${nf(1+ADJ.countPerPoint*ADJ.offset.el,2)} (EL) bzw. ${nf(1+ADJ.countPerPoint*ADJ.offset.hbl2,2)} (2. HBL) geteilt und Quoten um ${nf(ADJ.quotePerPoint*ADJ.offset.el)} bzw. ${nf(ADJ.quotePerPoint*ADJ.offset.hbl2)} Prozentpunkte gesenkt. Technische Fehler und Zeitstrafen bleiben unverändert.</p>
+  <p class="ss-note"><b>Stufen:</b> Perzentilrang gegen dieselbe Position (Elite ab 90, überdurchschnittlich ab 65, Durchschnitt ab 35, unterdurchschnittlich ab 10). Bewertet ab 120 Minuten bzw. 3 Einsätzen. Hat ein Spieler für ein angekreuztes Kriterium keinen Wert, fällt er heraus.</p></details>
+  <div class="ss-pfoot"><button type="button" class="btn light small" data-reset>Alle zurücksetzen</button><button type="button" class="btn small" data-close>${res.length} Treffer anzeigen</button></div></section></div>
+ <section class="card"><div class="card-head"><div><h2>${res.length} Spieler gefunden</h2><p>Sortiert nach ${esc(mlabel(st.sort))} · Tipp auf eine Spalte sortiert</p></div></div><div class="table-scroll"><table class="ec-table ss-table"><thead><tr><th>Spieler</th><th>Pos.</th><th class="num">Alter</th>${extra.map(k=>`<th class="${k==='comp'?'':'num'}">${esc(EXTRA.find(e=>e[0]===k)[1])}</th>`).join('')}${metricCols.map(k=>`<th class="num ${st.sort===k?'sorted':''}" data-sort="${k}">${esc(mlabel(k))}</th>`).join('')}</tr></thead><tbody>
+ ${sorted.slice(0,300).map(r=>`<tr><td><span class="ss-namecell">${starButton({comp:r.comp,id:r.id,name:r.name,team:r.team,pos:r.keeper?'G':r.pos||''},'sl-mini')}<a class="ec-link" href="${esc(r.link)}">${r.photo?`<img class="ec-thumb" src="${esc(r.photo)}" alt="" loading="lazy">`:''}${esc(r.name)}</a></span><div class="ss-team">${r.logo?`<img class="ec-crest" src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}${esc(r.team)}${r.comp!=='hbl'?` · ${({cl:'CL',el:'EL',hbl2:'2. HBL'})[r.comp]}`:''}${r.contract?' <span class="ec-hbl">2027</span>':''}</div></td><td title="${esc(POS[r.pos]||'')}">${({LW:'LA',LB:'RL',CB:'RM',RB:'RR',RW:'RA',P:'KM',G:'TW'})[r.keeper?'G':r.pos]||'–'}</td><td class="num">${r.age??'–'}</td>${extra.map(k=>`<td class="${k==='comp'?'':'num'}">${k==='comp'?COMPS[r.comp]:k==='height'?(r.height?r.height+' cm':'–'):r.games}</td>`).join('')}${metricCols.map(k=>`<td class="num">${chip(r,k)}</td>`).join('')}</tr>`).join('')}
+ </tbody></table>${res.length?'':'<div class="empty">Kein Spieler erfüllt alle Filter. Einen Chip oben entfernen oder Stufen erweitern.</div>'}${res.length>300?'<div class="empty">Die ersten 300 Treffer werden angezeigt.</div>':''}</div></section>
  <div class="ss-legend">${TIERS.map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span><i style="background:#9a9a9a"></i>nicht bewertbar</span></div>`;
- bind()}
-function bind(){const m=$('#main');
- m.querySelectorAll('[data-s]').forEach(el=>el.addEventListener('change',()=>{const k=el.dataset.s;st[k]=el.type==='checkbox'?el.checked:el.type==='number'||k==='minGames'?+el.value:el.value;if(k==='hbl')applyMode();render()}));
- m.querySelectorAll('[data-comp]').forEach(el=>el.onchange=()=>{st.comps[el.dataset.comp]=el.checked;render()});
- m.querySelectorAll('[data-crit]').forEach(el=>el.onchange=()=>{const k=el.dataset.crit;st.crit[k]={...(st.crit[k]||{from:2,to:4}),on:el.checked};render()});
- m.querySelectorAll('[data-from],[data-to]').forEach(el=>el.onchange=()=>{const k=el.dataset.from||el.dataset.to,c=st.crit[k]||{on:true,from:2,to:4};c[el.dataset.from?'from':'to']=+el.value;c.on=true;if(c.from>c.to)[c.from,c.to]=[c.to,c.from];st.crit[k]=c;render()});
+ document.body.classList.toggle('ss-locked',!!st.sheet);saveSt();bind()}
+function bind(){const m=$('#main');const re=()=>{const y=m.querySelector('.ss-panel')?.scrollTop;render();if(y!=null){const p=m.querySelector('.ss-panel');if(p)p.scrollTop=y}};
+ m.querySelectorAll('[data-s]').forEach(el=>el.addEventListener(el.type==='search'?'input':'change',()=>{const k=el.dataset.s;st[k]=el.type==='checkbox'?el.checked:el.type==='number'||k==='minGames'?+el.value:el.value;if(k==='hbl')applyMode();
+  if(el.type==='search'){const pos=el.selectionStart;re();const n=m.querySelector('[data-s="q"]');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}else re()}));
+ m.querySelectorAll('[data-comp]').forEach(el=>el.onchange=()=>{st.comps[el.dataset.comp]=el.checked;re()});
+ m.querySelectorAll('[data-col]').forEach(el=>el.onchange=()=>{const k=el.dataset.col;st.cols=el.checked?[...st.cols,k]:st.cols.filter(x=>x!==k);re()});
+ m.querySelectorAll('[data-crit]').forEach(el=>el.onchange=()=>{const k=el.dataset.crit;st.crit[k]={...(st.crit[k]||{from:2,to:4}),on:el.checked};re()});
+ m.querySelectorAll('[data-from],[data-to]').forEach(el=>el.onchange=()=>{const k=el.dataset.from||el.dataset.to,c=st.crit[k]||{on:true,from:2,to:4};c[el.dataset.from?'from':'to']=+el.value;c.on=true;if(c.from>c.to)[c.from,c.to]=[c.to,c.from];st.crit[k]=c;re()});
  m.querySelectorAll('[data-sort]').forEach(th=>th.onclick=()=>{st.sort=th.dataset.sort;render()});
- m.querySelector('[data-reset]').onclick=()=>{Object.assign(st,{pos:'',talent:false,tall:false,contract:false,minGames:3,q:'',crit:{},sort:'perfAdj'});render()}}
+ m.querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{dropChip(b.dataset.drop);render()});
+ m.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{st.sheet=true;render();m.querySelector('.ss-panel')?.focus?.()});
+ m.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{st.sheet=false;render()});
+ m.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{const keep=st.sheet;Object.assign(st,JSON.parse(JSON.stringify(DEF)),{sheet:keep});applyMode();render()});
+ document.onkeydown=e=>{if(e.key==='Escape'&&st.sheet){st.sheet=false;render()}}}
 
 let slMsg='';
 const SLM={field:['perf','perfAdj','potential','goals','quote','posQuote','assists','crunch','xgDiff'],keeper:['perf','perfAdj','potential','svq','prev','saves']};
@@ -165,5 +196,5 @@ export async function startScout(){const css=document.createElement('link');css.
  $('#league-switch').value='scout';$('#league-label').textContent='SPIELERSUCHE';$('#league-crumb').textContent='SPIELERSUCHE';$('#crumb').textContent='Alle Wettbewerbe';$('#refresh-data')?.setAttribute('hidden','');
  $('#main').innerHTML='<div class="loading"><span class="spinner"></span>Spieler werden geladen …</div>';
  const [m,xg,bios,ctr,cl,el,m2,xg2,bios2,adj]=await Promise.all(['data/main.json','data/xg.json','data/player-bios.json','data/contracts-2027.json','data/ec/cl.json','data/ec/el.json','data/hbl2/main.json','data/hbl2/xg.json','data/hbl2/player-bios.json','data/adjust.json'].map(j));if(adj)ADJ=adj;
- ALL=rank(adjust([...(m?hblRows(m,xg,bios,ctr):[]),...(cl?ecRows(cl,'cl'):[]),...(el?ecRows(el,'el'):[]),...(m2?hblRows(m2,xg2,bios2,null,'hbl2'):[])]));for(const r of ALL){r.vOwn=r.v;r.pOwn=r.p}hblScale(ALL);applyMode();
+ loadSt();ALL=rank(adjust([...(m?hblRows(m,xg,bios,ctr):[]),...(cl?ecRows(cl,'cl'):[]),...(el?ecRows(el,'el'):[]),...(m2?hblRows(m2,xg2,bios2,null,'hbl2'):[])]));for(const r of ALL){r.vOwn=r.v;r.pOwn=r.p}hblScale(ALL);applyMode();
  window.addEventListener('hashchange',route);window.addEventListener('shortlist-change',()=>{if(location.hash.startsWith('#shortlist')){const a=document.activeElement;if(!(a&&a.dataset&&a.dataset.slnote))renderShortlist()}});route()}

@@ -1,0 +1,1643 @@
+{
+ "meta": {
+  "stand": "2026-12-24",
+  "hinweis": "Regelnummern nach den IHF-Hallenhandballregeln, nicht gegen die aktuelle Ausgabe geprüft. „Fachsprache, prüfen“ = übliche Trainersprache ohne verbindliche Norm. Art: direkt = Wert steht so in den Daten; berechnet = aus Ereignissen abgeleitet; indiz = nur ein Hinweis.",
+  "zeitfenster": "Zweite Welle 6–15 s, erweiterter Gegenstoß 15–25 s, schnelle Mitte ≤15 s nach Gegentor; von 7Scouting gesetzt."
+ },
+ "begriffe": [
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Torraum",
+   "synonyme": [
+    "Kreis"
+   ],
+   "definition": "Bereich innerhalb der 6-m-Linie vor dem Tor, den nur der Torwart betreten darf.",
+   "quelle": "Regel 6",
+   "app": [
+    {
+     "bezug": "Zonen „6 m“",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Torraumlinie",
+   "synonyme": [
+    "6-m-Linie"
+   ],
+   "definition": "Begrenzt den Torraum; Würfe direkt davor gelten als Nahwürfe.",
+   "quelle": "Regel 1",
+   "app": [
+    {
+     "bezug": "Zone 6 m",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Freiwurflinie",
+   "synonyme": [
+    "9-m-Linie"
+   ],
+   "definition": "Gestrichelte Linie 3 m außerhalb der Torraumlinie; Grenze für die Ausführung von Freiwürfen.",
+   "quelle": "Regel 1, 13",
+   "app": [
+    {
+     "bezug": "Zone 9 m",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "7-m-Linie",
+   "synonyme": [],
+   "definition": "Markierung, von der Siebenmeter geworfen werden.",
+   "quelle": "Regel 1, 14",
+   "app": [
+    {
+     "bezug": "7-m-Tore",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Mittellinie / Anwurfzone",
+   "synonyme": [],
+   "definition": "Teilt das Feld; im Kreis in der Mitte wird der Anwurf ausgeführt.",
+   "quelle": "Regel 1, 10",
+   "app": [
+    {
+     "bezug": "Schnelle Mitte",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Rückraum",
+   "synonyme": [],
+   "definition": "Spielraum zwischen etwa 9 und 12 m vor dem Tor, aus dem die Rückraumspieler agieren.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Rückraumtore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "9-m-Quote",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Linksaußen",
+   "synonyme": [
+    "LA"
+   ],
+   "definition": "Angreifer am linken Flügel, schließt meist aus spitzem Winkel ab.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Außenquote",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Rechtsaußen",
+   "synonyme": [
+    "RA"
+   ],
+   "definition": "Angreifer am rechten Flügel, häufig Linkshänder.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Außenquote",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Rückraum links",
+   "synonyme": [
+    "RL",
+    "Halblinks"
+   ],
+   "definition": "Rückraumspieler auf der linken Halbposition, oft Haupttorschütze aus der Distanz.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Tore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "9-m-Quote",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Rückraum Mitte",
+   "synonyme": [
+    "RM",
+    "Spielmacher"
+   ],
+   "definition": "Zentraler Rückraumspieler, steuert Spielzüge und bereitet vor.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Assists",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Ballbesitzzeit pro Spiel",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Rückraum rechts",
+   "synonyme": [
+    "RR",
+    "Halbrechts"
+   ],
+   "definition": "Rückraumspieler auf der rechten Halbposition, meist Linkshänder.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Tore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "9-m-Quote",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Kreisläufer",
+   "synonyme": [
+    "KM",
+    "Pivot"
+   ],
+   "definition": "Angreifer direkt an der gegnerischen Abwehrreihe, stellt Sperren und schließt am Kreis ab.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Kreistore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Kreisquote",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Halbposition",
+   "synonyme": [],
+   "definition": "Sammelbegriff für Rückraum links und rechts.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Anteil der Tore und Vorlagen von RL und RR am Teamangriff",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielfeld und Positionen",
+   "begriff": "Torwart",
+   "synonyme": [
+    "TW"
+   ],
+   "definition": "Einziger Spieler, der im Torraum agieren und den Ball dort mit allen Körperteilen abwehren darf.",
+   "quelle": "Regel 5",
+   "app": [
+    {
+     "bezug": "Paraden",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Paradenquote",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Positionsangriff",
+   "synonyme": [
+    "gebundenes Spiel"
+   ],
+   "definition": "Angriff gegen eine formierte Abwehr, nachdem alle Spieler ihre Positionen eingenommen haben.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Tore ohne Gegenstoß, Siebenmeter und leeres Tor, Anteil an allen Toren",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Angriffsformation 3:3",
+   "synonyme": [],
+   "definition": "Grundaufstellung mit drei Rückraumspielern und drei Spielern in der ersten Reihe (zwei Außen, ein Kreisläufer).",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Angriffsformation 2:4",
+   "synonyme": [],
+   "definition": "Aufstellung mit zwei Kreisläufern; entsteht meist durch einen Übergang.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Tore und Vorlagen von Rückraum- oder Außenspielern als Kreisabschluss",
+     "art": "indiz"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Übergang",
+   "synonyme": [],
+   "definition": "Ein Rückraum- oder Außenspieler läuft in die erste Reihe und wird zum zweiten Kreisläufer.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Tore und Vorlagen von Rückraum- oder Außenspielern als Kreisabschluss",
+     "art": "indiz"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Kreuzen",
+   "synonyme": [],
+   "definition": "Zwei Angreifer laufen mit Ballübergabe hintereinander durch, um Abwehrspieler zu binden und Lücken zu öffnen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Sperre",
+   "synonyme": [
+    "Block im Angriff"
+   ],
+   "definition": "Ein Angreifer stellt sich regelgerecht in den Laufweg eines Abwehrspielers, um einem Mitspieler Raum zu verschaffen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Kreisläufer-Assists",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Vorlagen an den Kreis und Kreistore nach Vorlage, je Passgeber",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Absetzen",
+   "synonyme": [],
+   "definition": "Nach einer Sperre löst sich der Kreisläufer in den freien Raum, um angespielt zu werden.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Kreistore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Kreistore nach Vorlage, je Passgeber",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Parallelstoß",
+   "synonyme": [],
+   "definition": "Mehrere Angreifer stoßen nacheinander in die Lücken der Abwehr und spielen den Ball weiter.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Stoßen",
+   "synonyme": [
+    "Druck machen"
+   ],
+   "definition": "Angreifer geht mit Torgefahr auf die Abwehr zu, um einen Gegenspieler zu binden.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Herausgeholte Siebenmeter",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Einlaufen",
+   "synonyme": [
+    "Einlaufen der Außen"
+   ],
+   "definition": "Außenspieler verlässt den Flügel und läuft zwischen die Abwehrspieler, oft als Übergang.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Tore von Außenspielern aus der 6-m-Mitte oder vom Kreis",
+     "art": "indiz"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "1-gegen-1",
+   "synonyme": [
+    "Eins gegen Eins"
+   ],
+   "definition": "Direktes Duell eines Angreifers mit seinem Gegenspieler mit dem Ziel, ihn zu überlaufen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Durchbruchtore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Herausgeholte Siebenmeter",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Durchbruch",
+   "synonyme": [],
+   "definition": "Angreifer überwindet die Abwehrreihe und schließt aus kurzer Distanz ab.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Durchbruchtore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Herausgeholte Siebenmeter",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Distanzwurf",
+   "synonyme": [
+    "Rückraumwurf",
+    "Fernwurf"
+   ],
+   "definition": "Abschluss aus dem Rückraum, meist von außerhalb der 9-m-Linie.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "9-m-Tore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "9-m-Quote",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Tore aus „Rückraum über 9 m“ getrennt von „9 m“",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Sprungwurf",
+   "synonyme": [],
+   "definition": "Wurf aus dem Sprung, häufigste Wurfform im Rückraum.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Schlagwurf",
+   "synonyme": [
+    "Standwurf"
+   ],
+   "definition": "Wurf mit Bodenkontakt, oft schnell und überraschend.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Kempa-Trick",
+   "synonyme": [],
+   "definition": "Ein Spieler springt in den Torraum, fängt im Flug einen Pass und wirft vor der Landung.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Dreher",
+   "synonyme": [],
+   "definition": "Wurf mit Drall, der nach dem Aufsetzen die Richtung ändert, meist von Außen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Außentore",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Heber",
+   "synonyme": [
+    "Lupfer"
+   ],
+   "definition": "Ball wird über den herauskommenden Torwart gehoben.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Anspiel an den Kreis",
+   "synonyme": [],
+   "definition": "Pass vom Rückraum auf den Kreisläufer.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Vorlagen je Passgeber auf den Kreisläufer, mit Zone",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Auftakt",
+   "synonyme": [
+    "Auftaktlauf"
+   ],
+   "definition": "Eröffnungshandlung eines Spielzugs, die die Abwehr in Bewegung bringen soll.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Spielzug",
+   "synonyme": [
+    "Auslösehandlung"
+   ],
+   "definition": "Einstudierte Abfolge von Laufwegen und Pässen zu einem bestimmten Abschluss.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Breite / Tiefe",
+   "synonyme": [],
+   "definition": "Breite: Ausnutzen der ganzen Feldbreite. Tiefe: Druck in Richtung Tor.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Anteil Außen- bzw. Durchbruchtore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Verteilung der Tore auf links, Mitte und rechts nach Zone",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Überladen",
+   "synonyme": [],
+   "definition": "Mehr Angreifer als Abwehrspieler auf einer Seite schaffen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Seitenverteilung der Abschlüsse eines Teams, links gegen rechts",
+     "art": "indiz"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Assist",
+   "synonyme": [
+    "Vorlage"
+   ],
+   "definition": "Pass, der direkt zu einem Tor führt.",
+   "quelle": "7Scouting / Datenanbieter",
+   "app": [
+    {
+     "bezug": "Assists",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Vorlagennetz",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Vorlagen je Abschlusszone und je Torschütze",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Angriff",
+   "begriff": "Technischer Fehler",
+   "synonyme": [],
+   "definition": "Ballverlust durch Fang-, Pass- oder Regelfehler im Angriff.",
+   "quelle": "7Scouting / Datenanbieter",
+   "app": [
+    {
+     "bezug": "Techn. Fehler je Ballaktion",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Aufteilung in Ballfehler und Regelfehler",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "6:0-Abwehr",
+   "synonyme": [],
+   "definition": "Alle sechs Feldspieler verteidigen in einer Reihe an der Torraumlinie.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "5:1-Abwehr",
+   "synonyme": [],
+   "definition": "Fünf Spieler an der Torraumlinie, einer davor („Spitze“) stört den Spielaufbau.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "3:2:1-Abwehr",
+   "synonyme": [],
+   "definition": "Gestaffelte, offensive Abwehr in drei Reihen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "4:2-Abwehr",
+   "synonyme": [],
+   "definition": "Vier Spieler an der Linie, zwei vorgezogen gegen die Halbpositionen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "Manndeckung",
+   "synonyme": [
+    "5+1"
+   ],
+   "definition": "Einzelne oder alle Gegenspieler werden eng und persönlich gedeckt.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "Offensive / defensive Abwehr",
+   "synonyme": [],
+   "definition": "Offensiv: weit vor der Torraumlinie, früher Druck. Defensiv: eng an der Linie, Schutz vor Nahwürfen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Gegentore je Zone",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Verhältnis der Gegentore aus Fernwürfen zu Nahwürfen und Ballgewinne je Spiel",
+     "art": "indiz"
+    }
+   ]
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "Spitze",
+   "synonyme": [
+    "vorgezogener Abwehrspieler"
+   ],
+   "definition": "Der vordere Spieler der 5:1- oder 3:2:1-Abwehr.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Ballgewinne",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "Mittelblock",
+   "synonyme": [],
+   "definition": "Die beiden zentralen Abwehrspieler einer 6:0-Abwehr.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Blocks",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "Heraustreten",
+   "synonyme": [],
+   "definition": "Abwehrspieler verlässt die Linie, um den Ballführer anzugreifen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "Übergeben / Übernehmen",
+   "synonyme": [],
+   "definition": "Abwehrspieler reicht einen laufenden Angreifer an den Nachbarn weiter.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "Helfen / Sichern",
+   "synonyme": [],
+   "definition": "Nachbar unterstützt den angegriffenen Abwehrspieler oder sichert den Raum hinter ihm.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "Wurfblock",
+   "synonyme": [
+    "Block"
+   ],
+   "definition": "Abwehrspieler fängt einen Wurf mit Armen oder Körper ab, bevor er das Tor erreicht.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Blocks",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Blocks je 60 Minuten und je Team",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "Ballgewinn",
+   "synonyme": [
+    "Steal"
+   ],
+   "definition": "Abwehrspieler erobert den Ball durch Abfangen oder Herausspielen.",
+   "quelle": "7Scouting / Datenanbieter",
+   "app": [
+    {
+     "bezug": "Ballgewinne",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Ballgewinne mit Folge: Tor innerhalb von 15 Sekunden",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "Antizipation",
+   "synonyme": [],
+   "definition": "Vorausahnen der gegnerischen Aktion, z. B. eines Passes.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Ballgewinne",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Abwehr",
+   "begriff": "Abwehrverbund",
+   "synonyme": [],
+   "definition": "Zusammenspiel aller Abwehrspieler und des Torwarts als Einheit.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Gegentore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Paradenquote",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Teamprofil aus Gegentoren je Zone, Paradenquote, Blocks und Ballgewinnen",
+     "art": "berechnet"
+    },
+    {
+     "bezug": "Paradenquote zusammen mit den Blocks der eigenen Abwehr",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Umschaltspiel",
+   "begriff": "Umschalten",
+   "synonyme": [],
+   "definition": "Schneller Wechsel von Abwehr auf Angriff oder umgekehrt nach Ballgewinn oder Ballverlust.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Gegenstoßtore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Zeit vom Ballgewinn oder von der Parade bis zum eigenen Tor",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Umschaltspiel",
+   "begriff": "Gegenstoß",
+   "synonyme": [
+    "1. Welle",
+    "Tempogegenstoß"
+   ],
+   "definition": "Schneller Angriff direkt nach Ballgewinn, bevor die gegnerische Abwehr formiert ist.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Gegenstoßtore",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Umschaltspiel",
+   "begriff": "Zweite Welle",
+   "synonyme": [],
+   "definition": "Nachrückende Spieler greifen an, wenn die erste Welle gestoppt wurde, die Abwehr aber noch nicht formiert ist.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Tore 6 bis 15 Sekunden nach Ballgewinn oder Parade, die nicht als Gegenstoß gezählt sind",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Umschaltspiel",
+   "begriff": "Erweiterter Gegenstoß",
+   "synonyme": [
+    "3. Welle"
+   ],
+   "definition": "Fortsetzung des Tempospiels bis in einen schnellen Positionsangriff.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Tore 15 bis 25 Sekunden nach Ballgewinn",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Umschaltspiel",
+   "begriff": "Schnelle Mitte",
+   "synonyme": [],
+   "definition": "Sofortiger Anwurf nach einem Gegentor, um die gegnerische Abwehr zu überraschen.",
+   "quelle": "Regel 10 (Anwurf)",
+   "app": [
+    {
+     "bezug": "Tore innerhalb von 15 Sekunden nach dem eigenen Gegentor",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Umschaltspiel",
+   "begriff": "Rückzugsverhalten",
+   "synonyme": [],
+   "definition": "Schnelles Zurücklaufen nach Ballverlust, um Gegenstöße zu verhindern.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Gegentore aus Gegenstößen",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Gegentore innerhalb von 15 Sekunden nach eigenem Fehler oder Fehlwurf",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Umschaltspiel",
+   "begriff": "Tempospiel",
+   "synonyme": [],
+   "definition": "Spielweise mit möglichst vielen schnellen Angriffen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Gegenstoßtore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Tore pro Spiel",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Anteil der Tore aus Gegenstoß, zweiter Welle und schneller Mitte",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Torwartspiel",
+   "begriff": "Parade",
+   "synonyme": [],
+   "definition": "Abgewehrter Torwurf durch den Torwart.",
+   "quelle": "7Scouting / Datenanbieter",
+   "app": [
+    {
+     "bezug": "Paraden",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Torwartspiel",
+   "begriff": "Paradenquote",
+   "synonyme": [],
+   "definition": "Anteil gehaltener Würfe an allen Würfen aufs Tor.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "Paradenquote",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Torwartspiel",
+   "begriff": "Stellungsspiel",
+   "synonyme": [],
+   "definition": "Position des Torwarts zum Werfer, um möglichst viel Torfläche abzudecken.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Paradenquote je Wurfart: Außen, Kreis, 9 m, Rückraum, Gegenstoß",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Torwartspiel",
+   "begriff": "Winkel verkürzen",
+   "synonyme": [],
+   "definition": "Torwart geht dem Werfer entgegen, um die freie Torfläche zu verkleinern.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Paradenquote gegen Nahwürfe: Außen, Kreis, Durchbruch und Gegenstoß",
+     "art": "indiz"
+    }
+   ]
+  },
+  {
+   "kategorie": "Torwartspiel",
+   "begriff": "Torwartabwurf",
+   "synonyme": [],
+   "definition": "Spielfortsetzung durch den Torwart aus dem Torraum, z. B. nach einem Wurf ins Aus über die Torauslinie.",
+   "quelle": "Regel 12",
+   "app": [
+    {
+     "bezug": "Vorlagen des Torwarts und eigene Tore innerhalb von 15 Sekunden nach seiner Parade",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Torwartspiel",
+   "begriff": "Einleitung Gegenstoß",
+   "synonyme": [
+    "Tempopass"
+   ],
+   "definition": "Schneller, langer Pass des Torwarts nach einer Parade.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Gegenstoßtore des Teams",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Vorlagen des Torwarts und eigene Tore innerhalb von 15 Sekunden nach seiner Parade",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Torwartspiel",
+   "begriff": "7-m-Duell",
+   "synonyme": [],
+   "definition": "Torwart gegen Siebenmeterschützen.",
+   "quelle": "Regel 14",
+   "app": [
+    {
+     "bezug": "7-m-Paradenquote",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Torwartspiel",
+   "begriff": "7-m-Spezialist",
+   "synonyme": [
+    "Siebenmeter-Torwart"
+   ],
+   "definition": "Torwart, der gezielt für Siebenmeter eingewechselt wird.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "7-m-Paradenquote",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Torwart, der überwiegend nur für Siebenmeter eingewechselt wird",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Torwartspiel",
+   "begriff": "Torwartwechsel",
+   "synonyme": [],
+   "definition": "Austausch des Torwarts über die Wechselzone.",
+   "quelle": "Regel 4",
+   "app": [
+    {
+     "bezug": "Einsatzminuten",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Wechsel je Spiel und Paradenquote vor und nach dem Wechsel",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Überzahl",
+   "synonyme": [],
+   "definition": "Ein Team hat mehr Feldspieler auf dem Feld, meist wegen einer Zeitstrafe des Gegners.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Tore in Überzahl",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Tordifferenz je Minute in Überzahl, je Team und Saison",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Unterzahl",
+   "synonyme": [],
+   "definition": "Ein Team hat weniger Feldspieler auf dem Feld.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Tore in Unterzahl",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Tordifferenz je Minute in Unterzahl, je Team und Saison",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Siebter Feldspieler",
+   "synonyme": [
+    "leeres Tor"
+   ],
+   "definition": "Der Torwart wird durch einen zusätzlichen Feldspieler ersetzt, das Tor bleibt unbesetzt.",
+   "quelle": "Regel 4",
+   "app": [
+    {
+     "bezug": "Tore ins leere Tor",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Spielzeit mit leerem Tor, Tore und Gegentore dabei",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Zeitstrafe",
+   "synonyme": [
+    "2 Minuten"
+   ],
+   "definition": "Hinausstellung eines Spielers für zwei Minuten; das Team spielt so lange in Unterzahl.",
+   "quelle": "Regel 16",
+   "app": [
+    {
+     "bezug": "Zeitstrafen",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Gegentore in den 2 Minuten nach eigener Strafe",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Disqualifikation",
+   "synonyme": [
+    "Rote Karte"
+   ],
+   "definition": "Ausschluss eines Spielers für den Rest des Spiels; das Team spielt zwei Minuten in Unterzahl.",
+   "quelle": "Regel 16",
+   "app": [
+    {
+     "bezug": "Rote Karten",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Verwarnung",
+   "synonyme": [
+    "Gelbe Karte"
+   ],
+   "definition": "Erste persönliche Strafe für regelwidriges oder unsportliches Verhalten.",
+   "quelle": "Regel 16",
+   "app": [
+    {
+     "bezug": "Gelbe Karten",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Siebenmeter",
+   "synonyme": [
+    "Strafwurf"
+   ],
+   "definition": "Strafwurf von der 7-m-Linie nach Verhinderung einer klaren Torgelegenheit.",
+   "quelle": "Regel 14",
+   "app": [
+    {
+     "bezug": "7-m-Tore",
+     "art": "direkt"
+    },
+    {
+     "bezug": "7-m-Quote",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Herausgeholte und verursachte Siebenmeter je Spieler",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Freiwurf",
+   "synonyme": [],
+   "definition": "Spielfortsetzung nach einem Regelverstoß, bei Fouls nahe am Tor von der 9-m-Linie.",
+   "quelle": "Regel 13",
+   "app": [
+    {
+     "bezug": "Tore per direktem Freiwurf",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Einwurf",
+   "synonyme": [],
+   "definition": "Spielfortsetzung, nachdem der Ball die Seitenlinie überquert hat.",
+   "quelle": "Regel 11",
+   "app": []
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Anwurf",
+   "synonyme": [],
+   "definition": "Spielbeginn oder Fortsetzung nach einem Tor aus der Anwurfzone in der Mitte.",
+   "quelle": "Regel 10",
+   "app": [
+    {
+     "bezug": "Schnelle Mitte",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Passives Spiel",
+   "synonyme": [
+    "Zeitspiel"
+   ],
+   "definition": "Angriff ohne erkennbares Bemühen um einen Torwurf. Nach dem Vorwarnzeichen bleiben nur noch wenige Pässe bis zum Wurf.",
+   "quelle": "Regel 7",
+   "app": [
+    {
+     "bezug": "Vorwarnzeichen je Team und Spiel, Abschlussquote danach",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Schrittfehler",
+   "synonyme": [],
+   "definition": "Mehr als drei Schritte mit dem Ball in der Hand.",
+   "quelle": "Regel 7",
+   "app": [
+    {
+     "bezug": "Technische Fehler",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Stürmerfoul",
+   "synonyme": [],
+   "definition": "Regelwidriger Körpereinsatz eines Angreifers gegen einen Abwehrspieler.",
+   "quelle": "Regel 8",
+   "app": [
+    {
+     "bezug": "Technische Fehler",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Team-Timeout",
+   "synonyme": [],
+   "definition": "Spielunterbrechung von einer Minute auf Antrag eines Teams; begrenzte Anzahl pro Spiel.",
+   "quelle": "Regel 2",
+   "app": [
+    {
+     "bezug": "Auszeiten in der Spielanalyse",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Torbilanz der 5 Minuten nach der Auszeit, je Team und Saison",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Crunch Time",
+   "synonyme": [
+    "Schlussphase"
+   ],
+   "definition": "In 7Scouting: ab der 45. Minute bei höchstens 7 Toren Abstand.",
+   "quelle": "7Scouting (eigene Definition, angelehnt an die HBL)",
+   "app": [
+    {
+     "bezug": "Crunch Time",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Spielsituationen und Regeln",
+   "begriff": "Lauf",
+   "synonyme": [
+    "Serie"
+   ],
+   "definition": "Mehrere Tore eines Teams in Folge ohne Gegentor.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "Läufe im Spielverlauf",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Längster Lauf und Anzahl der Läufe je Team und Saison",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Athletik",
+   "synonyme": [],
+   "definition": "Körperliche Leistungsvoraussetzungen wie Kraft, Schnelligkeit, Ausdauer, Beweglichkeit.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Laufdistanz",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Höchsttempo",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Schnellkraft",
+   "synonyme": [],
+   "definition": "Fähigkeit, in kurzer Zeit hohe Kraft zu entwickeln, z. B. für Sprung- und Wurfkraft.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Schnelligkeit",
+   "synonyme": [
+    "Antritt"
+   ],
+   "definition": "Fähigkeit zu schnellen Bewegungen und Richtungswechseln.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Höchstgeschwindigkeit",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Gegenstoßtore",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Ausdauer",
+   "synonyme": [],
+   "definition": "Fähigkeit, Belastungen über die ganze Spielzeit aufrechtzuerhalten.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Laufdistanz, Einsatzminuten",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Laufdistanz je Minute und Torbilanz je 10-Minuten-Phase in der zweiten Halbzeit",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Koordination",
+   "synonyme": [],
+   "definition": "Zusammenspiel von Bewegungen, z. B. Gleichgewicht, Rhythmus, Orientierung.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Technik",
+   "synonyme": [],
+   "definition": "Beherrschung der Bewegungsabläufe wie Fangen, Passen, Werfen, Prellen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Technische Fehler",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Ballfehler getrennt von Regelfehlern",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Wurftraining",
+   "synonyme": [],
+   "definition": "Gezieltes Üben von Wurfarten, Wurfpositionen und Treffsicherheit.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Wurfquoten je Zone",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Abwehrtraining",
+   "synonyme": [],
+   "definition": "Üben von Abwehrsystemen, Beinarbeit, Blocken und Zusammenarbeit.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Blocks",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Ballgewinne",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Torwarttraining",
+   "synonyme": [],
+   "definition": "Spezielles Training von Reaktion, Stellungsspiel und Beweglichkeit.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Paradenquote",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Individualtaktik",
+   "synonyme": [],
+   "definition": "Entscheidungen des einzelnen Spielers, z. B. Täuschung oder Wahl des Abschlusses.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Herausgeholte Siebenmeter und Durchbruchtore als 1-gegen-1-Profil",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Gruppentaktik",
+   "synonyme": [],
+   "definition": "Zusammenspiel von zwei bis vier Spielern, z. B. Kreuzen oder Sperre und Absetzen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Vorlagennetz",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Häufigste Passgeber-Schütze-Paare im Vorlagennetz",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Mannschaftstaktik",
+   "synonyme": [],
+   "definition": "Abgestimmtes Verhalten des ganzen Teams, z. B. Abwehrsystem oder Spielzüge.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Wurfbild des Teams",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Wurfbild des Teams nach Zone und Wurfart im Ligavergleich",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Spielform",
+   "synonyme": [],
+   "definition": "Trainingsübung mit Spielcharakter und vereinfachten Regeln.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Belastungssteuerung",
+   "synonyme": [],
+   "definition": "Planung von Umfang und Intensität, um Leistung zu steigern und Verletzungen zu vermeiden.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Einsatzminuten",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Einsatzminuten und Laufdistanz pro Spiel im Saisonverlauf",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Regeneration",
+   "synonyme": [],
+   "definition": "Erholungsphasen zwischen Belastungen.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Leistung bei weniger als 3 Tagen Pause gegenüber normalen Wochen",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Training",
+   "begriff": "Periodisierung",
+   "synonyme": [],
+   "definition": "Gliederung der Saison in Trainingsphasen, z. B. Vorbereitung, Wettkampf, Übergang.",
+   "quelle": "Fachsprache, prüfen",
+   "app": []
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "HPI",
+   "synonyme": [
+    "Handball Performance Index"
+   ],
+   "definition": "Offizieller Leistungsindex der HBL: bewertet jede Aktion eines Spielers und bildet sie auf 50 bis 100 ab.",
+   "quelle": "HBL",
+   "app": [
+    {
+     "bezug": "HPI",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "7S-Index",
+   "synonyme": [],
+   "definition": "7Scouting-Leistungswert auf der Skala des HPI, auch für Wettbewerbe ohne offiziellen HPI.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "7S-Index",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "Team Score",
+   "synonyme": [],
+   "definition": "Bewertung der Mannschaftsleistung in einem Spiel auf einer Skala bis 100.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "Team Score",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "Expected Goals",
+   "synonyme": [
+    "xG"
+   ],
+   "definition": "Wahrscheinlichkeit, mit der ein Wurf aus einer bestimmten Zone und Situation zum Tor führt.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "xG",
+     "art": "direkt"
+    },
+    {
+     "bezug": "Tore − xG",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "Tore − xG",
+   "synonyme": [],
+   "definition": "Differenz aus erzielten und erwarteten Toren; positiv bedeutet: trifft besser als erwartet.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "Tore − xG",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "Wurfquote",
+   "synonyme": [],
+   "definition": "Anteil der Tore an allen Würfen.",
+   "quelle": "7Scouting / Datenanbieter",
+   "app": [
+    {
+     "bezug": "Wurfquote",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "Perzentil",
+   "synonyme": [
+    "Prozentrang",
+    "besser als X %"
+   ],
+   "definition": "Anteil der Vergleichsspieler, die bei einem Wert schlechter sind.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "Radar, Rang",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "Stammspieler (Vergleichsgruppe)",
+   "synonyme": [],
+   "definition": "Je Team und Saison der Spieler mit den meisten Ballaktionen auf einer Position.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "All-Time-Wertung",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "Per 60 / pro Spiel",
+   "synonyme": [],
+   "definition": "Werte geteilt durch Einsatzzeit (60 Minuten) oder durch Spiele.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "Paraden/60, Tore/Spiel",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "Liga-Bereinigung",
+   "synonyme": [
+    "HBL-Niveau"
+   ],
+   "definition": "Umrechnung von Werten aus 2. HBL oder European League auf das Niveau der HBL.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "Umrechnung in der Suche",
+     "art": "direkt"
+    }
+   ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "Potenzial",
+   "synonyme": [],
+   "definition": "Hochrechnung der Leistung auf das Alter von 25 Jahren.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "Potenzial",
+     "art": "direkt"
+    }
+   ]
+  }
+ ]
+}
