@@ -19,7 +19,7 @@ const NAV=[['overview','Überblick'],['matches','Spielplan & Ergebnisse'],['stan
 const DATA={};let comp='cl',section='overview',detail='',D=null,T={},PL={};
 const st={sort:{},team:'',pos:'',min:3,q:'',table:'total'};
 
-async function data(key){if(!DATA[key]){const r=await fetch('data/ec/'+key+'.json',{cache:'no-store'});if(!r.ok)throw Error('Europapokal-Daten nicht verfügbar.');DATA[key]=await r.json()}return DATA[key]}
+async function data(key){if(!DATA[key]){const r=await fetch('data/ec/'+key+'.json',{cache:'no-cache'});if(!r.ok)throw Error('Europapokal-Daten nicht verfügbar.');DATA[key]=await r.json()}return DATA[key]}
 const logoOf=t=>t?.hbl?`assets/crests/${t.hbl}.png`:t?.logo||null;
 const crest=(id,tt)=>{const t=tt||T[id],l=logoOf(t);return l?`<img class="ec-crest" src="${esc(l)}" alt="" loading="lazy">`:`<span class="ec-crest ec-ini">${esc((t?.abbr||t?.name||'?').slice(0,3))}</span>`};
 const deName=n=>String(n||'').replace(/^(\d)(?:st|nd|rd|th) Ranked Team (?:Main Round, )?Group (\w+)$/,'Gruppe $2, Platz $1').replace(/^Semifinalist (\d)$/,'Halbfinalist $1').replace(/^Quarterfinalist (\d)$/,'Viertelfinalist $1').replace(/^3rd Place Finalist (\d)$/,'HF-Verlierer $1').replace(/^Finalist (\d)$/,'Finalist $1').replace(/^Winner (.*)$/,'Sieger $1');

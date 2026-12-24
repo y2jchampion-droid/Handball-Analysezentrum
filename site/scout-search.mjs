@@ -43,7 +43,7 @@ const METRICS=[
  ['saves','Paraden pro 60 Min.','keeper',1,v=>nf(v,1)]];
 
 let ALL=null;const st={hbl:true,pos:'',comps:{hbl:true,cl:true,el:true,hbl2:true},talent:false,talentMax:23,tall:false,tallMin:190,contract:false,avail:false,minGames:3,q:'',crit:{},sort:'perfAdj',cols:[]};
-async function j(u){try{const r=await fetch(u,{cache:'no-store'});return r.ok?await r.json():null}catch(e){return null}}
+async function j(u){try{const r=await fetch(u,{cache:'no-cache'});return r.ok?await r.json():null}catch(e){return null}}
 
 function hblRows(m,xg,bios,contracts,comp='hbl'){
  const TM=Object.fromEntries(m.teams.map(t=>[t.id,t])),PL=Object.fromEntries(m.players.map(p=>[p.id,{...bios?.[p.id],...p}]));
