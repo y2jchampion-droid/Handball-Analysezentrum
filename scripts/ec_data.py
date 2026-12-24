@@ -140,7 +140,7 @@ def fetch(key):
         rep = get(f'/sport_events/{ev["id"]}/timeline.json')
         if rep:
             jdump(f, {'sport_event': rep.get('sport_event'), 'sport_event_status': rep.get('sport_event_status'), 'timeline': rep.get('timeline', [])})
-    prep = fetch_prep({t['id'] for t in teams}, cache.get('prep', [])) if key == 'wm' else []
+    prep = fetch_prep({t['id'] for t in teams} | {t.get('name') for t in teams if not PLACEHOLDER.search(t.get('name', ''))}, cache.get('prep', [])) if key == 'wm' else []
     raw = {'season': season, 'info': info, 'standings': standings, 'competitors': teams, 'summaries': items, 'profiles': profiles, 'prep': prep, 'fetched': NOW.isoformat()}
     jdump(EC / f'{key}-raw.json', raw)
     return raw
@@ -158,11 +158,12 @@ def fetch_prep(team_ids, old):
         while True:
             page = (get(f"/seasons/{s['id']}/summaries.json?start={start}&limit=100") or {}).get('summaries', [])
             n_all += len(page)
+            if page and start == 0: print('  ', s.get('name'), len(page), 'Spiele, z. B.', ' · '.join(f"{x['sport_event'].get('start_time','')[:10]} {'–'.join(c.get('name','') for c in x['sport_event'].get('competitors',[]))}" for x in page[-3:]))
             for sm in page:
                 ev = sm['sport_event']
                 if not ('2026-11-01' <= ev.get('start_time', '')[:10] <= '2027-01-12'):
                     continue
-                if not any(c['id'] in team_ids for c in ev.get('competitors', [])) or ev['id'] in seen:
+                if not any(c['id'] in team_ids or c.get('name') in team_ids for c in ev.get('competitors', [])) or ev['id'] in seen:
                     continue
                 seen.add(ev['id']); out.append(sm)
                 stt = sm.get('sport_event_status', {})
