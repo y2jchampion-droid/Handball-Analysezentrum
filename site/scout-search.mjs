@@ -1,6 +1,7 @@
 // Erweiterte Spielersuche über alle Wettbewerbe (Opel HBL, Champions League, European League, später 2. HBL)
 // Stufen je Kennzahl: Perzentil gegen dieselbe Position im selben Wettbewerb (Elite ≥ 90, Überdurchschnittlich ≥ 65,
 // Durchschnitt ≥ 35, Unterdurchschnittlich ≥ 10, Schlecht < 10), wie in den Radaren.
+import {applyRosterRoles} from './role-overrides.mjs';
 import {starButton,list as slList,remove as slRemove,update as slUpdate,move as slMove,exportLink,importFrom} from './shortlist.mjs';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -244,6 +245,6 @@ function setNav(cur){$('#nav').innerHTML=`<a href="#suche" class="${cur==='suche
 export async function startScout(){const css=document.createElement('link');css.rel='stylesheet';css.href='ec.css';document.head.append(css);
  $('#league-switch').value='scout';$('#league-label').textContent='SPIELERSUCHE';$('#league-crumb').textContent='SPIELERSUCHE';$('#crumb').textContent='Alle Wettbewerbe';$('#refresh-data')?.setAttribute('hidden','');
  $('#main').innerHTML='<div class="loading"><span class="spinner"></span>Spieler werden geladen …</div>';
- const [m,xg,bios,ctr,cl,el,m2,xg2,bios2,adj]=await Promise.all(['data/main.json','data/xg.json','data/player-bios.json','data/contracts-2027.json','data/ec/cl.json','data/ec/el.json','data/hbl2/main.json','data/hbl2/xg.json','data/hbl2/player-bios.json','data/adjust.json'].map(j));if(adj)ADJ=adj;
+ const [m,xg,bios,ctr,cl,el,m2,xg2,bios2,adj]=await Promise.all(['data/main.json','data/xg.json','data/player-bios.json','data/contracts-2027.json','data/ec/cl.json','data/ec/el.json','data/hbl2/main.json','data/hbl2/xg.json','data/hbl2/player-bios.json','data/adjust.json'].map(j));if(adj)ADJ=adj;if(m)applyRosterRoles(m);
  loadSt();ALL=rank(adjust([...(m?hblRows(m,xg,bios,ctr):[]),...(cl?ecRows(cl,'cl'):[]),...(el?ecRows(el,'el'):[]),...(m2?hblRows(m2,xg2,bios2,null,'hbl2'):[])]));for(const r of ALL){r.vOwn=r.v;r.pOwn=r.p}hblScale(ALL);applyMode();
  window.addEventListener('hashchange',route);window.addEventListener('shortlist-change',()=>{if(location.hash.startsWith('#shortlist')){const a=document.activeElement;if(!(a&&a.dataset&&a.dataset.slnote))renderShortlist()}});route()}
