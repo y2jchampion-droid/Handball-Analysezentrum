@@ -19,7 +19,9 @@ import gk_minutes as GK  # noqa: E402
 
 DATA = ROOT / 'site' / 'data'; EC = DATA / 'ec'; REP = EC / 'reports'
 EC.mkdir(exist_ok=True); REP.mkdir(exist_ok=True)
-COMPS = {'cl': ('sr:competition:30', 'EHF Champions League'), 'el': ('sr:competition:59', 'EHF European League')}
+COMPS = {'cl': ('sr:competition:30', 'EHF Champions League'), 'el': ('sr:competition:59', 'EHF European League'), 'wm': ('sr:competition:77', 'Handball-WM 2027')}
+FRIENDLIES = 'sr:competition:867'  # Int. Friendly Games: Vorbereitungsspiele der WM-Teams
+PLACEHOLDER = __import__('re').compile(r'^[A-H]\d$|^(Winner|Loser|W|L)\b|^\d')
 OFFLINE = '--offline' in sys.argv
 NOW = datetime.now(timezone.utc)
 cfg = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
@@ -117,6 +119,8 @@ def fetch(key):
     teams = comp.get('season_competitors') or comp.get('competitors') or []
     profiles = cache.get('profiles', {}) if cache.get('season', {}).get('id') == sid else {}
     for t in teams:
+        if PLACEHOLDER.search(t.get('name', '')):
+            continue
         old = profiles.get(t['id'])
         if old and (NOW - datetime.fromisoformat(old['fetched'])) < timedelta(days=7):
             continue
@@ -134,9 +138,83 @@ def fetch(key):
         rep = get(f'/sport_events/{ev["id"]}/timeline.json')
         if rep:
             jdump(f, {'sport_event': rep.get('sport_event'), 'sport_event_status': rep.get('sport_event_status'), 'timeline': rep.get('timeline', [])})
-    raw = {'season': season, 'info': info, 'standings': standings, 'competitors': teams, 'summaries': items, 'profiles': profiles, 'fetched': NOW.isoformat()}
+    prep = fetch_prep({t['id'] for t in teams}, cache.get('prep', [])) if key == 'wm' else []
+    raw = {'season': season, 'info': info, 'standings': standings, 'competitors': teams, 'summaries': items, 'profiles': profiles, 'prep': prep, 'fetched': NOW.isoformat()}
     jdump(EC / f'{key}-raw.json', raw)
     return raw
+
+
+def fetch_prep(team_ids, old):
+    """Länderspiele der WM-Teams vor dem Turnier (Int. Friendly Games, ab November), mit Spielverlauf, falls vorhanden."""
+    out, seen = [], set()
+    for s in (get(f'/competitions/{FRIENDLIES}/seasons.json') or {}).get('seasons', []):
+        if s.get('end_date', '') < '2026-11-01':
+            continue
+        start = 0
+        while True:
+            page = (get(f"/seasons/{s['id']}/summaries.json?start={start}&limit=100") or {}).get('summaries', [])
+            for sm in page:
+                ev = sm['sport_event']
+                if not ('2026-11-01' <= ev.get('start_time', '')[:10] <= '2027-01-12'):
+                    continue
+                if not any(c['id'] in team_ids for c in ev.get('competitors', [])) or ev['id'] in seen:
+                    continue
+                seen.add(ev['id']); out.append(sm)
+                stt = sm.get('sport_event_status', {})
+                num = ev['id'].rsplit(':', 1)[-1]; f = REP / f'{num}.json'
+                if stt.get('status') == 'closed' and not f.exists():
+                    rep = get(f'/sport_events/{ev["id"]}/timeline.json')
+                    if rep and rep.get('timeline'):
+                        jdump(f, {'sport_event': rep.get('sport_event'), 'sport_event_status': rep.get('sport_event_status'), 'timeline': rep.get('timeline', [])})
+            if len(page) < 100:
+                break
+            start += 100
+    return out or old
+
+
+def timeline_stats(rep, cs):
+    """Spielerwerte aus dem Spielverlauf, wenn Sportradar keine Spielerstatistik liefert (z. B. WM): gleiche Schlüssel wie die Sportradar-Statistik."""
+    side_id = {k: v['id'] for k, v in cs.items()}
+    P = defaultdict(lambda: defaultdict(float)); team = {}
+    def add(pid, k, n=1):
+        if pid: P[pid][k] += n
+    for e in rep.get('timeline', []):
+        c = e.get('competitor'); pl = (e.get('player') or {}).get('id')
+        if e['type'] == 'score_change':
+            sc = (e.get('scorer') or {}).get('id')
+            if sc:
+                team[sc] = side_id.get(c); add(sc, 'goals_scored'); add(sc, 'shots')
+                add(sc, 'seven_m_goals' if e.get('shot_type') == 'penalty' else 'field_goals')
+            for a in e.get('assists') or []:
+                team[a['id']] = side_id.get(c); add(a['id'], 'assists')
+        elif e['type'] in ('shot_saved', 'shot_off_target', 'shot_blocked', 'seven_m_missed'):
+            for q in e.get('players') or ([e['player']] if e.get('player') else []):
+                if q.get('type') in ('shot', None):
+                    team[q['id']] = side_id.get(c); add(q['id'], 'shots')
+                elif q.get('type') == 'saved':
+                    team[q['id']] = side_id.get('away' if c == 'home' else 'home'); add(q['id'], 'saves')
+                elif q.get('type') == 'blocked':
+                    team[q['id']] = side_id.get('away' if c == 'home' else 'home'); add(q['id'], 'blocks')
+        elif e['type'] in ('technical_ball_fault', 'technical_rule_fault') and pl:
+            team[pl] = side_id.get(c); add(pl, 'technical_fouls')
+        elif e['type'] == 'steal' and pl:
+            team[pl] = side_id.get(c); add(pl, 'steals')
+        elif e['type'] == 'suspension' and pl:
+            team[pl] = side_id.get(c); add(pl, 'suspensions')
+        elif e['type'] in ('yellow_card', 'red_card') and pl:
+            team[pl] = side_id.get(c); add(pl, e['type'] + 's')
+    names = {}
+    for e in rep.get('timeline', []):
+        for q in [e.get('player'), e.get('scorer'), *(e.get('players') or []), *(e.get('assists') or [])]:
+            if q and q.get('id'): names[q['id']] = q.get('name')
+    comps = []
+    for side, tid in side_id.items():
+        ps = [{'id': pid, 'name': names.get(pid), 'statistics': dict(st)} for pid, st in P.items() if team.get(pid) == tid]
+        tot = defaultdict(float)
+        for q in ps:
+            for k, v in q['statistics'].items(): tot[k] += v
+        comps.append({'id': tid, 'statistics': dict(tot), 'players': ps})
+    return {'totals': {'competitors': comps}}
 
 
 # ------------------------------------------------------------------ Aufbereitung
@@ -245,7 +323,8 @@ def build(key, raw):
                 T = tstat[cs[side]['id']]; T['h1'][0] += h1[mine]; T['h1'][1] += h1[oth]
                 T['h2'][0] += st[mine] - h1[mine]; T['h2'][1] += st[oth] - h1[oth]
         MS = mstats[num] = {'teams': {}, 'players': []}
-        for c in (sm.get('statistics') or {}).get('totals', {}).get('competitors', []):
+        stats_src = sm.get('statistics') if (sm.get('statistics') or {}).get('totals', {}).get('competitors') else (timeline_stats(rep, cs) if rep else {})
+        for c in (stats_src or {}).get('totals', {}).get('competitors', []):
             MS['teams'][c['id']] = {k_: v for k_, v in (c.get('statistics') or {}).items() if isinstance(v, (int, float))}
             T = tstat[c['id']]; T['games'] += 1
             for k_, v in (c.get('statistics') or {}).items():
@@ -309,8 +388,27 @@ def build(key, raw):
             d['logo'] = mt.get('logo'); d['ehfName'] = mt.get('ehfName'); d['country'] = d.get('country') or mt.get('country')
         tlist.append(d)
     matches.sort(key=lambda m: m['date'] or '')
+    prep = []
+    for sm in raw.get('prep') or []:
+        ev, stt = sm['sport_event'], sm.get('sport_event_status', {}); cs_ = {c['qualifier']: c for c in ev.get('competitors', [])}
+        for c in cs_.values():
+            teams.setdefault(c['id'], {'id': c['id'], 'name': c['name'], 'abbr': c.get('abbreviation'), 'country': c.get('country_code')})
+        num = ev['id'].rsplit(':', 1)[-1]; ps = stt.get('period_scores') or []; h1 = next((q for q in ps if q.get('number') == 1), None)
+        rep = jload(REP / f'{num}.json'); top = []
+        if rep:  # beste Torschützen je Team aus dem Spielverlauf
+            ts = timeline_stats(rep, cs_)
+            for c in ts['totals']['competitors']:
+                top += sorted(([q['name'], c['id'], int(q['statistics'].get('goals_scored', 0))] for q in c['players'] if q['statistics'].get('goals_scored')), key=lambda x: -x[2])[:3]
+        prep.append({'id': num, 'date': ev.get('start_time'), 'home': cs_.get('home', {}).get('id'), 'away': cs_.get('away', {}).get('id'), 'status': stt.get('status'),
+                     'hs': stt.get('home_score'), 'as': stt.get('away_score'), 'h1': h1 and h1.get('home_score'), 'a1': h1 and h1.get('away_score'),
+                     'venue': (ev.get('venue') or {}).get('name'), 'city': (ev.get('venue') or {}).get('city_name'), 'report': bool(rep), 'top': top})
+    prep.sort(key=lambda m: m['date'] or '')
+    tlist = [t for t in tlist if not PLACEHOLDER.search(t.get('name', ''))] + [dict(t) for tid, t in teams.items() if tid not in {x['id'] for x in tlist} and not PLACEHOLDER.search(t.get('name', ''))]
+    inG = {t for g in groups.values() for t in g['teams']}
+    for t in tlist:
+        t['wm'] = t['id'] in inG if key == 'wm' else None
     out = {'key': key, 'name': cname, 'season': raw['season'].get('name'), 'seasonId': raw['season'].get('id'), 'fetched': raw.get('fetched'),
-           'groups': list(groups.values()), 'tables': tables, 'matchStats': mstats, 'teams': tlist, 'matches': matches, 'players': plist,
+           'groups': list(groups.values()), 'tables': tables, 'prep': prep, 'matchStats': mstats, 'teams': tlist, 'matches': matches, 'players': plist,
            'model': {g: {k: MODEL[g][k] for k in ('r2', 'rmse', 'n')} for g in S7.GROUPS} | {'_info': MODEL['_info']},
            'xgRates': {k: round(v['conv'], 4) for k, v in R_HBL.items()},
            'coverage': {'positions': sum(1 for p in plist if p['pos']), 'players': len(plist), 'reports': sum(m['report'] for m in matches),
@@ -320,7 +418,7 @@ def build(key, raw):
 
 
 if __name__ == '__main__':
-    for key in COMPS:
+    for key in [a for a in sys.argv[1:] if a in COMPS] or list(COMPS):
         raw = fetch(key)
         out = build(key, raw)
         if out:
