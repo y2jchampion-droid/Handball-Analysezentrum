@@ -85,3 +85,5 @@ footer nav{display:flex;gap:16px}footer a{color:var(--accent);text-decoration:no
 .ps-lines{margin:0 0 10px;padding-left:18px;line-height:1.55}.ps-lines li{margin-bottom:4px}
 .ps-pm{display:grid;gap:8px;margin:8px 0}.ps-pm div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:rgba(127,127,127,.08)}.ps-pm b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#777)}
 .ps-note{font-size:12px;color:var(--muted,#777);margin:6px 0 0}
+
+.profile-kpi.kpi-posrank>strong em{font-style:normal;font-size:.5em;color:var(--muted,#8a8a8a);margin-left:4px;letter-spacing:0}

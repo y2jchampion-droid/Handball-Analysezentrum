@@ -52,6 +52,21 @@ const besser = p => p >= 99.5 ? 'bester Wert der Gruppe' : `besser als ${Math.ro
 const TYPE = { breakthrough: 'Durchbruch', six: 'von der Torraumlinie', nine: 'Distanzwurf (9 m)', back: 'Distanzwurf (Rückraum, weiter als 9 m)', wing: 'von Außen', pivot: 'vom Kreis', fast: 'Gegenstoß' };
 
 
+// Rolle nach Spielzeit: Anteil an den möglichen Minuten des Teams und Rang im eigenen Team auf derselben Position.
+export function playingRole(D, row) {
+  if (D.meta?.hasMinutes === false) return null;
+  const s = row?.stats || {}, total = mins(s.timeOnPlayingField); if (!total || !s.games) return null;
+  const tg = D.team?.find(t => t.team === row.team)?.stats?.games || 0; if (!tg) return null;
+  const pos = row.position, src = pos === 'G' ? D.keeper : D.field;
+  const posOf = Object.fromEntries(D.roster.map(r => [r.team + '|' + r.player, r.position]));
+  const mates = src.filter(r => r.team === row.team && posOf[r.team + '|' + r.player] === pos).map(r => ({ id: r.player, m: mins(r.stats?.timeOnPlayingField) })).sort((a, b) => b.m - a.m);
+  const teamRank = mates.findIndex(x => x.id === row.player) + 1 || null;
+  const share = total / (tg * 60), perGame = total / s.games;
+  const app = perGame / 60; // Anteil an 60 Minuten je Einsatz: Fehlspiele (Verletzung) drücken die Rolle nicht
+  const role = app >= .55 || (teamRank === 1 && app >= .45) ? 'Stammspieler' : app >= .25 ? 'Rotationsspieler' : 'Ergänzungsspieler';
+  return { total, perGame, share, app, games: s.games, teamGames: tg, teamRank, nPos: mates.length, role };
+}
+
 export function playerStyle(D, row) {
   if (!row?.stats || (row.stats.games || 0) < 5) return null;
   if (row.position === 'G') return keeperStyle(D, row);
@@ -61,6 +76,7 @@ export function playerStyle(D, row) {
   const tags = [], lines = [], plus = [], minus = [];
   const hi = (k, t) => p[k] != null && p[k] >= t, lo = (k, t) => p[k] != null && p[k] <= t;
   const tag = t => { if (!tags.includes(t)) tags.push(t); };
+  roleLine(D, row, tag, lines);
 
   // Abschlussprofil (Wurfarten aus den Spielverläufen): immer, sobald genug Feldtore erfasst sind
   if (R.fieldTl >= 12) {
@@ -112,10 +128,20 @@ export function playerStyle(D, row) {
     basis: `Vergleich mit allen ${G}n der laufenden Saison (mind. 5 Einsätze). Wurfarten, Durchbrüche und herausgeholte Siebenmeter aus ${R.tg} Spielen mit Spielbericht.` };
 }
 
+const POSN = { LW: 'Linksaußen', RW: 'Rechtsaußen', LB: 'Rückraum links', CB: 'Rückraum Mitte', RB: 'Rückraum rechts', P: 'Kreisläufer', G: 'Torhüter' };
+function roleLine(D, row, tag, lines) {
+  const R = playingRole(D, row); if (!R) return;
+  tag(R.role);
+  const rk = R.teamRank && R.nPos > 1 ? ` Im Team Nr. ${R.teamRank} von ${R.nPos} auf ${POSN[row.position] || 'seiner Position'} nach Spielzeit.` : '';
+  const miss = R.teamGames - R.games >= 2 ? ` Eingesetzt in ${R.games} von ${R.teamGames} Teamspielen, insgesamt ${pc(R.share)} der möglichen Spielzeit.` : ` Insgesamt ${pc(R.share)} der möglichen Spielzeit.`;
+  lines.push(`${R.role}: Ø ${Math.round(R.perGame)} Minuten pro Einsatz (${Math.round(R.total)} Minuten gesamt).${miss}${rk}`);
+}
+
 function keeperStyle(D, row) {
   const pos = Object.fromEntries(D.roster.map(r => [r.team + '|' + r.player, r.position]));
   const pool = D.keeper.filter(r => (r.stats?.games || 0) >= 5 && pos[r.team + '|' + r.player] === 'G').map(r => r.stats);
   const s = row.stats, tags = [], lines = [], plus = [], minus = [];
+  roleLine(D, row, t => { if (!tags.includes(t)) tags.push(t); }, lines);
   const K = { svq: ['goalKeeperSaveAccuracy', 'Paradenquote gesamt'], nine: ['goalKeeperNineMetreSaveAccuracy', 'Paradenquote gegen Distanzwürfe (9 m)'], back: ['goalKeeperBackCourtSaveAccuracy', 'Paradenquote gegen Distanzwürfe (weiter als 9 m)'],
     wing: ['goalKeeperWingSaveAccuracy', 'Paradenquote gegen Würfe von Außen'], piv: ['goalKeeperPivotSaveAccuracy', 'Paradenquote gegen Würfe vom Kreis'], fb: ['goalKeeperFastBreakSaveAccuracy', 'Paradenquote gegen Gegenstöße'], m7: ['goalKeeperSevenMetreSaveAccuracy', 'Paradenquote im 7-m-Duell'] };
   const SV = { svq: 'goalKeeperShotsSaved', nine: 'goalKeeperNineMetreShotsSaved', back: 'goalKeeperBackCourtShotsSaved', wing: 'goalKeeperWingShotsSaved', piv: 'goalKeeperPivotShotsSaved', fb: 'goalKeeperFastBreakShotsSaved', m7: 'goalKeeperSevenMetreShotsSaved' };
@@ -165,4 +191,13 @@ export function styleHTML(st, esc, title = 'Spielstil') {
   ${st.plus.length || st.minus.length ? `<div class="ps-pm">${st.plus.length ? `<div><b>Stärken</b>${st.plus.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}${st.minus.length ? `<div><b>Schwächen / Risiken</b>${st.minus.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div>` : ''}
   ${empty ? '<p class="ps-note">Ausgeglichenes Profil ohne auffällige Ausschläge gegenüber der Positionsgruppe.</p>' : ''}
   <p class="ps-note">${esc(st.basis)} Regelbasiert, ohne Video. Die Begriffe sind im Glossar erklärt.</p></section>`;
+}
+
+// Saisonrang nach Ø HPI innerhalb der eigenen Position (mind. 5 Spieltage mit HPI).
+export function positionRank(D, playerId, position, minDays = 5) {
+  if (!position || !D.hpi?.length) return null;
+  const posOf = {}; for (const r of D.roster) if (!posOf[r.player]) posOf[r.player] = r.position;
+  const pool = D.hpi.filter(h => posOf[h.dc_id] === position && h.index?.avg != null && (h.index.matchdays || 0) >= minDays).sort((a, b) => b.index.avg - a.index.avg);
+  const i = pool.findIndex(h => h.dc_id === playerId);
+  return { rank: i >= 0 ? i + 1 : null, n: pool.length, label: POSN[position] || position, minDays };
 }

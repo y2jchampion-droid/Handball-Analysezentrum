@@ -1638,6 +1638,38 @@
      "art": "direkt"
     }
    ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "Rolle nach Spielzeit",
+   "synonyme": [
+    "Stammspieler",
+    "Rotationsspieler",
+    "Ergänzungsspieler"
+   ],
+   "definition": "Einordnung über die Minuten pro Einsatz. Stammspieler: mindestens 33 Minuten pro Einsatz oder meiste Spielzeit auf seiner Position im Team bei mindestens 27 Minuten. Rotationsspieler: 15 bis 33 Minuten. Ergänzungsspieler: unter 15 Minuten. Fehlspiele (z. B. Verletzung) senken die Rolle nicht, sie werden zusätzlich genannt.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "Spielstil, Kachel Einsätze",
+     "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Kennzahlen",
+   "begriff": "Positionsrang",
+   "synonyme": [
+    "Rang auf der Position"
+   ],
+   "definition": "Platz des Spielers nach Ø HPI der Saison unter allen Spielern derselben Position mit mindestens 5 Spieltagen mit HPI-Wert.",
+   "quelle": "7Scouting",
+   "app": [
+    {
+     "bezug": "Spielerprofil, vierte Kachel",
+     "art": "berechnet"
+    }
+   ]
   }
  ]
 }
