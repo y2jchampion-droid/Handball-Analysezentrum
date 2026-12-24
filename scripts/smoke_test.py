@@ -16,7 +16,7 @@ keeper = max(main['keeper'], key=lambda r: r['stats'].get('goalKeeperShotsSaved'
 PAGES = ['#overview', '#predictions', '#matches', '#standings', '#teams', f'#team/{team}', '#history', '#network', '#reports', '#teamradar', '#xg',
          '#players', '#keepers', f'#player/{field}', f'#player/{keeper}', '#compare', '#lineups', '#hpi', '#benchmarks',
          f'#team/{team}', '?league=hbl2#overview', '?league=hbl2#players', '?league=scout#suche', '?league=scout#glossar', '?league=scout#shortlist',
-         f'?league=scout#aehnlich?k=hbl|{field}', '?league=ec']
+         f'?league=scout#aehnlich?k=hbl|{field}', '?league=ec', '?league=wm', '?league=wm#wm/germany', '?league=wm#wm/prep', '?league=wm#wm/standings']
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 handler = functools.partial(Quiet, directory=str(root))

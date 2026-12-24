@@ -36,7 +36,7 @@ def get(path):
         r = requests.get(BASE + path, headers={'x-api-key': os.environ['SPORTRADAR_KEY']}, timeout=60)
         CALLS[0] += 1; time.sleep(1.25)
         if r.status_code == 429:
-            time.sleep(4 + 4 * i); continue
+            print(f'API: 429 bei {path.split("?")[0]} (Versuch {i + 1})'); time.sleep(4 + 4 * i); continue
         if r.status_code in (403, 404):
             return None
         r.raise_for_status()
