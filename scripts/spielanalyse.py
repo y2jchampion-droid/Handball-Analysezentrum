@@ -690,12 +690,14 @@ def build(team, spiel, out):
     # ---------- 07 Spieler
     pmap = {sr: hbl for hbl, sr in (tl.get('playerMap') or {}).items()}
     hpi_rows = []  # (Runde, Spieler, HPI, Position) nur mit erfassten Aktionen (events > 0)
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import role_overrides
+    OVR = {o['player']: role_overrides.LONG[o['position']] for o in role_overrides.load()}  # redaktionelle Rollen wie in der App
     for rp in DATA.glob('round-*.json'):
         rnd = int(rp.stem.split('-')[1])
         for h in json.loads(rp.read_text(encoding='utf-8')).get('hpi', []):
             ix = h.get('index') or {}
             if ix.get('avg') is not None and (ix.get('events') or 0) > 0:
-                hpi_rows.append((rnd, h['dc_id'], ix['avg'], h.get('position')))
+                hpi_rows.append((rnd, h['dc_id'], ix['avg'], OVR.get(h['dc_id'], h.get('position'))))
     hpi_now = {pid: (v, pos) for rnd, pid, v, pos in hpi_rows if rnd == g.round}
     season_by = defaultdict(list)
     pos_vals = defaultdict(list)

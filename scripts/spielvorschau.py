@@ -35,6 +35,7 @@ os.chdir(SITE)
 # ------------------------------------------------------------------ Daten
 D = Path('data')
 m = json.load(open(D / 'main.json')); t = json.load(open(D / 'timeline-stats.json')); A = json.load(open(D / 'assist-network.json'))
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); import role_overrides; role_overrides.apply(m, A, t)  # redaktionelle Rollen wie in der App
 ab = json.load(open(D / 'ausfaelle.json'))
 sys.path.insert(0, str(ROOT / 'scripts'))
 import xg as XG  # noqa: E402
