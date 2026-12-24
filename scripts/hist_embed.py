@@ -69,7 +69,12 @@ def main():
             print('probe', sub or 'detail', 'ok' if j else 'leer')
         return
     for season in sys.argv[2].split(','):
-        h = json.loads((ROOT / 'site' / 'data' / 'history' / f'{season}.json').read_text(encoding='utf-8'))
+        hf = ROOT / 'site' / 'data' / 'history' / f'{season}.json'
+        if hf.exists():
+            h = json.loads(hf.read_text(encoding='utf-8'))
+        else:  # laufende Saison: beendete Spiele aus main.json
+            mm = json.loads((ROOT / 'site' / 'data' / 'main.json').read_text(encoding='utf-8'))
+            h = {'matches': [x for x in mm['matches'] if x.get('status') == 'CONFIRMED']}
         f = OUT / f'{season}.json.gz'; OUT.mkdir(parents=True, exist_ok=True)
         data = json.loads(gzip.decompress(f.read_bytes())) if f.exists() else {}
         new = empty = 0
