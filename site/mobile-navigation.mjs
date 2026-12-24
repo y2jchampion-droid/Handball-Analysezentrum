@@ -50,3 +50,16 @@ export function renderMobileNavigation(root, sections, current, icon = () => '')
     if (event.relatedTarget && !root.contains(event.relatedTarget)) close();
   };
 }
+
+// Gleiche untere Navigation außerhalb des HBL-Bereichs (Spielersuche, Glossar): Links führen in die HBL-Ansicht zurück.
+export function renderSiteNavigation(root, current, icon) {
+  if (!root) return;
+  const tabs = directTabs.map(([id, label, symbol, href]) => [id, label, symbol, href.startsWith('#') ? './' + href : href.replace('./?league=scout', '')]);
+  const more = [['players', 'Feldspieler', 'person', './#players'], ['keepers', 'Torhüter', 'person', './#keepers'], ['compare', 'Spielervergleich', 'person', './#compare'],
+    ['standings', 'Tabelle', 'chart', './#standings'], ['hpi', 'HPI', 'chart', './#hpi'], ['glossar', 'Glossar', 'book', '#glossar'], ['ec', 'Europapokal', 'grid', './?league=ec']];
+  root.innerHTML = tabs.map(([id, label, symbol, href]) => `<a class="bottom-tab" href="${href}" ${id === current ? 'aria-current="page"' : ''}>${icon(symbol)}<span>${label}</span></a>`).join('') +
+    `<div class="bottom-group"><button type="button" class="bottom-tab" data-bottom-group aria-expanded="false" ${more.some(([id]) => id === current) ? 'data-current-group' : ''}>${icon('grid')}<span>Mehr</span></button>
+      <div class="bottom-items" hidden><strong>Mehr</strong>${more.map(([id, label, symbol, href]) => `<a href="${href}" ${id === current ? 'aria-current="page"' : ''}>${icon(symbol)}<span>${label}</span></a>`).join('')}</div></div>`;
+  const btn = root.querySelector('[data-bottom-group]'), box = btn.nextElementSibling;
+  root.onclick = e => { if (e.target.closest('[data-bottom-group]')) { const o = btn.getAttribute('aria-expanded') === 'false'; btn.setAttribute('aria-expanded', String(o)); box.hidden = !o } else if (e.target.closest('a')) { btn.setAttribute('aria-expanded', 'false'); box.hidden = true } };
+}

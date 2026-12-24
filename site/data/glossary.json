@@ -1,7 +1,7 @@
 {
  "meta": {
   "stand": "2026-12-24",
-  "hinweis": "Regelnummern nach den IHF-Hallenhandballregeln, nicht gegen die aktuelle Ausgabe geprüft. „Fachsprache, prüfen“ = übliche Trainersprache ohne verbindliche Norm. Art: direkt = Wert steht so in den Daten; berechnet = aus Ereignissen abgeleitet; indiz = nur ein Hinweis.",
+  "hinweis": "Regelnummern nach den IHF-Hallenhandballregeln, geprüft gegen die Ausgabe vom 1. Juli 2025. „Fachsprache, prüfen“ = übliche Trainersprache ohne verbindliche Norm. Art: direkt = Wert steht so in den Daten; berechnet = aus Ereignissen abgeleitet; indiz = nur ein Hinweis.",
   "zeitfenster": "Zweite Welle 6–15 s, erweiterter Gegenstoß 15–25 s, schnelle Mitte ≤15 s nach Gegentor; von 7Scouting gesetzt."
  },
  "begriffe": [
@@ -1175,7 +1175,7 @@
    "synonyme": [
     "Zeitspiel"
    ],
-   "definition": "Angriff ohne erkennbares Bemühen um einen Torwurf. Nach dem Vorwarnzeichen bleiben nur noch wenige Pässe bis zum Wurf.",
+   "definition": "Angriff ohne erkennbares Bemühen um einen Torwurf. Nach dem Vorwarnzeichen bleiben höchstens vier Pässe bis zum Wurf.",
    "quelle": "Regel 7",
    "app": [
     {

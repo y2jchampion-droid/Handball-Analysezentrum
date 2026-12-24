@@ -87,3 +87,20 @@ footer nav{display:flex;gap:16px}footer a{color:var(--accent);text-decoration:no
 .ps-note{font-size:12px;color:var(--muted,#777);margin:6px 0 0}
 
 .profile-kpi.kpi-posrank>strong em{font-style:normal;font-size:.5em;color:var(--muted,#8a8a8a);margin-left:4px;letter-spacing:0}
+
+/* Ligalisten: Suchleiste mit Filterpanel (wie Spielersuche) */
+.lf-bar{display:flex;flex-direction:column;gap:10px;padding:14px 16px;margin-bottom:12px}
+.lf-bar .field.search{margin:0}.lf-bar .field.search input{min-height:44px;font-size:16px}
+.lf-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.lf-row .field{flex:1 1 0;min-width:0;margin:0}
+.lf-open{min-height:44px;padding:0 18px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.lf-badge{background:#22c55e;color:#062311;border-radius:999px;font-size:12px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.lf-sheet[hidden]{display:none}
+.lf-sheet{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center}
+.lf-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.lf-panel{position:relative;width:min(760px,100%);max-height:86vh;overflow:auto;background:var(--white,#fff);color:var(--ink,#111);border-radius:22px;padding:16px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.lf-head{display:flex;align-items:center;gap:10px;position:sticky;top:-16px;background:inherit;padding:4px 0 10px;z-index:1}.lf-head b{font-size:20px}.lf-head span{color:#8a8a8a;font-size:13px;flex:1}
+.lf-panel h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a;margin:16px 0 8px}
+.lf-panel .filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;align-items:end;margin:0}
+.lf-panel .scouting-panel{margin:0;box-shadow:none}
+body.lf-locked{overflow:hidden}body.lf-locked #quick-nav{display:none}
+@media(max-width:640px){.lf-sheet{align-items:flex-end}.lf-panel{border-radius:22px 22px 0 0;max-height:90vh}.lf-panel .filters{grid-template-columns:1fr 1fr}.lf-panel .filters .btn{grid-column:1/-1}}

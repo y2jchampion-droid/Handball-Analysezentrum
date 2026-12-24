@@ -1,0 +1,47 @@
+/* 7Scouting · gemeinsame UI-Bausteine für alle Bereiche (HBL, 2. HBL, Spielersuche, Glossar, Europapokal).
+   Wird als letzte Datei geladen und vereinheitlicht Kopfzeilen, Buttons, Chips/Tags, Karten, Tabellenköpfe und Hinweise. */
+:root{--ui-green:#22c55e;--ui-green-d:#2c5f3f;--ui-green-line:#268448;--ui-r-card:14px;--ui-r-ctl:12px;--ui-r-pill:999px;--ui-muted:#8a8a8a;--ui-tap:44px}
+
+/* Kopfzeile: grüner Strich links in jedem Bereich */
+#main>.page-head{padding-left:13px;border-left:3px solid var(--ui-green-line)}
+#main .page-head h1{font-size:30px;letter-spacing:-1px;font-weight:650;line-height:1.2}
+@media(max-width:600px){#main .page-head h1{font-size:26px}}
+/* CSV-Kurzform auf dem Handy nur für den Export-Button, nicht für andere Buttons im Kopf */
+@media(max-width:600px){#main .page-head .btn:not([data-export]){font-size:13px;padding:10px 14px}#main .page-head .btn:not([data-export]):after{content:none}}
+
+/* Buttons */
+#main .btn{border-radius:var(--ui-r-ctl)}
+@media(max-width:640px){#main .btn:not(.small):not(.text-action){min-height:var(--ui-tap)}}
+
+/* Chips: aktive Filter, Tags, Kategorien – eine Form */
+.filter-chip,.ss-fchip,.ps-tag,.gl-cat{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border-radius:var(--ui-r-pill);border:1px solid rgba(34,197,94,.5);background:rgba(34,197,94,.12);color:inherit;font:inherit;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;line-height:1.2}
+.filter-chip>span,.ss-fchip span{margin-left:0;font-size:16px;line-height:1;opacity:.7}
+.gl-cat{background:transparent;border-color:var(--line,#ddd)}
+.gl-cat.on{background:var(--ui-green);border-color:var(--ui-green);color:#062311}
+.ss-fchip.ss-reset{border-color:var(--line,#ccc);background:transparent;color:var(--ui-muted)}
+.ps-tag:hover,.filter-chip:hover,.ss-fchip:hover{border-color:var(--ui-green)}
+
+/* Kleine Status-Marken */
+.pill,.gl-src{border-radius:var(--ui-r-pill);font-size:11px;padding:3px 9px}
+
+/* Karten und Abschnitte */
+#main .card,#main .profile-section{border-radius:var(--ui-r-card)}
+.section-heading h2,.card-head h2{letter-spacing:-.3px}
+
+/* Abschnittstitel klein in Großbuchstaben (Filterpanels, Spielstil) */
+.lf-panel h3,.ss-panel h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ui-muted);font-weight:700}
+
+/* Hinweise */
+#main .notice,#main .ps-note,#main .ss-note{font-size:12px;line-height:1.55}
+
+/* Untere Navigation: gleiche Höhe und Icons in allen Bereichen */
+#quick-nav .bottom-tab svg{width:22px;height:22px}
+#quick-nav .bottom-tab span{font-size:11px}
+
+/* Fokus sichtbar (Tastatur) */
+#main a:focus-visible,#main button:focus-visible,#main select:focus-visible,#main input:focus-visible{outline:2px solid var(--ui-green);outline-offset:2px}
+
+/* Dark Mode */
+html[data-theme="dark"] .filter-chip,html[data-theme="dark"] .ss-fchip,html[data-theme="dark"] .ps-tag{background:rgba(34,197,94,.16)}
+html[data-theme="dark"] .lf-panel{background:var(--white);color:var(--ink)}
+#main [tabindex="-1"]:focus{outline:none}

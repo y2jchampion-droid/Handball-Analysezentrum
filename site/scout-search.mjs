@@ -2,6 +2,8 @@
 // Stufen je Kennzahl: Perzentil gegen dieselbe Position im selben Wettbewerb (Elite ≥ 90, Überdurchschnittlich ≥ 65,
 // Durchschnitt ≥ 35, Unterdurchschnittlich ≥ 10, Schlecht < 10), wie in den Radaren.
 import {applyRosterRoles} from './role-overrides.mjs';
+import {renderSiteNavigation} from './mobile-navigation.mjs';
+import {icon} from './ui-icons.mjs';
 import {starButton,list as slList,remove as slRemove,update as slUpdate,move as slMove,exportLink,importFrom} from './shortlist.mjs';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -241,7 +243,7 @@ function route(){const h=location.hash;
   setNav('shortlist');$('#league-switch').value='shortlist';$('#crumb').textContent='Shortlist';document.title='Shortlist · 7Scouting';renderShortlist()}
  else{setNav('suche');$('#league-switch').value='scout';$('#crumb').textContent='Alle Wettbewerbe';document.title='Spielersuche · 7Scouting';render()}window.scrollTo(0,0)}
 function setNav(cur){$('#nav').innerHTML=`<a href="#suche" class="${cur==='suche'?'active':''}">Spielersuche</a><a href="#shortlist" class="${cur==='shortlist'?'active':''}">★ Shortlist</a><a href="#glossar" class="${cur==='glossar'?'active':''}">Glossar</a><a href="./">Opel HBL</a><a href="./?league=hbl2">2. HBL</a><a href="./?league=ec#cl/overview">Champions League</a><a href="./?league=ec#el/overview">European League</a>`;
- const q=$('#quick-nav');if(q)q.innerHTML=[['./#overview','Start'],['./#matches','Spiele'],['./#teams','Teams'],['#suche','Suche','suche'],['#shortlist','Liste','shortlist'],['#glossar','Glossar','glossar']].map(([h,l,k])=>`<a class="bottom-tab" href="${h}" ${k===cur?'aria-current="page"':''}><span>${l}</span></a>`).join('')}
+ renderSiteNavigation($('#quick-nav'),cur,icon)}
 export async function startScout(){const css=document.createElement('link');css.rel='stylesheet';css.href='ec.css';document.head.append(css);
  $('#league-switch').value='scout';$('#league-label').textContent='SPIELERSUCHE';$('#league-crumb').textContent='SPIELERSUCHE';$('#crumb').textContent='Alle Wettbewerbe';$('#refresh-data')?.setAttribute('hidden','');
  $('#main').innerHTML='<div class="loading"><span class="spinner"></span>Spieler werden geladen …</div>';
