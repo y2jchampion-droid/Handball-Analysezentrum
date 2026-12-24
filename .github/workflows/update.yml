@@ -52,6 +52,7 @@ jobs:
         run: |
           BUDGET_MIN=20 python scripts/hist_embed.py load 2026-27
           python scripts/squad_stats.py 2026-27
+          python scripts/team_analysis.py
       - name: Datenprüfung
         if: github.event_name != 'push'
         continue-on-error: true

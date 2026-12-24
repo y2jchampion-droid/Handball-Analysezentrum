@@ -15,7 +15,7 @@ field = max(main['field'], key=lambda r: r['stats'].get('games', 0))['player']
 keeper = max(main['keeper'], key=lambda r: r['stats'].get('goalKeeperShotsSaved', 0) or 0)['player']
 PAGES = ['#overview', '#predictions', '#matches', '#standings', '#teams', f'#team/{team}', '#history', '#network', '#reports', '#teamradar', '#xg',
          '#players', '#keepers', f'#player/{field}', f'#player/{keeper}', '#compare', '#lineups', '#hpi', '#benchmarks',
-         '?league=hbl2#overview', '?league=hbl2#players', '?league=scout#suche', '?league=scout#glossar', '?league=scout#shortlist',
+         f'#team/{team}', '?league=hbl2#overview', '?league=hbl2#players', '?league=scout#suche', '?league=scout#glossar', '?league=scout#shortlist',
          f'?league=scout#aehnlich?k=hbl|{field}', '?league=ec']
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
