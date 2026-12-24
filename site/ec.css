@@ -109,3 +109,16 @@
 .ss-how summary{cursor:pointer;font-size:13px;margin-top:16px;color:#8a8a8a}
 body.ss-locked{overflow:hidden}body.ss-locked #quick-nav{display:none}
 @media(max-width:600px){.ss-table th,.ss-table td{padding:8px 6px;white-space:normal}.ss-table td:first-child{min-width:0;width:44vw;max-width:44vw}.ss-table .ss-namecell{display:flex;align-items:flex-start}.ss-table .ss-namecell a{white-space:normal;line-height:1.25}.ss-table .ec-thumb{display:none}.ss-table .ss-team{display:block;white-space:normal;line-height:1.3}.ss-table .ss-team .ec-crest{vertical-align:-2px}.ss-table th{font-size:10px}}
+/* Glossar */
+.gl-sec h2{font-size:18px;margin:22px 0 10px}.gl-sec h2 small{color:#8a8a8a;font-weight:500;font-size:13px}
+.gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.gl-item{background:var(--white,#fff);border:1px solid var(--line,#e5e5e5);border-radius:14px;padding:14px 16px}
+.gl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.gl-head h3{margin:0;font-size:17px;line-height:1.25}
+.gl-syn{font-size:12px;color:#8a8a8a;margin-top:2px}.gl-item p{margin:8px 0 0;font-size:14px;line-height:1.5}
+.gl-src{flex:none;font-size:11px;border-radius:999px;padding:3px 9px;border:1px solid var(--line,#ddd);color:#8a8a8a;white-space:nowrap}
+.gl-rule{border-color:rgba(34,197,94,.55);color:inherit;background:rgba(34,197,94,.1)}.gl-check{border-style:dashed}
+.gl-app{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}.gl-app span{font-size:11px;color:#8a8a8a;text-transform:uppercase;letter-spacing:.06em;margin-right:2px}
+.gl-app em{font-style:normal;font-size:12px;border-radius:7px;padding:3px 8px;background:rgba(127,127,127,.12)}
+.gl-art-berechnet{background:rgba(37,99,185,.14)!important}.gl-art-indiz{background:transparent!important;border:1px dashed rgba(127,127,127,.6)}
+.gl-cat.on{background:#22c55e;border-color:#22c55e;color:#062311}.gl-cat small{opacity:.7;margin-left:2px}
+.gl-foot{margin-top:18px}

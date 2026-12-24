@@ -163,6 +163,23 @@ function bind(){const m=$('#main');const re=()=>{const y=m.querySelector('.ss-pa
  m.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{const keep=st.sheet;Object.assign(st,JSON.parse(JSON.stringify(DEF)),{sheet:keep});applyMode();render()});
  document.onkeydown=e=>{if(e.key==='Escape'&&st.sheet){st.sheet=false;render()}}}
 
+
+let GL=null;const gst={q:'',cat:''};
+async function renderGlossary(){if(!GL){$('#main').innerHTML='<div class="loading"><span class="spinner"></span>Glossar wird geladen …</div>';GL=await j('data/glossary.json')}
+ if(!GL){$('#main').innerHTML='<section class="card"><div class="empty">Das Glossar konnte nicht geladen werden.</div></section>';return}
+ const cats=[...new Set(GL.begriffe.map(b=>b.kategorie))];const q=norm(gst.q);
+ const hit=b=>(!gst.cat||b.kategorie===gst.cat)&&(!q||norm([b.begriff,...b.synonyme,b.definition,...b.app.map(a=>a.bezug)].join(' ')).includes(q));
+ const list=GL.begriffe.filter(hit);const ART={direkt:'direkt aus den Daten',berechnet:'berechnet',indiz:'Indiz'};
+ const src=b=>b.quelle.startsWith('Regel')?`<span class="gl-src gl-rule">${esc(b.quelle)}</span>`:b.quelle.startsWith('Fachsprache')?'<span class="gl-src gl-check">Fachsprache · Definition prüfen</span>':`<span class="gl-src">${esc(b.quelle)}</span>`;
+ const card=b=>`<article class="gl-item" id="gl-${esc(norm(b.begriff).replace(/[^a-z0-9]+/g,'-'))}"><div class="gl-head"><h3>${esc(b.begriff)}</h3>${src(b)}</div>${b.synonyme.length?`<div class="gl-syn">auch: ${esc(b.synonyme.join(', '))}</div>`:''}<p>${esc(b.definition)}</p>${b.app.length?`<div class="gl-app"><span>In 7Scouting</span>${b.app.map(a=>`<em class="gl-art-${a.art}" title="${esc(ART[a.art]||a.art)}">${esc(a.bezug)}</em>`).join('')}</div>`:''}</article>`;
+ $('#main').innerHTML=`<div class="page-head"><div><div class="eyebrow">WISSEN · HANDBALL</div><h1>Glossar</h1><p>${GL.begriffe.length} Begriffe aus Spiel, Taktik, Training und den Kennzahlen dieser Seite, mit Definition, Quelle und Bezug zu den Werten in der App.</p></div></div>
+ <section class="card ss-bar"><div class="ss-barrow"><input type="search" data-gq value="${esc(gst.q)}" placeholder="Begriff suchen, z. B. Gegenstoß, 5:1, Sperre …" aria-label="Begriff suchen"></div>
+ <div class="ss-chips">${[['','Alle'],...cats.map(c=>[c,c])].map(([v,l])=>`<button type="button" class="ss-fchip gl-cat${gst.cat===v?' on':''}" data-gcat="${esc(v)}" aria-pressed="${gst.cat===v}">${esc(l)}${v?` <small>${GL.begriffe.filter(b=>b.kategorie===v).length}</small>`:''}</button>`).join('')}</div></section>
+ ${cats.filter(c=>list.some(b=>b.kategorie===c)).map(c=>`<section class="gl-sec"><h2>${esc(c)} <small>${list.filter(b=>b.kategorie===c).length}</small></h2><div class="gl-grid">${list.filter(b=>b.kategorie===c).map(card).join('')}</div></section>`).join('')||'<section class="card"><div class="empty">Kein Begriff gefunden. Andere Schreibweise oder Kategorie „Alle“ versuchen.</div></section>'}
+ <p class="ss-note gl-foot">${esc(GL.meta.hinweis)} ${esc(GL.meta.zeitfenster||'')}</p>`;
+ const m=$('#main'),inp=m.querySelector('[data-gq]');inp.addEventListener('input',()=>{gst.q=inp.value;const p=inp.selectionStart;renderGlossary().then(()=>{const n=$('#main').querySelector('[data-gq]');n.focus();try{n.setSelectionRange(p,p)}catch(e){}})});
+ m.querySelectorAll('[data-gcat]').forEach(b=>b.onclick=()=>{gst.cat=b.dataset.gcat;renderGlossary()})}
+
 let slMsg='';
 const SLM={field:['perf','perfAdj','potential','goals','quote','posQuote','assists','crunch','xgDiff'],keeper:['perf','perfAdj','potential','svq','prev','saves']};
 const POSORDER=['G','LW','LB','CB','RB','RW','P',''];
@@ -187,11 +204,12 @@ function renderShortlist(){const items=slList();const byKey=new Map(ALL.map(r=>[
  m.querySelectorAll('[data-slmove]').forEach(el=>el.onclick=()=>{const [c,...i]=el.dataset.k.split('|');slMove(c,i.join('|'),+el.dataset.slmove)});
  const cp=m.querySelector('[data-slcopy]');if(cp)cp.onclick=async()=>{const u=exportLink(),f=m.querySelector('.sl-linkfield');try{await navigator.clipboard.writeText(u);cp.textContent='Link kopiert ✓'}catch(e){f.hidden=false;f.value=u;f.select();cp.textContent='Link unten markieren und kopieren'}}}
 function route(){const h=location.hash;
+ if(h.startsWith('#glossar')){setNav('glossar');$('#league-switch').value='scout';$('#crumb').textContent='Glossar';document.title='Glossar · 7Scouting';renderGlossary();window.scrollTo(0,0);return}
  if(h.startsWith('#shortlist')){const q=h.split('?import=')[1];if(q){const n=importFrom(q);slMsg=n<0?'Der Link konnte nicht gelesen werden.':n?`${n} Spieler übernommen.`:'Alle Spieler aus dem Link waren schon auf der Shortlist.';history.replaceState(null,'',location.pathname+location.search+'#shortlist')}
   setNav('shortlist');$('#league-switch').value='shortlist';$('#crumb').textContent='Shortlist';document.title='Shortlist · 7Scouting';renderShortlist()}
  else{setNav('suche');$('#league-switch').value='scout';$('#crumb').textContent='Alle Wettbewerbe';document.title='Spielersuche · 7Scouting';render()}window.scrollTo(0,0)}
-function setNav(cur){$('#nav').innerHTML=`<a href="#suche" class="${cur==='suche'?'active':''}">Spielersuche</a><a href="#shortlist" class="${cur==='shortlist'?'active':''}">★ Shortlist</a><a href="./">Opel HBL</a><a href="./?league=hbl2">2. HBL</a><a href="./?league=ec#cl/overview">Champions League</a><a href="./?league=ec#el/overview">European League</a>`;
- const q=$('#quick-nav');if(q)q.innerHTML=`<a class="bottom-tab" href="./"><span>HBL</span></a><a class="bottom-tab" href="./?league=ec#cl/overview"><span>Europa</span></a><a class="bottom-tab" href="#suche" ${cur==='suche'?'aria-current="page"':''}><span>Suche</span></a><a class="bottom-tab" href="#shortlist" ${cur==='shortlist'?'aria-current="page"':''}><span>★ Shortlist</span></a>`}
+function setNav(cur){$('#nav').innerHTML=`<a href="#suche" class="${cur==='suche'?'active':''}">Spielersuche</a><a href="#shortlist" class="${cur==='shortlist'?'active':''}">★ Shortlist</a><a href="#glossar" class="${cur==='glossar'?'active':''}">Glossar</a><a href="./">Opel HBL</a><a href="./?league=hbl2">2. HBL</a><a href="./?league=ec#cl/overview">Champions League</a><a href="./?league=ec#el/overview">European League</a>`;
+ const q=$('#quick-nav');if(q)q.innerHTML=[['./#overview','Start'],['./#matches','Spiele'],['./#teams','Teams'],['#suche','Suche','suche'],['#shortlist','Liste','shortlist'],['#glossar','Glossar','glossar']].map(([h,l,k])=>`<a class="bottom-tab" href="${h}" ${k===cur?'aria-current="page"':''}><span>${l}</span></a>`).join('')}
 export async function startScout(){const css=document.createElement('link');css.rel='stylesheet';css.href='ec.css';document.head.append(css);
  $('#league-switch').value='scout';$('#league-label').textContent='SPIELERSUCHE';$('#league-crumb').textContent='SPIELERSUCHE';$('#crumb').textContent='Alle Wettbewerbe';$('#refresh-data')?.setAttribute('hidden','');
  $('#main').innerHTML='<div class="loading"><span class="spinner"></span>Spieler werden geladen …</div>';

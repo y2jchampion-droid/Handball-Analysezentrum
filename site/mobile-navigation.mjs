@@ -5,15 +5,23 @@ export const navigationGroups = [
   ['Mehr', 'grid', ['lineups', 'hpi', 'benchmarks', 'quality']]
 ];
 
+export const directTabs = [
+  ['overview', 'Start', 'grid', '#overview'],
+  ['matches', 'Spiele', 'calendar', '#matches'],
+  ['teams', 'Teams', 'teams', '#teams'],
+  ['suche', 'Suche', 'person', './?league=scout#suche'],
+  ['shortlist', 'Liste', 'chart', './?league=scout#shortlist']
+];
+
 export function renderMobileNavigation(root, sections, current, icon = () => '') {
   if (!root) return;
-  root.innerHTML = `<a class="bottom-tab" href="#overview" ${current === 'overview' ? 'aria-current="page"' : ''}>${icon('grid')}<span>Start</span></a>` +
-    navigationGroups.map(([title, symbol, ids], index) => {
-      const entries = ids.map(id => sections.find(section => section[0] === id)).filter(Boolean);
-      if (!entries.length) return '';
-      return `<div class="bottom-group"><button type="button" class="bottom-tab" data-bottom-group aria-expanded="false" aria-controls="bottom-items-${index}" ${ids.includes(current) ? 'data-current-group' : ''}>${icon(symbol)}<span>${title}</span></button>
-        <div class="bottom-items" id="bottom-items-${index}" hidden><strong>${title}</strong>${entries.map(([id,label,entryIcon]) => `<a href="#${id}" ${id===current?'aria-current="page"':''}>${icon(entryIcon || symbol)}<span>${label}</span></a>`).join('')}${title==='Mehr'?`<a href="${new URLSearchParams(location.search).get('league')==='hbl2'?'./':'./?league=hbl2'}">${icon('grid')}<span>${new URLSearchParams(location.search).get('league')==='hbl2'?'Opel HBL':'2. HBL'}</span></a><a href="./?league=ec#cl/overview">${icon('chart')}<span>Europapokal (CL & EL)</span></a><a href="./?league=scout">${icon('person')}<span>Spielersuche (alle Ligen)</span></a><a href="./?league=scout#shortlist">${icon('person')}<span>Shortlist</span></a>`:''}</div></div>`;
-    }).join('');
+  const direct = new Set(['overview', 'matches', 'teams']);
+  const more = navigationGroups.flatMap(([, , ids]) => ids).filter(id => !direct.has(id))
+    .map(id => sections.find(section => section[0] === id)).filter(Boolean);
+  const extra = [['compare-link', 'Spielervergleich', 'person', '#compare'], ['glossar', 'Glossar', 'grid', './?league=scout#glossar']];
+  root.innerHTML = directTabs.map(([id, label, symbol, href]) => `<a class="bottom-tab" href="${href}" ${id === current ? 'aria-current="page"' : ''}>${icon(symbol)}<span>${label}</span></a>`).join('') +
+    `<div class="bottom-group"><button type="button" class="bottom-tab" data-bottom-group aria-expanded="false" aria-controls="bottom-items-more" ${more.some(([id]) => id === current) ? 'data-current-group' : ''}>${icon('grid')}<span>Mehr</span></button>
+        <div class="bottom-items" id="bottom-items-more" hidden><strong>Mehr</strong>${more.map(([id, label, entryIcon]) => `<a href="#${id}" ${id === current ? 'aria-current="page"' : ''}>${icon(entryIcon || 'grid')}<span>${label}</span></a>`).join('')}${extra.filter(([id]) => id !== 'compare-link' || !more.some(([m]) => m === 'compare')).map(([, label, symbol, href]) => `<a href="${href}">${icon(symbol)}<span>${label}</span></a>`).join('')}</div></div>`;
   const groups = [...root.querySelectorAll('[data-bottom-group]')];
   const close = () => {
     for (const group of groups) {
