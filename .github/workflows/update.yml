@@ -46,11 +46,17 @@ jobs:
           python scripts/ehf_media.py && python scripts/ec_data.py --offline || echo "EHF-Medien nicht aktualisiert"
         env:
           SPORTRADAR_KEY: ${{ secrets.SPORTRADAR_KEY }}
+      - name: Kader und Einsatzzeiten (HBL-Spielberichte)
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          BUDGET_MIN=20 python scripts/hist_embed.py load 2026-27
+          python scripts/squad_stats.py 2026-27
       - name: Änderungen committen
         if: github.event_name != 'push'
         run: |
           git config user.name "hbl-bot"; git config user.email "bot@users.noreply.github.com"
-          git add site/data site/assets
+          git add site/data site/assets data/hist-embed
           git diff --staged --quiet || (git commit -q -m "Daten aktualisiert" && git pull --rebase -q && git push -q)
       - name: Privates Repo für Quoten holen
         id: intern

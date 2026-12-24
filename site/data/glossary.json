@@ -1647,7 +1647,7 @@
     "Rotationsspieler",
     "Ergänzungsspieler"
    ],
-   "definition": "Einordnung über die Minuten pro Einsatz. Stammspieler: mindestens 33 Minuten pro Einsatz oder meiste Spielzeit auf seiner Position im Team bei mindestens 27 Minuten. Rotationsspieler: 15 bis 33 Minuten. Ergänzungsspieler: unter 15 Minuten. Fehlspiele (z. B. Verletzung) senken die Rolle nicht, sie werden zusätzlich genannt.",
+   "definition": "Einordnung über die Minuten pro Kaderspiel: gezählt werden nur Spiele, in denen der Spieler im Spielberichtsbogen stand (Verletzungen und Fehlspiele zählen nicht). Stammspieler: mindestens 33 Minuten pro Kaderspiel oder meiste Spielzeit auf seiner Position im Team bei mindestens 27 Minuten. Rotationsspieler: 15 bis 33 Minuten. Ergänzungsspieler: unter 15 Minuten.",
    "quelle": "7Scouting",
    "app": [
     {
@@ -1668,6 +1668,22 @@
     {
      "bezug": "Spielerprofil, vierte Kachel",
      "art": "berechnet"
+    }
+   ]
+  },
+  {
+   "kategorie": "Mannschaftstaktik",
+   "begriff": "Angriff-Abwehr-Wechsel",
+   "synonyme": [
+    "Angriffsspezialist",
+    "Abwehrspezialist"
+   ],
+   "definition": "Spieler werden je nach Ballbesitz ein- und ausgewechselt: Angriffsspezialisten spielen fast nur im Angriff, Abwehrspezialisten fast nur in der Abwehr.",
+   "quelle": "Fachsprache, prüfen",
+   "app": [
+    {
+     "bezug": "Spielstil: stark im Angriff oder in der Abwehr, auf der anderen Seite kaum Aktionen, dazu unter 27 Minuten pro Kaderspiel",
+     "art": "indiz"
     }
    ]
   }

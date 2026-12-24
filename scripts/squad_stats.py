@@ -1,0 +1,36 @@
+"""Kader und Einsatzzeit je Spiel aus den HBL-Spielberichten (data/hist-embed/<saison>.json.gz).
+
+Schreibt site/data/squad.json: je Team|Spieler die Spiele im Kader, die Spiele mit Einsatzzeit und die Minuten.
+Spieler, die verletzt oder aus anderen Gründen nicht im Spielberichtsbogen stehen, zählen in diesen Spielen nicht mit.
+Aufruf: python scripts/squad_stats.py [saison]  (Standard 2026-27)
+"""
+import gzip, json, re, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+season = sys.argv[1] if len(sys.argv) > 1 else '2026-27'
+f = ROOT / 'data' / 'hist-embed' / f'{season}.json.gz'
+d = json.loads(gzip.decompress(f.read_bytes())) if f.exists() else {}
+def mins(v):
+    m = re.match(r'^PT(?:(\d+)H)?(?:(\d+)M)?(?:([\d.]+)S)?$', v or '')
+    return 0.0 if not m else int(m[1] or 0) * 60 + int(m[2] or 0) + float(m[3] or 0) / 60
+players, teams = {}, {}
+for fid, m in d.items():
+    if not m.get('players'):
+        continue
+    ids = {'home': m['home'], 'away': m['away']}
+    for s in ids.values():
+        teams[s] = teams.get(s, 0) + 1
+    for pid, p in m['players'].items():
+        t = ids.get(p.get('s'))
+        if not t:
+            continue
+        r = players.setdefault(f'{t}|{pid}', {'squad': 0, 'apps': 0, 'min': 0.0})
+        mn = mins(p['st'].get('timeOnPlayingField'))
+        r['squad'] += 1; r['min'] += mn
+        if mn > 0:
+            r['apps'] += 1
+for r in players.values():
+    r['min'] = round(r['min'], 1)
+out = {'season': season, 'games': len(d), 'teamGames': teams, 'players': players}
+(ROOT / 'site' / 'data' / 'squad.json').write_text(json.dumps(out, separators=(',', ':')), encoding='utf-8')
+print(f'squad: Spiele {len(d)}, Spieler {len(players)}')

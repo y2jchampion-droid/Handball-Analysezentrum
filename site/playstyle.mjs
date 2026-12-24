@@ -9,9 +9,10 @@ const f2 = v => (Math.round(v * 100) / 100).toLocaleString('de-DE');
 const pc = v => Math.round(v * 100) + ' %';
 const GROUP = { LW: 'W', RW: 'W', LB: 'B', CB: 'B', RB: 'B', P: 'P', G: 'G' };
 const GNAME = { W: 'Außenspieler', B: 'Rückraumspieler', P: 'Kreisläufer', G: 'Torhüter' };
-const LOWER = new Set(['tfRate', 'susp']); // kleiner ist besser
 
-// Alle Werte eines Feldspielers. Wurfarten, Durchbrüche und Siebenmeter aus den Spielverläufen (nur Spiele mit Spielbericht).
+// Alle Werte eines Feldspielers. Mengen werden auf 60 Minuten Einsatzzeit gerechnet (Spieler mit wenig Spielzeit
+// werden so fair verglichen). Wurfarten, Durchbrüche und Siebenmeter aus den Spielverläufen (nur Spiele mit Spielbericht).
+const MIN_MIN = 120; // ab so vielen Einsatzminuten gibt es Werte pro 60 Minuten
 function values(D, row) {
   const s = row.stats || {}, g = s.games || 0; if (!g) return null;
   const T = D.timeline, sr = T?.playerMap?.[row.player], tid = T?.teamMap?.[row.team], tl = sr ? T.players?.[sr] : null;
@@ -21,21 +22,29 @@ function values(D, row) {
   const share = k => fieldTl >= 12 ? (gt[k] || 0) / fieldTl : null;
   const tf = s.technicalFaults || 0, acts = (s.shots || 0) + (s.assists || 0) + tf;
   const cr = D.crunch?.find(c => c.dc_id === row.player && c.team?.dc_id === row.team)?.crunchtime;
+  const M = mins(s.timeOnPlayingField), ok = M >= MIN_MIN, h = ok ? 60 / M : null;
+  const per = x => ok ? x * h : null;
+  const mTl = tg && g ? M * Math.min(1, tg / g) : 0, hTl = mTl >= MIN_MIN ? 60 / mTl : null; // Minuten in Spielen mit Spielbericht (Näherung)
+  const dist = (s.nineMetreGoalsScored || 0) + (s.backCourtGoalsScored || 0);
+  const distShots = ['nineMetre', 'backCourt'].reduce((a, k) => a + (s[k + 'ShootingAccuracy'] > 0 ? (s[k + 'GoalsScored'] || 0) / (s[k + 'ShootingAccuracy'] / 100) : 0), 0);
   return {
-    goals: (s.goalsScored || 0) / g, assists: (s.assists || 0) / g, shots: (s.shots || 0) / g,
+    goals: (s.goalsScored || 0) / g, assists: (s.assists || 0) / g, shots: (s.shots || 0) / g, minPerGame: M / g,
+    goals60: per(s.goalsScored || 0), shots60: per(s.shots || 0), assists60: per(s.assists || 0), fb60: per(s.fastBreakGoalsScored || 0),
+    steals60: per(s.steals || 0), blocks60: per(s.blocks || 0), def60: per((s.steals || 0) + (s.blocks || 0)), susp60: per(s.twoMinuteSuspensions || 0),
+    dist60: per(dist), distQuote: distShots >= 15 ? 100 * dist / distShots : null,
     quote: (s.shots || 0) >= 15 ? s.shootingAccuracy : null,
-    btGoals: tg >= 4 && bt ? bt.goals / tg : null, btQuote: bt?.attempts >= 8 ? 100 * bt.goals / bt.attempts : null,
+    bt60: hTl && bt ? bt.goals * hTl : null, btQuote: bt?.attempts >= 8 ? 100 * bt.goals / bt.attempts : null,
     btShare: share('breakthrough'), distShare: fieldTl >= 12 ? ((gt.nine || 0) + (gt.back || 0)) / fieldTl : null,
     sixShare: share('six'), pivShare: share('pivot'), fastShare: share('fast'),
-    pen7: tg >= 4 ? (tl.penaltiesWon || 0) / tg : null,
+    pen60: hTl ? (tl.penaltiesWon || 0) * hTl : null,
     sevenShare: (s.goalsScored || 0) >= 12 ? (s.sevenMetreGoalsScored || 0) / s.goalsScored : null,
-    fb: (s.fastBreakGoalsScored || 0) / g, steals: (s.steals || 0) / g, blocks: (s.blocks || 0) / g,
-    tfRate: acts >= 20 ? tf / acts : null, susp: (s.twoMinuteSuspensions || 0) / g,
+    tfRate: acts >= 20 ? tf / acts : null,
     poss: mins(s.timeBallPossession) > 0 ? mins(s.timeBallPossession) / g : null,
     crunch: cr && (cr.matchdays || 0) >= 3 ? cr.avg : null,
-    raw: { bt, pen: tl?.penaltiesWon || 0, tg, seven: s.sevenMetreGoalsScored || 0, gt, fieldTl },
+    raw: { bt, pen: tl?.penaltiesWon || 0, tg, seven: s.sevenMetreGoalsScored || 0, gt, fieldTl, M, dist, goals: s.goalsScored || 0, shots: s.shots || 0 },
   };
 }
+const LOWER = new Set(['tfRate', 'susp60']); // kleiner ist besser
 
 function percentiles(D, row) {
   const pos = Object.fromEntries(D.roster.map(r => [r.team + '|' + r.player, r.position]));
@@ -51,20 +60,22 @@ function percentiles(D, row) {
 const besser = p => p >= 99.5 ? 'bester Wert der Gruppe' : `besser als ${Math.round(p)} %`;
 const TYPE = { breakthrough: 'Durchbruch', six: 'von der Torraumlinie', nine: 'Distanzwurf (9 m)', back: 'Distanzwurf (Rückraum, weiter als 9 m)', wing: 'von Außen', pivot: 'vom Kreis', fast: 'Gegenstoß' };
 
-
-// Rolle nach Spielzeit: Anteil an den möglichen Minuten des Teams und Rang im eigenen Team auf derselben Position.
+// Rolle nach Spielzeit. Grundlage sind nur die Spiele, in denen der Spieler im Kader stand (HBL-Spielberichtsbogen):
+// Verletzungs- oder Fehlspiele zählen nicht. Ohne Kaderdaten: Spiele mit Einsatz.
 export function playingRole(D, row) {
   if (D.meta?.hasMinutes === false) return null;
   const s = row?.stats || {}, total = mins(s.timeOnPlayingField); if (!total || !s.games) return null;
-  const tg = D.team?.find(t => t.team === row.team)?.stats?.games || 0; if (!tg) return null;
+  const tg = D.squad?.teamGames?.[row.team] || D.team?.find(t => t.team === row.team)?.stats?.games || 0; if (!tg) return null;
+  const sq = D.squad?.players?.[row.team + '|' + row.player];
+  const squad = sq?.squad || s.games, sqMin = sq?.min ?? total;
   const pos = row.position, src = pos === 'G' ? D.keeper : D.field;
   const posOf = Object.fromEntries(D.roster.map(r => [r.team + '|' + r.player, r.position]));
-  const mates = src.filter(r => r.team === row.team && posOf[r.team + '|' + r.player] === pos).map(r => ({ id: r.player, m: mins(r.stats?.timeOnPlayingField) })).sort((a, b) => b.m - a.m);
+  const perSq = r => { const q = D.squad?.players?.[r.team + '|' + r.player], m = mins(r.stats?.timeOnPlayingField); return q?.squad ? (q.min ?? m) / q.squad : m / Math.max(1, r.stats?.games || 1); };
+  const mates = src.filter(r => r.team === row.team && posOf[r.team + '|' + r.player] === pos).map(r => ({ id: r.player, m: perSq(r) })).sort((a, b) => b.m - a.m);
   const teamRank = mates.findIndex(x => x.id === row.player) + 1 || null;
-  const share = total / (tg * 60), perGame = total / s.games;
-  const app = perGame / 60; // Anteil an 60 Minuten je Einsatz: Fehlspiele (Verletzung) drücken die Rolle nicht
+  const perSquad = sqMin / squad, app = perSquad / 60;
   const role = app >= .55 || (teamRank === 1 && app >= .45) ? 'Stammspieler' : app >= .25 ? 'Rotationsspieler' : 'Ergänzungsspieler';
-  return { total, perGame, share, app, games: s.games, teamGames: tg, teamRank, nPos: mates.length, role };
+  return { total: sqMin, perSquad, perGame: total / s.games, app, squad, games: s.games, teamGames: tg, teamRank, nPos: mates.length, role, hasSquad: !!sq };
 }
 
 export function playerStyle(D, row) {
@@ -76,65 +87,101 @@ export function playerStyle(D, row) {
   const tags = [], lines = [], plus = [], minus = [];
   const hi = (k, t) => p[k] != null && p[k] >= t, lo = (k, t) => p[k] != null && p[k] <= t;
   const tag = t => { if (!tags.includes(t)) tags.push(t); };
-  roleLine(D, row, tag, lines);
+  const role = playingRole(D, row);
+  roleLine(D, row, tag, lines, role);
+  const few = role && role.app < .45; // wenig Spielzeit je Kaderspiel
+
+  // Angriff gegen Abwehr: Torbeteiligung und Abschlüsse gegen Ballgewinne und Wurfblocks, alles pro 60 Minuten
+  const offKeys = grp === 'B' ? ['goals60', 'assists60', 'shots60'] : ['goals60', 'shots60'];
+  const offP = offKeys.map(k => p[k]).filter(x => x != null), off = offP.length ? offP.reduce((a, b) => a + b, 0) / offP.length : null;
+  const def = p.def60;
+  let spec = null; // 'off' = eher Angriff, 'def' = eher Abwehr
+  if (off != null && def != null) {
+    if (off >= 70 && def <= 25) {
+      spec = 'off';
+      lines.push(few ? `Stark im Angriff, in der Abwehr kaum Aktionen: Torbeteiligung pro 60 Minuten besser als ${Math.round(off)} %, Ballgewinne und Wurfblocks nur besser als ${Math.round(def)} %. Mit ${Math.round(role.perSquad)} Minuten pro Kaderspiel ein Hinweis auf einen Angriff-Abwehr-Wechsel, fehlende Abwehraktionen sind dann keine Schwäche.`
+        : `Stark im Angriff, in der Abwehr unauffällig: Torbeteiligung pro 60 Minuten besser als ${Math.round(off)} %, Ballgewinne und Wurfblocks nur besser als ${Math.round(def)} % der ${G}.`);
+      if (few) tag('Angriff-Abwehr-Wechsel');
+    } else if (def >= 75 && off <= 30) {
+      spec = 'def';
+      lines.push(few ? `Stark in der Abwehr, im Angriff kaum beteiligt: ${f1(v.def60)} Ballgewinne und Wurfblocks pro 60 Minuten (besser als ${Math.round(def)} %). Mit ${Math.round(role.perSquad)} Minuten pro Kaderspiel ein Hinweis auf einen Angriff-Abwehr-Wechsel, wenige Tore sind dann keine Schwäche.`
+        : `Stark in der Abwehr, im Angriff wenig beteiligt: ${f1(v.def60)} Ballgewinne und Wurfblocks pro 60 Minuten (besser als ${Math.round(def)} %), Torbeteiligung nur besser als ${Math.round(off)} %.`);
+      if (few) tag('Angriff-Abwehr-Wechsel');
+    }
+  }
 
   // Abschlussprofil (Wurfarten aus den Spielverläufen): immer, sobald genug Feldtore erfasst sind
   if (R.fieldTl >= 12) {
     const top = Object.entries(TYPE).map(([k, l]) => [l, (R.gt[k] || 0) / R.fieldTl]).filter(x => x[1] >= .15).sort((a, b) => b[1] - a[1]).slice(0, 3);
     if (top.length) lines.push(`Woher seine Feldtore kommen (${R.fieldTl} erfasst): ${top.map(([l, x]) => `${l} ${pc(x)}`).join(', ')}.`);
   }
-  else if (R.tg) lines.push(`Zu wenige Feldtore für ein Wurfprofil: ${R.fieldTl} in ${R.tg} Spielen mit Spielbericht, ${f1(v.shots)} Würfe pro Spiel.`);
-  const deep = (hi('btGoals', 70) && v.btGoals >= .6) || (v.btShare != null && v.btShare >= .4 && R.bt?.goals >= 8);
-  const draws = hi('pen7', 75) && R.pen >= 5;
+  else if (R.tg) lines.push(`Zu wenige Feldtore für ein Wurfprofil: ${R.fieldTl} in ${R.tg} Spielen mit Spielbericht.`);
+
+  // Torgefahr im Verhältnis zur Spielzeit
+  const noThreat = grp !== 'W' && spec !== 'def' && lo('shots60', 25) && lo('goals60', 25) && R.M >= 300;
+  if (noThreat) lines.push(`Kaum Torgefahr: ${v.goals60.toFixed(1).replace(".", ",")} Tore aus ${v.shots60.toFixed(1).replace(".", ",")} Würfen pro 60 Minuten. Nur ${Math.round(p.shots60)} % der ${G} werfen noch seltener.`);
+  if (grp === 'P' && hi('goals60', 75)) { tag('Anspiel an den Kreis'); lines.push(`Torgefährlich am Kreis: ${f1(v.goals60)} Tore pro 60 Minuten (${besser(p.goals60)} der Kreisläufer)${v.quote != null ? `, Wurfquote ${f1(v.quote)} %` : ''}.`); }
+  if (grp !== 'P' && hi('goals60', 80) && v.quote != null) lines.push(`Torgefährlich: ${f1(v.goals60)} Tore pro 60 Minuten (${besser(p.goals60)}), Wurfquote ${f1(v.quote)} %.`);
+
+  const deep = (hi('bt60', 70) && v.bt60 >= .8) || (v.btShare != null && v.btShare >= .4 && R.bt?.goals >= 8);
+  const draws = hi('pen60', 75) && R.pen >= 5;
   if (deep) { tag('Durchbruch'); tag('Breite / Tiefe');
     const btTxt = R.bt ? ` (${R.bt.goals} von ${R.bt.attempts} Versuchen verwandelt)` : '';
-    lines.push(v.btGoals != null && p.btGoals >= 70
-      ? `Attackiert häufig die Tiefe: ${f1(v.btGoals)} Tore nach Durchbruch pro Spiel${btTxt}, ${p.btGoals >= 99.5 ? 'Bestwert aller ' + G : besser(p.btGoals) + ' der ' + G}.`
+    lines.push(v.bt60 != null && p.bt60 >= 70
+      ? `Attackiert häufig die Tiefe: ${f1(v.bt60)} Tore nach Durchbruch pro 60 Minuten${btTxt}, ${p.bt60 >= 99.5 ? 'Bestwert aller ' + G : besser(p.bt60) + ' der ' + G}.`
       : `Sucht vor allem die Tiefe: ${pc(v.btShare)} seiner Feldtore fallen nach Durchbruch${btTxt}.`); }
-  if (draws && grp === 'P') { tag('Siebenmeter'); lines.push(`Holt am Kreis viele Siebenmeter heraus: ${R.pen} in ${R.tg} Spielen mit Spielbericht (${f2(v.pen7)} pro Spiel, ${besser(p.pen7)}).`); }
-  else if (draws) { tag('1-gegen-1'); tag('Siebenmeter'); lines.push(`Holt viele Siebenmeter heraus: ${R.pen} in ${R.tg} Spielen mit Spielbericht (${f2(v.pen7)} pro Spiel, ${besser(p.pen7)}). Ein Hinweis auf viel Druck im 1-gegen-1.`); }
-  if (grp === 'B' && v.distShare != null && (v.distShare >= .4 || (v.distShare >= .3 && hi('distShare', 70)))) { tag('Distanzwurf'); lines.push(`Viele Tore aus der Distanz: ${pc(v.distShare)} seiner Feldtore aus 9 m oder weiter (${besser(p.distShare)}).`); }
-  if (grp === 'W' && hi('fb', 75)) { tag('Gegenstoß'); lines.push(`Stark im Umschalten: ${f1(v.fb)} Gegenstoßtore pro Spiel (${besser(p.fb)}).`); }
+  if (draws && grp === 'P') { tag('Siebenmeter'); lines.push(`Holt am Kreis viele Siebenmeter heraus: ${R.pen} in ${R.tg} Spielen mit Spielbericht (${f2(v.pen60)} pro 60 Minuten, ${besser(p.pen60)}).`); }
+  else if (draws) { tag('1-gegen-1'); tag('Siebenmeter'); lines.push(`Holt viele Siebenmeter heraus: ${R.pen} in ${R.tg} Spielen mit Spielbericht (${f2(v.pen60)} pro 60 Minuten, ${besser(p.pen60)}). Ein Hinweis auf viel Druck im 1-gegen-1.`); }
+  // Distanzwurf nur bei echter Menge im Ligavergleich, nicht nur als Anteil an wenigen Toren
+  if (grp === 'B' && hi('dist60', 75) && R.dist >= 10) { tag('Distanzwurf'); lines.push(`Viele Tore aus der Distanz: ${f1(v.dist60)} pro 60 Minuten (${besser(p.dist60)})${v.distQuote != null ? `, Quote ${f1(v.distQuote)} %` : ''}.`); }
+  else if (grp === 'B' && v.distShare >= .4 && lo('dist60', 50)) lines.push(`Wirft vor allem aus der Distanz (${pc(v.distShare)} seiner Feldtore), im Ligavergleich aber wenig: ${f1(v.dist60 ?? 0)} Distanztore pro 60 Minuten${v.distQuote != null ? `, Quote ${f1(v.distQuote)} %` : ''}.`);
+  if (grp === 'W' && hi('fb60', 75)) { tag('Gegenstoß'); lines.push(`Stark im Umschalten: ${f1(v.fb60)} Gegenstoßtore pro 60 Minuten (${besser(p.fb60)}).`); }
   if (grp === 'W' && v.sixShare != null && (v.sixShare + (v.pivShare || 0)) >= .25 && (hi('sixShare', 85) || hi('pivShare', 85))) { tag('Einlaufen'); lines.push(`Viele Tore aus der Mitte statt vom Flügel (${pc(v.sixShare + (v.pivShare || 0))} der Feldtore), ein Indiz für Einlaufen oder Übergänge.`); }
   if (grp === 'P' && hi('fastShare', 85) && v.fastShare >= .15) { tag('Gegenstoß'); lines.push(`Ungewöhnlich viele Gegenstoßtore für einen Kreisläufer (${pc(v.fastShare)} seiner Feldtore).`); }
-
   if (grp === 'W' && v.quote != null && (hi('quote', 80) || lo('quote', 20))) lines.push(`${hi('quote', 80) ? 'Sicherer' : 'Unsicherer'} Abschluss: ${f1(v.quote)} % Wurfquote (${besser(p.quote)} der Außenspieler).`);
-  if (grp === 'P' && hi('goals', 75)) { tag('Anspiel an den Kreis'); lines.push(`Torgefährlich am Kreis: ${f1(v.goals)} Tore pro Spiel (${besser(p.goals)} der Kreisläufer)${v.quote != null ? `, Wurfquote ${f1(v.quote)} %` : ''}.`); }
-  // Rolle im Angriff: Tore und Vorlagen
-  if (grp === 'B' && hi('assists', 75)) {
+
+  // Vorlagen
+  if (grp === 'B' && hi('assists60', 75)) {
     tag(row.position === 'CB' ? 'Spielmacher' : 'Assist');
-    if (lo('goals', 40) && !deep && !draws) lines.push(`Bereitet viel vor (${f1(v.assists)} Assists pro Spiel, ${besser(p.assists)}), schließt aber selten selbst ab (${f1(v.goals)} Tore pro Spiel).`);
-    else if (hi('goals', 70)) lines.push(`Bereitet vor und trifft selbst: ${f1(v.assists)} Assists (${besser(p.assists)}) und ${f1(v.goals)} Tore pro Spiel (${besser(p.goals)}).`);
-    else lines.push(`Viele Vorlagen: ${f1(v.assists)} Assists pro Spiel (${besser(p.assists)}).`);
-  } else if (grp !== 'B' && hi('assists', 85) && v.assists >= .5) { tag('Assist'); lines.push(`Für einen ${grp === 'P' ? 'Kreisläufer' : 'Außenspieler'} ungewöhnlich viele Vorlagen: ${f1(v.assists)} pro Spiel (${besser(p.assists)}).`); }
-  if (hi('goals', 80) && lo('assists', 40)) lines.push(`Torschütze mit wenig Vorlagen: ${f1(v.goals)} Tore, aber nur ${f1(v.assists)} Assists pro Spiel.`);
+    lines.push(noThreat ? `Reiner Vorbereiter: ${f1(v.assists60)} Assists pro 60 Minuten (${besser(p.assists60)}), selbst aber kaum Abschlüsse.`
+      : `Viele Vorlagen: ${f1(v.assists60)} Assists pro 60 Minuten (${besser(p.assists60)}).`);
+  } else if (grp === 'B' && noThreat && hi('assists60', 50)) {
+    lines.push(`Seine Rolle ist eher das Vorbereiten: ${f1(v.assists60)} Assists pro 60 Minuten (${besser(p.assists60)}, ${f1(v.assists)} pro Spiel).`);
+  } else if (grp !== 'B' && hi('assists60', 85) && v.assists >= .5) { tag('Assist'); lines.push(`Für einen ${grp === 'P' ? 'Kreisläufer' : 'Außenspieler'} ungewöhnlich viele Vorlagen: ${f1(v.assists60)} pro 60 Minuten (${besser(p.assists60)}).`); }
   if (grp === 'B' && hi('poss', 80)) lines.push(`Viel am Ball: im Schnitt ${f1(v.poss)} Minuten Ballbesitz pro Spiel (${besser(p.poss)}).`);
   if (v.sevenShare != null && v.sevenShare >= .25 && R.seven >= 10) { tag('Siebenmeter'); lines.push(`Siebenmeterschütze: ${R.seven} Tore per Siebenmeter, ${pc(v.sevenShare)} seiner Tore.`); }
 
   // Abwehr
-  if (hi('steals', 85) && v.steals >= .5) { tag('Ballgewinn'); lines.push(`Viele Ballgewinne: ${f2(v.steals)} pro Spiel (${besser(p.steals)}).`); }
-  if (hi('blocks', 85) && v.blocks >= .3) { tag('Wurfblock'); lines.push(`Viele Wurfblocks: ${f2(v.blocks)} pro Spiel (${besser(p.blocks)}).`); }
+  if (hi('steals60', 85) && (v.steals60 || 0) >= .6) { tag('Ballgewinn'); lines.push(`Viele Ballgewinne: ${f2(v.steals60)} pro 60 Minuten (${besser(p.steals60)}).`); }
+  if (hi('blocks60', 85) && (v.blocks60 || 0) >= .4) { tag('Wurfblock'); lines.push(`Viele Wurfblocks: ${f2(v.blocks60)} pro 60 Minuten (${besser(p.blocks60)}).`); }
 
-  // Stärken und Schwächen: alle Kennzahlen gegen die Positionsgruppe
-  const M = [['goals', 'Tore pro Spiel', f1], ['assists', 'Assists pro Spiel', f1], ['quote', 'Wurfquote', x => f1(x) + ' %'],
-    ['btGoals', 'Tore nach Durchbruch pro Spiel', f1], ['btQuote', 'Quote nach Durchbruch', x => f1(x) + ' %'], ['pen7', 'herausgeholte Siebenmeter pro Spiel', f2],
-    ['fb', 'Gegenstoßtore pro Spiel', f1], ['crunch', 'Crunch Time', f1], ['steals', 'Ballgewinne pro Spiel', f2], ['blocks', 'Wurfblocks pro Spiel', f2],
-    ['tfRate', 'technische Fehler je Ballaktion', x => f1(100 * x) + ' %'], ['susp', 'Zeitstrafen pro Spiel', f2]];
-  const ranked = M.filter(([k]) => p[k] != null);
-  const MINV = { blocks: .3, steals: .4, fb: .5, assists: .5, btGoals: .5, pen7: .3 };
+  // Stärken und Schwächen gegen die Positionsgruppe, Mengen pro 60 Minuten.
+  // Bei Angriff-Abwehr-Wechsel zählen fehlende Werte der jeweils anderen Seite nicht als Schwäche.
+  const M_ = [['goals60', 'Tore pro 60 Min.', f1, 'off'], ['shots60', 'Würfe pro 60 Min.', f1, 'off'], ['assists60', 'Assists pro 60 Min.', f1, 'off'], ['quote', 'Wurfquote', x => f1(x) + ' %', 'off'],
+    ['bt60', 'Tore nach Durchbruch pro 60 Min.', f1, 'off'], ['btQuote', 'Quote nach Durchbruch', x => f1(x) + ' %', 'off'], ['pen60', 'herausgeholte Siebenmeter pro 60 Min.', f2, 'off'],
+    ['fb60', 'Gegenstoßtore pro 60 Min.', f1, 'off'], ['crunch', 'Crunch Time', f1, null], ['steals60', 'Ballgewinne pro 60 Min.', f2, 'def'], ['blocks60', 'Wurfblocks pro 60 Min.', f2, 'def'],
+    ['tfRate', 'technische Fehler je Ballaktion', x => f1(100 * x) + ' %', 'off'], ['susp60', 'Zeitstrafen pro 60 Min.', f2, 'def']];
+  const skip = side => (spec === 'off' && few && side === 'def') || (spec === 'def' && few && side === 'off');
+  const ranked = M_.filter(([k]) => p[k] != null);
+  const MINV = { blocks60: .4, steals60: .6, fb60: .6, assists60: .6, bt60: .6, pen60: .4 };
   for (const [k, l, f] of ranked.filter(([k]) => p[k] >= 85 && (MINV[k] == null || v[k] >= MINV[k])).sort((a, b) => p[b[0]] - p[a[0]]).slice(0, 5)) plus.push(`${l}: ${f(v[k])} (${besser(p[k])})`);
-  for (const [k, l, f] of ranked.filter(([k]) => p[k] <= 15).sort((a, b) => p[a[0]] - p[b[0]]).slice(0, 3)) minus.push(`${l}: ${f(v[k])} (${besser(p[k])})`);
-  return { tags, lines, plus, minus, n: r.n,
-    basis: `Vergleich mit allen ${G}n der laufenden Saison (mind. 5 Einsätze). Wurfarten, Durchbrüche und herausgeholte Siebenmeter aus ${R.tg} Spielen mit Spielbericht.` };
+  if (noThreat) minus.push(`Torgefahr: ${f1(v.goals60)} Tore und ${f1(v.shots60)} Würfe pro 60 Min. (besser als ${Math.round(p.goals60)} % / ${Math.round(p.shots60)} %)`);
+  const weakSkip = new Set(noThreat ? ['goals60', 'shots60'] : []);
+  if (grp === 'W') ['assists60'].forEach(k => weakSkip.add(k)); // Außen bereiten selten vor
+  if (grp === 'P') ['assists60', 'fb60'].forEach(k => weakSkip.add(k));
+  for (const [k, l, f, side] of ranked.filter(([k, , , side]) => p[k] <= 15 && !skip(side) && !weakSkip.has(k)).sort((a, b) => p[a[0]] - p[b[0]]).slice(0, 3)) minus.push(`${l}: ${f(v[k])} (${besser(p[k])})`);
+  return { tags, lines, plus, minus: minus.slice(0, 4), n: r.n,
+    basis: `Vergleich mit allen ${G}n der laufenden Saison (mind. 5 Einsätze), Mengen pro 60 Minuten Einsatzzeit (ab ${MIN_MIN} Minuten). Wurfarten, Durchbrüche und herausgeholte Siebenmeter aus ${R.tg} Spielen mit Spielbericht.` };
 }
 
 const POSN = { LW: 'Linksaußen', RW: 'Rechtsaußen', LB: 'Rückraum links', CB: 'Rückraum Mitte', RB: 'Rückraum rechts', P: 'Kreisläufer', G: 'Torhüter' };
-function roleLine(D, row, tag, lines) {
-  const R = playingRole(D, row); if (!R) return;
+function roleLine(D, row, tag, lines, R = playingRole(D, row)) {
+  if (!R) return;
   tag(R.role);
-  const rk = R.teamRank && R.nPos > 1 ? ` Im Team Nr. ${R.teamRank} von ${R.nPos} auf ${POSN[row.position] || 'seiner Position'} nach Spielzeit.` : '';
-  const miss = R.teamGames - R.games >= 2 ? ` Eingesetzt in ${R.games} von ${R.teamGames} Teamspielen, insgesamt ${pc(R.share)} der möglichen Spielzeit.` : ` Insgesamt ${pc(R.share)} der möglichen Spielzeit.`;
-  lines.push(`${R.role}: Ø ${Math.round(R.perGame)} Minuten pro Einsatz (${Math.round(R.total)} Minuten gesamt).${miss}${rk}`);
+  const rk = R.teamRank && R.nPos > 1 ? ` Im Team Nr. ${R.teamRank} von ${R.nPos} auf ${POSN[row.position] || 'seiner Position'} nach Minuten pro Kaderspiel.` : '';
+  const sq = R.hasSquad ? (R.squad < R.teamGames ? ` Im Kader in ${R.squad} von ${R.teamGames} Spielen, die übrigen Spiele zählen nicht (z. B. Verletzung).` : ` In allen ${R.teamGames} Spielen im Kader.`) : '';
+  const unused = R.hasSquad && R.squad - R.games >= 2 ? ` In ${R.squad - R.games} Kaderspielen ohne Einsatz.` : '';
+  lines.push(`${R.role}: Ø ${Math.round(R.perSquad)} Minuten pro Kaderspiel (${Math.round(R.total)} Minuten gesamt).${sq}${unused}${rk}`);
 }
 
 function keeperStyle(D, row) {
