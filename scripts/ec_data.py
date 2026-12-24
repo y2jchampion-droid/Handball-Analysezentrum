@@ -404,11 +404,16 @@ def build(key, raw):
                      'venue': (ev.get('venue') or {}).get('name'), 'city': (ev.get('venue') or {}).get('city_name'), 'report': bool(rep), 'top': top})
     prep.sort(key=lambda m: m['date'] or '')
     tlist = [t for t in tlist if not PLACEHOLDER.search(t.get('name', ''))] + [dict(t) for tid, t in teams.items() if tid not in {x['id'] for x in tlist} and not PLACEHOLDER.search(t.get('name', ''))]
+    squads = {}
+    if key == 'wm':  # Kader der Nationalteams (Sportradar-Profile) mit Verweis auf HBL-Spieler
+        for tid, pr in (raw.get('profiles') or {}).items():
+            squads[tid] = [{'id': p['id'], 'name': p.get('name'), 'pos': pos_code(p.get('type')) or POS.get(p['id']), 'jersey': p.get('jersey_number'), 'dob': p.get('date_of_birth'),
+                            'height': p.get('height'), 'hbl': SR2HBL_PL.get(p['id'])} for p in pr.get('players', [])]
     inG = {t for g in groups.values() for t in g['teams']}
     for t in tlist:
         t['wm'] = t['id'] in inG if key == 'wm' else None
     out = {'key': key, 'name': cname, 'season': raw['season'].get('name'), 'seasonId': raw['season'].get('id'), 'fetched': raw.get('fetched'),
-           'groups': list(groups.values()), 'tables': tables, 'prep': prep, 'matchStats': mstats, 'teams': tlist, 'matches': matches, 'players': plist,
+           'groups': list(groups.values()), 'tables': tables, 'prep': prep, 'squads': squads, 'matchStats': mstats, 'teams': tlist, 'matches': matches, 'players': plist,
            'model': {g: {k: MODEL[g][k] for k in ('r2', 'rmse', 'n')} for g in S7.GROUPS} | {'_info': MODEL['_info']},
            'xgRates': {k: round(v['conv'], 4) for k, v in R_HBL.items()},
            'coverage': {'positions': sum(1 for p in plist if p['pos']), 'players': len(plist), 'reports': sum(m['report'] for m in matches),
