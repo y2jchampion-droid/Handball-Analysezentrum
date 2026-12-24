@@ -46,3 +46,12 @@ html[data-theme="dark"] .filter-chip,html[data-theme="dark"] .ss-fchip,html[data
 html[data-theme="dark"] .lf-panel{background:var(--white);color:var(--ink)}
 #main [tabindex="-1"]:focus{outline:none}
 .health-note{display:block;margin:-4px 0 12px;padding:9px 14px;border-radius:12px;background:rgba(194,113,31,.12);border:1px solid rgba(194,113,31,.4);color:inherit;font-size:13px;text-decoration:none}
+/* Form und Verfügbarkeit */
+.st-list{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}.st-list:not(.st-small){margin:4px 0 10px}
+.st{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;line-height:1.3;border:1px solid transparent}
+.st-small{display:flex;margin-top:3px}.st-small .st{font-size:10.5px;padding:1px 7px;white-space:nowrap}
+.st-out{background:rgba(179,55,67,.12);border-color:rgba(179,55,67,.45);color:#b33743}
+.st-down,.st-cold{background:rgba(194,113,31,.12);border-color:rgba(194,113,31,.45);color:#a85f16}
+.st-up,.st-hot{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.5);color:#1f8546}
+html[data-theme="dark"] .st-out{color:#f08a94}html[data-theme="dark"] .st-down,html[data-theme="dark"] .st-cold{color:#f0a860}html[data-theme="dark"] .st-up,html[data-theme="dark"] .st-hot{color:#4ade80}
+.ps-status{margin:0 0 10px}.ps-status li{font-size:13px}

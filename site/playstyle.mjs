@@ -1,3 +1,4 @@
+import { playerStatus } from './status.mjs';
 // Spielstil aus Daten. Feste Regeln und Schwellen auf Prozenträngen gegen dieselbe Positionsgruppe.
 // Tags sind ausschließlich Begriffe aus dem Glossar (site/data/glossary.json); jede Aussage nennt ihren Wert.
 // Quellen: HBL-Saisonstatistik (D.field/D.keeper/D.team), Sportradar-Spielverläufe (D.timeline: Wurfarten je Tor,
@@ -79,6 +80,11 @@ export function playingRole(D, row) {
 }
 
 export function playerStyle(D, row) {
+  const st = playerStyleCore(D, row);
+  if (st) { try { st.status = playerStatus(D, row.team, row.player); } catch (e) { st.status = []; } }
+  return st;
+}
+function playerStyleCore(D, row) {
   if (!row?.stats || (row.stats.games || 0) < 5) return null;
   if (row.position === 'G') return keeperStyle(D, row);
   if (!GROUP[row.position]) return null;
@@ -242,6 +248,7 @@ export function styleHTML(st, esc, title = 'Spielstil') {
   if (!st) return '';
   const empty = !st.tags.length && !st.lines.length && !st.plus.length && !st.minus.length;
   return `<section class="profile-section playstyle"><div class="section-heading"><h2>${esc(title)}</h2><span>aus den Daten abgeleitet</span></div>
+  ${st.status?.length ? `<ul class="ps-status" style="list-style:none;padding:0">${st.status.map(x => `<li><span class="st st-${x.k}">${esc(x.t)}</span> <span style="color:var(--muted,#8a8a8a)">${esc(x.d)}</span></li>`).join('')}</ul>` : ''}
   ${st.tags.length ? `<div class="ps-tags">${st.tags.map(t => `<a class="ps-tag" href="./?league=scout#glossar?b=${encodeURIComponent(t)}" title="Im Glossar erklärt">${esc(t)}</a>`).join('')}</div>` : ''}
   ${st.lines.length ? `<ul class="ps-lines">${st.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
   ${st.plus.length || st.minus.length ? `<div class="ps-pm">${st.plus.length ? `<div><b>Stärken</b>${st.plus.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}${st.minus.length ? `<div><b>Schwächen / Risiken</b>${st.minus.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div>` : ''}
