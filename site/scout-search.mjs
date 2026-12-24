@@ -53,7 +53,7 @@ function hblRows(m,xg,bios,contracts,comp='hbl'){
   const pq=ps==='LW'||ps==='RW'?s.wingShootingAccuracy:ps==='P'?s.pivotShootingAccuracy:['LB','CB','RB'].includes(ps)?s.nineMetreShootingAccuracy:null;
   const last=String(p.name).trim().split(/\s+/).at(-1);
   out.push({comp,id:r.player,name:String(p.name).replace(/\s+/g,' '),team:t.name,logo:`assets/crests/${t.id}.png`,photo:p.image?`assets/players/${r.player}.webp`:null,pos:ps,keeper,age:age(p.dob),height:p.heightCm||null,nat:land(p.nationality),
-   games:s.games||0,minutes:mn,eligible:noMin?gm>=3:mn>=120,basis:noMin?'Spiel':'60 Min.',contract:ctr.has(r.team+'|'+norm(last)),link:`./${comp==='hbl2'?'?league=hbl2':''}#player/${r.player}`,
+   tid:t.id,mix:(()=>{const G=(s.fieldGoalsScored??((s.goalsScored||0)-(s.sevenMetreGoalsScored||0)))||0;if(G<10)return null;const w=s.wingGoalsScored||0,b=(s.nineMetreGoalsScored||0)+(s.backCourtGoalsScored||0),f=s.fastBreakGoalsScored||0;return {wing:w/G,back:b/G,fb:f/G,near:Math.max(0,G-w-b-f)/G}})(),games:s.games||0,minutes:mn,eligible:noMin?gm>=3:mn>=120,basis:noMin?'Spiel':'60 Min.',contract:ctr.has(r.team+'|'+norm(last)),link:`./${comp==='hbl2'?'?league=hbl2':''}#player/${r.player}`,
    v:{perf:h?.index?.avg??null,goals:per(s.goalsScored),goalsTot:s.goalsScored??null,quote:(s.shots||0)>=5?s.shootingAccuracy:null,posQuote:pq??null,assists:per(s.assists),crunch:c&&c.matchdays>=3?c.avg:null,
     xgDiff:x?per(x.diff):null,m7q:(s.sevenMetreGoalsScored||0)>=2?s.sevenMetreShootingAccuracy??null:null,fb:per(s.fastBreakGoalsScored),steals:per(s.steals),blocks:per(s.blocks),tf:per(s.technicalFaults),susp:per(s.twoMinuteSuspensions),
     svq:keeper?s.goalKeeperSaveAccuracy:null,prev:keeper&&k?per(k.prevented):null,saves:keeper?per(s.goalKeeperShotsSaved):null},
@@ -66,7 +66,7 @@ function ecRows(d,key){
   const pqA=ps==='LW'||ps==='RW'?ty.wing:ps==='P'?[(ty.pivot?.[0]||0)+(ty.pivotPos?.[0]||0),(ty.pivot?.[1]||0)+(ty.pivotPos?.[1]||0)]:['LB','CB','RB'].includes(ps)?ty.back:null;
   const per=v=>v==null?null:v/g,p60=v=>v==null||km<=0?null:60*v/km;const shots=s.shots||0,goals=s.goals_scored||0,m7s=ty.sevenMetre;
   out.push({comp:key,id:p.id,name:String(p.name).includes(',')?p.name.split(', ').reverse().join(' '):p.name,team:t.ehfName||t.name,logo:t.hbl?`assets/crests/${t.hbl}.png`:t.logo||null,photo:p.photo||null,pos:ps,keeper,age:age(p.dob),height:p.height||null,nat:land(p.cc)||p.nat,
-   games:p.games,minutes:keeper?km:null,eligible:keeper?km>=120:p.games>=3,basis:keeper?'60 Min.':'Spiel',contract:false,link:`./?league=ec#${key}/player/${encodeURIComponent(p.id)}`,
+   mix:(()=>{const g1=a=>a?.[1]||0;const w=g1(ty.wing),b=g1(ty.back),f=g1(ty.fastBreak),n=g1(ty.pivot)+g1(ty.pivotPos)+g1(ty.breakthrough),G=w+b+f+n;return G<10?null:{wing:w/G,back:b/G,fb:f/G,near:n/G}})(),games:p.games,minutes:keeper?km:null,eligible:keeper?km>=120:p.games>=3,basis:keeper?'60 Min.':'Spiel',contract:false,link:`./?league=ec#${key}/player/${encodeURIComponent(p.id)}`,
    v:{perf:p.s7,goals:keeper?null:per(goals),goalsTot:keeper?null:goals,quote:shots>=5?100*goals/shots:null,posQuote:q(pqA),assists:keeper?null:per(s.assists||0),crunch:null,
     xgDiff:shots?per(goals-(p.xg||0)):null,m7q:q(m7s),fb:per(ty.fastBreak?.[1]||0),steals:per(s.steals||0),blocks:per(s.blocks||0),tf:keeper?p60(s.technical_fouls||0):per(s.technical_fouls||0),susp:per(s.suspensions||0),
     svq:keeper&&(k.paraden+k.gegentore)>0?100*k.paraden/(k.paraden+k.gegentore):null,prev:keeper?p60(k.verhindert):null,saves:keeper?p60(k.paraden):null},
@@ -145,7 +145,7 @@ function render(){const res=filtered(),act=Object.entries(st.crit).filter(([,c])
   <p class="ss-note"><b>Stufen:</b> Perzentilrang gegen dieselbe Position (Elite ab 90, überdurchschnittlich ab 65, Durchschnitt ab 35, unterdurchschnittlich ab 10). Bewertet ab 120 Minuten bzw. 3 Einsätzen. Hat ein Spieler für ein angekreuztes Kriterium keinen Wert, fällt er heraus.</p></details>
   <div class="ss-pfoot"><button type="button" class="btn light small" data-reset>Alle zurücksetzen</button><button type="button" class="btn small" data-close>${res.length} Treffer anzeigen</button></div></section></div>
  <section class="card"><div class="card-head"><div><h2>${res.length} Spieler gefunden</h2><p>Sortiert nach ${esc(mlabel(st.sort))} · Tipp auf eine Spalte sortiert</p></div></div><div class="table-scroll"><table class="ec-table ss-table"><thead><tr><th>Spieler</th><th>Pos.</th><th class="num">Alter</th>${extra.map(k=>`<th class="${k==='comp'?'':'num'}">${esc(EXTRA.find(e=>e[0]===k)[1])}</th>`).join('')}${metricCols.map(k=>`<th class="num ${st.sort===k?'sorted':''}" data-sort="${k}">${esc(mlabel(k))}</th>`).join('')}</tr></thead><tbody>
- ${sorted.slice(0,300).map(r=>`<tr><td><span class="ss-namecell">${starButton({comp:r.comp,id:r.id,name:r.name,team:r.team,pos:r.keeper?'G':r.pos||''},'sl-mini')}<a class="ec-link" href="${esc(r.link)}">${r.photo?`<img class="ec-thumb" src="${esc(r.photo)}" alt="" loading="lazy">`:''}${esc(r.name)}</a></span><div class="ss-team">${r.logo?`<img class="ec-crest" src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}${esc(r.team)}${r.comp!=='hbl'?` · ${({cl:'CL',el:'EL',hbl2:'2. HBL'})[r.comp]}`:''}${r.contract?' <span class="ec-hbl">2027</span>':''}</div></td><td title="${esc(POS[r.pos]||'')}">${({LW:'LA',LB:'RL',CB:'RM',RB:'RR',RW:'RA',P:'KM',G:'TW'})[r.keeper?'G':r.pos]||'–'}</td><td class="num">${r.age??'–'}</td>${extra.map(k=>`<td class="${k==='comp'?'':'num'}">${k==='comp'?COMPS[r.comp]:k==='height'?(r.height?r.height+' cm':'–'):r.games}</td>`).join('')}${metricCols.map(k=>`<td class="num">${chip(r,k)}</td>`).join('')}</tr>`).join('')}
+ ${sorted.slice(0,300).map(r=>`<tr><td><span class="ss-namecell">${starButton({comp:r.comp,id:r.id,name:r.name,team:r.team,pos:r.keeper?'G':r.pos||''},'sl-mini')}<a class="ec-link" href="${esc(r.link)}">${r.photo?`<img class="ec-thumb" src="${esc(r.photo)}" alt="" loading="lazy">`:''}${esc(r.name)}</a><a class="sim-link" href="#aehnlich?k=${encodeURIComponent(r.comp+'|'+r.id)}" title="Ähnliche Spieler" aria-label="Ähnliche Spieler zu ${esc(r.name)}">≈</a></span><div class="ss-team">${r.logo?`<img class="ec-crest" src="${esc(r.logo)}" alt="" loading="lazy" onerror="this.remove()">`:''}${esc(r.team)}${r.comp!=='hbl'?` · ${({cl:'CL',el:'EL',hbl2:'2. HBL'})[r.comp]}`:''}${r.contract?' <span class="ec-hbl">2027</span>':''}</div></td><td title="${esc(POS[r.pos]||'')}">${({LW:'LA',LB:'RL',CB:'RM',RB:'RR',RW:'RA',P:'KM',G:'TW'})[r.keeper?'G':r.pos]||'–'}</td><td class="num">${r.age??'–'}</td>${extra.map(k=>`<td class="${k==='comp'?'':'num'}">${k==='comp'?COMPS[r.comp]:k==='height'?(r.height?r.height+' cm':'–'):r.games}</td>`).join('')}${metricCols.map(k=>`<td class="num">${chip(r,k)}</td>`).join('')}</tr>`).join('')}
  </tbody></table>${res.length?'':'<div class="empty">Kein Spieler erfüllt alle Filter. Einen Chip oben entfernen oder Stufen erweitern.</div>'}${res.length>300?'<div class="empty">Die ersten 300 Treffer werden angezeigt.</div>':''}</div></section>
  <div class="ss-legend">${TIERS.map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span><i style="background:#9a9a9a"></i>nicht bewertbar</span></div>`;
  document.body.classList.toggle('ss-locked',!!st.sheet);saveSt();bind()}
@@ -163,6 +163,36 @@ function bind(){const m=$('#main');const re=()=>{const y=m.querySelector('.ss-pa
  m.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{const keep=st.sheet;Object.assign(st,JSON.parse(JSON.stringify(DEF)),{sheet:keep});applyMode();render()});
  document.onkeydown=e=>{if(e.key==='Escape'&&st.sheet){st.sheet=false;render()}}}
 
+
+// Ähnliche Spieler: gleiche Positionsgruppe, Abstand über Prozentränge (HBL-Niveau) und Torverteilung
+const SIMF={field:['goals','assists','quote','posQuote','fb','steals','blocks','tf','perfAdj'],keeper:['svq','saves','prev','perfAdj']};
+const MIXL={wing:'Außen',back:'Rückraum',near:'Nahwurf/Durchbruch/Kreis',fb:'Gegenstoß'};
+function simGroup(r){return r.keeper?'G':['LW','RW'].includes(r.pos)?'W':['LB','CB','RB'].includes(r.pos)?'B':r.pos||'?'}
+function similar(t,pool){const fs=SIMF[t.keeper?'keeper':'field'];const out=[];
+ for(const r of pool){if(r===t||r.id===t.id&&r.comp===t.comp||simGroup(r)!==simGroup(t)||!r.eligible)continue;let d=0,w=0;
+  for(const k of fs){const a=t.pH?.[k],b=r.pH?.[k];if(a==null||b==null)continue;const wt=k==='perfAdj'?2.5:1;d+=wt*(a-b)**2;w+=wt}
+  if(!t.keeper&&t.mix&&r.mix)for(const k of Object.keys(MIXL)){d+=1.2*(100*(t.mix[k]-r.mix[k]))**2;w+=1.2}
+  if(w<4)continue;const rms=Math.sqrt(d/w);out.push({r,sim:Math.max(0,Math.round(100-rms*1.6)),rms})}
+ return out.sort((a,b)=>a.rms-b.rms)}
+const sim={comps:{hbl:true,cl:true,el:true,hbl2:true},maxAge:'',other:true};
+function renderSimilar(){const key=decodeURIComponent((location.hash.split('?k=')[1]||''));const [c,...rest]=key.split('|');const id=rest.join('|');
+ const t=ALL.find(r=>r.comp===c&&r.id===id);
+ if(!t){$('#main').innerHTML=`<section class="card"><div class="empty">Spieler nicht gefunden. In der <a href="#suche">Spielersuche</a> auf „≈ Ähnliche“ tippen.</div></section>`;return}
+ const all=similar(t,ALL).filter(x=>sim.comps[x.r.comp]&&(!sim.maxAge||x.r.age!=null&&x.r.age<=+sim.maxAge)&&(!sim.other||x.r.team!==t.team)).slice(0,20);
+ const mixTxt=r=>r.mix?Object.entries(MIXL).map(([k,l])=>`${l} ${Math.round(100*r.mix[k])} %`).join(' · '):'Torverteilung: zu wenige Tore';
+ const cmp=x=>t.comp==='hbl'&&x.r.comp==='hbl'&&t.tid&&x.r.tid?`<a class="btn light small" href="./#compare?left=${encodeURIComponent(t.id)}&team=${encodeURIComponent(t.tid)}&right=${encodeURIComponent(x.r.id+'|'+x.r.tid)}">Vergleichen</a>`:'';
+ $('#main').innerHTML=`<div class="page-head"><div><div class="eyebrow">SPIELERSUCHE · ÄHNLICHE SPIELER</div><h1>Spieler wie ${esc(t.name)}</h1><p>Gleiche Positionsgruppe, verglichen über Prozentränge auf HBL-Niveau${t.keeper?'':' und die Verteilung der Tore nach Wurfart'}. 100 % = identisches Profil.</p></div></div>
+ <section class="card sim-target"><div class="sim-who">${starButton({comp:t.comp,id:t.id,name:t.name,team:t.team,pos:t.keeper?'G':t.pos||''},'sl-mini')}<a class="ec-link" href="${esc(t.link)}"><b>${esc(t.name)}</b></a><span class="ss-team">${esc(t.team)} · ${COMPS[t.comp]} · ${esc(POS[t.pos]||'–')}${t.age!=null?' · '+t.age+' J.':''}</span></div>
+  <div class="sim-mix">${t.keeper?'':esc(mixTxt(t))}</div>
+  <div class="ss-chips">${Object.entries(COMPS).map(([k,l])=>`<label class="ss-cb"><input type="checkbox" data-simc="${k}" ${sim.comps[k]?'checked':''}> ${l}</label>`).join('')}
+  <label class="ss-sortl">Alter bis <select data-sima>${[['','alle'],[21,21],[23,23],[25,25],[28,28]].map(([v,l])=>`<option value="${v}" ${String(v)===String(sim.maxAge)?'selected':''}>${l}</option>`).join('')}</select></label>
+  <label class="ss-cb"><input type="checkbox" data-simo ${sim.other?'checked':''}> nur andere Teams</label></div></section>
+ <section class="card"><div class="table-scroll"><table class="ec-table ss-table"><thead><tr><th>Spieler</th><th class="num">Ähnlichkeit</th><th class="num">Alter</th><th class="num">Leistung</th></tr></thead><tbody>
+ ${all.map(x=>`<tr><td><span class="ss-namecell">${starButton({comp:x.r.comp,id:x.r.id,name:x.r.name,team:x.r.team,pos:x.r.keeper?'G':x.r.pos||''},'sl-mini')}<a class="ec-link" href="${esc(x.r.link)}">${esc(x.r.name)}</a></span><div class="ss-team">${esc(x.r.team)}${x.r.comp!=='hbl'?' · '+({cl:'CL',el:'EL',hbl2:'2. HBL'})[x.r.comp]:''} · ${({LW:'LA',LB:'RL',CB:'RM',RB:'RR',RW:'RA',P:'KM',G:'TW'})[x.r.keeper?'G':x.r.pos]||''}</div><div class="sim-mixs">${x.r.keeper?'':esc(mixTxt(x.r))}</div><div class="sim-acts">${cmp(x)}<a class="btn light small" href="#aehnlich?k=${encodeURIComponent(x.r.comp+'|'+x.r.id)}">≈ Ähnliche zu ihm</a></div></td><td class="num"><b class="sim-val" style="--s:${x.sim}%">${x.sim} %</b></td><td class="num">${x.r.age??'–'}</td><td class="num">${chip(x.r,'perfAdj')}</td></tr>`).join('')}
+ </tbody></table>${all.length?'':'<div class="empty">Keine passenden Spieler. Filter lockern.</div>'}</div></section>
+ <p class="ss-note">Vergleichswerte auf HBL-Niveau umgerechnet (siehe Spielersuche, „Wie wird gerechnet?“). Nur Spieler mit mind. 3 Einsätzen bzw. 120 Minuten. Laufende Saison.</p>`;
+ const m=$('#main');m.querySelectorAll('[data-simc]').forEach(e=>e.onchange=()=>{sim.comps[e.dataset.simc]=e.checked;renderSimilar()});
+ m.querySelector('[data-sima]').onchange=e=>{sim.maxAge=e.target.value;renderSimilar()};m.querySelector('[data-simo]').onchange=e=>{sim.other=e.target.checked;renderSimilar()}}
 
 let GL=null;const gst={q:'',cat:''};
 async function renderGlossary(){if(!GL){$('#main').innerHTML='<div class="loading"><span class="spinner"></span>Glossar wird geladen …</div>';GL=await j('data/glossary.json')}
@@ -204,6 +234,7 @@ function renderShortlist(){const items=slList();const byKey=new Map(ALL.map(r=>[
  m.querySelectorAll('[data-slmove]').forEach(el=>el.onclick=()=>{const [c,...i]=el.dataset.k.split('|');slMove(c,i.join('|'),+el.dataset.slmove)});
  const cp=m.querySelector('[data-slcopy]');if(cp)cp.onclick=async()=>{const u=exportLink(),f=m.querySelector('.sl-linkfield');try{await navigator.clipboard.writeText(u);cp.textContent='Link kopiert ✓'}catch(e){f.hidden=false;f.value=u;f.select();cp.textContent='Link unten markieren und kopieren'}}}
 function route(){const h=location.hash;
+ if(h.startsWith('#aehnlich')){if(!st.hbl){st.hbl=true;applyMode()}setNav('suche');$('#league-switch').value='scout';$('#crumb').textContent='Ähnliche Spieler';document.title='Ähnliche Spieler · 7Scouting';renderSimilar();window.scrollTo(0,0);return}
  if(h.startsWith('#glossar')){setNav('glossar');$('#league-switch').value='scout';$('#crumb').textContent='Glossar';document.title='Glossar · 7Scouting';renderGlossary();window.scrollTo(0,0);return}
  if(h.startsWith('#shortlist')){const q=h.split('?import=')[1];if(q){const n=importFrom(q);slMsg=n<0?'Der Link konnte nicht gelesen werden.':n?`${n} Spieler übernommen.`:'Alle Spieler aus dem Link waren schon auf der Shortlist.';history.replaceState(null,'',location.pathname+location.search+'#shortlist')}
   setNav('shortlist');$('#league-switch').value='shortlist';$('#crumb').textContent='Shortlist';document.title='Shortlist · 7Scouting';renderShortlist()}
