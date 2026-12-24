@@ -52,6 +52,10 @@ jobs:
         run: |
           BUDGET_MIN=20 python scripts/hist_embed.py load 2026-27
           python scripts/squad_stats.py 2026-27
+      - name: Datenprüfung
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python scripts/data_check.py
       - name: Änderungen committen
         if: github.event_name != 'push'
         run: |
@@ -81,6 +85,11 @@ jobs:
         run: |
           mkdir _site && cp -r site/. _site/
           python scripts/cache_bust.py _site ${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Seitentest (iPhone-Format, bricht bei Fehlern ab)
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium > /dev/null
+          python scripts/smoke_test.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

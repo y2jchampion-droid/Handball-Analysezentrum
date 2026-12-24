@@ -1,0 +1,22 @@
+{
+ "stand": "2026-12-24T14:27Z",
+ "ok": false,
+ "warnungen": [
+  "Spieltag 14: SC Magdeburg – ThSV Eisenach, 1 Tor(e) fehlen im Spielverlauf",
+  "Spieltag 13: HC Erlangen – HBW Balingen-Weilstetten, 1 Tor(e) zu viel im Spielverlauf (doppelt erfasst)",
+  "Spieltag 12: VfL Gummersbach – TSV Hannover-Burgdorf, 1 Tor(e) zu viel im Spielverlauf (doppelt erfasst)",
+  "Spieltag 7: MT Melsungen – TSV Hannover-Burgdorf, 1 Tor(e) fehlen im Spielverlauf",
+  "Spieltag 7: SG BBM Bietigheim – Fuchse Berlin, 1 Tor(e) fehlen im Spielverlauf",
+  "6 Spieler mit Einsatz, aber ohne Kaderposition: Frederik Höler, Luca Witzke, Matheo Kalvelage, Max Heydecke, Aleksandar Capric, Louis Oberosler"
+ ],
+ "werte": {
+  "beendete Spiele": 161,
+  "Spielberichte": 161,
+  "Spielberichte mit fehlenden Toren": 7,
+  "Spieler ohne Position": 6,
+  "Spiele mit Kaderdaten": 161,
+  "Spielverläufe (max. je Team)": 18,
+  "Spieltage ohne HPI": 0,
+  "Abruf": "2026-12-24T11:41:43"
+ }
+}
