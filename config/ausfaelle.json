@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:40:49Z",
+  "updatedAt": "2026-12-25T11:41:31Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -293,10 +293,10 @@
       "team": "fe911367-3952-11ef-9131-af5c55c3771d",
       "name": "Nikola Roganovic",
       "status": "fällt aus",
-      "reason": "Ermüdungsbruch im Mittelfuß (seit Ende Oktober); laut Vorbericht des Gegners Hamburg (18.12.) weiter nicht dabei, Rückkehr offen",
+      "reason": "Neue Fußverletzung im Spiel gegen Berlin (22.12.) kurz nach Comeback vom Ermüdungsbruch; wird am 28.12. operiert, verpasst die WM; Rückkehr offen",
       "until": null,
-      "reported": "2026-12-18",
-      "source": "https://hamburg-handball.de/2026/12/18/vorbericht-hch-fordert-formstarken-vfl-gummersbach/",
+      "reported": "2026-12-24",
+      "source": "https://www.sportschau.de/regional/wdr/wdr-gummersbachs-haeseler-faellt-fuer-die-wm-aus-100.html",
       "origin": "recherche"
     },
     {
@@ -352,17 +352,6 @@
       "until": "2026-12-31",
       "reported": "2026-12-22",
       "source": "https://www.sg-flensburg-handewitt.de/news/artikel/zwei-punkte-auf-dem-wunschzettel",
-      "origin": "recherche"
-    },
-    {
-      "player": "fdcad02a-3954-11ef-9d41-0d6c0b831129",
-      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
-      "name": "Aaron Mensing",
-      "status": "fraglich",
-      "reason": "Sprunggelenksverletzung (05.12.); laut Verein womöglich gegen die Löwen (23.12.) wieder einsatzfähig",
-      "until": null,
-      "reported": "2026-12-21",
-      "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
       "origin": "recherche"
     },
     {
@@ -465,28 +454,6 @@
       "origin": "recherche"
     },
     {
-      "player": "7355d995-3954-11ef-9029-bdf3bafad9bd",
-      "team": "0045fbc4-3953-11ef-a217-af5c55c3771d",
-      "name": "Luca Witzke",
-      "status": "fraglich",
-      "reason": "Fehlte gegen Gummersbach (19.12.) erneut krankheitsbedingt; Rückkehr gegen Hannover (22.12.) erhofft",
-      "until": null,
-      "reported": "2026-12-20",
-      "source": "https://www.abendblatt.de/sport/handball-club-hamburg/article413993214/handball-club-hamburg-am-ende-blieben-nur-40-minuten-hoffnung.html",
-      "origin": "recherche"
-    },
-    {
-      "player": "5ac012e7-3953-11ef-9245-a9530db97767",
-      "team": "0045fbc4-3953-11ef-a217-af5c55c3771d",
-      "name": "Noah Beyer",
-      "status": "fraglich",
-      "reason": "Fehlte gegen Gummersbach (19.12.) kurzfristig krankheitsbedingt; Rückkehr gegen Hannover (22.12.) erhofft",
-      "until": null,
-      "reported": "2026-12-20",
-      "source": "https://www.abendblatt.de/sport/handball-club-hamburg/article413993214/handball-club-hamburg-am-ende-blieben-nur-40-minuten-hoffnung.html",
-      "origin": "recherche"
-    },
-    {
       "player": "98313075-a8dc-11f0-a1c9-ab94ef6b5770",
       "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
       "name": "Reynir Thor Stefansson",
@@ -509,14 +476,14 @@
       "origin": "recherche"
     },
     {
-      "player": "a26a44b6-3954-11ef-8627-85d73a57ae73",
-      "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
-      "name": "Dani Baijens",
-      "status": "fraglich",
-      "reason": "Fehlte gegen Berlin (19.12.); laut Trainer Hoffnung auf Einsatz in Melsungen (23.12.), Spielzeit offen",
-      "until": null,
-      "reported": "2026-12-21",
-      "source": "https://www.rhein-neckar-loewen.de/alle-kraefte-buendeln-und-mobilisieren-977740",
+      "player": "e6ca43c1-3954-11ef-9a8c-0119270b4993",
+      "team": "fe911367-3952-11ef-9131-af5c55c3771d",
+      "name": "Mathis Häseler",
+      "status": "fällt aus",
+      "reason": "Sprunggelenksfraktur im Spiel gegen Berlin (22.12.), Operation am 28.12.; verpasst die WM, Rückkehr laut Verein erst in der Rückrunde",
+      "until": "2027-03-15",
+      "reported": "2026-12-24",
+      "source": "https://www.sportschau.de/regional/wdr/wdr-gummersbachs-haeseler-faellt-fuer-die-wm-aus-100.html",
       "origin": "recherche"
     }
   ]
