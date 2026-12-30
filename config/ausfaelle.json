@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:41:31Z",
+  "updatedAt": "2026-12-30T12:50:00Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -40,10 +40,10 @@
       "team": "febf038e-3952-11ef-b7c2-af5c55c3771d",
       "name": "Julian Köster",
       "status": "fällt aus",
-      "reason": "Muskelfaserriss in der rechten Wade (seit Ende Nov.); fehlte laut Verein auch im letzten Spiel des Jahres gegen Göppingen (22.12.), trotz Reha für den WM-Kader nominiert",
-      "until": "2026-12-31",
-      "reported": "2026-12-22",
-      "source": "https://thw-handball.de/bundesliga/2026/12/thw-kiel-handball-bundesliga-saison-2026-2027-frisch-auf-goeppingen-4323-heimsieg/",
+      "reason": "Muskelfaserriss in der rechten Wade (seit Ende Nov.); arbeitet laut Bericht vom 28.12. weiter am Comeback, steht im WM-Kader; Rückkehrtermin offen",
+      "until": "2027-01-15",
+      "reported": "2026-12-28",
+      "source": "https://www.t-online.de/sport/mehr-sport/handball/handball-wm/id_101595248/handball-wm-deutscher-schluesselspieler-droht-auszufallen.html",
       "origin": "recherche"
     },
     {
@@ -308,17 +308,6 @@
       "until": null,
       "reported": "2026-10-29",
       "source": "https://www.vfl-gummersbach.de/fuenf-bis-sechs-wochen-pause-fuer-nikola-roganovic/",
-      "origin": "recherche"
-    },
-    {
-      "player": "e31f1a4c-3955-11ef-9f86-2510cc07ea6e",
-      "team": "fe94eb8c-3952-11ef-bf8a-af5c55c3771d",
-      "name": "Elias Fügel",
-      "status": "fällt aus",
-      "reason": "Bänderverletzung nach Foul gegen Wetzlar (14.11.); laut Verein vier bis sechs Wochen Pause",
-      "until": "2026-12-29",
-      "reported": "2026-11-17",
-      "source": "https://www.h-bw.de/sonstiges/saison-2026-27/verletzung-von-elias-fuegel/",
       "origin": "recherche"
     },
     {
