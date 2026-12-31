@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T12:50:00Z",
+  "updatedAt": "2026-12-31T11:55:00Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
     {
@@ -238,10 +238,10 @@
       "team": "fe8d1885-3952-11ef-9130-af5c55c3771d",
       "name": "Viggó Kristjánsson",
       "status": "fällt aus",
-      "reason": "Schwere Knieprobleme, fällt seit Längerem aus; Rückkehr offen",
+      "reason": "Knorpelschaden im Knie mit anhaltenden Schmerzen, verpasst die WM; Rückkehr offen",
       "until": null,
-      "reported": "2026-11-30",
-      "source": "https://www.handball-world.news/slideshow/koester-lichtlein-und-co-diese-spieler-bangen-um-wm-2027-1276576",
+      "reported": "2026-12-29",
+      "source": "https://ran.joyn.de/sports/handball/wm/handball-wm2027-diese-stars-verpassen-das-turnier-in-deutschland-haeseler-roganovic-janc-238788",
       "origin": "recherche"
     },
     {
@@ -271,10 +271,10 @@
       "team": "fe8d1885-3952-11ef-9130-af5c55c3771d",
       "name": "Khalifa Ghedbane",
       "status": "fällt aus",
-      "reason": "Torhüter; laut Vereinsbericht weiterhin nicht dabei, Grund und Dauer nicht genannt",
+      "reason": "Torhüter; nach Knieoperation weiter nicht einsatzfähig, verpasst die WM; Rückkehr offen",
       "until": null,
-      "reported": "2026-12-05",
-      "source": "https://www.hc-erlangen.de/news/trotz-starker-erster-halbzeit-hce-unterl",
+      "reported": "2026-12-29",
+      "source": "https://ran.joyn.de/sports/handball/wm/handball-wm2027-diese-stars-verpassen-das-turnier-in-deutschland-haeseler-roganovic-janc-238788",
       "origin": "recherche"
     },
     {
@@ -337,10 +337,10 @@
       "team": "fe88f93b-3952-11ef-aa5d-af5c55c3771d",
       "name": "Blaž Blagotinšek",
       "status": "fällt aus",
-      "reason": "Fersensporn, braucht weitere Behandlung und Reha; laut Verein erst im neuen Jahr wieder verfügbar, fehlt auch gegen den BHC (23.12.)",
-      "until": "2026-12-31",
-      "reported": "2026-12-22",
-      "source": "https://www.sg-flensburg-handewitt.de/news/artikel/zwei-punkte-auf-dem-wunschzettel",
+      "reason": "Fersensporn seit Monaten, verpasst die WM; Rückkehr frühestens nach der WM-Pause",
+      "until": "2027-02-07",
+      "reported": "2026-12-29",
+      "source": "https://ran.joyn.de/sports/handball/wm/handball-wm2027-diese-stars-verpassen-das-turnier-in-deutschland-haeseler-roganovic-janc-238788",
       "origin": "recherche"
     },
     {
@@ -358,11 +358,11 @@
       "player": "51142c5c-3953-11ef-8fa6-a9530db97767",
       "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
       "name": "Johannes Golla",
-      "status": "fällt aus",
-      "reason": "Bauchmuskelverletzung aus dem Pokalspiel (16.12.); laut Verein auch gegen die Löwen (23.12.) nicht dabei, genaue Dauer offen",
-      "until": "2026-12-31",
-      "reported": "2026-12-21",
-      "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
+      "status": "fraglich",
+      "reason": "Bauchmuskelverletzung (seit Mitte Dez. kein Spiel); laut Bericht vom 29.12. optimistisch für die WM, evtl. zunächst individuelles Training",
+      "until": "2027-01-31",
+      "reported": "2026-12-29",
+      "source": "https://www.tportal.hr/sport/clanak/veliki-problemi-za-domacina-sp-a-ozlijedena-cetiri-vazna-igraca-20261229",
       "origin": "recherche"
     },
     {
