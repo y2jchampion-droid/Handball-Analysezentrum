@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T11:47Z",
+ "stand": "2027-01-01T23:18Z",
  "ok": false,
  "warnungen": [
   "Spieltag 14: SC Magdeburg – ThSV Eisenach, 1 Tor(e) fehlen im Spielverlauf",
@@ -17,6 +17,6 @@
   "Spiele mit Kaderdaten": 161,
   "Spielverläufe (max. je Team)": 18,
   "Spieltage ohne HPI": 0,
-  "Abruf": "2027-01-01T11:40:09"
+  "Abruf": "2027-01-01T23:14:27"
  }
 }
