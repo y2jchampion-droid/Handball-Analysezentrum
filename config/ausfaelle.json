@@ -1,18 +1,7 @@
 {
-  "updatedAt": "2026-12-31T11:55:00Z",
+  "updatedAt": "2027-01-01T11:50:00Z",
   "hinweis": "Ausfallliste für die Prognosen. Wird täglich automatisch aus Medienberichten gepflegt; manuelle Einträge mit \"origin\": \"manuell\" bleiben erhalten, recherchierte haben \"origin\": \"recherche\". status: \"fällt aus\" | \"fraglich\" | \"zurück\". player = HBL-Spieler-ID (siehe site/data/main.json → players), team = HBL-Team-ID. until = voraussichtlich bis (YYYY-MM-DD) oder null. reported = Datum der Meldung. Einträge verfallen nach until oder sobald der Spieler nach der Meldung wieder im Spielbericht steht.",
   "entries": [
-    {
-      "player": "1a5fbf95-3956-11ef-b08d-1fafd93a56d6",
-      "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
-      "name": "Elias Newel",
-      "status": "fällt aus",
-      "reason": "Verletzung am linken Schultereckgelenk (ohne OP); laut Verein (30.11.) 2026 kein Einsatz mehr; laut Vorbericht (21.12.) Einsatz in Kiel (22.12.) noch zu früh",
-      "until": "2026-12-31",
-      "reported": "2026-12-21",
-      "source": "https://www.frischauf-gp.de/news/frisch-auf-reist-zum-thw-kiel/",
-      "origin": "recherche"
-    },
     {
       "player": "e7d95875-3954-11ef-bea4-0119270b4993",
       "team": "fea4237d-3952-11ef-9fcd-af5c55c3771d",
@@ -44,17 +33,6 @@
       "until": "2027-01-15",
       "reported": "2026-12-28",
       "source": "https://www.t-online.de/sport/mehr-sport/handball/handball-wm/id_101595248/handball-wm-deutscher-schluesselspieler-droht-auszufallen.html",
-      "origin": "recherche"
-    },
-    {
-      "player": "0da5d183-3956-11ef-ae35-63392ed267d4",
-      "team": "fe7bdd16-3952-11ef-b585-af5c55c3771d",
-      "name": "Leo Prantner",
-      "status": "fällt aus",
-      "reason": "Teilruptur am Muskel-Sehnen-Ansatz; Einsatz in diesem Jahr laut Spieler offen (Woche zu Woche), WM-Rückkehr angestrebt",
-      "until": "2026-12-31",
-      "reported": "2026-12-14",
-      "source": "https://www.handball-world.news/artikel/prantner-gibt-verletzungsupdate-so-steht-es-um-seine-wm-chancen-1281141",
       "origin": "recherche"
     },
     {
@@ -179,17 +157,6 @@
       "origin": "recherche"
     },
     {
-      "player": "9070766f-01d0-11f1-aa39-21cb756e84f1",
-      "team": "fef51771-3952-11ef-97b4-af5c55c3771d",
-      "name": "Dominik Solak",
-      "status": "fällt aus",
-      "reason": "Fußverletzung (Spiel gegen Magdeburg); laut Verein in diesem Kalenderjahr kein Einsatz mehr, fehlte auch in Lemgo (20.12.)",
-      "until": "2026-12-31",
-      "reported": "2026-12-21",
-      "source": "https://www.thsv-eisenach.de/aktuelles/detail/unser-team-jubelt-auch-in-ostwestfalen",
-      "origin": "recherche"
-    },
-    {
       "player": "dc445392-3954-11ef-aff3-0119270b4993",
       "team": "fef51771-3952-11ef-97b4-af5c55c3771d",
       "name": "Jannis Schneibel",
@@ -198,17 +165,6 @@
       "until": null,
       "reported": "2026-12-21",
       "source": "https://www.thsv-eisenach.de/aktuelles/detail/unser-team-jubelt-auch-in-ostwestfalen",
-      "origin": "recherche"
-    },
-    {
-      "player": "f52ffb1e-3954-11ef-ae6c-4143a9146400",
-      "team": "fe99a935-3952-11ef-9dd4-af5c55c3771d",
-      "name": "Adam Nyfjäll",
-      "status": "fällt aus",
-      "reason": "Operation am linken Knie; laut Verein in diesem Jahr kein Spiel mehr",
-      "until": "2026-12-31",
-      "reported": "2026-12-07",
-      "source": "https://www.handball-world.news/artikel/nyfjaell-wagner-schagen-lemgo-gibt-verletzungsupdate-1278790",
       "origin": "recherche"
     },
     {
@@ -245,17 +201,6 @@
       "origin": "recherche"
     },
     {
-      "player": "e7b68b08-3954-11ef-8a39-0119270b4993",
-      "team": "fe848316-3952-11ef-8185-af5c55c3771d",
-      "name": "Omar Ingi Magnusson",
-      "status": "fällt aus",
-      "reason": "Verletzung seit Ende November, trainiert nur individuell; laut Trainer 2026 kein Einsatz mehr",
-      "until": "2026-12-31",
-      "reported": "2026-12-08",
-      "source": "https://www.handball-world.news/artikel/wiegert-stellt-klar-kein-magnusson-comeback-in-2026-1279131",
-      "origin": "recherche"
-    },
-    {
       "player": "8857c9cf-739b-11f0-80a4-4b2d3b5cb7b0",
       "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
       "name": "Edwin Aspenbäck",
@@ -275,17 +220,6 @@
       "until": null,
       "reported": "2026-12-29",
       "source": "https://ran.joyn.de/sports/handball/wm/handball-wm2027-diese-stars-verpassen-das-turnier-in-deutschland-haeseler-roganovic-janc-238788",
-      "origin": "recherche"
-    },
-    {
-      "player": "1237a16c-48ec-11ef-84f3-9dbb61b880c9",
-      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
-      "name": "Nikolaj Enderleit",
-      "status": "fällt aus",
-      "reason": "Verletzt (Diagnose nicht genannt); fehlt laut Verein auch gegen die Löwen (23.12.)",
-      "until": "2026-12-31",
-      "reported": "2026-12-21",
-      "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
       "origin": "recherche"
     },
     {
@@ -341,17 +275,6 @@
       "until": "2027-02-07",
       "reported": "2026-12-29",
       "source": "https://ran.joyn.de/sports/handball/wm/handball-wm2027-diese-stars-verpassen-das-turnier-in-deutschland-haeseler-roganovic-janc-238788",
-      "origin": "recherche"
-    },
-    {
-      "player": "511cf534-3953-11ef-8ceb-a9530db97767",
-      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
-      "name": "Dimitri Ignatow",
-      "status": "fällt aus",
-      "reason": "Laut Verein verletzt (Diagnose nicht genannt), fehlt auch gegen die Löwen (23.12.)",
-      "until": "2026-12-31",
-      "reported": "2026-12-21",
-      "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
       "origin": "recherche"
     },
     {
@@ -440,28 +363,6 @@
       "until": null,
       "reported": "2026-12-20",
       "source": "https://www.abendblatt.de/sport/handball-club-hamburg/article413993214/handball-club-hamburg-am-ende-blieben-nur-40-minuten-hoffnung.html",
-      "origin": "recherche"
-    },
-    {
-      "player": "98313075-a8dc-11f0-a1c9-ab94ef6b5770",
-      "team": "feb41b46-3952-11ef-9df6-af5c55c3771d",
-      "name": "Reynir Thor Stefansson",
-      "status": "fällt aus",
-      "reason": "Augenverletzung; laut Verein gegen die Löwen (23.12.) kein Einsatz möglich",
-      "until": "2026-12-31",
-      "reported": "2026-12-21",
-      "source": "https://www.mt-melsungen.de/news/details/suesses-beim-letzten-spiel-des-jahres",
-      "origin": "recherche"
-    },
-    {
-      "player": "fbe2c66b-76be-11f0-9c8c-9be7a7acc73d",
-      "team": "fe80598a-3952-11ef-914c-af5c55c3771d",
-      "name": "Haukur Thrastarson",
-      "status": "fällt aus",
-      "reason": "Rückenprobleme (im Spiel gegen Berlin am 19.12. ausgeschieden); laut Trainer voraussichtlich kein Einsatz in Melsungen (23.12.)",
-      "until": "2026-12-31",
-      "reported": "2026-12-21",
-      "source": "https://www.rhein-neckar-loewen.de/alle-kraefte-buendeln-und-mobilisieren-977740",
       "origin": "recherche"
     },
     {
